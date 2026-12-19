@@ -89,3 +89,27 @@ jobs:
             Installer/*.exe
             Installer/*.sha256
           if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download installer
+        uses: actions/download-artifact@v4
+        with:
+          name: CLIN-Flight-Assist-Installer
+          path: release
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $files = @(Get-ChildItem release -File | ForEach-Object { $_.FullName })
+          gh release create $tag @files --repo $env:GITHUB_REPOSITORY --verify-tag --title "CLIN Flight Assist $tag" --generate-notes
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
