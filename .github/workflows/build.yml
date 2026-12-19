@@ -48,3 +48,44 @@ jobs:
         with:
           name: CLIN-Flight-Assist-Windows-x64
           path: App/
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Configure update repository
+        shell: pwsh
+        run: |
+          Set-Content github.txt $env:GITHUB_REPOSITORY -Encoding ascii
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) {
+            throw "Inno Setup compiler not found"
+          }
+          & $iscc Setup.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Generate SHA256
+        shell: pwsh
+        run: |
+          $version = (Get-Content version.json -Raw | ConvertFrom-Json).version
+          $file = "Installer/CLIN-Flight-Assist-$version-Setup.exe"
+          if (!(Test-Path $file)) {
+            throw "Installer not found"
+          }
+          $hash = (Get-FileHash $file -Algorithm SHA256).Hash
+          Set-Content "$file.sha256" $hash -Encoding ascii
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: CLIN-Flight-Assist-Installer
+          path: |
+            Installer/*.exe
+            Installer/*.sha256
+          if-no-files-found: error
