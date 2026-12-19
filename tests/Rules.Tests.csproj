@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <ItemGroup><Compile Include="../src/Observation.cs" Link="Observation.cs"/></ItemGroup>
+ <PropertyGroup><TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+ <ItemGroup><Compile Include="../src/Catalog.cs" Link="Catalog.cs"/><Compile Include="../src/GermanSpeech.cs" Link="GermanSpeech.cs"/></ItemGroup>
+ <ItemGroup><Compile Include="../src/Rules.cs" Link="Rules.cs"/><Compile Include="../src/Pronunciation.cs" Link="Pronunciation.cs"/><Compile Include="../src/Systems.cs" Link="Systems.cs"/><Compile Include="../src/Personal.cs" Link="Personal.cs"/><Compile Include="../src/Checklist.cs" Link="Checklist.cs"/></ItemGroup>
+ <ItemGroup>
+  <Compile Include="../src/Inspector.cs" Link="Inspector.cs"/>
+  <PackageReference Include="Google.Protobuf" Version="3.28.3"/>
+  <PackageReference Include="Grpc.Tools" Version="2.67.0" PrivateAssets="All"/>
+  <Protobuf Include="../src/Proto/sc/game/telemetry/v1/types.proto" ProtoRoot="../src/Proto" GrpcServices="None"/>
+  <Protobuf Include="../src/Proto/sc/game/telemetry/v1/api.proto" ProtoRoot="../src/Proto" GrpcServices="None"/>
+ </ItemGroup>
+</Project>

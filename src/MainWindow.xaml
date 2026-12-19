@@ -1,0 +1,289 @@
+<Window WindowStyle="None" ResizeMode="CanResize" xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework" x:Class="Clin.FlightAssist.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Icon="CLIN_FlightAssist.ico" Title="CLIN Flight Assist • 0.5.2" Width="990" Height="825" MinWidth="720" MinHeight="570" Background="#101820" Foreground="#E1E9EB" FontFamily="Segoe UI" FontSize="14">
+<shell:WindowChrome.WindowChrome><shell:WindowChrome CaptionHeight="46" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/></shell:WindowChrome.WindowChrome>
+<Window.Resources>
+ <Style TargetType="ScrollBar">
+  <Setter Property="Width" Value="11"/><Setter Property="Template"><Setter.Value>
+   <ControlTemplate TargetType="ScrollBar">
+    <Grid Background="#101820"><Track x:Name="PART_Track" Orientation="Vertical" IsDirectionReversed="True">
+     <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0"/></Track.DecreaseRepeatButton>
+     <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#41616D" CornerRadius="4" Margin="2"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+     <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0"/></Track.IncreaseRepeatButton>
+    </Track></Grid>
+    <ControlTemplate.Triggers><Trigger Property="Orientation" Value="Horizontal"><Setter Property="Visibility" Value="Collapsed"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="TextBlock"><Setter Property="Margin" Value="0,3,0,4"/><Setter Property="Foreground" Value="#D8E5E8"/></Style>
+ <Style TargetType="Button"><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+   <Border x:Name="Surface" BorderThickness="1" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" Padding="{TemplateBinding Padding}" CornerRadius="3">
+    <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" RecognizesAccessKey="True"/>
+   </Border>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#315961"/></Trigger>
+    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#80D6D5"/></Trigger>
+    <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Background" Value="#16313A"/></Trigger>
+    <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value="0.5"/></Trigger>
+   </ControlTemplate.Triggers>
+ </ControlTemplate></Setter.Value></Setter><Setter Property="Background" Value="#23464E"/><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="14,8"/><Setter Property="Margin" Value="0,0,8,0"/><Setter Property="BorderBrush" Value="#40727C"/></Style>
+ <Style TargetType="CheckBox"><Setter Property="Foreground" Value="#D8E5E8"/><Setter Property="Margin" Value="0,7"/></Style>
+ <Style TargetType="TextBox"><Setter Property="Background" Value="#182831"/><Setter Property="Foreground" Value="#E1E9EB"/><Setter Property="BorderBrush" Value="#36545D"/><Setter Property="Padding" Value="7"/></Style>
+ <Style TargetType="PasswordBox"><Setter Property="Background" Value="#182831"/><Setter Property="Foreground" Value="#E1E9EB"/><Setter Property="BorderBrush" Value="#36545D"/><Setter Property="Padding" Value="7"/></Style>
+ <Style TargetType="ListBox"><Setter Property="Background" Value="#152129"/><Setter Property="Foreground" Value="#D8E5E8"/><Setter Property="BorderBrush" Value="#34515B"/></Style>
+ <Style TargetType="TabItem">
+  <Setter Property="Foreground" Value="#C6D9E1"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabItem">
+    <Border x:Name="Tab" Padding="14,9" Margin="0,0,3,0" Background="#182831" BorderThickness="0,0,0,2" BorderBrush="Transparent">
+      <ContentPresenter ContentSource="Header" RecognizesAccessKey="True"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tab" Property="Background" Value="#24434B"/></Trigger>
+     <Trigger Property="IsSelected" Value="True"><Setter TargetName="Tab" Property="BorderBrush" Value="#80D6D5"/><Setter TargetName="Tab" Property="Background" Value="#23464E"/></Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="ComboBoxItem">
+  <Setter Property="Foreground" Value="#DFEFF3"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
+    <Border x:Name="Row" Background="#182831" Padding="10,6"><ContentPresenter/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Row" Property="Background" Value="#315961"/></Trigger></ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="ComboBox">
+  <Setter Property="Foreground" Value="#DFEFF3"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+    <Grid>
+     <ToggleButton Focusable="False" IsChecked="{Binding IsDropDownOpen,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}">
+      <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border BorderBrush="#40727C" BorderThickness="1" Background="#182831" Padding="10,6"><TextBlock HorizontalAlignment="Right" Text="▾" Foreground="#80D6D5"/></Border></ControlTemplate></ToggleButton.Template>
+     </ToggleButton>
+     <ContentPresenter Margin="10,0,32,0" VerticalAlignment="Center" IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"/>
+     <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False">
+      <Border Background="#182831" BorderThickness="1" BorderBrush="#40727C" MinWidth="{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}"><ScrollViewer MaxHeight="220" VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer></Border>
+     </Popup>
+    </Grid>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+
+ <Style TargetType="Border" x:Key="Card"><Setter Property="Background" Value="#17262E"/><Setter Property="BorderBrush" Value="#2C424B"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="16"/><Setter Property="Margin" Value="0,0,10,10"/></Style>
+</Window.Resources>
+<DockPanel x:Name="ShellPanel" Margin="18,6,18,14">
+ <StackPanel DockPanel.Dock="Top">
+  <DockPanel Height="40" Margin="0,0,0,10">
+   <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+    <Button Content="─" ToolTip="Minimieren" Click="MinWin" Padding="9,4" Background="Transparent" BorderThickness="0"/>
+    <Button Content="□" ToolTip="Maximieren / Wiederherstellen" Click="MaxWin" Padding="9,4" Background="Transparent" BorderThickness="0"/>
+    <Button Content="✕" ToolTip="Schließen" Click="CloseWin" Padding="9,4" Background="Transparent" BorderThickness="0" Margin="0"/>
+   </StackPanel>
+   <Image Source="CLIN_FlightAssist.ico" Width="26" Height="26" Margin="0,0,10,0"/>
+   <TextBlock FontSize="19" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#80D6D5" Text="CLIN  /  Flight Assist"/>
+   <TextBlock VerticalAlignment="Center" Margin="14,0" Foreground="#92A5AD" Text="v0.5.2"/>
+   <TextBlock x:Name="StatusText" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,14,0" FontWeight="SemiBold" Foreground="#E2BE75" Text="Nicht verbunden"/>
+  </DockPanel>
+  <Expander x:Name="LinkPanel" Header="Verbindung &amp; Start" Foreground="#92BDC7" Margin="0,0,0,5" IsExpanded="True"><StackPanel>
+  <Grid Margin="0,0,0,12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <StackPanel Margin="0,0,12,0"><TextBlock x:Name="SecretLabel" Text="Telemetrie-Passphrase · 127.0.0.1:2942"/><PasswordBox x:Name="Pass" MaxLength="128"/></StackPanel>
+   <Button Grid.Column="1" VerticalAlignment="Bottom" Content="Verbinden" Click="Connect_Click"/><Button Grid.Column="2" VerticalAlignment="Bottom" Content="Trennen" Click="Disconnect_Click"/>
+  </Grid>
+  <WrapPanel>
+   <CheckBox x:Name="Remember" IsChecked="True" Content="Passphrase merken und automatisch verbinden" Unchecked="Forget_Checked" Margin="0,6,18,6"/>
+   <CheckBox x:Name="StartTray" Content="Im Tray starten" Click="Startup_Click" Margin="0,6,18,6"/>
+   <CheckBox x:Name="Login" Content="Mit Windows starten" Click="Startup_Click"/>
+  </WrapPanel>
+  </StackPanel></Expander>
+  <WrapPanel Margin="0,0,0,12"><CheckBox x:Name="EnabledBox" Content="Ansagen aktiv" Checked="Enabled_Changed" Unchecked="Enabled_Changed" Margin="0,7,24,7"/><Button Content="Testflug" Click="Demo_Click"/><Button Content="In Tray" Click="Tray_Click"/></WrapPanel>
+ </StackPanel>
+ <TextBlock DockPanel.Dock="Bottom" Foreground="#93A7AC" Text="Inoffizielles CLIN-Projekt · Nur lesender, lokaler Zugriff · Kein Spielsteuerungszugriff" Margin="0,14,0,0" TextWrapping="Wrap"/>
+ <TabControl x:Name="Tabs" Background="#101820" BorderBrush="#2C424B">
+  <TabItem Header="Übersicht"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="16">
+   <TextBlock x:Name="ShipText" FontSize="23" Text="Kein Schiff" FontWeight="SemiBold"/><TextBlock x:Name="ModeText" Foreground="#A1B3BB" Text="Warte auf Telemetrie" Margin="0,0,0,18"/>
+   <UniformGrid Columns="2">
+    <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="RADARHÖHE"/><TextBlock x:Name="RadarText" FontSize="32" Foreground="#80D6D5" Text="—"/></StackPanel></Border>
+    <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="VERTIKALGESCHWINDIGKEIT"/><TextBlock x:Name="VerticalText" FontSize="32" Foreground="#80D6D5" Text="—"/></StackPanel></Border>
+    <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="GESCHWINDIGKEIT"/><TextBlock x:Name="SpeedText" FontSize="28" Text="—"/></StackPanel></Border>
+    <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="FAHRWERK"/><TextBlock x:Name="GearText" FontSize="24" Text="—"/></StackPanel></Border>
+   </UniformGrid>
+   <TextBlock x:Name="SessionLabel" TextWrapping="Wrap" Foreground="#80D6D5"/>
+   <TextBlock Text="Letzte Ansage"/><TextBlock x:Name="LastText" Text="—" FontSize="22" Foreground="#E2BE75"/>
+  </StackPanel></ScrollViewer></TabItem>
+  <TabItem Header="Telemetrie" x:Name="LiveTab"><Grid x:Name="LiveHost">
+<DockPanel x:Name="Deck" Background="#101820" Margin="7">
+ <WrapPanel DockPanel.Dock="Top">
+ <Button x:Name="DetachBtn" Content="Zweites Fenster" Click="Detach" Padding="9,4"/>
+ <CheckBox x:Name="PrivateView" Content="Privat" Click="RefreshPrivacy" Margin="6"/>
+ <CheckBox x:Name="FoldBox" Content="Leere Karten einklappen" Click="LayoutChange" Margin="6"/>
+ <Button Content="Layout ↺" Click="ResetLayout" Padding="8,4"/>
+ <TextBlock x:Name="StreamState" Foreground="#80D6D5" VerticalAlignment="Center"/>
+ </WrapPanel>
+ <Border DockPanel.Dock="Top" Background="#172831" Padding="10,4" Margin="4"><TextBlock x:Name="Alerts" TextWrapping="Wrap" FontWeight="SemiBold"/></Border>
+ <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+ <StackPanel>
+ <UniformGrid Columns="3" x:Name="Instruments"/>
+ <WrapPanel x:Name="Tiles" SizeChanged="ResizeDeck"/>
+ </StackPanel></ScrollViewer>
+</DockPanel></Grid></TabItem>
+ <TabItem Header="Ansagen"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="16">
+   <DockPanel Margin="0,0,0,10"><Button DockPanel.Dock="Right" Content="Ansagen suchen" Click="GoSearch"/><TextBox x:Name="FastSearch" KeyDown="SearchEnter" MaxLength="120"/></DockPanel>
+   <TextBlock FontSize="18" FontWeight="SemiBold" Text="Landeassistent"/>
+   <CheckBox x:Name="AltBox" Content="Höhenansagen beim Sinken"/>
+   <TextBlock Text="Höhenstufen in Metern (durch Komma trennen)"/><TextBox x:Name="HeightsBox"/>
+   <CheckBox x:Name="SinkBox" Content="Sinkratenwarnung"/>
+   <CheckBox x:Name="PullBox" Content="Kritische Bodenannäherung (Pull up)"/>
+   <CheckBox x:Name="GearBox" Content="Fahrwerkstatus und Fahrwerkwarnung"/>
+   <CheckBox x:Name="TouchBox" Content="Landung (Touchdown)"/>
+   <TextBlock Text="Zusätzliche Spielwarnanzeigen (experimentell)" FontWeight="SemiBold" Margin="0,12,0,0"/>
+   <CheckBox x:Name="ProxBox" Content="Annäherungswarnung"/><CheckBox x:Name="MissileBox" Content="Raketenwarnung"/>
+   <UniformGrid Columns="2" Margin="0,8">
+    <StackPanel Margin="0,0,12,8"><TextBlock Text="Sinkrate ab (m/s)"/><TextBox x:Name="SinkLimitBox"/></StackPanel>
+    <StackPanel Margin="0,0,0,8"><TextBlock Text="Warnbereich unter (m)"/><TextBox x:Name="WarnHeightBox"/></StackPanel>
+    <StackPanel Margin="0,0,12,8"><TextBlock Text="Pull up – Zeit bis Boden (s)"/><TextBox x:Name="PullTimeBox"/></StackPanel>
+    <StackPanel Margin="0,0,0,8"><TextBlock Text="Einzelwarnung ohne Checklisten (m)"/><TextBox x:Name="GearHeightBox"/></StackPanel>
+    <StackPanel Margin="0,0,12,8"><TextBlock Text="Warnwiederholung (s)"/><TextBox x:Name="RepeatBox"/></StackPanel>
+   </UniformGrid>
+   <Button Content="Einstellungen speichern" Click="Save_Click" HorizontalAlignment="Left"/>
+  </StackPanel></ScrollViewer></TabItem>
+  <TabItem Header="Bordcomputer" x:Name="ComputerTab"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="15">
+   <TextBlock Text="Ansageprofil" FontSize="18" FontWeight="SemiBold"/>
+   <ComboBox x:Name="Presets" SelectionChanged="PresetChanged"/>
+   <CheckBox x:Name="ModeAuto" Content="Profil automatisch nach Betriebsmodus wechseln" Click="QuickSave"/>
+   <TextBlock x:Name="Actual" TextWrapping="Wrap" Foreground="#80D6D5"/>
+   <TextBlock Text="Häkchen gelten je Profil. Texte und Lautstärke gelten für alle Profile. Für KI-Freitext eSpeak NG installieren oder englische Lautschrift verwenden." TextWrapping="Wrap"/>
+   <DockPanel Margin="0,10">
+ <TextBlock Text="Ansagen suchen" VerticalAlignment="Center" Margin="0,0,12,0"/>
+ <Button DockPanel.Dock="Right" Content="×" Click="ClearSearch"/>
+ <TextBlock DockPanel.Dock="Right" x:Name="Matches" Margin="12,0" VerticalAlignment="Center"/>
+ <TextBox x:Name="SearchCue" TextChanged="FilterCues"/>
+ </DockPanel>
+ <StackPanel x:Name="CuePanel"/>
+  </StackPanel></ScrollViewer></TabItem>
+  <TabItem Header="Checklisten"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="16">
+   <TextBlock Text="Start und Landung" FontSize="19" FontWeight="SemiBold"/>
+   <CheckBox x:Name="AssistBox" Content="Akustische Checklisten aktiv" Click="ToggleChecks"/>
+   <TextBlock x:Name="ProxInfo" TextWrapping="Wrap" Foreground="#80D6D5"/>
+   <TextBlock Text="Näherungswarnung ohne Richtung oder Entfernung. Schalter unter Ansagen." TextWrapping="Wrap"/>
+   <WrapPanel Margin="0,10">
+    <Button Content="Startprüfung" Click="CheckNow"/>
+    <Button Content="Checklisten testen" Click="TestChecks"/>
+   </WrapPanel>
+   <TextBlock x:Name="CheckFeedback" TextWrapping="Wrap" Foreground="#E2BE75"/>
+   <TextBlock Text="Grenzwerte" FontWeight="SemiBold" FontSize="17"/>
+   <ComboBox x:Name="ScopeBox" SelectionChanged="ScopeChanged"/>
+   <UniformGrid Columns="2" Margin="0,8">
+    <StackPanel Margin="0,0,10,6"><TextBlock Text="Fahrwerk empfehlen (m)"/><TextBox x:Name="EarlyBox"/></StackPanel>
+    <StackPanel><TextBlock Text="Fahrwerk warnen (m)"/><TextBox x:Name="WarnBox"/></StackPanel>
+    <StackPanel Margin="0,0,10,6"><TextBlock Text="Fahrwerk kritisch (m)"/><TextBox x:Name="UrgentBox"/></StackPanel>
+    <StackPanel><TextBlock Text="Einfahren nach Start (m)"/><TextBox x:Name="ClimbBox"/></StackPanel>
+    <StackPanel Margin="0,0,10,6"><TextBlock Text="Anfluggeschwindigkeit (m/s)"/><TextBox x:Name="SpeedBox"/></StackPanel>
+    <StackPanel><TextBlock Text="Sinkrate (m/s)"/><TextBox x:Name="CheckSink"/></StackPanel>
+    <StackPanel Margin="0,0,10,6"><TextBlock Text="Pull up (s)"/><TextBox x:Name="CheckPull"/></StackPanel>
+    <StackPanel><TextBlock Text="Warnbereich (m)"/><TextBox x:Name="CheckZone"/></StackPanel>
+   </UniformGrid>
+   <WrapPanel Margin="0,10"><Button Content="Grenzwerte speichern" Click="SaveChecks"/><Button Content="Zurücksetzen" Click="ClearChecks"/></WrapPanel>
+   <TextBlock Text="Schiffe sind offline wählbar. LIVE hat Vorrang vor lokalen @-Profilen. Die Höhen beziehen sich auf die korrigierte Radarhöhe." TextWrapping="Wrap"/>
+  <Expander Header="Eigene Checklisten" Foreground="#80D6D5" Margin="0,14" IsExpanded="True"><StackPanel Margin="10">
+ <ComboBox x:Name="ListItems" SelectionChanged="ListPick"/>
+ <TextBlock Text="Listenname"/>
+ <TextBox x:Name="ListKey" MaxLength="120"/>
+ <TextBlock Text="Schritte · Einen Eintrag auswählen, ändern oder verschieben"/>
+<DockPanel><Button DockPanel.Dock="Right" Content="+ Schritt" Click="AddStep"/><Button DockPanel.Dock="Right" Content="Ändern" Click="EditStep"/><TextBox x:Name="StepDraft" MaxLength="160"/></DockPanel>
+<ListBox x:Name="StepList" MaxHeight="170" SelectionChanged="PickStep" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+<WrapPanel Margin="0,6"><Button Content="↑" Click="UpStep"/><Button Content="↓" Click="DownStep"/><Button Content="Entfernen" Click="DropStep"/><Button Content="Neue Liste" Click="NewList"/></WrapPanel>
+<Expander Header="Mehrere Zeilen einfügen" Foreground="#8DC9CF">
+<TextBox x:Name="Steps" AcceptsReturn="True" Height="116" VerticalScrollBarVisibility="Auto" MaxLength="4000" TextChanged="StepChanged"/></Expander>
+<WrapPanel Margin="0,8"><Button Content="Start" Click="ListStart"/><Button Content="Weiter" Click="ListNext"/><Button Content="Wiederholen" Click="ListRepeat"/><Button Content="Stopp" Click="ListStop"/></WrapPanel>
+<TextBlock x:Name="ProgressLabel" TextWrapping="Wrap" Foreground="#80D6D5"/>
+ <WrapPanel Margin="0,10"><Button Content="Speichern" Click="ListSave"/><Button Content="Löschen" Click="ListDelete"/></WrapPanel>
+ </StackPanel></Expander>
+ </StackPanel></ScrollViewer></TabItem>
+  <TabItem Header="Stimme"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="16">
+   <TextBlock Text="Stimmenbibliothek" FontSize="18" FontWeight="SemiBold"/>
+<ComboBox x:Name="Models" SelectionChanged="ModelChanged"/>
+<TextBlock x:Name="ModelNote" TextWrapping="Wrap" Foreground="#9BB5BF"/>
+<WrapPanel Margin="0,8"><Button Content="Herunterladen" Click="DownloadModel"/><Button Content="Modellkarte" Click="ModelCard"/><Button Content="Importieren" Click="ImportModel"/><Button Content="Hörprobe" Click="PreviewModel"/><Button Content="Aktivieren" Click="ActivateModel"/><Button Content="Löschen" Click="DeleteModel"/></WrapPanel>
+<TextBlock x:Name="Transfer" TextWrapping="Wrap" Foreground="#E2BE75"/>
+<CheckBox x:Name="HfcBox" Content="Lokale KI-Stimme bevorzugen"/>
+   <TextBlock x:Name="EngineStatus" Foreground="#80D6D5" TextWrapping="Wrap"/>
+   <TextBlock Text="Sprache der Ansagen"/><ComboBox x:Name="LanguageBox" SelectedIndex="0" SelectionChanged="Language_Changed"><ComboBoxItem Content="English"/><ComboBoxItem Content="Deutsch"/></ComboBox>
+   <TextBlock Text="Windows-Ersatzstimme" Margin="0,16,0,4"/><ComboBox x:Name="VoiceBox"/>
+   <TextBlock x:Name="VoiceNote" Foreground="#E2BE75" TextWrapping="Wrap"/>
+   <TextBlock Margin="0,12,0,4"><Run Text="Tempo  "/><Run Text="{Binding ElementName=RateBox,Path=Value,Mode=OneWay}"/><Run Text=" %"/></TextBlock>
+   <Slider x:Name="RateBox" Minimum="75" Maximum="135" TickFrequency="5" IsSnapToTickEnabled="True"/>
+   <TextBlock Margin="0,12,0,4"><Run Text="Lautstärke  "/><Run Text="{Binding ElementName=VolumeBox,Path=Value,Mode=OneWay}"/><Run Text=" %"/></TextBlock><Slider x:Name="VolumeBox" Minimum="0" Maximum="100" TickFrequency="10" IsSnapToTickEnabled="True"/>
+   <WrapPanel Margin="0,18,0,0"><Button Content="Stimme testen" Click="VoiceTest_Click"/><Button Content="Warnung testen" Click="WarningTest_Click"/><Button Content="Speichern" Click="Save_Click"/></WrapPanel>
+  </StackPanel></ScrollViewer></TabItem>
+  <TabItem Header="Schiffsprofil"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="16">
+   <TextBlock Text="Schiffskatalog" FontSize="18" FontWeight="SemiBold"/>
+<DockPanel Margin="0,8">
+<ComboBox DockPanel.Dock="Right" Width="175" x:Name="Maker" SelectionChanged="FilterFleet"/>
+<TextBlock Text="Suche" VerticalAlignment="Center" Margin="0,0,10,0"/>
+<TextBox x:Name="ShipQuery" TextChanged="FilterFleet" Margin="0,0,8,0"/>
+</DockPanel>
+<WrapPanel><CheckBox x:Name="StarsOnly" Content="★ Favoriten" Click="FilterFleet" Margin="0,5,18,5"/><CheckBox x:Name="MyOnly" Content="Meine Flotte" Click="FilterFleet" Margin="0,5,18,5"/><TextBlock x:Name="CatalogCount"/></WrapPanel>
+<ListBox x:Name="ShipResults" Height="140" SelectionChanged="ChooseShip"/>
+<WrapPanel Margin="0,8"><Button Content="★ Favorit" Click="StarShip"/><Button Content="Meine Flotte ±" Click="OwnShip"/><Button Content="Profil kopieren" Click="CopyShip"/><Button Content="Einfügen" Click="PasteShip"/><Button Content="Katalog aktualisieren" Click="UpdateShips"/></WrapPanel>
+<TextBlock x:Name="CatalogNote" TextWrapping="Wrap" Foreground="#80D6D5"/>
+<Expander Header="Live-Schiff &amp; automatisches Lernen" Foreground="#98BDC8"><StackPanel>
+<TextBlock x:Name="ProfileText" Text="Kein Schiff erkannt" FontSize="20"/>
+   <TextBlock Text="Festes Profil für diese Schiffsklasse"/>
+   <ComboBox x:Name="ShipMap"/>
+   <CheckBox x:Name="LearnBox" Content="Radar-Offset automatisch bei stabiler Landung lernen (alle Schiffe)" Click="QuickSave"/>
+   <TextBlock Text="Radar-Offset für dieses Schiff (Meter)" Margin="0,16,0,4"/><TextBox x:Name="OffsetBox" Text="0" Width="160" HorizontalAlignment="Left"/>
+   <TextBlock Text="Optional: Radarhöhe im gelandeten Zustand abziehen. Standard 0 m. Nur nach einem kontrollierten Test ändern." TextWrapping="Wrap" Foreground="#A1B3BB"/>
+   <Button Content="Schiffsprofil speichern" Click="Profile_Click" HorizontalAlignment="Left" Margin="0,14"/>
+  </StackPanel></Expander><Expander Header="Profil bearbeiten · eigene Schiffe" Foreground="#80D6D5" Margin="0,14" IsExpanded="True"><StackPanel Margin="10">
+ <ComboBox x:Name="FleetItems" SelectionChanged="FleetPick"/>
+ <TextBlock Text="Schiffsklasse"/>
+ <TextBox x:Name="FleetKey" MaxLength="120"/>
+ <TextBlock Text="@ = Offline-Profil · Bei abweichendem Namen mit Live-Klasse verknüpfen." TextWrapping="Wrap"/>
+<Button Content="Aktuelles Schiff übernehmen" Click="TakeShip" HorizontalAlignment="Left" Margin="0,6"/>
+ <Button Content="Profil mit Live-Klasse verknüpfen" Click="LinkClass" HorizontalAlignment="Left"/>
+<ComboBox x:Name="FleetProfile" Margin="0,6"/>
+<TextBlock Text="Radar-Offset (m)"/><TextBox x:Name="FleetOffset" Text="0"/>
+ <WrapPanel Margin="0,10"><Button Content="Speichern" Click="FleetSave"/><Button Content="Löschen" Click="FleetDelete"/></WrapPanel>
+ </StackPanel></Expander>
+ </StackPanel></ScrollViewer></TabItem>
+  <TabItem Header="Optionen"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="16">
+   <TextBlock Text="Programm" FontSize="18" FontWeight="SemiBold"/>
+   <CheckBox x:Name="UiEN" Content="English interface · Neustart / restart"/>
+   <CheckBox x:Name="KeyBox" Content="Strg + Alt + M · Ansagen global ein/aus"/>
+   <CheckBox x:Name="ChimeBox" Content="Kurzer Warnton vor dringenden Ansagen"/>
+   <TextBlock Text="Audio" Margin="0,12,0,5" FontSize="18" FontWeight="SemiBold"/><TextBlock Text="Ausgabegerät"/><ComboBox x:Name="AudioDevice"/>
+   <TextBlock Text="Lautstärke relativ zum Hauptregler"/>
+   <TextBlock x:Name="MixLabel"/><Slider x:Name="NormalMix" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True"/>
+   <TextBlock x:Name="CriticalLabel"/><Slider x:Name="AlertMix" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True"/>
+   <WrapPanel Margin="0,14"><Button Content="Speichern" Click="Save_Click"/><Button Content="Geräte neu laden" Click="ReloadDevices"/><Button Content="Statistik zurücksetzen" Click="ClearStats"/></WrapPanel>
+   <TextBlock Text="Sicherung und Updates" FontSize="18" FontWeight="SemiBold"/>
+   <WrapPanel Margin="0,8"><Button Content="Exportieren" Click="Export"/><Button Content="Importieren" Click="Import"/></WrapPanel>
+   <TextBlock Text="GitHub · Konto/Repository oder HTTPS-Versionsdatei"/><TextBox x:Name="UpdateUrl"/>
+   <Button Content="Version prüfen" Click="CheckVersion" HorizontalAlignment="Left" Margin="0,10"/>
+   <Button Content="Downloadseite öffnen" x:Name="ReleasePage" Click="OpenRelease" Visibility="Collapsed" HorizontalAlignment="Left"/>
+   <TextBlock x:Name="UpdateState" TextWrapping="Wrap"/>
+  </StackPanel></ScrollViewer></TabItem>
+  <TabItem Header="SDK" x:Name="InspectTab">
+ <DockPanel Margin="14">
+  <StackPanel DockPanel.Dock="Top">
+   <TextBlock Text="SDK 5.0.4   /   Inspektor" FontSize="18" Foreground="#80D6D5"/>
+   <TextBlock Text="Lokale Aufnahme enthält Kontostand, Ort und Auftrag. Ruf, Blaupausen und Lager sind im SDK nicht enthalten." TextWrapping="Wrap"/>
+   <WrapPanel Margin="0,6">
+    <Button x:Name="RecordButton" Click="RecordSdk" Content="Aufnahme starten"/>
+    <Button Content="Geldverlauf als CSV" Click="ExportCash"/>
+    <TextBlock x:Name="TraceState" Foreground="#E2BE75" VerticalAlignment="Center"/>
+   </WrapPanel>
+   <DockPanel Margin="0,3">
+    <Button DockPanel.Dock="Right" Content="Markierung setzen" Click="MarkSdk"/>
+    <TextBox x:Name="TraceMark" MaxLength="120" ToolTip="z. B. Kauf, Verkauf oder Einlagerung"/>
+   </DockPanel>
+   <TextBlock x:Name="CashSummary" FontSize="16" Foreground="#80D6D5"/>
+   <TextBlock Text="Geldänderungen ab Aufnahmestart · Auftrag und Ort sind Kontext. Vor neuer Aufnahme CSV sichern." TextWrapping="Wrap"/>
+   <DockPanel Margin="0,7">
+    <ComboBox x:Name="TraceMode" SelectedIndex="0" Width="192">
+     <ComboBoxItem Content="Live-Felder"/><ComboBoxItem Content="Ereignisse"/><ComboBoxItem Content="Geldänderungen"/>
+    </ComboBox>
+    <TextBlock Text="Suche" Margin="12,0" VerticalAlignment="Center"/>
+    <TextBox x:Name="TraceQuery" MaxLength="120"/>
+   </DockPanel>
+  </StackPanel>
+  <TextBox x:Name="TraceValues" IsReadOnly="True" FontFamily="Consolas" FontSize="13" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" IsUndoEnabled="False"/>
+ </DockPanel>
+</TabItem>
+<TabItem Header="Ereignisse"><DockPanel Margin="16"><Button DockPanel.Dock="Bottom" HorizontalAlignment="Left" Content="Leeren" Click="Clear_Click" Margin="0,12,0,0"/><ListBox x:Name="LogBox"/></DockPanel></TabItem>
+ </TabControl>
+</DockPanel>
+</Window>

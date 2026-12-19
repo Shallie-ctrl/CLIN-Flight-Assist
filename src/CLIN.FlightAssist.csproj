@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable><ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>CLIN.FlightAssist</AssemblyName>
+    <RootNamespace>Clin.FlightAssist</RootNamespace>
+    <Version>0.5.2</Version>
+  <ApplicationIcon>CLIN_FlightAssist.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="CLIN_FlightAssist.ico" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.20.1" />
+    <PackageReference Include="Grpc.Net.Client" Version="2.67.0" />
+    <PackageReference Include="Google.Protobuf" Version="3.28.3" />
+    <PackageReference Include="Grpc.Tools" Version="2.67.0" PrivateAssets="All" />
+    <PackageReference Include="System.Speech" Version="8.0.0" />
+    <Protobuf Include="Proto/sc/game/telemetry/v1/types.proto" ProtoRoot="Proto" GrpcServices="None" />
+    <Protobuf Include="Proto/sc/game/telemetry/v1/api.proto" ProtoRoot="Proto" GrpcServices="Client" />
+  </ItemGroup>
+</Project>

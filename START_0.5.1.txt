@@ -1,0 +1,68 @@
+CLIN FLIGHT ASSIST    /    0.5.1    /    WINDOWS x64
+
+UPDATE VON 0.5.0
+1. Im Tray auf Beenden klicken. Die vorhandene Installation behalten.
+2. ZIP vollständig in einen neuen Ordner entpacken.
+3. BUILD_INSTALLER.cmd starten. Der Build benötigt .NET 8 SDK, NuGet und
+   Inno Setup 6.3+ oder 7 mit deutscher Sprache.
+4. Installer\CLIN-Flight-Assist-0.5.1-Setup.exe im selben Konto über
+   die bisherige Installation installieren. Wer im Tray startet, öffnet
+   das Fenster per Doppelklick auf das CLIN-Symbol.
+5. Erst nach lokalem Test das Setup weitergeben. GITHUB.md beschreibt
+   die Verteilung. Das Setup enthält keine Sprachmodelle.
+
+STIMME
+Oben steht die neue Stimmenbibliothek. Unten steht die Windows-Ersatzstimme.
+HFC Female bleibt verwendbar. Für eine andere weibliche Stimme LJ Speech
+(EN) oder Kerstin (DE) wählen. Modellkarte öffnen, Bedingungen prüfen,
+Herunterladen, Hörprobe, Aktivieren. Die Ansagensprache wechselt dabei mit.
+Für eine männliche Stimme stehen Ryan, HFC Male und Thorsten bereit.
+Das Aktivieren speichert auch die aktuell eingestellten Optionen.
+Die Datei .onnx.json muss beim Import direkt neben der .onnx liegen.
+Nur eigene oder vertrauenswürdige Piper-Einzelsprechermodelle importieren.
+Ein Test auf 100 Meter prüft die technische Lesbarkeit beim Einrichten.
+Externe Originale bleiben beim Löschen geschützt. Zum Löschen eines
+aktiven Downloads zuerst eine andere Stimme aktivieren.
+
+Die 64 Standardtypen und Höhen haben eine eigene Lautschrift. Der erste
+Durchlauf berechnet den Sprachcache. Bis dahin kann Windows einspringen.
+Für eigene Texte und individuelle Checklisten kann eSpeak NG für Windows
+im Ordner C:\Program Files\eSpeak NG installiert werden. CLIN sucht dort
+und unter Program Files (x86) nach espeak-ng.exe. Die Lautschrift wird
+lokal erzeugt. Ohne eSpeak NG dient Windows als Ersatz. Englische IPA
+im Bordcomputer hat Vorrang. Nach einer freien Textänderung die Ansage
+vor dem Flug probehören, damit dringende Warnungen sofort verfügbar sind.
+https://github.com/espeak-ng/espeak-ng/releases
+
+SCHIFFSPROFIL
+Suche z. B. Moth, Fortune oder Reclaimer. Modell auswählen. Favoriten
+und Meine Flotte sind voneinander unabhängig. Unter Profil bearbeiten
+das gewünschte Ansagenprofil und den Radar-Offset wählen, speichern.
+Profil kopieren übernimmt Profiltyp und Offset, nicht die Checklistenwerte.
+Einfügen und Speichern am Zielschiff. Löschen setzt die Zuordnung zurück.
+Die 232 Offline-Einträge enthalten auch angekündigte Modelle. Sie sind
+keine Besitzliste oder Garantie für Verfügbarkeit im aktuellen Patch.
+Katalog aktualisieren ruft die Fahrzeugseiten der Star Citizen Wiki ab
+und speichert Klassen lokal. Bei Fehler bleibt der alte Katalog erhalten.
+@ markiert eine lokale Kennung. Für ein nicht erkanntes Schiff zuerst
+das Profil auswählen, im Schiff mit Live-Klasse verknüpfen und speichern.
+Ein exaktes Klassenprofil hat Vorrang. Schiffsklassen lassen sich weiterhin
+manuell eintragen. Im laufenden Spiel das Fahrzeugprofil überprüfen.
+
+TELEMETRIE
+Die Zahlen bleiben auch über dem Skalenende ablesbar. Die vertikale Skala
+zeigt die gemeldete Radarhöhe, ohne Profil-Offset. Keine Entfernungen zu
+seitlichen Hindernissen. Die Pfeile an den Karten verschieben diese.
+Privat blendet persönliche Details dieser Ansicht für die Sitzung aus.
+Zweites Fenster öffnet das Cockpit separat. Schließen dockt es wieder an.
+Zum Testen ohne Spiel erst Trennen, dann Testflug und Telemetrie wählen.
+
+QUELLEN
+https://api.star-citizen.wiki/api/vehicles
+https://github.com/StarCitizenWiki/API
+https://robertsspaceindustries.com/en/ship-matrix
+https://huggingface.co/rhasspy/piper-voices
+Datensatzangaben der Modellkarten sind keine pauschale Lizenz für
+die Weiterverteilung von Modellen. CLIN lädt auf Wunsch nur Modell und
+Konfiguration vom jeweiligen Anbieter. Der Download übermittelt die
+üblichen Verbindungsdaten. Kein Versand von Telemetrie oder Passphrase.
