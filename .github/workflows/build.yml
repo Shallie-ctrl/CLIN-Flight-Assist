@@ -1,0 +1,50 @@
+name: CLIN Flight Assist Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Validate version
+        shell: pwsh
+        run: |
+          $version = (Get-Content version.json -Raw | ConvertFrom-Json).version
+          [xml]$project = Get-Content src/CLIN.FlightAssist.csproj
+          if ($project.Project.PropertyGroup.Version -ne $version) {
+            throw "Project version mismatch"
+          }
+          if (-not (Select-String -Path Setup.iss -Pattern "^AppVersion=$([regex]::Escape($version))$")) {
+            throw "Installer version mismatch"
+          }
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Tag version mismatch"
+          }
+
+      - name: Run tests
+        run: dotnet run --project tests/Rules.Tests.csproj -c Release
+
+      - name: Build Windows x64
+        run: dotnet publish src/CLIN.FlightAssist.csproj -c Release -r win-x64 --self-contained true -o App
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: CLIN-Flight-Assist-Windows-x64
+          path: App/
