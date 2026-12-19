@@ -17,11 +17,11 @@ public partial class MainWindow
     private string TrayFile=>Path.Combine(dataDir,"tray.flag");
     private const string RunPath=@"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string RunName="CLIN.FlightAssist";
-    private readonly List<(Announcement Call,long Epoch,double Time)> backlog=new();
+    private readonly List<(Announcement Call,long Epoch,double Time,bool Up)> backlog=new();
     private void StartOnce()
     {
         if(booted)return;
-        booted=true;
+        booted=true;StartUpdateCheck();
         StartTray.IsChecked=File.Exists(TrayFile);
         try
         {
@@ -102,6 +102,10 @@ public partial class MainWindow
     }
     private static string Family(string key)=>key switch
     {
+        "prox" or "proxHigh"=>"proximity",
+        "calStart" or "calDone" or "calLost"=>"calibration",
+        "geardown" or "gearup"=>"gear",
+        _ when BoostStep.IsBoost(key)=>"boost",
         "gearEarly" or "gearWarn" or "gearCritical" or "retract"=>"gearAdvice",
         "jump" or "exit" or "spool" or "ready"=>"quantum",
         "salvage" or "mine" or "refuel" or "flight" or "combat" or "scan"=>"operator",
@@ -112,23 +116,46 @@ public partial class MainWindow
         "damage75" or "damage50" or "damage25"=>"damage",
         "coupled" or "decoupled"=>"coupling","vtolOn" or "vtolOff"=>"vtol",_=>key
     };
-    private bool Suppressed(Announcement call)=> (Family(call.Key)=="shield"||call.Key=="preShield")&&latest?.Data is Systems info&&FlightValidity.Suppress(info.Master,info.Quantum);
-    private void Enqueue(Announcement call,long generation,double at)
+    private bool Suppressed(Announcement call)
     {
-        if(Suppressed(call)||!custom.Allows(custom.Select(latest),call,prefs))return;
-        backlog.RemoveAll(b=>Family(b.Call.Key)==Family(call.Key));
-        if(call.Priority>=3)backlog.RemoveAll(b=>b.Call.Priority<3);
-        if(!busy || call.Priority>priority){Speak(call);return;}
-        if(!Cue.ById.ContainsKey(call.Key))return;
-        if(backlog.Count<8)backlog.Add((call,generation,at));
+        lock(gate)return !extras.Current(call.Key) || call.Key=="preShield"&&latest?.Data is Systems info&&FlightValidity.Suppress(info.Master,info.Quantum);
+    }
+    private void Enqueue(Announcement call,long generation,double at,bool up)
+    {
+        if(!demo&&(Suppressed(call)||!custom.Allows(custom.Select(latest),call,prefs)))return;
+        var group=Family(call.Key);
+        backlog.RemoveAll(b=>Family(b.Call.Key)==group);
+        if(call.Key=="touchdown" || VoicePolicy.Rank(call)>=4)backlog.RemoveAll(b=>b.Call.Key=="height");
+        if(busy&&speakingKey==call.Key&&call.Key!="height")return;
+        if(backlog.Count>=24)
+        {
+            var lowest=backlog.OrderBy(x=>VoicePolicy.Rank(x.Call)).First();
+            if(VoicePolicy.Rank(lowest.Call)>VoicePolicy.Rank(call))return;
+            backlog.Remove(lowest);
+        }
+        backlog.Add((call,generation,at,up));
+    }
+    private bool FreshCall(Announcement call,bool up)
+    {
+        if(demo)return true;
+        if(Suppressed(call)||!Checklist.Current(call,latest,prefs)||!custom.Allows(custom.Select(latest),call,prefs))return false;
+        if(call.Key=="touchdown")return latest?.Landed==true;
+        if(call.Key=="missile")return latest?.Missile>=3;
+        if(call.Key!="height")return true;
+        if(latest is not {Active:true,Landed:false} f || FlightRules.Clearance(f,prefs) is not double h ||
+           !int.TryParse(call.English.Split(' ')[0],out int n))return false;
+        return up?f.Vertical>0 && h>=n && !prefs.Levels().Any(v=>v>n&&v<=h):
+            f.Vertical<0 && h<=n && !prefs.ActiveLevels().Any(v=>v<n&&v>=h);
     }
     private void Drain()
     {
-        if(backlog.Count==0)return;
+        if(backlog.Count==0||closing)return;
         double now=clock.Elapsed.TotalSeconds;
-        lock(gate)backlog.RemoveAll(b=>Suppressed(b.Call)||!Checklist.Current(b.Call,latest,prefs) || b.Epoch!=epoch || now-b.Time>3.5 || !prefs.Enabled || !custom.Allows(custom.Select(latest),b.Call,prefs));
-        if(busy||backlog.Count==0)return;
-        var next=backlog.OrderByDescending(b=>b.Call.Priority).First();
-        backlog.Remove(next);Speak(next.Call);
+        lock(gate)backlog.RemoveAll(b=>b.Epoch!=epoch||!prefs.Enabled||now-b.Time>VoicePolicy.Lifetime(b.Call.Key)||!FreshCall(b.Call,b.Up));
+        if(backlog.Count==0)return;
+        var next=backlog.OrderByDescending(b=>VoicePolicy.Rank(b.Call)).First();
+        if(!VoicePolicy.MayStart(VoicePolicy.Rank(next.Call),busy,activeRank,now,finishedVoice))return;
+        backlog.Remove(next);
+        Speak(next.Call,queuedAt:next.Time,up:next.Up);
     }
 }

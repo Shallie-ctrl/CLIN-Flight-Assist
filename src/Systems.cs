@@ -21,7 +21,7 @@ public record Cue(string Group,string Id,string En,string De,string Ipa,int Prio
         new("Checklisten","preDamage","Check ship integrity","Schiffszustand prüfen","tʃˈɛk ʃˈɪp ɪntˈɛɡɹɪɾi.",2),
         new("Checklisten","preDone","Preflight checks complete","Startprüfung abgeschlossen","pɹˈiːflaɪt tʃˈɛks kəmplˈiːt.",1),
         new("Checklisten","incomplete","Preflight data incomplete","Startdaten unvollständig","pɹˈiːflaɪt dˈeɪɾə ɪnkəmplˈiːt.",1),
-        new("Näherung","proxHigh","Proximity critical","Kritische Annäherung","pɹɑːksˈɪmɪɾi kɹˈɪɾɪkəl!",4),
+        new("Näherung","proxHigh","Danger!","Gefahr!","dˈeɪndʒɚ!",4),
 
         new("Quantum","spool","Quantum drive spooling","Quantum-Antrieb startet","kwˈɑːntəm dɹˈaɪv spˈuːlɪŋ."),
         new("Quantum","ready","Quantum drive ready","Quantum-Antrieb bereit","kwˈɑːntəm dɹˈaɪv ɹˈɛdi."),
@@ -49,7 +49,9 @@ public record Cue(string Group,string Id,string En,string De,string Ipa,int Prio
         new("Schiffssysteme","vtolOff","V T O L disabled","Vertikalflug deaktiviert","vˈiː tˈiː ˈoʊ ˈɛl dɪsˈeɪbəld."),
         new("Schiffssysteme","coupled","Coupled mode","Gekoppelter Flug","kˈʌpəld mˈoʊd."),
         new("Schiffssysteme","decoupled","Decoupled mode","Entkoppelter Flug","diːkˈʌpəld mˈoʊd."),
-        new("Schiffssysteme","boost","Boost critical","Boost kritisch","bˈuːst kɹˈɪɾɪkəl.",2,false),
+        new("Quantum","calStart","Calibrating","Kalibrierung läuft","kˈælɪbɹˌeɪɾɪŋ."),
+        new("Quantum","calDone","Calibration complete","Kalibrierung abgeschlossen","kˌælɪbɹˈeɪʃən kəmplˈiːt."),
+        new("Quantum","calLost","Calibration lost","Kalibrierung verloren","kˌælɪbɹˈeɪʃən lˈɔːst.",2),
         new("Schäden und Treibstoff","damage75","Ship damage detected","Schiff beschädigt","ʃˈɪp dˈæmɪdʒ dɪtˈɛktɪd.",2),
         new("Schäden und Treibstoff","damage50","Ship integrity fifty percent","Schiffszustand fünfzig Prozent","ʃˈɪp ɪntˈɛɡɹɪɾi fˈɪfti pɚsˈɛnt.",2),
         new("Schäden und Treibstoff","damage25","Ship integrity critical","Schiffszustand kritisch","ʃˈɪp ɪntˈɛɡɹɪɾi kɹˈɪɾɪkəl!",3),
@@ -68,25 +70,101 @@ public record Cue(string Group,string Id,string En,string De,string Ipa,int Prio
 }
 public record Systems(bool Pilot=false,int Quantum=0,bool Ready=false,int Mode=0,int Master=0,
     bool? ShieldPower=null,double? Shield=null,bool? Engines=null,bool? Weapons=null,int Vtol=0,
-    bool? Coupled=null,bool? Boost=null,double? Health=null,double? Hydrogen=null,double? Fuel=null,
-    double? Vital=null,double? Oxygen=null,double? Drink=null,double? Eat=null,bool? Air=null);
+    bool? Coupled=null,double? Reserve=null,double? Calibration=null,string? Target=null,double? Health=null,double? Hydrogen=null,double? Fuel=null,
+    double? Vital=null,double? Oxygen=null,double? Drink=null,double? Eat=null,bool? Air=null,bool Landed=false,bool? Power=null,bool? Spooled=null);
 public sealed class SystemRules
 {
     private Systems? prior;
+    private readonly BoostMonitor boostMonitor=new();
+    private BoostStep[] steps=Array.Empty<BoostStep>();
+    private bool calibrating,complete;
+    private void Calibration(Systems? old,Systems s,Action<string> say)
+    {
+        if(!s.Pilot||s.Quantum==4||s.Power==false||s.Engines==false)
+        {calibrating=complete=false;return;}
+        if(s.Calibration is not (>=0 and <=1) || s.Quantum==0)return;
+        bool active=s.Quantum==3 && s.Calibration>.0001;
+        bool done=active&&s.Calibration>=.999;
+        bool newTarget=!string.IsNullOrEmpty(old?.Target)&&!string.IsNullOrEmpty(s.Target)&&old.Target!=s.Target;
+        if(old!=null && old.Pilot)
+        {
+            if((!active||newTarget||complete&&s.Calibration<.95)&&calibrating)say("calLost");
+            if(active && !done && (!calibrating||newTarget))say("calStart");
+            if(done && (!complete||newTarget))say("calDone");
+        }
+        calibrating=active;
+        complete=done || (active&&!newTarget&&complete&&s.Calibration>=.95);
+    }
     private readonly HashSet<string> latched=new();
     private readonly Dictionary<string,double> last=new();
+    // Keep the last accepted level across brief gaps. A zero needs longer
+    // confirmation because the instrument can clear before power cuts out.
+    private sealed class Tank
+    {
+        public double? Level;
+        private double? since;
+        private int pending;
+        public void Pause(){since=null;}
+        public void Reset(){Level=null;Pause();}
+        public void Sample(double? reading,double now)
+        {
+            if(reading is not (>=0 and <=1)){Pause();return;}
+            static int Band(double? x)=>x switch {0=>3,<=.100001=>2,<=.250001=>1,_=>0};
+            int next=Band(reading);
+            if(Level!=null && next!=Band(Level))
+            {
+                if(since==null||pending!=next){since=now;pending=next;return;}
+                if(now-since.Value<(next==3?2.5:.8))return;
+            }
+            Level=reading;Pause();
+        }
+    }
+    private readonly Tank hydrogen=new(),quantumFuel=new();
+    private double settle;
     private bool damaged;
-    public void Reset(){prior=null;latched.Clear();last.Clear();damaged=false;}
+    public bool FuelValid { get; private set; }
+    public bool CombatValid { get; private set; }
+    public bool HydrogenCritical=>FuelValid && hydrogen.Level is <=.100001;
+    public bool Current(string id)=>BoostStep.IsBoost(id)?boostMonitor.Current(id,steps):id switch
+    {
+        "calStart"=>calibrating&&!complete,"calDone"=>complete,"calLost"=>!complete&&prior?.Quantum!=4,
+        "ready"=>prior is {Quantum:3,Ready:true},"spool"=>prior is {Quantum:3,Ready:false},
+        "jump"=>prior?.Quantum==4,"exit"=>prior?.Quantum!=4,
+        "engineOn"=>prior?.Engines==true,"engineOff"=>prior?.Engines==false,
+        "h10"=>HydrogenCritical,"h25"=>FuelValid&&hydrogen.Level is >.100001 and <=.250001,
+        "q10"=>FuelValid&&quantumFuel.Level is <=.100001,"q25"=>FuelValid&&quantumFuel.Level is >.100001 and <=.250001,
+        "shieldOn" or "shieldOff" or "shield50" or "shield25" or "shield0" or "restore" or "weaponOn" or "weaponOff"=>CombatValid,
+        _=>true
+    };
+    public void Reset(){boostMonitor.Reset();calibrating=complete=false;prior=null;latched.Clear();last.Clear();damaged=false;settle=0;hydrogen.Reset();quantumFuel.Reset();FuelValid=CombatValid=false;}
     public List<Announcement> Evaluate(Systems? s,Preferences p,double now,string selected="Standard")
     {
         var calls=new List<Announcement>();
         if(s==null||!p.Enabled){Reset();return calls;}
         var a=prior;
         // A missing optional field is not a transition to "off".
-        if(a!=null && a.Pilot && s.Pilot && s.Quantum==0)s=s with {Quantum=a.Quantum,Ready=a.Ready};
+        if(a!=null && a.Pilot && s.Pilot && s.Quantum==0)s=s with {Quantum=a.Quantum,Ready=a.Ready,Calibration=a.Calibration,Target=a.Target};
         if(a!=null && s.Mode==0)s=s with {Mode=a.Mode};
+        bool missingMaster=a?.Master>0 && s.Master==0;
+        if(missingMaster)s=s with {Master=a!.Master};
         prior=s;
-        if(a==null){damaged=s.Shield is <=.9;return calls;}
+        bool switching=missingMaster || s.Spooled==false || s.Quantum==4 ||
+            (a!=null && (a.Master!=s.Master || a.Quantum!=s.Quantum || a.Spooled!=s.Spooled ||
+                         a.Engines!=s.Engines || a.Power!=s.Power || a.Landed!=s.Landed || a.Pilot!=s.Pilot));
+        if(switching)settle=now+2;
+        bool stable=s.Pilot && s.Power!=false && now>=settle && !switching;
+        CombatValid=stable && !FlightValidity.Suppress(s.Master,s.Quantum);
+        FuelValid=stable && !s.Landed && s.Engines!=false;
+        var oldH=hydrogen.Level;var oldQ=quantumFuel.Level;
+        if(FuelValid){hydrogen.Sample(s.Hydrogen,now);quantumFuel.Sample(s.Fuel,now);}
+        else {hydrogen.Pause();quantumFuel.Pause();}
+        steps=p.BoostSteps;
+        if(!s.Pilot||s.Power==false||s.Engines==false||s.Quantum==4||s.Spooled==false||switching&&a?.Master!=s.Master)
+            boostMonitor.Reset();
+        else if(boostMonitor.Feed(s.Reserve,steps) is Announcement boostCall && a!=null &&
+                p.Personalization.Allows(selected,boostCall,p))calls.Add(boostCall);
+        Calibration(a,s,Say);
+        if(a==null)return calls;
         void Say(string key)
         {
             var c=Cue.ById[key];
@@ -126,27 +204,32 @@ public sealed class SystemRules
             else if(s.Quantum==3&&s.Ready&&(!a.Ready||a.Quantum!=3))Say("ready");
             else if(s.Quantum==3&&a.Quantum!=3)Say("spool");
         }
+        Toggle(a.Engines,s.Engines,"engineOn","engineOff");
         if(s.Quantum==4){damaged=false;return calls;}
         if(a.Master!=0&&s.Master!=a.Master&&s.Master is 1 or 2)Say(s.Master==1?"nav":"scm");
-        if(FlightValidity.Suppress(s.Master,s.Quantum)||FlightValidity.Suppress(a.Master,a.Quantum))damaged=false;
+        if(!CombatValid)
+        {
+            damaged=false;
+            if(s.Shield is >.53){latched.Remove("shield0");latched.Remove("shield25");latched.Remove("shield50");}
+        }
         else
         {
         Toggle(a.ShieldPower,s.ShieldPower,"shieldOn","shieldOff");
         if(s.ShieldPower!=false && a.ShieldPower!=false)
         {
             Drop(a.Shield,s.Shield,(.001,"shield0"),(.25,"shield25"),(.5,"shield50"));
-            if(s.Shield is <=.9)damaged=true;
+            if(s.Shield is <=.9 && s.Shield<a.Shield)damaged=true;
             if(damaged&&a.Shield is <.999&&s.Shield is >=.999){Say("restore");damaged=false;}
         }
-        }
-        Toggle(a.Engines,s.Engines,"engineOn","engineOff");
+        else damaged=false;
         Toggle(a.Weapons,s.Weapons,"weaponOn","weaponOff");
+        }
         Toggle(a.Coupled,s.Coupled,"coupled","decoupled");
         if(a.Vtol>0&&a.Vtol!=s.Vtol&&s.Vtol is 1 or 3)Say(s.Vtol==3?"vtolOn":"vtolOff");
-        if(a.Boost==false&&s.Boost==true)Say("boost");
+
         Drop(a.Health,s.Health,(.25,"damage25"),(.5,"damage50"),(.75,"damage75"));
-        Drop(a.Hydrogen,s.Hydrogen,(.1,"h10"),(.25,"h25"));
-        Drop(a.Fuel,s.Fuel,(.1,"q10"),(.25,"q25"));
+        Drop(oldH,hydrogen.Level,(.1,"h10"),(.25,"h25"));
+        Drop(oldQ,quantumFuel.Level,(.1,"q10"),(.25,"q25"));
         return calls;
     }
 }

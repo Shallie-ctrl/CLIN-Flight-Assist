@@ -51,9 +51,13 @@ public partial class MainWindow : Window
                 {
                     if(closing || demo || generation!=epoch || clock.Elapsed.TotalSeconds-at>=1.5 ||
                         latest==null || !prefs.Enabled)return;
+                    if(landing?.Key=="height" && (clock.Elapsed.TotalSeconds-at>.45 ||
+                        FlightRules.Clearance(latest,prefs) is not double clearance ||
+                        !int.TryParse(landing.English.Split(' ')[0],out int height) || (frame.Vertical>0?latest.Vertical<0||clearance<height-1:latest.Vertical>0||clearance<=height-1 && height<=5)))calls.Remove(landing);
                     if(landing!=null && (!latest.Active||latest.Landed!=frame.Landed||!Checklist.Current(landing,latest,prefs)))calls.Remove(landing);
                 }
-                foreach(var c in calls.OrderByDescending(c=>c.Priority))Enqueue(c,generation,at);
+                foreach(var c in calls.OrderByDescending(VoicePolicy.Rank))Enqueue(c,generation,at,frame.Vertical>0);
+                Drain();
             }));
         }
     }
@@ -74,7 +78,8 @@ public partial class MainWindow : Window
     private double demoStart;
     private bool resumeDemo;
     private string shipClass="";
-    private static readonly double[] demoHeights={1100,990,490,190,95,48,38,28,18,8,7,6,6};
+    private static readonly double[] demoLaunch={.5,1,2,3,4,5,10,20,30,40,50,100,200,500,1000};
+    private static readonly double[] demoHeights={1100,990,490,190,95,48,38,28,18,8,5,4,3,2,1,0.5,0.5};
     private readonly List<InstalledVoice> voices=new();
 
     public MainWindow()
@@ -90,7 +95,7 @@ public partial class MainWindow : Window
         }
         catch { speech?.Dispose(); speech=null; }
         ReadSettingsToUi();
-        SetupPersonal();SetupChecks();ReloadEditors();LoadSource();
+        SetupPersonal();SetupChecks();ReloadEditors();LoadSource();InitFinance();
         BuildCues();
         SourceInitialized+=(_,_)=>InstallKey();
         connection.Sample+=Receive;
@@ -120,9 +125,10 @@ public partial class MainWindow : Window
         try
         {
             var path=Path.Combine(dataDir,"settings.json");
-            if(File.Exists(path)&&!File.Exists(path+".before-052")){try{File.Copy(path,path+".before-052");}catch{Log("Backup failed");}}
+            if(File.Exists(path)&&!File.Exists(path+".before-053")){try{File.Copy(path,path+".before-053");}catch{Log("Backup failed");}}
             if(File.Exists(path)) prefs=JsonSerializer.Deserialize<Preferences>(File.ReadAllText(path))??new();
             if(prefs.Personalization?.Valid()!=true)prefs.Personalization=new();
+            if(!BoostStep.Valid(prefs.BoostSteps))prefs.BoostSteps=BoostStep.Defaults();
             if(!prefs.PlansValid())prefs.Plans=new();
             prefs.Options??=new();prefs.Offsets??=new(); prefs.Heights??="1000,500,200,100,50,40,30,20,10";
         }
@@ -140,7 +146,8 @@ public partial class MainWindow : Window
         EnabledBox.IsChecked=prefs.Enabled;AltBox.IsChecked=prefs.Altitude;SinkBox.IsChecked=prefs.Sink;
         PullBox.IsChecked=prefs.PullUp;GearBox.IsChecked=prefs.Gear;TouchBox.IsChecked=prefs.Touchdown;
         ProxBox.IsChecked=prefs.Proximity;MissileBox.IsChecked=prefs.Missile;
-        HeightsBox.Text=prefs.Heights;SinkLimitBox.Text=Format(prefs.SinkLimit);WarnHeightBox.Text=Format(prefs.WarningHeight);
+        FillBoost(prefs.BoostSteps);
+        TakeoffBox.IsChecked=prefs.TakeoffHeights;CountFive.IsChecked=prefs.Countdown;HeightsBox.Text=prefs.Heights;SinkLimitBox.Text=Format(prefs.SinkLimit);WarnHeightBox.Text=Format(prefs.WarningHeight);
         PullTimeBox.Text=Format(prefs.PullUpSeconds);GearHeightBox.Text=Format(prefs.GearHeight);RepeatBox.Text=Format(prefs.RepeatSeconds);
         LanguageBox.SelectedIndex=prefs.German?1:0;VolumeBox.Value=Math.Clamp(prefs.Volume,0,100);
         PopulateVoices(prefs.Voice);
@@ -175,13 +182,14 @@ public partial class MainWindow : Window
                 Personalization=custom,Checks=prefs.Checks,Plans=prefs.Plans,Options=prefs.Options,Enabled=EnabledBox.IsChecked==true,Altitude=AltBox.IsChecked==true,Sink=SinkBox.IsChecked==true,
                 PullUp=PullBox.IsChecked==true,Gear=GearBox.IsChecked==true,Touchdown=TouchBox.IsChecked==true,
                 Proximity=ProxBox.IsChecked==true,Missile=MissileBox.IsChecked==true,
-                Heights=HeightsBox.Text,SinkLimit=Number(SinkLimitBox,1,1000,Translate("Sinkrate")),
+                BoostSteps=ReadBoost(),TakeoffHeights=TakeoffBox.IsChecked==true,Countdown=CountFive.IsChecked==true,Heights=HeightsBox.Text,SinkLimit=Number(SinkLimitBox,1,1000,Translate("Sinkrate")),
                 WarningHeight=Number(WarnHeightBox,10,10000,Translate("Warnbereich")),
                 PullUpSeconds=Number(PullTimeBox,1,20,"Pull up"),GearHeight=Number(GearHeightBox,5,10000,Translate("Fahrwerk")),
                 RepeatSeconds=(int)Number(RepeatBox,2,120,Translate("Wiederholung")),
                 German=LanguageBox.SelectedIndex==1,Voice=VoiceBox.SelectedItem as string??"",
                 UseHfc=HfcBox.IsChecked==true,Rate=(int)RateBox.Value,Volume=(int)VolumeBox.Value,Offsets=prefs.Offsets
             };
+            if(!BoostStep.Valid(candidate.BoostSteps))throw new ArgumentException(T("Boost: Jede Warnstufe nur einmal (0–99 %), eine Erholung (1–100 %). Beide Texte ausfüllen.","Boost: unique alerts (0–99%), one recovery (1–100%). Fill in both texts."));
             var raw=candidate.Heights.Split(new[]{',',';',' '},StringSplitOptions.RemoveEmptyEntries);
             if(raw.Length==0 || raw.Length>100 || candidate.Heights.Length>1000 || raw.Any(s=>!int.TryParse(s,out var n)||n<1||n>10000))throw new ArgumentException(Translate("Höhenstufen: ganze Meter von 1 bis 10000."));
             candidate.Heights=string.Join(",",candidate.Levels().Reverse());
@@ -252,12 +260,14 @@ public partial class MainWindow : Window
         }
         else if(demo)
         {
-            var step=(int)((now-demoStart)/3.2);
+            int index=(int)((now-demoStart)/2.3);
+            int step=index-(prefs.TakeoffHeights?demoLaunch.Length:0);
             if(step>=demoHeights.Length){EndDemo();return;}
-            var landed=step>=demoHeights.Length-2;
-            s=new("RSI Galaxy (SIMULATION)","DEMO_Galaxy",true,landed,true,demoHeights[step],
-                landed?0:step>=7?-1:step==3?-20:-4,landed?0:10,step<=3?1:3,0,0);
-            seq=(ulong)step;state="SIMULATION";age=0;
+            bool launch=step<0;
+            bool landed=(launch&&index==0)||step>=demoHeights.Length-2;
+            s=new("RSI Galaxy (SIMULATION)","DEMO_Galaxy",true,landed,true,launch?demoLaunch[index]:demoHeights[step],
+                landed?0:launch?2:step>=7?-1:step==3?-20:-4,landed?0:10,launch?1:step<=3?1:3,0,0);
+            seq=(ulong)index;state="SIMULATION";age=0;
         }
         bool fresh=s!=null&&age<1.5;
         RefreshInspector(fresh&&!demo,now);
@@ -274,7 +284,7 @@ public partial class MainWindow : Window
             RadarText.Text=VerticalText.Text=SpeedText.Text=GearText.Text="—";return;
         }
         if(!s.Active&&wasActive){if(flightAudio)StopSpeech();rules.Reset();}
-        if(!demo)Drain();
+        Drain();
         wasActive=s.Active;
         ShipText.Text=string.IsNullOrEmpty(s.Ship)?Translate("Kein Schiff"):s.Ship;
         string mode=!prefs.Enabled?Translate("Ansagen stumm"):!s.Active?Translate("Flugansagen pausiert · ")+Translate(s.Pause):s.Landed?Translate("Gelandet"):
@@ -294,7 +304,7 @@ public partial class MainWindow : Window
         if(!demo || processed==seq)return;
         processed=seq;
         var a=rules.Evaluate(s,checkDemo?trial:prefs,now);
-        if(a!=null&&(checkDemo||custom.Allows(custom.Select(s),a,prefs)))Speak(a);
+        if(a!=null&&(checkDemo||custom.Allows(custom.Select(s),a,prefs))){Enqueue(a,epoch,now,s.Vertical>0);Drain();}
     }
     private void Profile_Click(object sender,RoutedEventArgs e)
     {
@@ -305,9 +315,9 @@ public partial class MainWindow : Window
         catch(Exception ex){MessageBox.Show(this,ex.Message);}
     }
     private void VoiceTest_Click(object sender,RoutedEventArgs e)
-    {if(ApplySettings(false))Speak(new("test","Flight assist ready. One hundred meters.","Flugassistent bereit. Hundert Meter.",1),true);}
+    {if(!busy&&ApplySettings(false))Speak(new("test","Flight assist ready. One hundred meters.","Flugassistent bereit. Hundert Meter.",1),true);}
     private void WarningTest_Click(object sender,RoutedEventArgs e)
-    {if(ApplySettings(false))Speak(new("test","Warning. Pull up.","Warnung. Hochziehen.",3),true);}
+    {if(!busy&&ApplySettings(false))Speak(new("test","Warning. Pull up.","Warnung. Hochziehen.",3),true);}
     private void Log(string message)
     {LogBox.Items.Insert(0,DateTime.Now.ToString("HH:mm:ss")+"   "+message);while(LogBox.Items.Count>200)LogBox.Items.RemoveAt(LogBox.Items.Count-1);}
     private void Clear_Click(object sender,RoutedEventArgs e)=>LogBox.Items.Clear();

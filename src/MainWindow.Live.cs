@@ -168,12 +168,12 @@ public partial class MainWindow
         var warnings=new List<string>();
         if(missile>=3)warnings.Add(T("RAKETE","MISSILE"));
         if(prox>=3)warnings.Add(T("ANNÄHERUNG","PROXIMITY"));
-        if(!FlightValidity.Suppress((int?)v?.MasterMode?.Mode??0,(int?)q?.State??0)&&v?.Shields?.Level<=.15)warnings.Add(T("SCHILD NIEDRIG","LOW SHIELD"));
-        if(i?.HydrogenFuel<=.1)warnings.Add(T("H₂ NIEDRIG","LOW H₂"));
+        lock(gate)if(extras.CombatValid && v?.Shields?.Level<=.15)warnings.Add(T("SCHILD NIEDRIG","LOW SHIELD"));
+        lock(gate)if(f!=null && extras.HydrogenCritical)warnings.Add(T("H₂ NIEDRIG","LOW H₂"));
         Alerts.Foreground=warnings.Count>0?Brushes.Salmon:Brushes.MediumAquamarine;
         Alerts.Text=string.Join("    /    ",new[]{test?.Ship??v?.Name??a?.Locomotion.ToString()??"—",T("Fahrwerk ","Gear ")+gs}.Concat(warnings));
-        Card(T("Systeme","Systems"),("Master",v?.MasterMode?.Mode.ToString()),(T("Schilde","Shields"),Pct(v?.Shields?.Level)),(T("Zustand","Condition"),v?.HasHealth==true?Pct(v.Health):null),("H₂",Pct(i?.HydrogenFuel)),("PROX",v?.Annunciators?.Prox.ToString()));
-        Card("Quantum",("Status",q?.State.ToString()),("Spool",Pct(q?.SpoolRatio)),(T("Ziel","Destination"),hide?null:Loc(q?.Destination)),("Quantum Fuel",i?.HasQuantumFuel==true?Pct(i.QuantumFuel):null));
+        Card(T("Systeme","Systems"),("Master",v?.MasterMode?.Mode.ToString()),(T("Schilde","Shields"),Pct(v?.Shields?.Level)),(T("Zustand","Condition"),v?.HasHealth==true?Pct(v.Health):null),("H₂",Pct(i?.HydrogenFuel)),("Boost",Pct(i?.Boost?.Reserves)),("PROX",v?.Annunciators?.Prox.ToString()));
+        Card("Quantum",("Status",q?.State.ToString()),("Spool",Pct(q?.SpoolRatio)),(T("Kalibrierung","Calibration"),Pct(q?.CalibrationRatio)),(T("Ziel","Destination"),hide?null:Loc(q?.Destination)),("Quantum Fuel",i?.HasQuantumFuel==true?Pct(i.QuantumFuel):null));
         Card(T("Navigation","Navigation"),(T("Ort","Location"),hide||loc==null?null:string.Join("  ›  ",loc.Hierarchy.Select(Loc))),(T("Gebiet","Jurisdiction"),hide?null:Loc(loc?.Jurisdiction)),("Armistice",Flag(loc?.ArmisticeZone)));
         Card(T("Spielerstatus","Actor status"),(T("Bewegung","Movement"),a?.Locomotion.ToString()),("Crew",a?.CrewRole.ToString()),("Operator",a?.HasOperatorMode==true?a.OperatorMode.ToString():null),
             ("UEC",hide?null:a?.UecBalance.ToString("N0")));

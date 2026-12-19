@@ -38,10 +38,10 @@ internal sealed class PiperCache
         return File.Exists(path)?path:null;
     }
     public IEnumerable<string> Phrases(Preferences p)=>German?
-        new[]{"Flugassistent bereit. Hundert Meter.","Warnung. Hochziehen."}.Concat(Personal.Landing.Where(a=>a.Key!="height").Select(a=>a.German)).Concat(Cue.All.Select(c=>c.De)).Concat(p.Levels().Select(n=>n+" Meter")):new[]{
+        new[]{"Flugassistent bereit. Hundert Meter.","Warnung. Hochziehen."}.Concat(Personal.Landing.Where(a=>a.Key!="height").Select(a=>a.German)).Concat(Cue.All.Select(c=>c.De)).Concat(p.ActiveLevels().Select(n=>p.AltitudeText(n,true))).Concat(p.Levels().Where(n=>p.TakeoffHeights).Select(n=>n+" Meter")):new[]{
         Greeting,"Flight assist ready. One hundred meters.","Warning. Pull up.","Missile warning","Pull up","Sink rate",
-        "Check landing gear","Proximity warning","Touchdown","Landing gear deployed","Landing gear retracted"
-    }.Concat(Cue.All.Select(c=>c.En)).Concat(p.Levels().Select(n=>n+" meters"));
+        "Check landing gear","Warning!","Touchdown","Landing gear deployed","Landing gear retracted"
+    }.Concat(Cue.All.Select(c=>c.En)).Concat(p.ActiveLevels().Select(n=>p.AltitudeText(n,false))).Concat(p.Levels().Where(n=>p.TakeoffHeights).Select(n=>n+(n==1?" meter":" meters")));
     public async Task Prepare(IEnumerable<string> phrases,CancellationToken cancel)
     {
         await mutex.WaitAsync(cancel);

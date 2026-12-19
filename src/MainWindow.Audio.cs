@@ -28,12 +28,13 @@ public partial class MainWindow
             {
                 if(startup)await cache.Prepare(new[]{PiperCache.Greeting},audioLife.Token);
                 if(cache!=piper)return;
-                if(startup && !closing && prefs.Enabled && priority==0)
+                if(startup && !closing && prefs.Enabled && !busy)
                     Speak(new("online",PiperCache.Greeting,PiperCache.Greeting,0));
-                await cache.Prepare(cache.Phrases(settings),audioLife.Token);
+                var boostSounds=settings.BoostSteps.Select(x=>BoostStep.Sound(cache.German?x.De:x.En,cache.German)).ToArray();
+                await cache.Prepare(cache.Phrases(settings).Concat(boostSounds.Where(x=>!x.StartsWith("free:"))),audioLife.Token);
                 if(GermanSpeech.Tool!=null)
                 {
-                    var texts=settings.Personalization.Texts.Where(x=>x.Key.StartsWith(cache.German?"de/":"en/")&&!x.Value.Contains("{m}")).Select(x=>"free:"+x.Value).ToArray();
+                    var texts=settings.Personalization.Texts.Where(x=>x.Key.StartsWith(cache.German?"de/":"en/")&&!x.Value.Contains("{m}")).Select(x=>"free:"+x.Value).Concat(boostSounds.Where(x=>x.StartsWith("free:"))).ToArray();
                     try{await cache.Prepare(texts,audioLife.Token);}catch{Log("Freitext · Windows");}
                 }
                 if(!cache.German)foreach(var ipa in settings.Personalization.Ipa.Values.ToArray())
@@ -50,13 +51,16 @@ public partial class MainWindow
             }
         }
         else EngineStatus.Text=use?Translate("Windows-Ersatzstimme · ")+piper.Problem:Translate("Windows-Stimme");
-        if(startup && !closing && prefs.Enabled && priority==0)
+        if(startup && !closing && prefs.Enabled && !busy)
             Speak(new("online",PiperCache.Greeting,PiperCache.Greeting,0));
     }
     private WaveOutEvent? output;
     private RawSourceWaveStream? source;
     private int serial;
     private bool busy;
+    private double finishedVoice=-100;
+    private int activeRank;
+    private string speakingKey="";
     private static string[] Devices()
     {
         try{return Enumerable.Range(0,WaveOut.DeviceCount).Select(n=>WaveOut.GetCapabilities(n).ProductName).ToArray();}
@@ -72,13 +76,13 @@ public partial class MainWindow
         engine.Speak(text);engine.SetOutputToNull();
         return buffer.ToArray();
     }
-    private async void Speak(Announcement a,bool preview=false,PiperCache? sample=null)
+    private async void Speak(Announcement a,bool preview=false,PiperCache? sample=null,double? queuedAt=null,bool up=false)
     {
-        if(!preview&&!prefs.Enabled || busy&&priority>=a.Priority)return;
+        if(closing||!preview&&!prefs.Enabled || busy&&(preview||VoicePolicy.Rank(a)<=activeRank))return;
         var cache=sample??piper;bool german=sample?.German??(prefs.German&&a.Key!="online");
         string phrase=custom.Phrase(a,german);
         StopSpeech();
-        int id=serial;busy=true;
+        int id=serial;busy=true;activeRank=preview?0:VoicePolicy.Rank(a);speakingKey=a.Key;
         flightAudio=!preview && a.Key!="online" && !Cue.ById.ContainsKey(a.Key);
         liveAudio=!preview && !demo && a.Key!="online";
         priority=a.Priority;
@@ -90,9 +94,10 @@ public partial class MainWindow
             int rate=22050;
             bool use=sample!=null||(prefs.UseHfc&&cache.Problem==""&&(cache.German==german||a.Key=="online"));
             string sound=phrase==(german?a.German:a.English)&&a.Key!="manual"?phrase:"free:"+phrase;
+            if(BoostStep.IsBoost(a.Key))sound=BoostStep.Sound(phrase,german);
             if(!german&&a.Key!="online"&&a.Key!="manual"&&custom.Ipa.TryGetValue(a.Key,out var ipa))sound="ipa:"+ipa;
             var file=use?cache.Find(sound):null;
-            if(file==null&&use&&(preview||a.Priority<3&&sound.StartsWith("free:")&&GermanSpeech.Tool!=null))
+            if(file==null&&use&&(!BoostStep.IsBoost(a.Key)||!sound.StartsWith("free:")||GermanSpeech.Tool!=null)&&(preview||a.Priority<3&&sound.StartsWith("free:")&&GermanSpeech.Tool!=null))
             {
                 try{await cache.Prepare(new[]{sound},audioLife.Token);file=cache.Find(sound);}
                 catch{if(sample!=null)throw;}
@@ -116,6 +121,9 @@ public partial class MainWindow
                 pcm=await Task.Run(()=>Synthesize(phrase,name,speed));
                 if(id!=serial||closing)return;
             }
+            if(liveAudio && (Suppressed(a)||a.Key=="height" && queuedAt is double at &&
+               (clock.Elapsed.TotalSeconds-at>VoicePolicy.Lifetime("height")||!FreshCall(a,up))))
+            {StopSpeech();return;}
             if(pcm.Length==0)throw new IOException("PCM");
             if(custom.Chime&&a.Priority>=3)
             {
@@ -162,6 +170,7 @@ public partial class MainWindow
     }
     private void StopSpeech()
     {
-        serial++;busy=false;flightAudio=false;liveAudio=false;priority=0;ReleaseOutput();
+        if(busy)finishedVoice=clock.Elapsed.TotalSeconds;
+        serial++;busy=false;activeRank=0;speakingKey="";flightAudio=false;liveAudio=false;priority=0;ReleaseOutput();
     }
 }

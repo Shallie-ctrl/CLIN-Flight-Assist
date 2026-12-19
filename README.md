@@ -1,15 +1,25 @@
-# CLIN Flight Assist 0.5.2 · Windows 11 x64
+# CLIN Flight Assist 0.5.3 · Windows 11 x64
 
-## Update von 0.5.1
+## Sprachsteuerung · Teststand 0.5.3
 
-Zuerst START_0.5.2.txt lesen. Für die Orga BUILD_INSTALLER.cmd verwenden.
+Unter **Ansagen → Boost · Warnstufen** die Schalter und Prozentwerte anpassen. Links steht der englische Text, rechts der deutsche. Mit ▶ vorhören und mit **Einstellungen speichern** übernehmen. Neue Stufen erhalten zunächst „Boost low“. Beim Ändern der Schwelle auch den Text prüfen. Bei 50, 25, 10 und 0 Prozent sind ab Werk Warnungen aktiv. Die optionale Ansage bei vollständiger Regeneration ist aus. Für eigene Texte benötigt die ausgewählte Piper-Stimme den lokalen Freitext-Konverter. Ohne diesen kann eine passende Windows-Stimme einspringen.
+
+Die Warnungen verwenden den gemeldeten Restvorrat. Ein Sprung über mehrere Schwellen erzeugt nur die tiefste erreichte aktive Warnung. Nach fünf Prozentpunkten Erholung über der Schwelle (höchstens 100 %) ist sie erneut bereit. Beim ersten Messwert und nach Datenlücken werden keine Schwellen nachgeholt.
+
+Unter **Bordcomputer → Quantum** sind Beginn, Abschluss und Verlust der Kalibrierung pro Profil einstellbar. Der Fortschritt muss messbar sein. Ein Rückgang unter 95 % nach Abschluss, Zurücksetzen auf null, Zielwechsel oder Abbruch kann den Verlust auslösen. Der Übergang in den Sprung bleibt davon ausgenommen. „Quantum drive ready“ setzt zusätzlich hochgefahrenen Antrieb voraus.
+
+Bei dichter Folge spricht CLIN Höhen fertig und lässt überholte Stufen aus. Normale Ansagen haben mindestens 200 ms Pause, kritische Warnungen Vorrang. Die Standardwörter bei Annäherung sind „Warning!“ und „Danger!“ bzw. „Warnung!“ und „Gefahr!“. Eigene Text- oder IPA-Einstellungen behalten Vorrang.
+
+## Update von 0.5.2
+
+Zuerst START_0.5.3.txt lesen. Für die Orga BUILD_INSTALLER.cmd verwenden.
 Die Stimmenbibliothek lädt optional von Hugging Face, der Schiffskatalog von Star Citizen Wiki. Die Telemetrie bleibt lokal. Modell- und Katalogdateien sind nicht im Profil-Export enthalten.
 
 ## Erster Start
 
 1. Die bisherige Version im Tray über Beenden schließen. ZIP in einen NEUEN Ordner entpacken. Die bisherige Anwendung und die Sprachdateien behalten.
 2. BUILD_WINDOWS.cmd ausführen. Dafür werden das .NET 8 SDK und Internet für den ersten NuGet-Abruf einschließlich NAudio benötigt. Der Starter führt die Regeltests aus und erstellt App\CLIN.FlightAssist.exe.
-3. EXE öffnen. Die gespeicherten CLIN-Einstellungen und der DPAPI-Schlüssel liegen weiter im bisherigen Benutzerprofil. Beim ersten Start mit vorhandenen Einstellungen versucht CLIN eine Sicherung unter %LOCALAPPDATA%\CLIN\FlightAssist\settings.json.before-052. „Mit Windows starten“ nach einem Pfadwechsel aus- und wieder einschalten.
+3. EXE öffnen. Die gespeicherten CLIN-Einstellungen und der DPAPI-Schlüssel liegen weiter im bisherigen Benutzerprofil. Beim ersten Start mit vorhandenen Einstellungen versucht CLIN eine Sicherung unter %LOCALAPPDATA%\CLIN\FlightAssist\settings.json.before-053. „Mit Windows starten“ nach einem Pfadwechsel aus- und wieder einschalten.
 4. Bei Bedarf die beiden eigenen Modell-Dateien in App\Voices\HFC-Female legen. Die bisherige Suche unter C:\CLIN-Flight-Assist\Voices\HFC-Female bleibt erhalten. Die Startansage bleibt „Flight System Online.“. Keine zusätzliche Begrüßung.
 5. Als erster Test in Optionen das Headset wählen, Speichern und unter Stimme die Vorschau starten. Für den ersten Testflug ohne Live-Verbindung das Standardprofil beibehalten.
 
@@ -47,7 +57,7 @@ Unter Checklisten ist die akustische Assistenz beim ersten Start aktiviert. Sie 
 
 ## Installation und Aktualisierung
 
-Für Orga-Updates siehe GITHUB.md. BUILD_INSTALLER.cmd verwendet einen eigenen temporären Ausgabeordner. Die Versionsprüfung ist freiwillig. Sie ruft erst auf Knopfdruck das letzte stabile öffentliche Release bei GitHub oder die angegebene HTTPS-Versionsdatei auf. Die Quelle erhält übliche Verbindungsdaten, keine Spielinformationen. Keine automatische Installation.
+Für Orga-Updates siehe GITHUB.md. BUILD_INSTALLER.cmd verwendet einen eigenen temporären Ausgabeordner. Die Versionsprüfung ist freiwillig. Sie ruft auf Knopfdruck oder bei aktivierter Startprüfung für das CLIN-Repository das letzte stabile öffentliche Release bei GitHub oder die angegebene HTTPS-Versionsdatei auf. Die Quelle erhält übliche Verbindungsdaten, keine Spielinformationen. Nur das offizielle CLIN-Repository bietet den Setup-Download im Programm. Vor dem Start werden SHA-256 und deine Zustimmung geprüft. Setup und Prüfsumme stammen aus derselben Quelle. Das Setup ist unsigniert.
 
 ## Bisherige Grundlagen
 ## Verbindung

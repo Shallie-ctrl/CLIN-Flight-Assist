@@ -97,11 +97,11 @@ public sealed class Telemetry : IDisposable
         static double? Ratio(Gauge? g)=>g!=null&&g.Max>0?(double)g.Current/g.Max:null;
         bool pilot=actor!=null && (int)actor.CrewRole==1 && v!=null && (int)v.Type==1 && (int)actor.Locomotion is not (1 or 2);
         Systems? data=f.Game==null || (int)f.Game.State!=3 || actor==null ? null : new Systems(
-            Pilot:pilot,Quantum:(int?)qt?.State??0,Ready:qt!=null&&qt.SpoolRatio>=.999f&&qt.CalibrationRatio>=.999f,
+            Pilot:pilot,Landed:st?.IsLanded??false,Power:power?.Powerplants,Spooled:v?.MasterMode?.Spooled,Quantum:(int?)qt?.State??0,Ready:qt!=null&&qt.SpoolRatio>=.999f&&qt.CalibrationRatio>=.999f,
             Mode:actor.HasOperatorMode?(int)actor.OperatorMode:0,Master:(int?)v?.MasterMode?.Mode??0,
             ShieldPower:power==null||v?.Shields==null?null:power.ShieldGenerators&&power.ShieldEmitters,
             Shield:v?.Shields?.Level,Engines:power?.Engines,Weapons:power?.Weapons,Vtol:st?.HasVtol==true?(int)st.Vtol:0,
-            Coupled:flight?.Settings?.IfcsCoupled?.Active,Boost:i?.Boost?.Critical,Health:v?.HasHealth==true?v.Health:null,
+            Coupled:flight?.Settings?.IfcsCoupled?.Active,Reserve:i?.Boost?.Reserves,Calibration:qt?.CalibrationRatio,Target:qt?.Destination?.Id,Health:v?.HasHealth==true?v.Health:null,
             Hydrogen:i?.HydrogenFuel,Fuel:i?.HasQuantumFuel==true?i.QuantumFuel:null,
             Vital:Ratio(vit?.Health),Oxygen:Ratio(vit?.Oxygen),Drink:Ratio(vit?.Thirst),Eat:Ratio(vit?.Hunger),Air:f.Actor?.Environment?.BreathableAtmosphere);
         return new(v?.Name??"",id??"",why.Length==0,st?.IsLanded??false,i?.HasAltitude??false,

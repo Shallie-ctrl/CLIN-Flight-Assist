@@ -14,6 +14,7 @@ public static class Pronunciation
     }
     public static string For(string text)
     {
+        if(text.Length==1 && text[0] is >='1' and <='5')return Number(text[0]-'0')+".";
         if(text.EndsWith(" meters",StringComparison.Ordinal) && int.TryParse(text[..^7],out int n) && n>=1 && n<=10000)
             return Number(n)+" mˈiːɾɚz.";
         var cue=Array.Find(Cue.All,c=>c.En==text);
@@ -27,6 +28,13 @@ public static class Pronunciation
             "Pull up"=>"pˈʊl ˈʌp!",
             "Sink rate"=>"sˈɪŋk ɹˈeɪt!",
             "Check landing gear"=>"tʃˈɛk lˈændɪŋ ɡˈɪɹ.",
+            "Warning!"=>"wˈɔːɹnɪŋ!",
+            "1 meter"=>"wˈʌn mˈiːɾɚ.",
+            "Boost fifty percent"=>"bˈuːst fˈɪfti pɚsˈɛnt.",
+            "Boost low"=>"bˈuːst lˈoʊ.",
+            "Boost critical"=>"bˈuːst kɹˈɪɾɪkəl!",
+            "Boost depleted"=>"bˈuːst dɪplˈiːɾɪd.",
+            "Boost restored"=>"bˈuːst ɹɪstˈɔːɹd.",
             "Proximity warning"=>"pɹɑːksˈɪmɪɾi wˈɔːɹnɪŋ!",
             "Touchdown"=>"tˈʌtʃdˌaʊn.",
             "Landing gear deployed"=>"lˈændɪŋ ɡˈɪɹ dɪplˈɔɪd.",

@@ -1,4 +1,4 @@
-<Window WindowStyle="None" ResizeMode="CanResize" xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework" x:Class="Clin.FlightAssist.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Icon="CLIN_FlightAssist.ico" Title="CLIN Flight Assist • 0.5.2" Width="990" Height="825" MinWidth="720" MinHeight="570" Background="#101820" Foreground="#E1E9EB" FontFamily="Segoe UI" FontSize="14">
+<Window WindowStyle="None" ResizeMode="CanResize" xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework" x:Class="Clin.FlightAssist.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Icon="CLIN_FlightAssist.ico" Title="CLIN Flight Assist • 0.5.3" Width="990" Height="825" MinWidth="720" MinHeight="570" Background="#101820" Foreground="#E1E9EB" FontFamily="Segoe UI" FontSize="14">
 <shell:WindowChrome.WindowChrome><shell:WindowChrome CaptionHeight="46" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/></shell:WindowChrome.WindowChrome>
 <Window.Resources>
  <Style TargetType="ScrollBar">
@@ -74,7 +74,7 @@
    </StackPanel>
    <Image Source="CLIN_FlightAssist.ico" Width="26" Height="26" Margin="0,0,10,0"/>
    <TextBlock FontSize="19" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#80D6D5" Text="CLIN  /  Flight Assist"/>
-   <TextBlock VerticalAlignment="Center" Margin="14,0" Foreground="#92A5AD" Text="v0.5.2"/>
+   <TextBlock VerticalAlignment="Center" Margin="14,0" Foreground="#92A5AD" Text="v0.5.3"/>
    <TextBlock x:Name="StatusText" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,14,0" FontWeight="SemiBold" Foreground="#E2BE75" Text="Nicht verbunden"/>
   </DockPanel>
   <Expander x:Name="LinkPanel" Header="Verbindung &amp; Start" Foreground="#92BDC7" Margin="0,0,0,5" IsExpanded="True"><StackPanel>
@@ -121,9 +121,11 @@
 </DockPanel></Grid></TabItem>
  <TabItem Header="Ansagen"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="16">
    <DockPanel Margin="0,0,0,10"><Button DockPanel.Dock="Right" Content="Ansagen suchen" Click="GoSearch"/><TextBox x:Name="FastSearch" KeyDown="SearchEnter" MaxLength="120"/></DockPanel>
-   <TextBlock FontSize="18" FontWeight="SemiBold" Text="Landeassistent"/>
+   <TextBlock FontSize="18" FontWeight="SemiBold" Text="Start und Landung"/>
+   <CheckBox x:Name="TakeoffBox" Content="Höhenansagen beim Start (aufsteigend)"/>
    <CheckBox x:Name="AltBox" Content="Höhenansagen beim Sinken"/>
    <TextBlock Text="Höhenstufen in Metern (durch Komma trennen)"/><TextBox x:Name="HeightsBox"/>
+   <CheckBox x:Name="CountFive" Content="Countdown ab 5 m · 5, 4, 3, 2, 1" Margin="0,6"/>
    <CheckBox x:Name="SinkBox" Content="Sinkratenwarnung"/>
    <CheckBox x:Name="PullBox" Content="Kritische Bodenannäherung (Pull up)"/>
    <CheckBox x:Name="GearBox" Content="Fahrwerkstatus und Fahrwerkwarnung"/>
@@ -137,6 +139,16 @@
     <StackPanel Margin="0,0,0,8"><TextBlock Text="Einzelwarnung ohne Checklisten (m)"/><TextBox x:Name="GearHeightBox"/></StackPanel>
     <StackPanel Margin="0,0,12,8"><TextBlock Text="Warnwiederholung (s)"/><TextBox x:Name="RepeatBox"/></StackPanel>
    </UniformGrid>
+   <Expander Header="Boost · Warnstufen" Foreground="#80D6D5" Margin="0,8">
+    <StackPanel>
+     <TextBlock Text="↓ Verbrauch 0–99 % · ↑ Erholung 1–100 % · Englisch / Deutsch" Margin="0,6" TextWrapping="Wrap"/>
+     <StackPanel x:Name="BoostRows"/>
+     <WrapPanel Margin="0,6">
+      <Button Content="+ Warnstufe" Click="AddBoost"/>
+      <Button Content="+ Wiederherstellung" x:Name="NewRecovery" Click="AddBoost"/>
+     </WrapPanel>
+    </StackPanel>
+   </Expander>
    <Button Content="Einstellungen speichern" Click="Save_Click" HorizontalAlignment="Left"/>
   </StackPanel></ScrollViewer></TabItem>
   <TabItem Header="Bordcomputer" x:Name="ComputerTab"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="15">
@@ -252,10 +264,33 @@
    <TextBlock Text="Sicherung und Updates" FontSize="18" FontWeight="SemiBold"/>
    <WrapPanel Margin="0,8"><Button Content="Exportieren" Click="Export"/><Button Content="Importieren" Click="Import"/></WrapPanel>
    <TextBlock Text="GitHub · Konto/Repository oder HTTPS-Versionsdatei"/><TextBox x:Name="UpdateUrl"/>
-   <Button Content="Version prüfen" Click="CheckVersion" HorizontalAlignment="Left" Margin="0,10"/>
+   <CheckBox x:Name="AutoCheck" Content="Beim Start auf CLIN-Updates prüfen (offizielles GitHub-Repository)" Click="SetAutoCheck"/>
+   <Button x:Name="UpdateCheckButton" Content="Version prüfen" Click="CheckVersion" HorizontalAlignment="Left" Margin="0,10"/>
    <Button Content="Downloadseite öffnen" x:Name="ReleasePage" Click="OpenRelease" Visibility="Collapsed" HorizontalAlignment="Left"/>
+   <Button x:Name="DownloadUpdate" Content="Setup laden und prüfen" Click="FetchSetup" Visibility="Collapsed" HorizontalAlignment="Left"/>
    <TextBlock x:Name="UpdateState" TextWrapping="Wrap"/>
   </StackPanel></ScrollViewer></TabItem>
+  <TabItem Header="Finanzen">
+   <Grid Margin="14">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <StackPanel>
+     <TextBlock Text="aUEC   /   SDK" FontSize="18" Foreground="#80D6D5"/>
+     <TextBlock Text="SDK-Aufnahmen laden. Ort und aktiver Auftrag sind Kontext, kein Buchungsgrund." TextWrapping="Wrap" Margin="0,6"/>
+     <WrapPanel><Button x:Name="ImportButton" Content="Aufnahmen laden" Click="ImportBook"/>
+      <ComboBox x:Name="PeriodBox" Width="145" SelectionChanged="FilterBook"/>
+      <TextBox x:Name="BookSearch" Width="180" TextChanged="FilterBook" ToolTip="Suche / Search"/>
+      <Button x:Name="ExportBook" Content="CSV" Click="ExportCash"/></WrapPanel>
+     <TextBlock x:Name="BookTotal" Foreground="#80D6D5" FontSize="18" Margin="0,8"/>
+    </StackPanel>
+    <ListBox Grid.Row="1" x:Name="BookRows" SelectionChanged="PickEntry" FontFamily="Consolas" ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
+    <StackPanel Grid.Row="2" Margin="0,10,0,0">
+     <TextBlock Text="Kategorie und Notiz zur ausgewählten Buchung"/>
+     <WrapPanel><TextBox x:Name="CategoryBox" Width="145" MaxLength="50"/><TextBox x:Name="MemoBox" Width="245" MaxLength="240"/>
+      <Button x:Name="SaveMemo" Content="Speichern" Click="SaveEntry"/></WrapPanel>
+     <TextBlock x:Name="BookState" TextWrapping="Wrap"/>
+    </StackPanel>
+   </Grid>
+  </TabItem>
   <TabItem Header="SDK" x:Name="InspectTab">
  <DockPanel Margin="14">
   <StackPanel DockPanel.Dock="Top">

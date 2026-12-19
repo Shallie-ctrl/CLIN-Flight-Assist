@@ -1,0 +1,76 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+namespace Clin.FlightAssist;
+
+public sealed record BoostStep(int Percent,bool Enabled,string En,string De,bool Recovery=false)
+{
+    public static BoostStep[] Defaults()=>new BoostStep[]{
+        new(50,true,"Boost fifty percent","Boost fünfzig Prozent"),
+        new(25,true,"Boost low","Boost niedrig"),
+        new(10,true,"Boost critical","Boost kritisch"),
+        new(0,true,"Boost depleted","Boost erschöpft"),
+        new(100,false,"Boost restored","Boost wiederhergestellt",true)
+    };
+    public static bool Valid(BoostStep[]? steps)=>steps!=null && steps.Length<=101 &&
+        steps.All(s=>s!=null && s.Percent>=(s.Recovery?1:0) && s.Percent<=(s.Recovery?100:99)
+            && !string.IsNullOrWhiteSpace(s.En)&&!string.IsNullOrWhiteSpace(s.De)&&s.En.Length<=120&&s.De.Length<=120)
+        && steps.Count(s=>s.Recovery)<=1 && steps.Select(s=>(s.Percent,s.Recovery)).Distinct().Count()==steps.Length;
+    public Announcement Call()=>new(Recovery?"refilled":"reserve"+Percent,En,De,Recovery?1:Percent<=10?3:2);
+    public static bool IsBoost(string id)=>id=="refilled"||id.StartsWith("reserve",StringComparison.Ordinal);
+    public static string Sound(string phrase,bool de)=>Defaults().Any(x=>(de?x.De:x.En)==phrase)?phrase:"free:"+phrase;
+}
+public sealed class BoostMonitor
+{
+    private readonly HashSet<int> fired=new();
+    private bool canRecover;
+    private double? previous;
+    public void Reset(){previous=null;fired.Clear();canRecover=false;}
+    public Announcement? Feed(double? reserve,BoostStep[] steps)
+    {
+        if(reserve is not (>=0 and <=1)){previous=null;return null;}
+        double level=Math.Round(reserve.Value*100,4);
+        var before=previous; previous=level;
+        BoostStep? hit=null;
+        foreach(var step in steps)
+        {
+            if(!step.Enabled)continue;
+            int n=step.Percent;
+            if(step.Recovery)
+            {
+                if(level<=Math.Max(0,n-5))canRecover=true;
+                if(canRecover&&level>=n)
+                {
+                    canRecover=false;
+                    if(before<n)hit=step;
+                }
+                continue;
+            }
+            if(level>=Math.Min(100,n+5))fired.Remove(n);
+            if(before>n && level<=n && fired.Add(n) && (hit==null||n<hit.Percent))hit=step;
+        }
+        return hit?.Call();
+    }
+    public bool Current(string key,BoostStep[] steps)=>previous is double level &&
+        steps.Any(x=>x.Enabled&&x.Call().Key==key&&(x.Recovery?level>=x.Percent:level<=x.Percent));
+}
+public static class VoicePolicy
+{
+    public static int Rank(Announcement a)=>a.Key switch
+    {
+        "proxHigh" or "pullup" or "missile"=>6,
+        "prox" or "gearCritical" or "vital" or "o10"=>5,
+        "sink" or "gearwarn" or "gearWarn" or "gearEarly" or "slow" or "retract"=>4,
+        "touchdown" or "height"=>3,
+        "jump" or "exit" or "ready" or "spool" or "calStart" or "calDone" or "calLost"
+        or "nav" or "scm" or "salvage" or "mine" or "flight" or "scan" or "combat" or "refuel"=>1,
+        _=>a.Priority>=3||a.Key.StartsWith("damage",StringComparison.Ordinal)||a.Key.StartsWith("reserve",StringComparison.Ordinal)?4:2
+    };
+    public static bool MayStart(int rank,bool busy,int current,double now,double finished)
+        =>busy ? rank>=4&&rank>current : rank>=5||now-finished>=.2;
+    public static double Lifetime(string key)=>key switch
+    {
+        "height"=>.36,"prox" or "proxHigh" or "pullup" or "sink" or "missile"=>1.2,
+        "touchdown" or "calStart" or "calLost"=>2.5,_=>6
+    };
+}

@@ -17,6 +17,7 @@ public static class GermanSpeech
     }
     public static string? For(string text)
     {
+        if(text.Length==1 && text[0] is >='1' and <='5')return "ˈ"+Number(text[0]-'0')+".";
         if(text.EndsWith(" Meter",StringComparison.Ordinal)&&int.TryParse(text[..^6],out int n)&&n is >=1 and <=10000)
             return "ˈ"+Number(n)+" mˈeːtɐ.";
         return text switch
@@ -72,6 +73,15 @@ public static class GermanSpeech
             "Vertikalflug deaktiviert"=>"vɛʁtikˈaːlfluːk deaktivˈiːɐt.",
             "Gekoppelter Flug"=>"ɡəkˈɔpəltɐ flˈuːk.",
             "Entkoppelter Flug"=>"ɛntkˈɔpəltɐ flˈuːk.",
+            "Warnung!"=>"vˈaʁnʊŋ!",
+            "Gefahr!"=>"ɡəfˈaːɐ!",
+            "Kalibrierung läuft"=>"kalibʁˈiːʁʊŋ lˈɔʏft.",
+            "Kalibrierung abgeschlossen"=>"kalibʁˈiːʁʊŋ ˈapɡəʃlɔsən.",
+            "Kalibrierung verloren"=>"kalibʁˈiːʁʊŋ fɛɐlˈoːʁən.",
+            "Boost fünfzig Prozent"=>"bˈuːst fˈʏnftsɪç pʁotsˈɛnt.",
+            "Boost niedrig"=>"bˈuːst nˈiːdʁɪç.",
+            "Boost erschöpft"=>"bˈuːst ɛɐʃˈœpft.",
+            "Boost wiederhergestellt"=>"bˈuːst vˈiːdɐheːɐɡəʃtɛlt.",
             "Boost kritisch"=>"bˈuːst kʁˈiːtɪʃ!",
             "Schiff beschädigt"=>"ʃˈɪf bəʃˈɛːdɪçt!",
             "Schiffszustand fünfzig Prozent"=>"ʃˈɪfstsʊʃtant fˈʏnftsɪç pʁotsˈɛnt.",

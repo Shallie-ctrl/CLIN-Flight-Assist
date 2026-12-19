@@ -1,4 +1,10 @@
-# Testplan 0.5.2
+# Testplan 0.5.3
+
+1. Im Testflug mit aktivem Countdown die Folge 5 bis 1 und Touchdown hören. Ohne Countdown nur die eigene Liste erwarten. Unter 5 m langsam sinken und wieder steigen. Die Nullanzeige ohne Radar darf keine Zählung auslösen.
+2. Live nach Landung abschalten und erneut starten. NAV und SCM mehrfach umschalten. Keine Phantomwarnung für Wasserstoff, Quantum oder Schild. Modus und Triebwerksansagen abhängig vom Profil prüfen. Beim Gegencheck mit echten stabil niedrigen Werten die Schwellen beachten.
+3. SDK-Aufnahme mit gesichertem Kauf stoppen, zweimal importieren. Ein Eintrag, negatives Vorzeichen, Kategorie speichern, neu laden, Zeitraum und CSV prüfen.
+4. Offline starten. Standardmäßig keine Updateanfrage. Prüfung aktivieren, Quelle und Neustart kontrollieren. Bei einem neueren offiziellen Release Setup-Download testen. Bei falschem Hash darf kein Installer starten.
+
 
 Der Windows-Build führt die C#-Regeltests inklusive Altprofil, JSON-Rundlauf, Checklisten und IPA aus. Dieses Paket wurde unter Linux statisch geprüft. Windows-Build, Installer, Audio und Live-Telemetrie sind noch zu testen.
 
@@ -22,3 +28,9 @@ Der Windows-Build führt die C#-Regeltests inklusive Altprofil, JSON-Rundlauf, C
 - SDK nach Anleitung testen. Nach Neuverbindung keine Buchung über die Lücke. JSONL auf MARK und aUEC sowie fehlende Identifikatoren prüfen. Kein Dateischreiben vor Start oder nach Stopp.
 - Checklisten offline auswählen, Grenzwerte ändern, neu starten und vergleichen.
 - In NAV, Quantum und SCM Dashboard und Warnungen vergleichen. Keine Platzhalterhöhe. Im Ereignislog je Ansage eine Zeile mit Stimme.
+
+## Sprachtest 0.5.3
+- Aus dem Stand Triebwerke einschalten und schnell steigen. Keine abgeschnittenen Zahlen durch andere Höhen und keine nachträgliche Zahlenkette. Anschließend langsam sinken. Auf Ansage und Lautstärke der Warnungen achten.
+- Annäherung normal und kritisch im Checklisten-Test bzw. mit vorhandenen Messdaten prüfen. Kritische Warnung hat Vorrang. Keine gefährlichen Manöver zum Test provozieren.
+- Boost auf 67 % konfigurieren, beide Sprachtexte vorhören, speichern und erneut starten. Beim Verbrauch die Schwelle passieren, knapp darüber regenerieren, dann deutlich darüber. Wiederherstellung ein- und ausschalten.
+- Quantum-Ziel anvisieren, Kalibrierung abschließen, Ziel verlieren und erneut kalibrieren. Beim Sprung keine Verlustansage. Individualschalter und Werte unter Telemetrie prüfen.

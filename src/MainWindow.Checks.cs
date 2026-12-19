@@ -98,7 +98,7 @@ public partial class MainWindow
         if(f==null||!f.Active||!f.Landed||demo){CheckFeedback.Text=T("Startprüfung nur gelandet im Pilotensitz.","Preflight requires a landed ship and pilot seat.");return;}
         var cue=Cue.ById[Checklist.Preflight(f)];
         CheckFeedback.Text=english?cue.En:cue.De;
-        if(prefs.Enabled&&!(liveAudio&&priority>=3)){StopSpeech();Speak(cue.Call(),true);}
+        if(prefs.Enabled&&!busy)Speak(cue.Call(),true);
     }
     private void TestChecks(object sender,RoutedEventArgs e)
     {

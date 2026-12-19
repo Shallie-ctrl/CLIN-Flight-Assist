@@ -30,6 +30,11 @@ public sealed class Preferences
     public double PullUpSeconds { get; set; } = 3;
     public double GearHeight { get; set; } = 80;
     public int RepeatSeconds { get; set; } = 6;
+    public bool TakeoffHeights { get; set; }
+    public BoostStep[] BoostSteps {get;set;}=BoostStep.Defaults();
+    public bool Countdown { get; set; }
+    public int[] ActiveLevels()=>Countdown?Levels().Concat(Enumerable.Range(1,5)).Distinct().OrderBy(x=>x).ToArray():Levels();
+    public string AltitudeText(int n,bool german)=>Countdown&&n<=5?n.ToString():n+(german?" Meter":n==1?" meter":" meters");
     public string Heights { get; set; } = "1000,500,200,100,50,40,30,20,10";
     public Dictionary<string,double> Offsets { get; set; } = new();
     public int[] Levels() => Heights.Split(new[]{',',';',' '}, StringSplitOptions.RemoveEmptyEntries)
@@ -48,7 +53,10 @@ public sealed class FlightRules
     private readonly HashSet<int> spoken = new();
     private readonly Dictionary<string,double> last = new();
     private int? pendingLevel;
-    public void Reset() { checklist.Reset();previous=null; previousHeight=null; spoken.Clear(); last.Clear(); pendingLevel=null; }
+    private bool takingOff;
+    private double? descendingSince;
+    private int highestDeparture;
+    public void Reset() { takingOff=false;descendingSince=null;highestDeparture=0;checklist.Reset();previous=null; previousHeight=null; spoken.Clear(); last.Clear(); pendingLevel=null; }
     public static double? Clearance(FlightSample s, Preferences p)
     {
         if(!FlightValidity.Radar(s.Radar,s.Data?.Quantum??0)) return null;
@@ -65,18 +73,41 @@ public sealed class FlightRules
         var old=previous;
         var h=Clearance(s,p);
         var prevH=previousHeight;
+        int? departureLevel=null;
+        if(s.Landed)
+        {
+            takingOff=false;highestDeparture=0;descendingSince=null;
+        }
+        else if(old?.Landed==true && p.TakeoffHeights)takingOff=true;
+        if(takingOff)
+        {
+            // Require a real ground-to-air transition. Ignore short vertical jitter.
+            if(s.Vertical<-.5)descendingSince??=now;else descendingSince=null;
+            if(descendingSince is double since && now-since>=1)takingOff=false;
+            if(takingOff && h is double up && prevH is double from && up>from &&
+               double.IsFinite(s.Vertical) && s.Vertical>.05 && Allowed("height"))
+            {
+                int alreadyCalled=highestDeparture;
+                foreach(int level in p.Levels())
+                    if(level>highestDeparture && from<level && up>=level)
+                        highestDeparture=level;
+                if(highestDeparture>alreadyCalled)
+                    departureLevel=highestDeparture;
+            }
+        }
         previous=s;
         previousHeight=h;
         // A missing radar reading must never become a crossing of every altitude threshold.
         if(h is null || s.Landed || old?.Landed==true) { spoken.Clear(); pendingLevel=null; prevH=null; }
-        bool descending=double.IsFinite(s.Vertical) && s.Vertical < -0.5;
+        bool descending=double.IsFinite(s.Vertical) && s.Vertical < (p.Countdown && h<=6 ? -0.05 : -0.5);
         if(!s.Landed && h is double height)
         {
-            foreach(var level in p.Levels())
+            var levels=p.ActiveLevels();
+            foreach(var level in levels)
                 if(height > level+Math.Max(5,level*.08)) spoken.Remove(level);
             if(p.Altitude && Allowed("height") && descending && prevH is double before)
             {
-                var crossed=p.Levels().Where(v=>before>v && height<=v && !spoken.Contains(v)).ToArray();
+                var crossed=levels.Where(v=>before>v && height<=v && !spoken.Contains(v)).ToArray();
                 foreach(var v in crossed) spoken.Add(v);
                 if(crossed.Length>0) pendingLevel=crossed.Min();
             }
@@ -93,6 +124,12 @@ public sealed class FlightRules
         if(!s.Landed && p.Missile && Allowed("missile") && s.Missile>=3)
         {
             var a=Emit("missile","Missile warning","Raketenwarnung",4,true); if(a!=null){pendingLevel=null;return a;}
+        }
+        if(!s.Landed && p.Proximity && s.Proximity>=3)
+        {
+            var high=Cue.ById["proxHigh"].Call();
+            var a=s.Proximity>=5&&p.Personalization.Allows(selected,high,p)?Emit(high.Key,high.English,high.German,4,true):
+                Allowed("prox")?Emit("prox","Warning!","Warnung!",3,true):null; if(a!=null){pendingLevel=null;return a;}
         }
         if(!s.Landed && h is double r && descending)
         {
@@ -111,12 +148,6 @@ public sealed class FlightRules
                 if(a!=null){pendingLevel=null;return a;}
             }
         }
-        if(!s.Landed && p.Proximity && s.Proximity>=3)
-        {
-            var high=Cue.ById["proxHigh"].Call();
-            var a=s.Proximity>=5&&p.Personalization.Allows(selected,high,p)?Emit(high.Key,high.English,high.German,4,true):
-                Allowed("prox")?Emit("prox","Proximity warning","Annäherungswarnung",3,true):null; if(a!=null){pendingLevel=null;return a;}
-        }
         var advice=checklist.Evaluate(s,old,p,now,h,limits);
         if(advice!=null){pendingLevel=null;return advice;}
         if(p.Touchdown && Allowed("touchdown") && old is {Landed:false} && s.Landed) return Emit("touchdown","Touchdown","Aufgesetzt",1);
@@ -125,10 +156,12 @@ public sealed class FlightRules
             if(s.Gear==3 && Allowed("geardown")) return Emit("geardown","Landing gear deployed","Fahrwerk ausgefahren",1);
             if(s.Gear==1 && Allowed("gearup")) return Emit("gearup","Landing gear retracted","Fahrwerk eingefahren",1);
         }
+        if(departureLevel is int upLevel)
+            return new("height",upLevel+(upLevel==1?" meter":" meters"),upLevel+" Meter",1);
         if(p.Altitude && Allowed("height") && pendingLevel is int n && !s.Landed)
         {
             pendingLevel=null;
-            return new("height",n+" meters",n+" Meter",1);
+            return new("height",p.AltitudeText(n,false),p.AltitudeText(n,true),1);
         }
         return null;
     }

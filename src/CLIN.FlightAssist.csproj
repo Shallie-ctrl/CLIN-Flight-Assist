@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable><ImplicitUsings>disable</ImplicitUsings>
     <AssemblyName>CLIN.FlightAssist</AssemblyName>
     <RootNamespace>Clin.FlightAssist</RootNamespace>
-    <Version>0.5.2</Version>
+    <Version>0.5.3</Version>
   <ApplicationIcon>CLIN_FlightAssist.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>

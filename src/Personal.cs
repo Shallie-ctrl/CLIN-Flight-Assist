@@ -32,7 +32,7 @@ public sealed class Personal
         new("height","{m} meters","{m} Meter",1),new("touchdown","Touchdown","Aufgesetzt",1),
         new("geardown","Landing gear deployed","Fahrwerk ausgefahren",1),new("gearup","Landing gear retracted","Fahrwerk eingefahren",1),
         new("gearwarn","Check landing gear","Fahrwerk prüfen",2),new("sink","Sink rate","Sinkrate zu hoch",3),
-        new("pullup","Pull up","Hochziehen",4),new("prox","Proximity warning","Annäherungswarnung",3),
+        new("pullup","Pull up","Hochziehen",4),new("prox","Warning!","Warnung!",3),
         new("missile","Missile warning","Raketenwarnung",4)};
     public string Select(FlightSample? frame)
     {
@@ -59,7 +59,7 @@ public sealed class Personal
     public string Phrase(Announcement a,bool de)
     {
         var original=de?a.German:a.English;
-        if(a.Key=="online")return original;
+        if(a.Key=="online" || a.Key=="height" && original.Length==1)return original;
         return Texts.TryGetValue((de?"de/":"en/")+a.Key,out var value)?value.Replace("{m}",original.Split(' ')[0]):original;
     }
     public float Gain(Announcement a,int volume)=>Math.Clamp(volume/100f*(a.Priority>=3?Critical:Routine)/100f*Gains.GetValueOrDefault(a.Key,100)/100f,0,1);

@@ -223,7 +223,7 @@ public partial class MainWindow
             using var doc=JsonDocument.Parse(json);
             if(!doc.RootElement.TryGetProperty("Heights",out _))throw new InvalidDataException();
             var p=JsonSerializer.Deserialize<Preferences>(json)??throw new InvalidDataException();
-            if(!p.PlansValid()||p.Personalization?.Valid()!=true||p.Options==null||p.Offsets==null||p.Heights==null||p.Heights.Length>1000||
+            if(!BoostStep.Valid(p.BoostSteps)||!p.PlansValid()||p.Personalization?.Valid()!=true||p.Options==null||p.Offsets==null||p.Heights==null||p.Heights.Length>1000||
                 p.Levels().Length is 0 or >100||p.Offsets.Values.Any(v=>v<0||v>500)||p.Volume is <0 or >100||p.Rate is <75 or >135||
                 p.SinkLimit is <1 or >1000||p.WarningHeight is <10 or >10000||p.GearHeight is <5 or >10000||
                 p.PullUpSeconds is <1 or >20||p.RepeatSeconds is <2 or >120)throw new InvalidDataException();
@@ -250,14 +250,14 @@ public partial class MainWindow
         try
         {
             var path=File.Exists(SourcePath)?SourcePath:Path.Combine(AppContext.BaseDirectory,"github.txt");
-            if(File.Exists(path))UpdateUrl.Text=File.ReadAllText(path).Trim();
+            UpdateUrl.Text=File.Exists(path)?File.ReadAllText(path).Trim():OfficialRepo;
         }
         catch{UpdateState.Text=T("Quelle nicht lesbar.","Cannot read source.");}
     }
     private async void CheckVersion(object sender,RoutedEventArgs e)
     {
         if(sender is not Button button)return;
-        releaseUri=null;ReleasePage.Visibility=Visibility.Collapsed;
+        releaseUri=null;verifiedCandidate=null;DownloadUpdate.Visibility=ReleasePage.Visibility=Visibility.Collapsed;
         var text=UpdateUrl.Text.Trim().TrimEnd('/');
         const string prefix="https://github.com/";
         var repo=text.StartsWith(prefix,StringComparison.OrdinalIgnoreCase)?text[prefix.Length..]:text;
@@ -269,7 +269,7 @@ public partial class MainWindow
         try
         {
             using var client=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false,UseCookies=false}){Timeout=TimeSpan.FromSeconds(10),MaxResponseContentBufferSize=524288};
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("CLIN-Flight-Assist/0.5.2");
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("CLIN-Flight-Assist/0.5.3");
             using var data=JsonDocument.Parse(await client.GetStringAsync(uri));
             var version=Version.Parse(data.RootElement.GetProperty(github?"tag_name":"version").GetString()!.TrimStart('v','V'));
             if(github)
@@ -282,7 +282,14 @@ public partial class MainWindow
                 address.UserInfo.Length==0 && address.IdnHost==uri.IdnHost && address.Port==uri.Port)
                 releaseUri=address;
             if(releaseUri!=null)ReleasePage.Visibility=Visibility.Visible;
-            UpdateState.Text=version>new Version(0,5,2)?T("Neue Version verfügbar · ","New version available · ")+version:T("Keine neuere Version gemeldet.","No newer version reported.");
+            bool newer=version>new Version(0,5,3);
+            if(newer && github && IsOfficial(repo) && data.RootElement.GetProperty("tag_name").GetString()=="v"+version)
+            {
+                verifiedCandidate=version;DownloadUpdate.Visibility=Visibility.Visible;
+                if(!closing && AutoCheck.IsChecked==true)
+                    tray.ShowBalloonTip(5000,"CLIN Flight Assist",T("Update verfügbar · Optionen öffnen · ","Update available · Open options · ")+version,System.Windows.Forms.ToolTipIcon.Info);
+            }
+            UpdateState.Text=newer?T("Neue Version verfügbar · ","New version available · ")+version:T("Keine neuere Version gemeldet.","No newer version reported.");
         }
         catch{UpdateState.Text=T("Quelle nicht erreichbar. Öffentliches Repository und stabiles Release prüfen.","Check public repository and stable release.");}
         finally{button.IsEnabled=true;UpdateUrl.IsEnabled=true;}
