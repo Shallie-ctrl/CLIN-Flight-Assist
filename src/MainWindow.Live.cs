@@ -167,7 +167,7 @@ public partial class MainWindow
         int prox=(int?)v?.Annunciators?.Prox??0, missile=(int?)v?.Annunciators?.Misl??0;
         var warnings=new List<string>();
         if(missile>=3)warnings.Add(T("RAKETE","MISSILE"));
-        if(prox>=3)warnings.Add(T("ANNÄHERUNG","PROXIMITY"));
+        if(prox>=3&&!liveRules.Quiet)warnings.Add(T("ANNÄHERUNG","PROXIMITY"));
         lock(gate)if(extras.CombatValid && v?.Shields?.Level<=.15)warnings.Add(T("SCHILD NIEDRIG","LOW SHIELD"));
         lock(gate)if(f!=null && extras.HydrogenCritical)warnings.Add(T("H₂ NIEDRIG","LOW H₂"));
         Alerts.Foreground=warnings.Count>0?Brushes.Salmon:Brushes.MediumAquamarine;

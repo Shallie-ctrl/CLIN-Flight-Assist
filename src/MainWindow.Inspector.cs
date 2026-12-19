@@ -63,8 +63,7 @@ public partial class MainWindow
     }
     private void ExportCash(object sender,RoutedEventArgs e)
     {
-        bool finance=sender==ExportBook;
-        var rows=finance?visibleEntries:inspector.Read().Entries;
+        var rows=inspector.Read().Entries;
         if(rows.Length==0){MessageBox.Show(this,T("Noch keine Änderungen erfasst.","No changes yet."));return;}
         var dialog=new SaveFileDialog{Filter="CSV|*.csv",FileName="CLIN-UEC-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".csv"};
         if(dialog.ShowDialog(this)!=true)return;
@@ -77,8 +76,8 @@ public partial class MainWindow
         try
         {
             using var file=new StreamWriter(dialog.FileName,false,new UTF8Encoding(true));
-            file.WriteLine("Zeit;Vorher;Nachher;Differenz;Ort;Verfolgter Auftrag (Kontext)"+(finance?";Kategorie;Notiz":""));
-            foreach(var x in rows)file.WriteLine($"{x.When:O};{x.Before};{x.After};{x.Delta.ToString(CultureInfo.InvariantCulture)};{Quote(x.Location)};{Quote(x.Contract)}"+(finance?$";{Quote(Memo(x)[0])};{Quote(Memo(x)[1])}":""));
+            file.WriteLine("Zeit;Vorher;Nachher;Differenz;Ort;Verfolgter Auftrag (Kontext)");
+            foreach(var x in rows)file.WriteLine($"{x.When:O};{x.Before};{x.After};{x.Delta.ToString(CultureInfo.InvariantCulture)};{Quote(x.Location)};{Quote(x.Contract)}");
         }
         catch(Exception ex){MessageBox.Show(this,ex.Message);}
     }

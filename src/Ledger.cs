@@ -39,3 +39,43 @@ public static class Ledger
             5=>date.Year==today.Year,_=>true};
     }
 }
+
+public sealed record Booking(string Id,DateTimeOffset When,decimal Amount,string Source,string Category,string Note,string Location,string Contract,long? Before=null,long? After=null)
+{
+    public static Booking From(BalanceChange x,string source)=>new(Ledger.Key(x),x.When,x.Delta,source,"Unbekannt","",x.Location,x.Contract,x.Before,x.After);
+    public static Booking Legacy(JournalRow row)=>new("journal-"+row.Zeit.UtcTicks+"-"+row.Wert?.ToString(System.Globalization.CultureInfo.InvariantCulture)+"-"+row.Quelle+"-"+row.Eintrag+"-"+row.Mission,row.Zeit,row.Wert??0,row.Quelle,"Unbekannt",row.Eintrag,"",row.Mission);
+    public bool Valid()=>!string.IsNullOrWhiteSpace(Id)&&When!=default&&Source!=null&&Category!=null&&Note!=null&&Location!=null&&Contract!=null&&
+        Amount is >=-1e19m and <=1e19m&&Before is not <0&&After is not <0&&Before.HasValue==After.HasValue;
+}
+
+public static class FinanceStore
+{
+    public static List<Booking> Read(string path)
+    {
+        var data=JsonSerializer.Deserialize<List<Booking>>(File.ReadAllText(path))??throw new InvalidDataException();
+        var ids=new HashSet<string>();
+        foreach(var b in data)if(b==null||!b.Valid()||!ids.Add(b.Id))throw new InvalidDataException("Buchungsdatei ungültig");
+        return data;
+    }
+    public static void Save(string path,List<Booking> data)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        string tmp=path+"."+Guid.NewGuid().ToString("N")+".tmp";
+        try
+        {
+            File.WriteAllText(tmp,JsonSerializer.Serialize(data));
+            if(File.Exists(path))File.Replace(tmp,path,path+".bak");else File.Move(tmp,path);
+        }
+        finally{if(File.Exists(tmp))File.Delete(tmp);}
+    }
+    public static bool Insert(List<Booking> data,Booking b)
+    {
+        if(!b.Valid())throw new InvalidDataException("Buchung ungültig");
+        if(data.Exists(r=>r.Id==b.Id))return false;
+        // Inspector and dashboard can observe the same stable change a few frames apart.
+        if(b.Before!=null&&data.Exists(r=>r.Source!=b.Source&&
+            Math.Abs((r.When-b.When).TotalSeconds)<=1.5&&
+            (r.Before==b.Before&&r.After==b.After||r.Before==null&&r.Source=="SDK"&&r.Amount==b.Amount)))return false;
+        data.Add(b);return true;
+    }
+}

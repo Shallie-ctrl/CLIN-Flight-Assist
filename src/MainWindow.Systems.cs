@@ -118,7 +118,7 @@ public partial class MainWindow
     };
     private bool Suppressed(Announcement call)
     {
-        lock(gate)return !extras.Current(call.Key) || call.Key=="preShield"&&latest?.Data is Systems info&&FlightValidity.Suppress(info.Master,info.Quantum);
+        lock(gate)return (call.Key is "prox" or "proxHigh" && liveRules.Quiet) || !extras.Current(call.Key) || call.Key=="preShield"&&latest?.Data is Systems info&&FlightValidity.Suppress(info.Master,info.Quantum);
     }
     private void Enqueue(Announcement call,long generation,double at,bool up)
     {

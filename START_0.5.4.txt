@@ -1,0 +1,39 @@
+CLIN FLIGHT ASSIST   /   0.5.4   /   LOKALER WINDOWS-TEST
+
+1. Bisheriges CLIN im Tray beenden. Das ZIP vollständig in einen neuen Ordner entpacken.
+2. App\CLIN.FlightAssist.exe direkt starten. Kein Installer und kein .NET-Download erforderlich.
+   Start im Tray wie bisher möglich. Doppelklick auf die neue Schiffssilhouette.
+   Der Test nutzt das bestehende Benutzerprofil. Für eine Rückkehr zur vorherigen Version
+   die Test-App beenden und die bisherige EXE wieder öffnen. Vor manuellen Änderungen
+   bei Bedarf %LOCALAPPDATA%\CLIN\FlightAssist kopieren. Keine Sprachmodelle im Paket.
+3. Flight Procedures → Einstellungen. Hauptschalter, PROX-Filter, Sprachereignisse,
+   Profile und Quellen nach Bedarf einstellen. Speichern übernimmt den Entwurf und beendet
+   eine laufende Liste. Schalter unter Ansagen und Bordcomputer gelten weiter.
+4. Zum Ausprobieren ohne Spiel im Editor Landung wählen und Test starten. Bestätigen,
+   überspringen, zurück oder abbrechen. Im Test werden Bedingungen und reale Zustände
+   nicht vorausgesetzt. Für eine Live-Liste in Abläufe auf den Namen klicken.
+   Alle Schiffshandlungen selbst ausführen. Bestätigung bedeutet manuell angenommen.
+   Kein Makro sendet Tastendrücke. Notabbruch verwirft den aktuellen Schritt.
+5. Editor → Taste z. B. Ctrl+F8 oder J1:B5. J2:B4/Long und J1:B5/Double sind möglich.
+   Tastatur und Joystick getrennt einschalten. Windows-Gerätenummern können wechseln.
+   Die Tasten werden nur bei StarCitizen im Vordergrund beobachtet und nicht abgefangen.
+   Freie Tasten wählen, die im Spiel selbst nichts auslösen. Chatfokus ist unbekannt.
+   Notabbruch ab Werk Ctrl+F12, Bestätigung Ctrl+F9 nach Aktivierung der Tastatur.
+   Im CLIN-Fenster sind die Bedienknöpfe immer verfügbar.
+6. Profile → Muster enthält kommagetrennte Namensteile. Automatik aus für manuelle
+   Auswahl per Profilname. Tempo in m/s, Höhen in Metern. Besondere Türwarnung ab Werk aus.
+   Der gemeldete Sammelzustand belegt keine einzelne Rampe. Bei Absetzen/Aufnahme
+   darf eine Rampenaufforderung nur am Boden oder bei stabiler niedriger Position erfolgen.
+7. Für Hangarmeldungen Game.log wählen und Log lesen einschalten. Leer sucht zuerst
+   LIVE, dann PTU und EPTU im Standardordner. Es zählen neue Zeilen ab dem ersten Lesen.
+   Das Ergebnis ist ein Zeitstempel der letzten Genehmigung. Tor vor Einflug selbst prüfen.
+8. Quantum zeigt SDK-Restzeit und Strecke. Unter Ansagen im neuen Modul lassen sich
+   Vorlagen ändern. {0} steht für den Wert. Leerer Text schaltet die Ansage aus.
+   Die ETA ist die lokale Uhrzeit. Die Flugzeit misst die beobachtete Quantum-Phase.
+9. Journal → Bereich wählen, Daten eintragen, optional filtern und exportieren.
+   Für automatische lokale Speicherung Verlauf und die gewünschten Quellen aktivieren.
+   Das Journal ist getrennt von den bisherigen Finanzimporten. Kontext ist kein Beleg.
+   Journal und Exporte können persönliche Daten enthalten. Nicht öffentlich hochladen.
+10. Der Export oben enthält die neuen Optionen, Profile und Abläufe. Journal separat
+    exportieren. Die alten Optionen und Sprachmodelle bleiben separat. Beim Import
+    sind Log, WAV, Joystick und Tastatur vor der erneuten Aktivierung zu prüfen.

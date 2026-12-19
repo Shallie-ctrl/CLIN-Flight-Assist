@@ -7,7 +7,7 @@ public partial class MainWindow
 {
     private string Translate(string value)=>!english?value:value switch
     {
-        "Akustischer Copilot · Alpha 5.0 · v0.5.3"=>"Voice copilot · Alpha 5.0 · v0.5.3",
+        "Akustischer Copilot · Alpha 5.0 · v0.5.6"=>"Voice copilot · Alpha 5.0 · v0.5.6",
         "Nicht verbunden"=>"Disconnected",
         "Telemetrie-Passphrase · 127.0.0.1:2942"=>"Telemetry passphrase · 127.0.0.1:2942",
         "Verbinden"=>"Connect",

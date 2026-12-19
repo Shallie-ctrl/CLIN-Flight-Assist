@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
+ <ItemGroup><Compile Include="../src/Operations*.cs" /></ItemGroup>
  <ItemGroup><Compile Include="../src/VoicePolicy.cs" Link="VoicePolicy.cs"/><Compile Include="../src/Ledger.cs" Link="Ledger.cs"/><Compile Include="../src/Observation.cs" Link="Observation.cs"/></ItemGroup>
  <PropertyGroup><TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
  <ItemGroup><Compile Include="../src/Catalog.cs" Link="Catalog.cs"/><Compile Include="../src/GermanSpeech.cs" Link="GermanSpeech.cs"/></ItemGroup>

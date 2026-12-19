@@ -33,7 +33,7 @@ public partial class MainWindow : Window
             if(at-received>=1.5 || latest?.ShipClass!=frame.ShipClass || latest?.Data?.Pilot!=frame.Data?.Pilot)
             {liveRules.Reset();extras.Reset();epoch++;}
             latest=frame;sequence=seq;received=at;
-            if(connection.Current is {} packet)inspector.Accept(packet,at);
+            if(connection.Current is {} packet){inspector.Accept(packet,at);CaptureFinance(packet,at);}
             var chosen=custom.Select(frame);
             var measured=session.Feed(frame,at,custom.Learn);
             if(measured is double value)
@@ -95,12 +95,13 @@ public partial class MainWindow : Window
         }
         catch { speech?.Dispose(); speech=null; }
         ReadSettingsToUi();
-        SetupPersonal();SetupChecks();ReloadEditors();LoadSource();InitFinance();
+        SetupPersonal();SetupChecks();ReloadEditors();LoadSource();
         BuildCues();
         SourceInitialized+=(_,_)=>InstallKey();
+        InitOperations();InitFinance();
         connection.Sample+=Receive;
-        connection.Status+=s=>{ lock(gate){status=s;if(s!="Verbunden"){inspector.Gap();latest=null;received=-100;liveRules.Reset();extras.Reset();epoch++;}} };
-        using(var resource=System.Windows.Application.GetResourceStream(new Uri("CLIN_FlightAssist.ico",UriKind.Relative))!.Stream)
+        connection.Status+=s=>{ lock(gate){status=s;if(s!="Verbunden"){inspector.Gap();cashTracker.Break();latest=null;received=-100;liveRules.Reset();extras.Reset();epoch++;}} };
+        using(var resource=System.Windows.Application.GetResourceStream(new Uri("CLIN_FlightAssist_Ship.ico",UriKind.Relative))!.Stream)
         using(var icon=new System.Drawing.Icon(resource,16,16))clinIcon=(System.Drawing.Icon)icon.Clone();
         tray.Icon=clinIcon; tray.Text="CLIN Flight Assist";
         var menu=new Forms.ContextMenuStrip();
@@ -270,6 +271,8 @@ public partial class MainWindow : Window
             seq=(ulong)index;state="SIMULATION";age=0;
         }
         bool fresh=s!=null&&age<1.5;
+        CashStatus(fresh&&!demo);
+        UpdateOperations(fresh&&!demo?s:null,now);
         RefreshInspector(fresh&&!demo,now);
         demoMeter=demo?s:null;if(IsVisible||satellite!=null)ShowLive(fresh,now);
         if(IsVisible){ShowStats(fresh?s:null);RefreshChecks(fresh?s:null);}
@@ -278,7 +281,7 @@ public partial class MainWindow : Window
         StatusText.Foreground=fresh && !demo?System.Windows.Media.Brushes.MediumAquamarine:System.Windows.Media.Brushes.Khaki;
         if(s is null || !fresh)
         {
-            backlog.Clear();if(wasActive||processed.HasValue||liveAudio){StopSpeech();rules.Reset();processed=null;wasActive=false;}
+            backlog.RemoveAll(b=>!b.Call.Key.StartsWith("ops."));Drain();if(wasActive||processed.HasValue||liveAudio&&!speakingKey.StartsWith("ops.")){StopSpeech();rules.Reset();processed=null;wasActive=false;}
             if(priorMode!=StatusText.Text){priorMode=StatusText.Text;Log(priorMode);}
             ShipText.Text=Translate("Kein Schiff");ModeText.Text=Translate("Keine aktuellen Flugdaten");shipClass="";ProfileText.Text=Translate("Kein Schiff erkannt");OffsetBox.Text="0";
             RadarText.Text=VerticalText.Text=SpeedText.Text=GearText.Text="—";return;
@@ -292,6 +295,7 @@ public partial class MainWindow : Window
         if(s.Menu)mode+=Translate(" · Menü offen");
         if(mode!=priorMode){priorMode=mode;Log(Translate(state)+" · "+mode);}
         ModeText.Text=mode;
+        if(!demo&&ops.Enabled&&ops.ShowPhase)ModeText.Text+="   ·   "+liveRules.Phase;
         RadarText.Text=FlightRules.Clearance(s,prefs)!=null?Format(s.Radar)+" m":"—";
         VerticalText.Text=double.IsFinite(s.Vertical)?Format(s.Vertical)+" m/s":"—";
         SpeedText.Text=double.IsFinite(s.Speed)?Format(s.Speed)+" m/s":"—";

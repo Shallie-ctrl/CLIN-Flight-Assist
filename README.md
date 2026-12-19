@@ -1,4 +1,10 @@
-# CLIN Flight Assist 0.5.3 · Windows 11 x64
+# Teststand 0.5.6
+
+Flight Procedures und zugehörige Eingaben sind abgeschaltet. Unter Finanzen Live-Kontostand und automatische Speicherung prüfen. Weitere Hinweise in START_0.5.6.txt. Ältere Hinweise gelten nur für die damaligen Versionen.
+
+# CLIN Flight Assist 0.5.6 · Windows 11 x64
+
+Aktueller Teststand siehe START_0.5.6.txt, PROJECT_STATUS.md und TEST_RESULTS.md. Die folgenden älteren Versionsabschnitte dokumentieren die Vorgänger.
 
 ## Sprachsteuerung · Teststand 0.5.3
 

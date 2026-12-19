@@ -1,0 +1,226 @@
+PASS: no startup callout
+PASS: descending crossing
+PASS: no repeats
+PASS: no ascending callout
+PASS: hysteresis
+PASS: rearm after climb
+PASS: touchdown at nonzero RALT
+PASS: landed silence
+PASS: missing/zero radar not crossing
+PASS: no false crossing after radar recovery
+PASS: seat exit
+PASS: reentry no false crossing
+PASS: critical warning
+PASS: warning cooldown
+PASS: warning repeated
+PASS: space no ground warnings
+PASS: ship offset
+PASS: mute
+PASS: radar independent of MSL and menu
+PASS: no NaN
+PASS: reject sentinel
+PASS: gear with menu
+PASS: all altitude phrases
+PASS: startup phrase
+PASS: silent initial frame
+PASS: spooling
+PASS: calibration
+PASS: quantum start
+PASS: missing optional quantum frame
+PASS: quantum exit
+PASS: salvage
+PASS: steady mode
+PASS: mining
+PASS: refueling
+PASS: return to flight
+PASS: shield half
+PASS: shield critical
+PASS: threshold jitter up
+PASS: threshold jitter down
+PASS: shield depleted
+PASS: shield restored
+PASS: deliberate power down
+PASS: power up
+PASS: skip lesser alerts
+PASS: silent after reconnect
+PASS: oxygen float boundary
+PASS: quantum fuel
+PASS: hydrogen
+PASS: damage
+PASS: individual mute
+PASS: master mute
+PASS: silent after unmute
+PASS: all voice lines
+PASS: automatic salvage profile
+PASS: automatic mining profile
+PASS: ship takes precedence
+PASS: minimal filters status
+PASS: minimal urgent alerts
+PASS: per-profile override
+PASS: height formatting
+PASS: combined gain
+PASS: profile validation
+PASS: reject missing altitude token
+PASS: flight statistics
+PASS: no distance across gaps
+PASS: stable radar baseline
+PASS: learn once per landing
+PASS: unstable terrain
+PASS: no calibration with gear up
+PASS: no startup gear prompt
+PASS: early prompt
+PASS: no gear nagging
+PASS: warning level
+PASS: critical level
+PASS: deploying suppresses warnings
+PASS: stale prompt cancelled
+PASS: skip crossed gear stages
+PASS: approach speed
+PASS: check VTOL
+PASS: after takeoff
+PASS: takeoff once
+PASS: no takeoff on connection
+PASS: touchdown preserved
+PASS: post landing
+PASS: absent preflight data
+PASS: preflight nominal
+PASS: preflight engine
+PASS: engine start preflight
+PASS: alert without radar altitude
+PASS: immediate proximity escalation
+PASS: per ship
+PASS: reject threshold order
+PASS: legacy gear alert
+PASS: manual step order
+PASS: reject invalid steps
+PASS: legacy personalization
+PASS: round trip
+PASS: custom HFC IPA
+PASS: catalog unique keys
+PASS: fleet lookup
+PASS: ship search
+PASS: wiki class mapping
+PASS: German system pronunciation
+PASS: German landings
+PASS: German altitudes 1-10000
+PASS: reject invalid heights
+PASS: cockpit and model settings
+PASS: balance baseline
+PASS: stable income once
+PASS: transient zero ignored
+PASS: stable expense
+PASS: no income across gaps
+PASS: new player baseline
+PASS: manual restart
+PASS: real zero balance
+PASS: radar placeholders and quantum
+PASS: no clearance during quantum
+PASS: no NAV shield warning
+PASS: SCM rebaseline
+PASS: SCM warning after rebaseline
+PASS: NAV preflight
+PASS: SDK nested and repeated fields
+PASS: private fields hidden
+PASS: no implicit recording
+PASS: record purchase and reconnect
+PASS: local recording flushed and redacted
+PASS: touchdown before zero instruments
+PASS: power off preserves engine cue
+PASS: power up
+PASS: spooling NAV with zero readings
+PASS: vitals during transition
+PASS: switch to SCM
+PASS: no false shield restoration
+PASS: short zero spike
+PASS: missing sample breaks confirmation
+PASS: sustained empty tank once
+PASS: queued warning cancelled
+PASS: instrument zero precedes engine shutdown
+PASS: countdown levels merged
+PASS: slow countdown 5
+PASS: slow countdown 4
+PASS: slow countdown 3
+PASS: slow countdown 2
+PASS: slow countdown 1
+PASS: fast descent skips stale numbers
+PASS: no zero radar countdown
+PASS: restore user levels
+PASS: ledger handles torn lines and copies
+PASS: ledger week begins Monday
+PASS: no startup climb without takeoff
+PASS: takeoff independent of descent switch
+PASS: no duplicate takeoff altitude
+PASS: fast takeoff newest height
+PASS: climb after descent is not a launch
+PASS: next launch rearmed
+PASS: unique boost stages
+PASS: boost percent bounds
+PASS: boost pronunciations
+PASS: boost initial and 50 percent
+PASS: boost hysteresis
+PASS: skip crossed boost stages
+PASS: recovery off by default
+PASS: boost recovery once
+PASS: missing boost rebaseline
+PASS: custom values and mute
+PASS: calibration start once
+PASS: calibration done and jitter
+PASS: calibration loss once
+PASS: ready independent of calibration
+PASS: no loss at quantum entry
+PASS: calibration individual switch
+PASS: critical preemption and escalation
+PASS: no chopping altitude or startup
+PASS: speech pause
+PASS: discard stale heights and order system cues
+PASS: singular meter
+PASS: short proximity words
+PASS: profile mapping and JSON
+PASS: safe takeoff
+PASS: PROX cannot mask pull up
+PASS: sink overrides PROX
+PASS: fast approach still warned
+PASS: missile during station landing
+PASS: filter opt out
+PASS: controlled drop
+PASS: single procedure lock
+PASS: telemetry confirms gear
+PASS: manual never confirms telemetry
+PASS: disconnect aborts
+PASS: step timeout
+PASS: guard limits
+PASS: ETA hysteresis and premature stop
+PASS: door transition, mission disappears, stable balance
+PASS: ignore old log
+PASS: buffer partial line
+PASS: one grant
+PASS: rotation and no ATC inference
+PASS: master off restores raw warning
+PASS: duplicate emergency binding rejected
+PASS: ship switch aborts procedure
+PASS: menu interrupts live guide
+PASS: dry run waits for pilot
+PASS: abort discards next step
+PASS: unknown height blocks airborne ramp
+PASS: unsupported VTOL skipped
+PASS: ramp guards in all transport procedures
+PASS: one real hangar grant
+Frames 854, PROX 7, raw 3, filtered 0, mission frames 849, delta 23625
+PASS: recorded mission fields
+Frames 740, PROX 22, raw 7, filtered 0, mission frames 547, delta 0
+PASS: Asgard replay and QT
+PASS: 0.5.4 display only preserved
+PASS: 0.5.4 recording migrated
+PASS: new installation automatic capture
+PASS: finance independent from event history
+PASS: journal migration idempotent
+PASS: recording overlaps journal
+PASS: negative amount and unknown reason
+PASS: SDK and inspector deduplication
+PASS: later payment preserved
+PASS: manual income
+PASS: restart restores ledger
+PASS: backup original amount
+PASS: correction keeps SDK and updates net
+PASS: invalid ledger rejected
+All tests passed.

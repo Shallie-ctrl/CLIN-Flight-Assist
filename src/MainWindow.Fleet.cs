@@ -88,7 +88,7 @@ public partial class MainWindow
         try
         {
             using var http=new HttpClient{Timeout=TimeSpan.FromSeconds(45),MaxResponseContentBufferSize=64000000};
-            http.DefaultRequestHeaders.UserAgent.ParseAdd("CLIN-Flight-Assist/0.5.3");
+            http.DefaultRequestHeaders.UserAgent.ParseAdd("CLIN-Flight-Assist/0.5.6");
             var list=new Dictionary<string,Vessel>();
             for(int page=1;page<=100;page++)
             {

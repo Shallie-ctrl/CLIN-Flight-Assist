@@ -83,7 +83,7 @@ public partial class MainWindow
         string phrase=custom.Phrase(a,german);
         StopSpeech();
         int id=serial;busy=true;activeRank=preview?0:VoicePolicy.Rank(a);speakingKey=a.Key;
-        flightAudio=!preview && a.Key!="online" && !Cue.ById.ContainsKey(a.Key);
+        flightAudio=!preview && a.Key!="online" && !a.Key.StartsWith("ops.") && !Cue.ById.ContainsKey(a.Key);
         liveAudio=!preview && !demo && a.Key!="online";
         priority=a.Priority;
         LastText.Text=phrase;

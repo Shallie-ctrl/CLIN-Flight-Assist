@@ -257,7 +257,7 @@ public partial class MainWindow
     private async void CheckVersion(object sender,RoutedEventArgs e)
     {
         if(sender is not Button button)return;
-        releaseUri=null;verifiedCandidate=null;DownloadUpdate.Visibility=ReleasePage.Visibility=Visibility.Collapsed;
+        ReleaseNotes.Text="";releaseUri=null;verifiedCandidate=null;DownloadUpdate.Visibility=ReleasePage.Visibility=Visibility.Collapsed;
         var text=UpdateUrl.Text.Trim().TrimEnd('/');
         const string prefix="https://github.com/";
         var repo=text.StartsWith(prefix,StringComparison.OrdinalIgnoreCase)?text[prefix.Length..]:text;
@@ -269,7 +269,7 @@ public partial class MainWindow
         try
         {
             using var client=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false,UseCookies=false}){Timeout=TimeSpan.FromSeconds(10),MaxResponseContentBufferSize=524288};
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("CLIN-Flight-Assist/0.5.3");
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("CLIN-Flight-Assist/0.5.6");
             using var data=JsonDocument.Parse(await client.GetStringAsync(uri));
             var version=Version.Parse(data.RootElement.GetProperty(github?"tag_name":"version").GetString()!.TrimStart('v','V'));
             if(github)
@@ -282,7 +282,9 @@ public partial class MainWindow
                 address.UserInfo.Length==0 && address.IdnHost==uri.IdnHost && address.Port==uri.Port)
                 releaseUri=address;
             if(releaseUri!=null)ReleasePage.Visibility=Visibility.Visible;
-            bool newer=version>new Version(0,5,3);
+            bool newer=version>RunningVersion;
+            string notes=github&&data.RootElement.TryGetProperty("body",out var body)?body.GetString()??"":"";
+            ReleaseNotes.Text=$"CLIN {RunningVersion}   ·   GitHub / Quelle {version}\n"+notes[..Math.Min(notes.Length,3000)];
             if(newer && github && IsOfficial(repo) && data.RootElement.GetProperty("tag_name").GetString()=="v"+version)
             {
                 verifiedCandidate=version;DownloadUpdate.Visibility=Visibility.Visible;

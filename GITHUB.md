@@ -1,4 +1,4 @@
-# CLIN Flight Assist 0.5.3
+# CLIN Flight Assist 0.5.6
 
 [Letztes Release](https://github.com/Shallie-ctrl/CLIN-Flight-Assist/releases/latest)
 

@@ -47,6 +47,11 @@ public sealed record Announcement(string Key, string English, string German, int
 
 public sealed class FlightRules
 {
+    public OpsConfig? Config;
+    public volatile string Intent="";
+    public string Phase {get;private set;}="—";
+    public bool Quiet {get;private set;}
+    private bool departing;
     private readonly Checklist checklist=new();
     private FlightSample? previous;
     private double? previousHeight;
@@ -56,7 +61,7 @@ public sealed class FlightRules
     private bool takingOff;
     private double? descendingSince;
     private int highestDeparture;
-    public void Reset() { takingOff=false;descendingSince=null;highestDeparture=0;checklist.Reset();previous=null; previousHeight=null; spoken.Clear(); last.Clear(); pendingLevel=null; }
+    public void Reset() { departing=Quiet=false;Phase="—";takingOff=false;descendingSince=null;highestDeparture=0;checklist.Reset();previous=null; previousHeight=null; spoken.Clear(); last.Clear(); pendingLevel=null; }
     public static double? Clearance(FlightSample s, Preferences p)
     {
         if(!FlightValidity.Radar(s.Radar,s.Data?.Quantum??0)) return null;
@@ -65,13 +70,17 @@ public sealed class FlightRules
     }
     public Announcement? Evaluate(FlightSample s, Preferences p, double now)
     {
-        if(!s.Active || !p.Enabled) { Reset(); return null; }
+        if(!s.Active) { Reset();if(s.Data?.Quantum==4)Phase="Quantum";return null; }
         if(previous is not null && previous.ShipClass!=s.ShipClass) Reset();
         string selected=p.Personalization.Select(s);
         bool Allowed(string key)=>p.Personalization.Allows(selected,Personal.Landing.First(a=>a.Key==key),p);
         var limits=p.ForShip(s.ShipClass);
         var old=previous;
         var h=Clearance(s,p);
+        if(s.Landed||s.Vertical< -1||s.Gear==1||h>limits.Zone)departing=false;
+        else if(old?.Landed==true)departing=true;
+        (Phase,Quiet)=FlightContext.Resolve(s,h,limits,Config,Intent,departing);
+        if(!p.Enabled){previous=s;previousHeight=h;return null;}
         var prevH=previousHeight;
         int? departureLevel=null;
         if(s.Landed)
@@ -125,12 +134,6 @@ public sealed class FlightRules
         {
             var a=Emit("missile","Missile warning","Raketenwarnung",4,true); if(a!=null){pendingLevel=null;return a;}
         }
-        if(!s.Landed && p.Proximity && s.Proximity>=3)
-        {
-            var high=Cue.ById["proxHigh"].Call();
-            var a=s.Proximity>=5&&p.Personalization.Allows(selected,high,p)?Emit(high.Key,high.English,high.German,4,true):
-                Allowed("prox")?Emit("prox","Warning!","Warnung!",3,true):null; if(a!=null){pendingLevel=null;return a;}
-        }
         if(!s.Landed && h is double r && descending)
         {
             var sink=-s.Vertical;
@@ -147,6 +150,12 @@ public sealed class FlightRules
                 var a=Emit("gearwarn","Check landing gear","Fahrwerk prüfen",2,true);
                 if(a!=null){pendingLevel=null;return a;}
             }
+        }
+        if(!s.Landed && !Quiet && p.Proximity && s.Proximity>=3)
+        {
+            var high=Cue.ById["proxHigh"].Call();
+            var a=s.Proximity>=5&&p.Personalization.Allows(selected,high,p)?Emit(high.Key,high.English,high.German,4,true):
+                Allowed("prox")?Emit("prox","Warning!","Warnung!",3,true):null; if(a!=null){pendingLevel=null;return a;}
         }
         var advice=checklist.Evaluate(s,old,p,now,h,limits);
         if(advice!=null){pendingLevel=null;return advice;}
