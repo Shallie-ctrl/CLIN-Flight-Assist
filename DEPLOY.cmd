@@ -8,6 +8,10 @@ if not defined VERSION goto failed
 
 echo CLIN Flight Assist v%VERSION%
 
+for /f "delims=" %%b in ('git branch --show-current') do set "BRANCH=%%b"
+if not "%BRANCH%"=="main" goto failed
+for /f "delims=" %%s in ('git status --porcelain') do goto dirty
+
 git status --short
 if errorlevel 1 goto failed
 
