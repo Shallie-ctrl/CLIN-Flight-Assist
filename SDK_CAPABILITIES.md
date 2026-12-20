@@ -1,3 +1,14 @@
+# CLIN Flight Assist 0.5.9 · Desktop T1 · 20.12.2026
+
+Lokaler Entwicklungsstand auf Grundlage des vorliegenden Quellpakets 0.5.8 Desktop T1. Frühere Abschnitte dokumentieren die Historie. Kein Tag und keine Veröffentlichung von 0.5.9. Der Git-Arbeitsbaum von main einschließlich DEPLOY.cmd und GitHub Actions lag hier nicht vor.
+
+
+## Schnittstellen
+
+Keine neue Spielschnittstelle, kein SDK-Schreibzugriff. Bestehende Aufnahme sperrt die Installation. Das offizielle Repository Shallie-ctrl/CLIN-Flight-Assist bleibt fest vorgegeben. Erwartet werden ein stabiles Release vX.Y.Z und die Dateien CLIN-Flight-Assist-X.Y.Z-Setup.exe sowie CLIN-Flight-Assist-X.Y.Z-Setup.exe.sha256 mit reinem Hexwert. Eine unvollständige Veröffentlichung lässt den Knopf gesperrt.
+
+---
+
 # CLIN Flight Assist 0.5.8 · Desktop T1 · 20.12.2026
 
 Lokaler Teststand auf Grundlage von 0.5.7 Desktop T2.3. Dieser Eintrag hat Vorrang vor den historischen Abschnitten. Keine Veröffentlichung oder Windows-Abnahme. Alle übrigen angenommenen Aufgaben bleiben gültig.

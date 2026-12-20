@@ -136,6 +136,7 @@ public partial class MainWindow
         var results=new StackPanel();area.Children.Add(results);
         string[] topics={
             "Telemetrie · Verbindung und Passphrase im Cockpit prüfen. Unter Aktiv wechselst du das Instrumentenlayout. Neue Gruppe fügt eine weitere Ansicht hinzu.",
+            "Updates · Einstellungen → Zu den Updates → Version prüfen. Jetzt aktualisieren sichert das Profil, installiert das offizielle Update und startet CLIN neu. Die Prüfung beim Start ist optional.",
             "Game.log · Unter Bordcomputer die lokale Datei für LIVE, PTU oder EPTU wählen. Für die automatische Suche das Feld leeren und die Überwachung speichern.",
             "Gruppen · Gleichen Namen bei mehreren Widgets zuordnen. Beim Loslassen bewegen sich sichtbare, entsperrte Gruppenmitglieder mit. Leerer Name löst die Zuordnung.",
             "Layout · Unter Widgets ein HUD wählen oder duplizieren. Änderungen werden im aktiven HUD gespeichert. Unter Schiffszuordnung optional an das aktuelle Schiff binden. Die Automatik ist zunächst aus.",

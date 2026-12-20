@@ -254,46 +254,97 @@ public partial class MainWindow
         }
         catch{UpdateState.Text=T("Quelle nicht lesbar.","Cannot read source.");}
     }
+    private void ResetOffer()
+    {
+        releaseUri=null;offer=null;
+        DownloadUpdate.IsEnabled=false;ReleasePage.Visibility=Visibility.Collapsed;
+        ReleaseNotes.Inlines.Clear();UpdateState.Text="";
+        ShowVersion(null);
+    }
+    private void ShowVersion(UpdateOffer? current)
+    {
+        var size=current?.Bytes>0?$"    ·    {current.Bytes/1048576d:N1} MiB":"";
+        versionInfo.Text=T("Installiert","Installed")+$"   {RunningVersion}     ·     "+
+            T("Veröffentlicht","Published")+"   "+(current?.Version.ToString()??"—")+size;
+    }
     private async void CheckVersion(object sender,RoutedEventArgs e)
     {
-        if(sender is not Button button)return;
-        ReleaseNotes.Text="";releaseUri=null;verifiedCandidate=null;DownloadUpdate.Visibility=ReleasePage.Visibility=Visibility.Collapsed;
+        if(!UpdateCheckButton.IsEnabled||fetch!=null||closing)return;
+        ResetOffer();
         var text=UpdateUrl.Text.Trim().TrimEnd('/');
         const string prefix="https://github.com/";
         var repo=text.StartsWith(prefix,StringComparison.OrdinalIgnoreCase)?text[prefix.Length..]:text;
-        bool github=System.Text.RegularExpressions.Regex.IsMatch(repo,@"^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}$");
+        bool github=System.Text.RegularExpressions.Regex.IsMatch(repo,@"\A[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}\z");
         var target=github?$"https://api.github.com/repos/{repo}/releases/latest":text;
         if(!Uri.TryCreate(target,UriKind.Absolute,out var uri)||uri.Scheme!="https"||uri.UserInfo.Length!=0)
         {UpdateState.Text=T("GitHub-Konto/Repository oder HTTPS-Adresse angeben.","Enter GitHub owner/repo or HTTPS address.");return;}
-        button.IsEnabled=false;UpdateUrl.IsEnabled=false;UpdateState.Text=T("Prüfe …","Checking …");
+        UpdateCheckButton.IsEnabled=UpdateUrl.IsEnabled=false;
+        UpdateState.Text=T("Prüfe …","Checking …");
         try
         {
-            using var client=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false,UseCookies=false}){Timeout=TimeSpan.FromSeconds(10),MaxResponseContentBufferSize=524288};
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("CLIN-Flight-Assist/0.5.8");
-            using var data=JsonDocument.Parse(await client.GetStringAsync(uri));
-            var version=Version.Parse(data.RootElement.GetProperty(github?"tag_name":"version").GetString()!.TrimStart('v','V'));
+            using var client=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false,UseCookies=false}){Timeout=TimeSpan.FromSeconds(15),MaxResponseContentBufferSize=524288};
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("CLIN-Flight-Assist/"+RunningVersion);
+            client.DefaultRequestHeaders.CacheControl=new System.Net.Http.Headers.CacheControlHeaderValue{NoCache=true};
+            using var data=JsonDocument.Parse(await client.GetStringAsync(uri,audioLife.Token));
+            if(closing)return;
+            var current=UpdateOffer.Parse(data.RootElement,RunningVersion,github,repo);
             if(github)
             {
                 releaseUri=new Uri($"https://github.com/{repo}/releases/latest");
                 try{Directory.CreateDirectory(dataDir);File.WriteAllText(SourcePath,repo);}catch{Log(T("Quelle nicht gespeichert.","Source not saved."));}
             }
-            else if(data.RootElement.TryGetProperty("page",out var page) &&
-                Uri.TryCreate(page.GetString(),UriKind.Absolute,out var address) && address.Scheme=="https" &&
-                address.UserInfo.Length==0 && address.IdnHost==uri.IdnHost && address.Port==uri.Port)
-                releaseUri=address;
+            else if(data.RootElement.TryGetProperty("page",out var page)&&
+                Uri.TryCreate(page.GetString(),UriKind.Absolute,out var address)&&address.Scheme=="https"&&
+                address.UserInfo.Length==0&&address.IdnHost==uri.IdnHost&&address.Port==uri.Port)releaseUri=address;
             if(releaseUri!=null)ReleasePage.Visibility=Visibility.Visible;
-            bool newer=version>RunningVersion;
-            string notes=github&&data.RootElement.TryGetProperty("body",out var body)?body.GetString()??"":"";
-            ReleaseNotes.Text=$"CLIN {RunningVersion}   ·   GitHub / Quelle {version}\n"+notes[..Math.Min(notes.Length,3000)];
-            if(newer && github && IsOfficial(repo) && data.RootElement.GetProperty("tag_name").GetString()=="v"+version)
+            ShowVersion(current);
+            if(current.Notes.Length>0&&current.State!=ReleaseState.LocalAhead)
             {
-                verifiedCandidate=version;DownloadUpdate.Visibility=Visibility.Visible;
-                if(!closing && AutoCheck.IsChecked==true)
-                    tray.ShowBalloonTip(5000,"CLIN Flight Assist",T("Update verfügbar · Optionen öffnen · ","Update available · Open options · ")+version,System.Windows.Forms.ToolTipIcon.Info);
+                ReleaseNotes.Inlines.Add(new System.Windows.Documents.Bold(new System.Windows.Documents.Run(T("Änderungen in ","Changes in ")+current.Version)));
+                foreach(var line in current.Notes.Split('\n'))
+                {
+                    ReleaseNotes.Inlines.Add(new System.Windows.Documents.LineBreak());
+                    int split=line.IndexOf("https://",StringComparison.Ordinal);
+                    if(split>0&&line[..split].TrimEnd().EndsWith(":"))
+                    {
+                        ReleaseNotes.Inlines.Add(new System.Windows.Documents.Bold(new System.Windows.Documents.Run(line[..split])));
+                        ReleaseNotes.Inlines.Add(new System.Windows.Documents.Run(line[split..]));
+                    }
+                    else ReleaseNotes.Inlines.Add(new System.Windows.Documents.Run(line));
+                }
             }
-            UpdateState.Text=newer?T("Neue Version verfügbar · ","New version available · ")+version:T("Keine neuere Version gemeldet.","No newer version reported.");
+            UpdateState.Text=current.State switch{
+                ReleaseState.Current=>T("Du verwendest die aktuelle Version.","You are up to date."),
+                ReleaseState.LocalAhead=>T("Deine lokale Version ist neuer als die veröffentlichte Version.","Your local version is newer than the published release."),
+                ReleaseState.Waiting=>T("Update noch nicht verfügbar. Installer oder Prüfsumme fehlt oder ist ungültig.","Installer or checksum unavailable or invalid."),
+                ReleaseState.External=>T("Neuere Version gemeldet. Installation nur aus dem offiziellen Repository.","Newer version reported. Only official releases can be installed."),
+                _=>T("Update verfügbar. Ein Klick sichert deine Daten, installiert das unsignierte Setup und startet CLIN neu. Änderungen vorher speichern.",
+                     "Update available. One click backs up your data, installs the unsigned setup and restarts CLIN. Save edits first.")};
+            if(current.State==ReleaseState.Ready)
+            {
+                if(dataDir!=regularDir){UpdateState.Text=T("Update verfügbar · Installation im Testprofil gesperrt.","Update available · installation disabled in test profile.");return;}
+                var installPath=UpdateInstaller.Target();
+                UpdateInstaller.CheckTarget(installPath,current.Version);
+                UpdateState.Text+="\n"+T("Installationsziel · ","Install location · ")+installPath;
+                offer=current;DownloadUpdate.IsEnabled=true;
+                if(AutoCheck.IsChecked==true)tray.ShowBalloonTip(5000,"CLIN Flight Assist",T("Update verfügbar · Einstellungen · ","Update available · Settings · ")+current.Version,System.Windows.Forms.ToolTipIcon.Info);
+            }
         }
-        catch{UpdateState.Text=T("Quelle nicht erreichbar. Öffentliches Repository und stabiles Release prüfen.","Check public repository and stable release.");}
-        finally{button.IsEnabled=true;UpdateUrl.IsEnabled=true;}
+        catch(IOException ex) when(releaseUri!=null)
+        {
+            offer=null;DownloadUpdate.IsEnabled=false;
+            UpdateState.Text=ex.Message;
+        }
+        catch(Exception ex)
+        {
+            ResetOffer();
+            UpdateState.Text=T("Update-Prüfung derzeit nicht möglich. Verbindung und Quelle prüfen.","Update check unavailable. Check connection and source.");
+            Log("Update · "+ex.GetType().Name);
+        }
+        finally
+        {
+            lastCheck.Text=T("Letzte Prüfung · ","Last check · ")+DateTime.Now.ToString("g");
+            UpdateCheckButton.IsEnabled=UpdateUrl.IsEnabled=true;
+        }
     }
 }

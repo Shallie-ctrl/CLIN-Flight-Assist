@@ -18,7 +18,7 @@ public partial class MainWindow : Window
 {
     private static readonly string regularDir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"CLIN","FlightAssist");
 #if CLIN_DESKTOP_TRIAL
-    private readonly string dataDir=regularDir+"-Desktop058T1";
+    private readonly string dataDir=regularDir+"-Desktop059T1";
 #else
     private readonly string dataDir=regularDir;
 #endif
@@ -90,11 +90,12 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-#if CLIN_DESKTOP_TRIAL
-        Title="CLIN Flight Assist • 0.5.8 · Test T1";
+        Title="CLIN Flight Assist • "+RunningVersion;
         if(StatusText.Parent is Panel header)
             foreach(var text in header.Children.OfType<TextBlock>())
-                if(text.Text=="v0.5.7")text.Text="v0.5.8";
+                if(text.Text.StartsWith("v0."))text.Text="v"+RunningVersion;
+#if CLIN_DESKTOP_TRIAL
+        Title+=" · Test T1";
         Login.IsEnabled=false;
         try
         {
@@ -104,6 +105,7 @@ public partial class MainWindow : Window
                 foreach(var file in new[]{"settings.json","voice-studio-v1.json","procedures-v1.json","flight-panels-v1.json","companion-v1.json","tutorial-v1.done","sound-presets.json","widgets-v2.json","telemetry-window.json","custom-hud.json","hud-library.json"})
                 {
                     var path=Path.Combine(regularDir,file);
+                    if(!File.Exists(path))path=Path.Combine(regularDir+"-Desktop058T1",file);
                     if(!File.Exists(path))path=Path.Combine(regularDir+"-DesktopT23",file);
                     if(!File.Exists(path))path=Path.Combine(regularDir+"-DesktopT22",file);
                     if(!File.Exists(path))path=Path.Combine(regularDir+"-DesktopT21",file);

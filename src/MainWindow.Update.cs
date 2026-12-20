@@ -1,15 +1,18 @@
 using System;
 using System.IO;
-using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows.Controls;
 using System.Net.Http;
-using System.Security.Cryptography;
+
 using System.Windows;
 using System.Diagnostics;
 namespace Clin.FlightAssist;
 public partial class MainWindow
 {
-    private const string OfficialRepo="Shallie-ctrl/CLIN-Flight-Assist";
-    private Version? verifiedCandidate;
+    private const string OfficialRepo=UpdateOffer.Repo;
+    private UpdateOffer? offer;
+    private readonly TextBlock versionInfo=LabelOps(""),lastCheck=LabelOps(""),installedInfo=LabelOps("");
     private static Version RunningVersion=>Version.Parse(typeof(MainWindow).Assembly.GetName().Version!.ToString(3));
     private System.Threading.CancellationTokenSource? fetch;
     private void CancelFetch(object sender,RoutedEventArgs e)=>fetch?.Cancel();
@@ -21,9 +24,13 @@ public partial class MainWindow
             if(!File.Exists(PendingVersion))return;
             var expected=Version.Parse(File.ReadAllText(PendingVersion));
             bool ok=RunningVersion>=expected;
-            UpdateState.Text=$"CLIN {RunningVersion} · "+(ok?"Update bestätigt":"Installation von "+expected+" ausstehend");
-            Log(UpdateState.Text);
-            if(ok)File.Delete(PendingVersion);
+            installedInfo.Text=$"CLIN {RunningVersion} · "+(ok?"Update bestätigt":"Installation von "+expected+" ausstehend");
+            Log(installedInfo.Text);
+            if(ok)
+            {
+                File.Delete(PendingVersion);
+                tray.ShowBalloonTip(5000,"CLIN Flight Assist",T("Aktualisierung erfolgreich · ","Update installed · ")+RunningVersion,System.Windows.Forms.ToolTipIcon.Info);
+            }
         }
         catch{Log("Update-Status nicht lesbar");}
     }
@@ -40,82 +47,107 @@ public partial class MainWindow
     }
     private void StartUpdateCheck()
     {
+        var host=(Panel)UpdateCheckButton.Parent;
+        var jump=new Button{Content=T("Zu den Updates","Go to updates"),HorizontalAlignment=HorizontalAlignment.Left,Margin=new Thickness(0,6,0,10)};
+        jump.Click+=(_,_)=>{UpdateCheckButton.Focus();ReleaseNotes.BringIntoView();};
+        host.Children.Insert(1,jump);
+        int index=host.Children.IndexOf(UpdateCheckButton);
+        versionInfo.Foreground=ivory;versionInfo.FontWeight=FontWeights.SemiBold;
+        host.Children.Insert(index++,versionInfo);host.Children.Insert(index++,lastCheck);host.Children.Insert(index++,installedInfo);
+        host.Children.Remove(UpdateState);host.Children.Insert(index,UpdateState);
+        DownloadUpdate.Content=T("Jetzt aktualisieren","Update now");
+        DownloadUpdate.Visibility=Visibility.Visible;
+        DownloadUpdate.Background=bronze;
+        DownloadUpdate.Padding=new Thickness(18,10,18,10);
+        DownloadUpdate.FontWeight=FontWeights.SemiBold;
+        DownloadUpdate.Margin=new Thickness(0,0,0,8);
+        versionInfo.Margin=new Thickness(0,12,0,4);
+        UpdateState.Margin=new Thickness(0,6,0,0);
+        ReleaseNotes.Margin=new Thickness(0,8,0,10);
+        host.Children.Remove(ReleasePage);host.Children.Add(ReleasePage);
+        if(Directory.Exists(UpdateInstaller.Root))
+            Cmd(host,T("Sicherungen öffnen","Open backups"),()=>{
+                try{Process.Start(new ProcessStartInfo(UpdateInstaller.Root){UseShellExecute=true});}
+                catch(Exception ex){UpdateState.Text=ex.Message;}
+            });
+        UpdateUrl.TextChanged+=(_,_)=>{ResetOffer();lastCheck.Text="";};
+        ResetOffer();
         CheckInstalledVersion();
         AutoCheck.IsChecked=File.Exists(UpdateFlag);
-        if(AutoCheck.IsChecked==true && IsOfficial(UpdateUrl.Text))
+        if(AutoCheck.IsChecked==true && UpdateOffer.Official(UpdateUrl.Text))
             CheckVersion(UpdateCheckButton,new RoutedEventArgs());
-    }
-    private static bool IsOfficial(string source)
-    {
-        var value=source.Trim().TrimEnd('/');
-        return value.Equals(OfficialRepo,StringComparison.OrdinalIgnoreCase)||
-            value.Equals("https://github.com/"+OfficialRepo,StringComparison.OrdinalIgnoreCase);
     }
     private async void FetchSetup(object sender,RoutedEventArgs e)
     {
-        if(dataDir!=regularDir){UpdateState.Text="Testprofil · Installation deaktiviert";return;}
-        if(verifiedCandidate is not Version v || !IsOfficial(UpdateUrl.Text) || closing)return;
+        if(fetch!=null||closing||dataDir!=regularDir||offer is not {State:ReleaseState.Ready} item||
+            !UpdateOffer.Official(UpdateUrl.Text)||item.Version<=RunningVersion)return;
         if(inspector.Active){UpdateState.Text=T("Zuerst SDK-Aufnahme stoppen.","Stop recording first.");return;}
-        string filename=$"CLIN-Flight-Assist-{v}-Setup.exe";
-        string url=$"https://github.com/{OfficialRepo}/releases/download/v{v}/{filename}";
-        string folder=Path.Combine(dataDir,"Updates",Guid.NewGuid().ToString("N"));
-        string path=Path.Combine(folder,filename);
+        string id=Guid.NewGuid().ToString("N"),url=UpdateOffer.Download(item.Version);
+        string folder=Path.Combine(UpdateInstaller.Root,id);
+        string path=Path.Combine(folder,UpdateOffer.Filename(item.Version));
+        bool handoff=false;
         UpdateCheckButton.IsEnabled=UpdateUrl.IsEnabled=DownloadUpdate.IsEnabled=false;
-        UpdateState.Text=T("Lade Setup und prüfe SHA-256 …","Downloading and checking SHA-256 …");
+        fetch=CancellationTokenSource.CreateLinkedTokenSource(audioLife.Token);
+        var token=fetch.Token;
         try
         {
+            var target=UpdateInstaller.Target();
+            UpdateInstaller.CheckTarget(target,item.Version);
             using var client=new HttpClient(new HttpClientHandler{UseCookies=false}){Timeout=TimeSpan.FromMinutes(8),MaxResponseContentBufferSize=1024};
-            fetch=System.Threading.CancellationTokenSource.CreateLinkedTokenSource(audioLife.Token);
-            fetch.CancelAfter(TimeSpan.FromMinutes(8));
-            var token=fetch.Token;
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("CLIN-Flight-Assist/"+RunningVersion);
+            fetch.CancelAfter(TimeSpan.FromMinutes(12));
             CancelUpdate.Visibility=UpdateProgress.Visibility=Visibility.Visible;
-            UpdateProgress.Value=0;UpdateProgress.IsIndeterminate=true;
-            var expected=(await client.GetStringAsync(url+".sha256",token)).Trim();
-            if(expected.Length!=64||!expected.All(Uri.IsHexDigit))throw new InvalidDataException();
+            UpdateProgress.Value=0;UpdateProgress.IsIndeterminate=false;
+            UpdateState.Text=T("Lade Prüfsumme …","Fetching checksum …");
+            string expected=UpdateOffer.Checksum(await client.GetStringAsync(url+".sha256",token));
             Directory.CreateDirectory(folder);
             using var response=await client.GetAsync(url,HttpCompletionOption.ResponseHeadersRead,token);
             response.EnsureSuccessStatusCode();
+            if(response.Content.Headers.ContentLength is long length&&length!=item.Bytes)throw new InvalidDataException();
             await using(var input=await response.Content.ReadAsStreamAsync(token))
             await using(var output=new FileStream(path+".part",FileMode.CreateNew,FileAccess.ReadWrite,FileShare.None,81920,true))
-            {
-                var buffer=new byte[81920];
-                int n;
-                while((n=await input.ReadAsync(buffer.AsMemory(),token))>0)
-                {
-                    if(output.Length+n>512L*1024*1024)throw new InvalidDataException();
-                    await output.WriteAsync(buffer.AsMemory(0,n),token);
-                    if(response.Content.Headers.ContentLength is long size&&size>0)
-                    {UpdateProgress.IsIndeterminate=false;UpdateProgress.Value=Math.Min(1,output.Position/(double)size);}
-                }
-                output.Position=0;
-                var hash=Convert.ToHexString(await SHA256.HashDataAsync(output,token));
-                if(!hash.Equals(expected,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException();
-            }
+                await UpdateOffer.Receive(input,output,item.Bytes,expected,pct=>{
+                    UpdateProgress.Value=pct/100d;
+                    UpdateState.Text=pct==100?T("Prüfe SHA-256 …","Checking SHA-256 …"):$"Download   {pct} %";
+                },token);
             token.ThrowIfCancellationRequested();
-            if(closing)return;
             File.Move(path+".part",path);
-            UpdateState.Text=T("SHA-256 stimmt überein. ","SHA-256 matches. ")+path;
-            if(inspector.Active || MessageBox.Show(this,OfficialRepo+" · v"+v+"\n"+
-                T("Prüfsumme stimmt. Das Setup ist unsigniert. CLIN beenden und Setup starten?",
-                  "Checksum matches. Installer is unsigned. Close CLIN and start setup?"),
-                "CLIN",MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)!=MessageBoxResult.Yes)return;
-            if(inspector.Active||closing||v<=RunningVersion)return;
-            string backup=Path.Combine(folder,"Backup");
-            Directory.CreateDirectory(backup);
-            foreach(string item in Directory.EnumerateFiles(dataDir,"*.json"))
-                File.Copy(item,Path.Combine(backup,Path.GetFileName(item)));
-            File.WriteAllText(PendingVersion,v.ToString());
-            if(Process.Start(new ProcessStartInfo(path){UseShellExecute=true,WorkingDirectory=folder})!=null)
-            {closing=true;Close();}
+            UpdateState.Text=T("Sichere Programmdateien …","Backing up program files …");
+            var backup=Path.Combine(folder,"App");
+            await Task.Run(()=>{
+                UpdateOffer.Backup(AppContext.BaseDirectory,backup,token);
+                if(!Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory).Equals(target,StringComparison.OrdinalIgnoreCase)
+                    &&File.Exists(Path.Combine(target,UpdateInstaller.Exe)))
+                    UpdateOffer.Backup(target,Path.Combine(folder,"Installation"),token);
+            },token);
+            token.ThrowIfCancellationRequested();
+            if(closing||inspector.Active)throw new OperationCanceledException();
+            UpdateState.Text=T("Bereite Neustart vor …","Preparing restart …");
+            using var ready=new EventWaitHandle(false,EventResetMode.ManualReset,UpdateInstaller.Signal(id));
+            using var commit=new EventWaitHandle(false,EventResetMode.ManualReset,UpdateInstaller.Signal(id)+".Commit");
+            var start=new ProcessStartInfo(Path.Combine(backup,UpdateInstaller.Exe)){UseShellExecute=false,WorkingDirectory=backup};
+            foreach(string arg in new[]{UpdateInstaller.Switch,id,Environment.ProcessId.ToString(),item.Version.ToString(),expected,target})
+                start.ArgumentList.Add(arg);
+            using var worker=Process.Start(start)??throw new IOException("Update-Helfer konnte nicht starten.");
+            int result=await Task.Run(()=>WaitHandle.WaitAny(new WaitHandle[]{ready,token.WaitHandle},30000));
+            token.ThrowIfCancellationRequested();
+            if(result!=0||worker.HasExited)throw new IOException("Update-Helfer nicht bereit.");
+            if(closing||inspector.Active)throw new OperationCanceledException();
+            commit.Set();handoff=true;closing=true;Close();
         }
-        catch(OperationCanceledException){if(!closing)UpdateState.Text="Download abgebrochen oder Zeitlimit erreicht.";}
-        catch(InvalidDataException){UpdateState.Text=T("Ungültiges Update oder Prüfsumme falsch. Abgebrochen.","Invalid update or checksum mismatch. Stopped.");}
+        catch(OperationCanceledException){if(!closing)UpdateState.Text=T("Abgebrochen, Aufnahme aktiv oder Zeitlimit erreicht.","Cancelled, recording active or timed out.");}
+        catch(InvalidDataException){UpdateState.Text=T("Größe oder SHA-256 stimmt nicht. Installation abgebrochen.","Size or SHA-256 mismatch. Installation stopped.");}
         catch(Exception ex){if(!closing)UpdateState.Text=T("Update fehlgeschlagen. ","Update failed. ")+ex.Message;}
         finally
         {
-            fetch?.Dispose();fetch=null;CancelUpdate.Visibility=UpdateProgress.Visibility=Visibility.Collapsed;
-            try{File.Delete(path+".part");}catch{}
-            UpdateCheckButton.IsEnabled=UpdateUrl.IsEnabled=DownloadUpdate.IsEnabled=true;
+            fetch.Dispose();fetch=null;
+            if(!handoff)
+            {
+                try{File.Delete(path+".part");File.Delete(path);}catch{}
+                CancelUpdate.Visibility=UpdateProgress.Visibility=Visibility.Collapsed;
+                UpdateCheckButton.IsEnabled=UpdateUrl.IsEnabled=true;
+                DownloadUpdate.IsEnabled=offer==item;
+            }
         }
     }
 }

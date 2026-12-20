@@ -5,6 +5,7 @@ using System.Windows;
 namespace Clin.FlightAssist;
 public partial class App : Application
 {
+    internal static string InstanceName=>@"Local\CLIN.FlightAssist."+System.Security.Principal.WindowsIdentity.GetCurrent().User!.Value;
     private Mutex? owner;
     private EventWaitHandle? activate;
     private RegisteredWaitHandle? listener;
@@ -12,7 +13,17 @@ public partial class App : Application
     private readonly System.Collections.Generic.List<(EventWaitHandle Signal,RegisteredWaitHandle Wait)> commands=new();
     protected override void OnStartup(StartupEventArgs e)
     {
-        var name=@"Local\CLIN.FlightAssist."+System.Security.Principal.WindowsIdentity.GetCurrent().User!.Value;
+        if(e.Args.Length>0&&e.Args[0]==UpdateInstaller.Switch)
+        {
+            StartupUri=null;
+#if CLIN_DESKTOP_TRIAL
+            Shutdown(2);
+#else
+            Shutdown(UpdateInstaller.Run(e.Args));
+#endif
+            return;
+        }
+        var name=InstanceName;
         if(e.Args.Length>0&&e.Args[0]=="--clin")
         {
             StartupUri=null;
