@@ -62,14 +62,16 @@ public static class VoicePolicy
         "prox" or "gearCritical" or "vital" or "o10"=>5,
         "sink" or "gearwarn" or "gearWarn" or "gearEarly" or "slow" or "retract"=>4,
         "touchdown" or "height"=>3,
+        "ops.Reisedauer"=>0,
         "jump" or "exit" or "ready" or "spool" or "calStart" or "calDone" or "calLost"
         or "nav" or "scm" or "salvage" or "mine" or "flight" or "scan" or "combat" or "refuel"=>1,
         _=>a.Priority>=3||a.Key.StartsWith("damage",StringComparison.Ordinal)||a.Key.StartsWith("reserve",StringComparison.Ordinal)?4:2
     };
-    public static bool MayStart(int rank,bool busy,int current,double now,double finished)
-        =>busy ? rank>=4&&rank>current : rank>=5||now-finished>=.2;
+    public static bool MayStart(int rank,bool busy,int current,double now,double finished,double pause=.2)
+        =>busy ? rank>=4&&rank>current : rank>=5||now-finished>=(rank>=3?.2:pause);
     public static double Lifetime(string key)=>key switch
     {
+        "ops.Reisedauer"=>12,
         "height"=>.36,"prox" or "proxHigh" or "pullup" or "sink" or "missile"=>1.2,
         "touchdown" or "calStart" or "calLost"=>2.5,_=>6
     };

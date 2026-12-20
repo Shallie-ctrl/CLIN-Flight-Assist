@@ -40,7 +40,7 @@ public partial class MainWindow
         var win=new Window{Title="CLIN   /   Telemetrie",Width=1120,Height=690,MinWidth=590,MinHeight=400,
             Background=Background,Foreground=Foreground,FontFamily=FontFamily,FontSize=FontSize,Icon=Icon};
         win.Resources.MergedDictionaries.Add(Resources);
-        satellite=win;win.Content=Deck;DetachBtn.Content=T("Andocken","Dock");
+        satellite=win;FrameTelemetry(win);DetachBtn.Content=T("Andocken","Dock");
         bringBack=new Button{Content=T("Telemetrie zurückholen","Dock telemetry"),HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};
         bringBack.Click+=Detach;LiveHost.Children.Add(bringBack);
         win.Closed+=(_,_)=>{win.Content=null;LiveHost.Children.Clear();LiveHost.Children.Add(Deck);satellite=null;DetachBtn.Content=T("Zweites Fenster","Separate window");};

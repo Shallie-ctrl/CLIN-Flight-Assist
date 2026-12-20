@@ -43,7 +43,7 @@ public sealed class Preferences
 
 public sealed record FlightSample(string Ship, string ShipClass, bool Active, bool Landed,
     bool NearPlanet, double Radar, double Vertical, double Speed, int Gear, int Proximity, int Missile, string Pause="", bool Menu=false, Systems? Data=null);
-public sealed record Announcement(string Key, string English, string German, int Priority);
+public sealed record Announcement(string Key, string English, string German, int Priority, int? Seconds=null){public long? Balance {get;init;}}
 
 public sealed class FlightRules
 {
@@ -67,6 +67,11 @@ public sealed class FlightRules
         if(!FlightValidity.Radar(s.Radar,s.Data?.Quantum??0)) return null;
         var offset=p.Offsets.TryGetValue(s.ShipClass,out var o) && double.IsFinite(o)? Math.Clamp(o,0,500):0;
         return Math.Max(0,s.Radar-offset);
+    }
+    public static (bool Pull,bool Sink) DescentRisk(double clearance,double sink,Limits limits)
+    {
+        if(!double.IsFinite(clearance)||!double.IsFinite(sink)||clearance<0||clearance>limits.Zone||sink<=0)return (false,false);
+        return (sink>=Math.Max(5,limits.Sink*.5)&&clearance/sink<limits.Pull,sink>=limits.Sink);
     }
     public Announcement? Evaluate(FlightSample s, Preferences p, double now)
     {
@@ -136,12 +141,12 @@ public sealed class FlightRules
         }
         if(!s.Landed && h is double r && descending)
         {
-            var sink=-s.Vertical;
-            if(p.PullUp && Allowed("pullup") && r<=limits.Zone && sink>=Math.Max(5,limits.Sink*.5) && r/sink < limits.Pull)
+            var risk=DescentRisk(r,-s.Vertical,limits);
+            if(p.PullUp && Allowed("pullup") && risk.Pull)
             {
                 pendingLevel=null; return Emit("pullup","Pull up","Hochziehen",4,true);
             }
-            if(p.Sink && Allowed("sink") && r<=limits.Zone && sink>=limits.Sink)
+            if(p.Sink && Allowed("sink") && risk.Sink)
             {
                 pendingLevel=null; return Emit("sink","Sink rate","Sinkrate zu hoch",3,true);
             }

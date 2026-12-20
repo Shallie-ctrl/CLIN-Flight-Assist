@@ -1,6 +1,353 @@
+# CLIN Flight Assist 0.5.7 · Desktop T2.3 · 20.12.2026
+
+Unveröffentlichter Teststand auf Desktop T2.2. Diese Angaben haben Vorrang vor früheren Statusmeldungen. Alle übrigen angenommenen Aufgaben bleiben gültig.
+
+## Implementiert, praktische Abnahme offen
+
+- HUD-Bibliothek mit benannten Layouts, Positionen, Bildschirmkoordinaten, Darstellungsoptionen, Gruppen und optionaler Zuordnung zur erkannten Schiffsklasse. Hotkeys und Timer bleiben unabhängig. Die Gruppenbewegung greift beim Loslassen für sichtbare entsperrte Fenster. Zusatzanzeigen haben eine integrierte Werte-Vorschau.
+- Mehrere parallele Countdowns, Erinnerungen und manuelle Raffinerieaufträge mit UTC-Endzeiten und optionalem Tray-Hinweis. Maximal 500 gespeicherte Einträge insgesamt. Erinnerungen sind ab Fälligkeit 30 Sekunden sichtbar. Bei Programmende erfolgt keine Hintergrundbenachrichtigung. Änderungen des beobachteten Auftrags lassen sich für 12 Sekunden einblenden.
+- Voice Studio mit Bass, Höhen, Wärme, Roboter und Funk, einklappbaren Bereichen und Entwurfsanzeige. Stimmprofil enthält Stimmauswahl, Sprache, Tempo, Lautstärke und VoiceStudio-Daten. Stimmaktivierung und Speichern des Klangs sind getrennte Schritte. Dateien, globale Alt-Einstellungen und lokale Aufnahmezuordnungen bleiben separat.
+- Neue Katalogoptionen, Kosten- und Lizenzgrenzen sowie Machbarkeitsprüfung in STIMMEN.md. Hilfe aktualisiert. Der Katalog lädt nichts automatisch. Vorhandene Lessac-Modelle bleiben erhalten, neue Downloads sind bis zur Klärung deaktiviert.
+## Schnittstellen
+
+Die bestehende FlightRules-Berechnung für Sinkrate und Hochziehen wird auch von W13 verwendet. Radarhöhe mit Schiffsoffset, gemessene Vertikalgeschwindigkeit und bestehende Schiffsgrenzen. PROX bleibt eine separate, ungerichtete Anzeige. Keine abgeleiteten Lagewinkel aus Steuerachsen. Schiffsklasse aus ShipClass, Mission aus TrackedContract.Details und aktueller Aufgabe. Keine zusätzlichen Schreibzugriffe oder automatischen SDK-Aktionen.
+## Prüfungen
+
+409 automatische Prüfungen mit zwei JSONL-Replays und Game(1).log, davon 39 neu. Ohne externe Replays 405. Die Mengen überlappen. Zusätzlich zwei WAV-Konvertierungen mit der aktuellen ReadClip-Methode bei 44,1 kHz Mono und Stereo. Beide ergaben 44100 Bytes Mono-PCM. Nachweise in T23-*.txt. Tests umfassen Timergrenzen, ungültige Daten, Layoutspeicherung, Gruppenmetadaten, Stimmprofile, DSP und Anflugrisiken. Roslyn unter Linux mit und ohne CLIN_DESKTOP_TRIAL und vorhandenen generierten WPF- und Protobuf-Dateien. CS1701-Verweiswarnungen. Kein regulärer Windows-Publish oder Installerlauf.
+## Offene Nachweise und Grenzen
+
+- Kein Windows-Desktop, kein Spiel, keine ONNX-Stimmen und kein Audiogerät in dieser Umgebung. Fensterrahmen, Ziehen auf gemischten DPI-Stufen, Registrieren globaler Tasten, Aktivierung und Klang, Stopp der Testreihe, Sauerstoff im Hangar, Finanzansagen, Game.log-Wechsel und Schiffsautomatik praktisch prüfen. Kein neuer Schwellenwert für Sauerstoff. In T2.2 abgenommene Bedienpfade aus T2.1 weiter schützen.
+- W02 bleibt blockiert. W34 zeigt den gestarteten Sprachtext ohne Bestätigung durch das Gerät. Die Tonhöhenregelung beeinflusst weiterhin die Dauer. Noch keine neuen Synthese-Engines, kein Modelltraining und keine lokale Mikrofonsteuerung. Vollständiger Lizenznachweis und akustische Abnahme je Modell offen.
+- Testprofil DesktopT23, getrennte App. DEPLOY.cmd und .github/workflows fehlen in der Ausgangskopie. Im Hauptrepository beibehalten. Keine Änderung von Installer, Buildskripten oder Release. Kein Git-Abgleich mit main.
+## Nächster Schritt
+
+Windows-Praxistest gemäß TESTSTART.txt. Echte Stimmen vergleichen, Herkunft und Nutzungsbedingungen je Variante vollständig belegen. Offene Fehler anhand realer Aufzeichnungen verifizieren. W02 erst bei verifizierten Lagewinkeln freischalten. Alle älteren offenen Punkte ohne nachgewiesenen Abschluss weiterführen.
+
+---
+
+# CLIN Flight Assist 0.5.7 · Desktop T2.2 · 20.12.2026
+
+Unveröffentlichte Testkopie auf T2.1. Dieser Abschnitt und die Ergänzung T2.1 haben Vorrang vor früheren Angaben.
+
+## Implementiert, Windows-Abnahme offen
+
+- Komplette Telemetrie mit eigenem CLIN-Rahmen und gespeicherten Normalmaßen, Fensteraktionen auch für entsperrte Module. Das frühere native Fenster entstand in MainWindow.Live.Detach. Layoutwechsel und Widget-Dragpfad beibehalten.
+- Einstellungen → Tastenkürzel für Stimme, Quantum, Uhr und alle Widgets. Individuelle Zusatzbelegungen im Widget-Editor. Registrierung über RegisterHotKey. Keine Eingabe ins Spiel.
+- Copilot → Voice Studio. Zwei neue Klangprofile, acht zweisprachige Hörproben, einzeln oder als Reihe, auswählbares Piper-Modell, eigene lokale Aufnahmen, benannte Klangentwürfe mit Bearbeitung und JSON-Transfer. Standard „Flight System On.“ inklusive IPA. Bezahlpaket entfernt. Optionale lokale Befehle bleiben. Keine fremden Modelle mitgeliefert.
+- Widgets W01 und W03–W35 als erste Implementierung einschließlich Uhr und Quantum, zusätzlich Schildanzeige. W02 blockiert. Sechs HUD-Vorlagen und eigene Auswahl. Standardmäßig keine neuen Einblendungen. Siehe T22-Widgetstatus.md und TESTSTART.txt.
+## Grenzen und Bestandsschutz
+
+- Windows-Interaktion, Bildschirmskalierung, Globaltasten bei laufendem Spiel, Tray, Audiogeräte, MP3 und echte Stimmen ausstehend. Die Fensterkorrektur ist noch nicht praktisch abgenommen. Sauerstoffwarnung im Hangar, Finanzansagen und Game.log-Rotation mit echten Situationen erneut prüfen. Bestehende Sauerstofflogik unverändert.
+- Klangbibliothek speichert VoiceStudio-Parameter. Modellwahl, Sprache und separate Programmeinstellungen sind noch nicht Teil eines Gesamtprofils. Tonhöhe über Wiedergaberate beeinflusst die Dauer. Noch kein unabhängiger Equalizer, Modelltraining oder lokale Spracherkennung. Neue Stimmen und weitere Sprachsysteme einschließlich deutscher Alternativen erst nach Lizenz- und Modellprüfung. Keine Freigabe fremder Originalstimmen.
+- Ergänzung T2.1 und offene T2-Punkte bleiben gültig. HUD-Automatik je Schiff, frei benannte vollständige Layoutgruppen, mehrere gleichzeitige Aufträge je Timerart und zusätzliche Ereignisregeln bleiben in Entwicklung. Kein künstlicher Horizont aus Steuereingaben. SDK-Aktionsketten bleiben gesperrt.
+- DEPLOY.cmd und .github/workflows fehlen in der gelieferten Quellkopie. Im Hauptrepository erhalten. Keine Git-Synchronisierung, kein Push oder Release. Testprofil DesktopT22 getrennt. Test-DLL mit CLIN_DESKTOP_TRIAL kompiliert. Regulärer Build ohne Symbol nutzt das normale Profil.
+## Nachweise
+
+370 automatische Prüfungen mit zwei JSONL-Replays und Game(1).log, davon 33 neu gegenüber der nachgeprüften T2.1-Basis mit 337. Ohne externe Dateien 366. Beide Zahlen überlappen. Separat zwei WAV-Konvertierungen mit der entnommenen ReadClip-Methode, 44,1 kHz Mono und Stereo. Je 44100 Bytes Mono-PCM. Siehe T22-*.txt. Profilvergleich auf synthetischem Signal, kein Hörtest. Roslyn unter Linux mit vorhandenen WPF-Ressourcen und generiertem Proto-Code. CS1701-Verweiswarnungen. Kein Windows-Publish, Installerlauf oder WPF-Laufzeittest.
+## Datenquellen
+
+Vorhandene SDK-Verbindung und FlightSample, Game.Debug für FPS und Ping, Actor.Vitals für Vitalwerte, Actor.State.TrackedContract.Details mit ObjectivesCompleted, ObjectivesTotal und optionalem EndsAtUnixMs. Fahrzeugwarnungen über Vehicle.State.Annunciators, MISL und PROX ab Stufe 3. PROX ist keine eindeutige Bodenrichtung. Geld über BalanceTracker, keine zweite Buchung. Zeitmessung lokal. Keine neuen Schreibzugriffe auf das Spiel.
+## Nächste Schritte
+
+Windows-Praxistest nach TESTSTART.txt, anschließend offene Datenfälle anhand von Replays prüfen. Stimmrechte und deutsche Modelle prüfen, Klangbibliothek zu vollständigen Stimmprofilen ausbauen. HUD-Gruppen, Schiffsautomatik und Timerlisten ergänzen. Alle übrigen angenommenen Aufgaben bleiben offen, soweit kein Einzelnachweis vorliegt.
+
+---
+
+# CLIN Flight Assist 0.5.7 · Desktop T2.1 · 20.12.2026
+
+Unveröffentlichter Teststand auf Grundlage von Desktop T2. Das Testprofil DesktopT21 ist getrennt. Keine Änderungen an der Produktivinstallation oder an GitHub. Kein Live-Abgleich von main. DEPLOY.cmd und .github/workflows fehlen in dieser Quellkopie. Die Angaben dieses Abschnitts haben Vorrang vor früheren Statusmeldungen.
+
+| Aufgabe | Status | Umfang |
+|---|---|---|
+| T2-09 Erststart | Implementiert | Vier Schritte, Überspringen, Abschluss pro Profil und erneuter Start über Hilfe |
+| T2-10 Hilfe | Implementiert | Eigener Menüpunkt, acht Themen, lokale Suche über mehrere Wörter |
+| T2-11 AURORA Deutsch | In Entwicklung | Zuordnung eigener lokaler WAV- und MP3-Aufnahmen zu 45 festen Ansagen, Hörprobe, optionale Wiedergabe. Originaldateien und Nachweis der Nutzbarkeit fehlen. Kein frei sprechendes Modell. |
+| T2-12 VoiceAttack | Implementiert | Acht optionale lokale CLIN-Befehle per Programmaufruf. Anleitung und Argumente in TESTSTART.txt. Windows-Praxis offen. |
+
+337 PASS mit zwei JSONL-Aufzeichnungen und Game(1).log, 333 ohne externe Aufzeichnungen. 19 neue Prüfungen gegenüber T2. Zusätzlich wurden mit der aus MainWindow.Companion.cs entnommenen ReadClip-Methode zwei synthetische WAV-Dateien mit 44,1 kHz in Mono und Stereo konvertiert. Beide lieferten je 44100 Bytes nichtstummes Mono-PCM bei 22050 Hz. Protokolle T21-*.txt. Die Tests messen keine Sprachqualität.
+
+Roslyn-Kompilierung unter Linux mit CLIN_DESKTOP_TRIAL und vorhandenen generierten WPF- und Protobuf-Dateien. CS1701-Warnungen zu Google.Protobuf und im separaten WAV-Test zu NAudio. Kein regulärer Windows-Publish, kein Installerlauf, kein echter VoiceAttack-, WPF-, MP3- oder AURORA-Hörtest.
+
+Keine Originalaufnahmen im Arbeitsstand. Benutzungsrechte für die lokale Zuordnung separat prüfen. Die getestete WAV-Konvertierung belegt keine Kompatibilität mit jedem Format. Keine automatische Profilauswertung, keine Modell- oder Stimmenextraktion. Nur statische, explizit verknüpfte Ereignisse verwenden Clips. Bei fehlender Datei gilt die bestehende Sprachlogik. Das Befehlsmodul ist standardmäßig aus und unterscheidet bei Aktivierung keine Prozesse desselben Windows-Benutzers. Im Spiel weiter keine Freigabe. Frühere offene Punkte bleiben bestehen.
+
+Tutorial und Hilfesuche im frischen Profil testen. AURORA mit zulässiger Originalaufnahme vorhören und normale Ansage ohne Aufnahme gegenprüfen. VoiceAttack mit eigenem leerem Profil laut TESTSTART.txt testen. Danach offene T2-Arbeiten einschließlich Stimmprofilverwaltung und Warnsystemprüfung fortsetzen.
+
+---
+
+# CLIN Flight Assist 0.5.7 · Desktop T2 · Fehlerkorrekturen 1 · 20.12.2026
+
+Unveröffentlichte Testversion auf Basis des archivierten Desktop-T1-Quellstands. Der Arbeitsordner stimmt vor den Änderungen mit dem T1-Archiv überein. Kein aktueller main-Abgleich. DEPLOY.cmd und .github/workflows fehlen in dieser Kopie. Im Hauptrepository separat erhalten. Keine Commits, Pushes oder Tags. CLIN_MASTER_ERGAENZUNG_T2.md gilt weiter. Diese Statusmeldung hat Vorrang vor früheren Statusmeldungen.
+
+| Aufgabe | Stand im Quellcode |
+|---|---|
+| T2-01 | Implementiert. Getrennte Widget-Sperren, native Fenster-Treffertests, temporäre Griff-Fläche, Positionsmodus, integrierte Beispielansicht und getrennte Deckkraft. Windows-Test ausstehend. |
+| T2-02 | Implementiert. Leere Auswahlroutine durch Wechsel der ersten Gruppe ersetzt. Merkt Modullisten je Vorlage. Zusatzgruppen behalten ihre eigene Auswahl. |
+| T2-03 | In Entwicklung. Modell-, Stimmen- und Warnungstest verwenden den Entwurf. Direkter Vergleich mit ausgeschalteten Effekten, Testtext und deutlichere Filter, Sättigung und Verzögerung. T1 verarbeitete im Ansageeditor bereits PCM nach dem Cache. Exakte Ursache des subjektiven Höreindrucks offen. |
+| T2-04 | Implementiert. Dateidialog speichert Pfad und LogLesen direkt, ohne weitere Entwürfe zu speichern. Automatische Suche bei leerem Pfad. |
+| T2-05 | In Entwicklung. Abgedockte Fenster ohne Standardtitelleiste, Rand zum Skalieren, Andocken und Sperren im Fenster. Vollständige optische Angleichung offen. |
+| T2-06/07 | In Entwicklung. Hörprobe direkt bei den Reglern, Anzeige von Profil und Stärke sowie Hinweis zur Tempoübernahme. Tempoübernahme selbst war korrekt. |
+| T2-08 | Implementiert. Manuelle Auswahl eingeklappt, Automatik und Kennzeichnung ergänzt. Vorhandene Flugphasen- und Warnregeln unverändert. |
+
+T1 vor Änderungen 298 PASS. T2 mit zwei CLIN-JSONL-Dateien und Game(1).log 318 PASS, ohne externe Daten 314 PASS. 20 neue Prüfungen zu Sperrzuständen, Fensterflags, Modullisten, Protokollpfaden, Konfigurationsspeicherung und synthetischen PCM-Signalen. Protokolle in T2-Tests.txt und T2-Tests-ohne-Replays.txt.
+
+Windows-Test-DLL mit CLIN_DESKTOP_TRIAL über Roslyn unter Linux kompiliert. Generierte WPF- und Protobuf-Dateien und Ressourcen aus dem vorhandenen Build verwendet. App.xaml und MainWindow.xaml gegen diesen Stand identisch. CS1701-Warnungen zu Google.Protobuf siehe T2-Compiler.txt. Kein frischer Restore, MSBuild-Publish, Installerlauf oder Windows-Praxistest. Für eine eigene getrennte Testversion beim Publish -p:DefineConstants=CLIN_DESKTOP_TRIAL verwenden. Ohne Symbol wird der reguläre Datenpfad angesprochen.
+
+Die Windows-Fensterinteraktion, Monitorwechsel, Klickdurchleitung über dem Spiel, Audio mit realen Modellen, Skriptstart und Langzeitbetrieb sind offen. Im automatischen Suchmodus wird bei mehreren Zweigen die jüngste gefundene Datei gewählt und weiter überwacht. Ein fest gewählter fehlender Pfad wartet auf Wiederkehr. Beim Wechsel des Installationsorts neu wählen oder das Feld leeren. Für das Fenster „Nur im Spiel“ beim Platzieren den Bearbeitungsmodus nutzen.
+
+Die historischen offenen Punkte gelten weiter, insbesondere Sauerstoff im Hangar ohne passendes Replay, Synthesizerfehler ohne Modell-ID, Finanzansagen, Touchdown, lange Verläufe und parallele Starts. Automatische Tests sind keine Benutzerabnahme.
+
+Als Nächstes TESTSTART.txt auf Windows ausführen. Widgetbewegung, aktive Layouts, Game.log nach Neustart und Hörvergleich mit HFC zuerst prüfen. Offene Arbeiten umfassen die vollständige Stimmprofilverwaltung mit Speichern unter und Migration, Copilot-Untermenüs, freie Rasteranordnung, Designabgleich und die aus T1 übernommenen Warn- und Sprachprüfungen. Keine Veröffentlichung ohne Benni.
+
+---
+
+# CLIN Flight Assist – Übergabe Desktop T1
+
+**Dieser Stand hat Vorrang vor den historischen Freigabe- und Statusangaben im Anhang.**
+
+Benni hat die Programmierung freigegeben. Keine Veröffentlichung freigegeben. Arbeitsbasis ist der lokal vorliegende Quellstand 0.5.7 Voice, abgeglichen mit verifyVoice. Der Live-Branch wurde nicht abgefragt. DEPLOY.cmd und .github/workflows fehlen in dieser Quellkopie. Im Hauptrepository erhalten. Keine Commits, Pushes oder Tags.
+
+| Bereich | Ergebnis |
+|---|---|
+| Sauerstoff | Filter und Aktualitätsprüfung implementiert. Die konkrete Ursache des Hangaralarms ist offen. |
+| Finanzansage | Englische und deutsche Standardansage einschließlich direkter Piper-Lautschrift und Millionengruppen implementiert. Ausgelöst wird wie bisher der Kontostand nach einer Buchung. |
+| Sprachstudio | Vorschau für Betrag, Höhe und Zeit, HFC-VTOL-Standards, konfigurierbare Ersatzstimme und ONNX-Probe vor Aktivierung implementiert. |
+| Mehrfachstart | Lokaler benannter Mutex und Aktivierungsereignis pro Benutzer und Sitzung implementiert. Ältere Versionen ohne Sperre bleiben unabhängig. |
+| Oberfläche | Neun Navigationsgruppen, zusätzliches Instrumentenbrett, Zeitverläufe, sieben Layoutvorlagen, gruppierte und einzelne Fenster, Sperre und Speicherung implementiert. Visuelle Abnahme offen. |
+| Widgets | Uhr und Quantum mit Aus/A/B/C, Vorschau, Monitorwahl, Hotkeys, Sperren, Darstellung und Klickdurchleitung im Code. Windows und Spielbetrieb ungeprüft. |
+| Bestand | Vorhandene Ansichten, SDK-Verbindung, Buchung, Installer und Buildskripte erhalten. TESTSTART.txt beschreibt das separate Testprofil. |
+
+## Prüfstand
+
+298 PASS mit beiden CLIN-JSONL-Aufzeichnungen und Game(1).log, 294 PASS ohne externe Daten. Vor den Änderungen 252 PASS mit externen Daten. 46 neue Prüfungen in PanelTests.cs. Sie prüfen Logik und Zeichenfolgen. Keine WPF-Interaktion oder Sprachqualität getestet. Einzelprotokoll siehe T1-Tests.txt.
+
+Neun Prüfbereiche gesichtet. Sauerstoff erhielt neue Tests für Einzelwerte, Ausfälle, Bestätigung und Erholung. Bestehende Prüfungen für H₂ und Quantum-Treibstoff (Schwellen und leere Tanks), Schilde (Abfall und Erholung), Triebwerke und Energie (Zustandswechsel), PROX (Priorität), Radarhöhe (ungültige Messwerte) und Sinkrate (Vorrang und Flugphase) liefen durch. Keine neuen Schwellen für diese acht Bereiche. Keine praktische Vollabnahme.
+
+.NET SDK 8.0.408 unter Linux, direkter Roslyn-Aufruf gegen vorhandene .NET-8- und Windows-Assemblies, generierte Protobuf-/WPF-Quellen und eingebettete Ressourcen des identischen XAML-Stands. Compilerwarnungen CS1701 bei Google.Protobuf für System.Runtime, System.Collections und System.Memory. Windows-DLL mit CLIN_DESKTOP_TRIAL kompiliert. Für regulären Build nach Paketrestore die vorhandenen Skripte in einer separaten Kopie verwenden. Für das getrennte Testprofil beim Publish zusätzlich -p:DefineConstants=CLIN_DESKTOP_TRIAL setzen. Ohne dieses Symbol gilt der reguläre Datenpfad.
+
+## Offene Punkte
+
+Die zwei Replays enthalten durchgehend Sauerstoff 1 von 1. Der gemeldete Hangarfall ist nicht reproduziert. Ein abrupter Sprung aus über 50 % auf höchstens 25 % in atembarer Umgebung oder auf null braucht einen zweiten gültigen Messpunkt binnen zwei Sekunden. Das kann die Meldung um ein Messintervall verzögern. Persistente falsche Werte können weiterhin auslösen. Keine ortsabhängige Stummschaltung.
+
+Der konkret gemeldete Synthesizerfehler ist ohne das betroffene Modell und dessen Fehlermeldung offen. Keine ONNX-Modelle im Arbeitsstand. Download, Audio, persönliche Vorlagen und Touchdown-Hörtest offen. Bei deaktiviertem Ersatz kann Piper-Freitext ohne eSpeak NG stumm bleiben. Dynamische Zahlenausgabe außerhalb von Kontostand, Zeit und vorhandenen Höhen-/Boost-Vorlagen ist noch unvollständig.
+
+Die neue Oberfläche ist ein Zwischenstand. Freies Raster per Drag-and-drop, vollständige visuelle Angleichung, Übersetzungen, Verlaufslücken bei Langzeitdarstellung, Verbrauchsableitung und Instrumentenvollbild bleiben zu prüfen bzw. auszubauen. Reihenfolge über Pfeile, Fenster über Titelleiste. Sitzungsverlauf im RAM auf 172800 Punkte beschränkt. Keine bestätigte Fluglage. SDK- und Overlay-Kompatibilität, DPI, Windows-Klickdurchleitung und konkurrierende Starts offen. Kein frischer Paketrestore, MSBuild-Publish oder Installerlauf.
+
+## Fortsetzung
+
+Zuerst Windows-Start und zweite Instanz sowie Stimmtest nach TESTSTART.txt. Bei Problemen genaue Modell-ID und Fehler aus der Aktivierungsprobe erfassen. Den Hangarfall mit einer zeitlich passenden SDK-Aufzeichnung erneut prüfen. Weitere Arbeit an dynamischen Ansagen, Telemetrie, Anzeigen und Bedienung gemäß Master G/H. Desktop-Vorschau unabhängig testen. Vor einem Ingame-Test aktuelle RSI-Regeln und Kompatibilität prüfen. Anschließend normaler Windows-Build und Regression mit gesicherten Bestandsdaten. Keine Veröffentlichung ohne Benni.
+
+---
+
+# Anhang · Vorherige Übergabe und verbindliche Anforderungen
+
+# CLIN Flight Assist – Master-Übergabe
+
+# Verbindlicher Aktualisierungsstand – 20.12.2026
+
+Diese vollständige Übergabe ersetzt die Projektdatei vom 19.12.2026. Die nachfolgenden aktuellen Entscheidungen haben Vorrang vor widersprechenden älteren Kapiteln. Die ursprüngliche Spezifikation bleibt darunter als Bestandsschutz und fachliche Referenz erhalten. Historische Anforderungen sind nicht automatisch aktuelle Implementierungsaufträge.
+
+**Aktualisierung: vollständiger angenommener Entwicklungsumfang einschließlich gruppierbarer Module, Sauerstoff-Fehlwarnung, Finanz-Sprachausgabe und zusätzlicher Warnsystemprüfung (Abschnitt H). Programmierfreigabe ausstehend.**
+
+## A. Übernahme und tatsächlicher Versionsstand
+
+- Produkt: CLIN Flight Assist, Windows 11, WPF/.NET 8, Star Citizen Alpha 5.0, lokale SDK-Telemetrie (127.0.0.1:2942).
+- Repository: https://github.com/Shallie-ctrl/CLIN-Flight-Assist ; lokaler Ordner `C:\CLIN-Flight-Assist`, Branch `main`.
+- Letzte bestätigte Veröffentlichung: **v0.5.6**, Commit `951b788`, Tag `v0.5.6`, GitHub Actions Tag-Run `50539470065` erfolgreich. Installer und SHA256 veröffentlicht. Release: https://github.com/Shallie-ctrl/CLIN-Flight-Assist/releases/tag/v0.5.6
+- **v0.5.7 Voice ist eine unveröffentlichte Testversion**, keine freigegebene Veröffentlichung. Der Benutzer testet das kleine Binärupdate im App-Ordner. Der Quellcode im lokalen Hauptrepository kann noch v0.5.6 sein. Nicht blind neu bauen und dadurch die Testversion überschreiben.
+- Relevante frühere Pakete: `CLIN-Flight-Assist-0.5.7-Voice.zip` (Quellcode/Patch), `CLIN-0.5.7-Voice-Update.zip` (vier App-Binärdateien). Vollständige Windows-ZIP war wegen Speicher-/Downloadproblemen nicht zuverlässig lieferbar. Kleine Pakete oder eindeutig anwendbare Patches bevorzugen.
+- Vor jeder Codeänderung aktuellen Quellcode und Dokumentation beschaffen und prüfen. Nicht aus dieser Übergabe allein behaupten, dass Code existiert oder Tests bestanden wurden. In dieser Dokumentaktualisierung wurde der aktuelle v0.5.7-Quellcode nicht erneut geprüft und kein Build ausgeführt.
+- Früher berichtete Tests: v0.5.4 206 automatische Tests plus Replays, v0.5.5/v0.5.6 223, v0.5.7 Voice 252. Diese Zahlen sind historische Berichte, keine neuen Testergebnisse. Windows-Praxistests bleiben gesondert nachzuweisen.
+- Bei Übernahme versehentlich in den Repository-Stamm kopierte Test-Binärdateien prüfen; nicht ungeprüft committen oder löschen. App-Backup und Benutzerdaten schützen.
+
+## B. Entscheidungen seit der alten Übergabe
+
+| Bereich | Aktueller Status / verbindliche Entscheidung |
+|---|---|
+| v0.5.6 | Veröffentlicht; vollständige Funktionsabnahme nicht automatisch gegeben |
+| Start-/Landewarnungen | Filter und Flugphasenerkennung laut bisheriger Entwicklung implementiert; echte Gefahrenwarnungen erhalten; weitere Praxistests |
+| Flight Procedures | Sichtbarer Reiter auf ausdrücklichen Benutzerwunsch entfernt; Makros und Eingabeüberwachung deaktiviert; vorhandenen ruhenden Code nicht unnötig löschen oder reaktivieren |
+| Checklisten und Schiffsprofile | Erhalten; Standardprofile, automatische Auswahl, manuelle Übersteuerung und individuelle Profile schützen |
+| Finanzen | Automatische lokale Buchung von Kontostandsänderungen laut bisheriger Entwicklung integriert; Live-Kontostand und automatische Buchung separat schaltbar; tatsächliche Gründe/Absender/Empfänger nicht erfinden |
+| Icon | `CLIN_FlightAssist_Ship.ico` ist verbindlich, Raumschiff-Silhouette statt künstlichem Horizont; Tray, Taskleiste, Fenster, EXE, Installer und Verknüpfungen |
+| Quantum | Visuelle ETA, Restzeit, Gesamtdauer, Distanz und Fortschritt erhalten; standardmäßig nur eine geschätzte Reisezeitansage zu Beginn |
+| v0.5.7 Voice | In Testphase; Fehler offen, keine Veröffentlichung |
+| Single Instance | Angenommen, noch nicht implementiert |
+| Widget-System | Angenommen, noch nicht implementiert |
+| Originale RSI-Bordcomputerstimme | Anfrage durch Benutzer versendet; Antwort ausstehend; Nutzung/Verteilung/Cloning ohne geklärte Erlaubnis blockiert |
+
+Finanzdaten laut bisherigem Stand unter `%LOCALAPPDATA%\CLIN\FlightAssist\finance-v2.json` mit Backup; tatsächlichen Pfad im Code prüfen. Migration, Deduplizierung, manuelle Korrekturen, Kategorien, Notizen, Suche, Filter, Import/Export und bestehende Schalter erhalten. Keine automatische Identifikation von Transferpartnern ohne verlässliche Daten. ATC-Freigabe nur bei belegtem Game.log-Ereignis; Wiederöffnung eines bereits zugewiesenen Hangars ist keine neue Freigabe. Einzelne Türen/Rampen, Hangarnummer, Questdistanz, vollständige Ruf-/Blaupausendaten weiterhin nur bei bestätigter Schnittstelle.
+
+## C. Voice – aktuelle Abnahme und offene Fehler
+
+Bisherige v0.5.7-Entwicklung: HFC bleibt erhalten; zusätzliche Piper-Stimmen Amy, Lessac, Jenny (jenny_dioco), Cori und Alba, Download bei Bedarf, Lizenzprüfung je Modell; Klangprofile Original, Flight Computer, Starship, Radio, Custom; Lautstärke, Tempo, Tonhöhe, Effektstärke, Pause, Vorschau, Import/Export, individuelle Texte und IPA, Platzhalter und Rücksetzen. Tatsächlichen Umfang im Code prüfen. Neue Stimmen und Effekte nicht als akustisch abgenommen behandeln.
+
+**Gemeldete Fehler (20.12.2026):** zuletzt hinzugefügter Sprachsynthesizer nicht nutzbar; bei Geldtransfer spricht Windows statt ausgewählter Stimme; Zahlenaussprache unzureichend. Ursachen noch nicht verifiziert. Modell-Download, Dateien, Bibliotheken, Engine-Auswahl, Vorschau, Fehlerdiagnose und Fallback prüfen. HFC-Funktion erhalten.
+
+Ziel: alle statischen und dynamischen Ansagen durch dieselbe zentrale Sprachsteuerung, ausgewählte Stimme und Klangprofile. Kein stiller Wechsel zur Windows-Stimme; Windows-Fallback als ausdrücklich aktivierbare Notfalloption vorsehen. Kritische Warnungen behalten Priorität. Dynamische Beträge, Höhen, Entfernungen, Geschwindigkeiten, Prozentwerte und Zeiten sprachabhängig in ausgeschriebene Zahlen umwandeln, ohne Genauigkeitsverlust oder Änderung der gespeicherten Werte. Beispiele: 500 → five hundred credits; 1.250 → one thousand two hundred and fifty credits; 1.500.000 → one million five hundred thousand credits. Vorschau dynamischer Ansagen mit frei eingegebenen Testwerten ohne echte Buchung vorsehen. Diese Nachbesserungen sind verbindlich angenommen; noch nicht umgesetzt oder praktisch abgenommen.
+
+Quantum: einmalige geschätzte Dauer am Anfang, auch bei verspätet eintreffender ETA; keine standardmäßigen Restzeit- oder Abschlussdaueransagen, einzeln schaltbar. Startansage und Daueransage nicht überlappen; bisher vorgeschlagene Standardpause 300 ms, zentrale Queue. Kalibrierung, Start, Ende und Abbruch bleiben getrennt. Visuelle Werte nicht entfernen. Bei fehlender ETA keine erfundene Dauer; bei Abbruch keine falsche Ankunft.
+
+### Verbindliches HFC-Aussprachewörterbuch
+
+| Begriff | IPA für HFC | Status |
+|---|---|---|
+| VTOL | `ˈviːtɑːl` | Akustisch abgenommen |
+| Enabled | `ɛnˈeɪɪbəld` | Akustisch abgenommen |
+| Disabled | `dɪsˈeɪɪbəld` | Akustisch abgenommen |
+| VTOL enabled | `ˈviːtɑːl ɛnˈeɪɪbəld.` | Akustisch abgenommen |
+| VTOL disabled | `ˈviːtɑːl dɪsˈeɪɪbəld.` | Akustisch abgenommen |
+| Touchdown | Original `tˈʌtʃdˌaʊn.` | Offen |
+
+Touchdown: Down klingt zu kurz bzw. wie „dawn“ statt „dauwn“, Touch darf nicht verschluckt werden. `tˈʌtʃ dˈɑʊn.` kam näher, aber noch nicht richtig. Zuletzt vorgeschlagene, nicht abgenommene Varianten: `tˈʌtʃ dˈɑun.`, `tˈʌtʃ dˈɑʊwn.`, `tˈʌtʃ dˈɑuwn.`. Keine davon als Standard festlegen, bis Benutzer Hörtest bestätigt.
+
+Abgenommene HFC-Varianten sind engine-spezifische Anpassungen, nicht zwingend linguistisch standardisierte IPA. In allen passenden Ansagen konsistent einsetzen, als neue Werkseinstellungen hinterlegen, persönliche Änderungen nicht überschreiben. Andere Stimmen separat testen. Original-Lautschrift und Reset-Funktion erhalten.
+
+## D. Single Instance (angenommen)
+
+Pro Windows-Benutzer/Sitzung nur eine laufende CLIN-Instanz, auch bei verschiedenen Installationspfaden/Testversionen. Zweiter Start aktiviert vorhandenes Fenster, auch minimiert oder im Tray. Vorgeschlagene Technik: benannter Mutex und Named Pipe mit sauberer Fehlerbehandlung. Keine doppelten SDK-Verbindungen, Sprachqueues oder Finanzbuchungen. Kein erzwungenes Beenden beim normalen Start; kontrollierter Updater-Neustart, Autostart und Wiederanlauf nach Absturz testen. Noch nicht implementiert.
+
+## E. Modulares Ingame-Widget-System (vollständig angenommen)
+
+Eigenen Reiter **Widgets** ergänzen. Externe transparente Windows-Fenster innerhalb derselben CLIN-Instanz, keine Änderung des Spiels. Quantum und lokale Uhr unabhängig aktivierbar, jeweils Auswahl **Aus / A / B / C**. Bestehende Bordcomputeranzeige und Ansagen bleiben unverändert nutzbar.
+
+### Quantum Flight Widget
+
+- A – minimalistisch (vorgeschlagenes Standardlayout bei Aktivierung): Titel QUANTUM TRAVEL, großer Countdown, Fortschrittsbalken und Prozent.
+- B – Bordcomputer: CLIN-Titel, Restzeit, Fortschritt, vergangene Flugzeit, geschätzte Gesamtdauer, voraussichtliche Ankunftszeit, Restdistanz.
+- C – ultra-kompakt: `QT ◈ 02:17 | 48 %` (Beispielwerte).
+- Automatisch bei Quantum-Start einblenden, nach Ende/Abbruch ausblenden; einzeln konfigurierbar. Einzelanzeigen schaltbar. Vorhandenes ETA-Modell wiederverwenden, keine zweite unabhängige Berechnung. Fehlende/alte Daten sichtbar als nicht verfügbar behandeln.
+
+### Local Clock Widget
+
+- A – minimalistisch: LOCAL TIME und HH:mm.
+- B – mit Datum: CLIN · LOCAL TIME, HH:mm:ss, Wochentag und Datum.
+- C – ultra-kompakt: `◷ 19:42` (Beispielwert).
+- Lokale Windows-Systemzeit, **24-Stunden-Format**, automatische Zeitzonen-/Sommerzeitbehandlung; Sekunden, Datum und Wochentag einzeln schaltbar. Unabhängig von SDK und Quantum-Flug.
+
+### Gemeinsame Einstellungen und Bedienung
+
+- Jedes Widget frei verschiebbar, skalierbar, sperrbar; Position und Einstellungen dauerhaft speichern.
+- Gesperrt: kein Verschieben, keine Fokusübernahme, Mausklicks an Spiel durchreichen. Entsperrt: Position/Größe bearbeiten. Globale Sperre und globales Ausblenden ergänzen.
+- Transparenz, Hintergrund und Rahmen ein/aus, Schriftfarbe (Standard bestehende CLIN-Farbe), Größe, Monitor, Layout, einzelne Inhalte und Tastenkürzel zum Ein-/Ausblenden.
+- Vorschau ohne Spiel, Option nur bei aktivem Spiel anzeigen; Monitorwechsel, unterschiedliche DPI, Auflösungen und Wiederherstellung sichtbarer Positionen berücksichtigen.
+- Standardmäßig keine ungefragte Überlagerung bei Bestandsinstallationen; Aktivierung durch Benutzer (konservative Empfehlung für Bestandsschutz, noch nicht ausdrücklich als Default abgenommen).
+- Spätere mögliche Widgets (noch nicht als Umsetzung beauftragt): Landehöhe/Sinkrate, Fahrwerk/VTOL, Warnungen, ATC, Boost, Finanzen, Missionen.
+
+### Sicherheits- und Testgrenze
+
+Nur externes Windows-Overlay, keine DLL-Injection, kein Hooking des Spiels, keine Spielspeicher- oder Spieldateimanipulation, keine Anti-Cheat-Umgehung. Zulässigkeit anhand aktueller offizieller RSI/CIG-Regelungen prüfen, bevor das Overlay im Spiel erprobt oder freigegeben wird. Randloser Fenstermodus ist ein technischer Ansatz, keine bestätigte Kompatibilität; exklusives Vollbild und Anti-Cheat noch offen. Bei Blockade unabhängige Widget-Vorschau und Uhrfunktion außerhalb des Spiels weiterentwickeln. Keine automatischen SDK-Aktionsketten.
+
+## F. Nächster Entwicklungsblock und Abnahme
+
+1. Aktuellen v0.5.7-Quellcode, Dokumente, Tests und vorhandene Binärversion abgleichen; fehlende Dateien benennen.
+2. Sprachsynthesizer-Fehler reproduzieren und diagnostizieren; alle dynamischen Ansagen einschließlich Finanztransfer über ausgewählte Engine prüfen; Zahlenaufbereitung und Vorschau umsetzen; abgenommene HFC-Standards migrationssicher übernehmen.
+3. Single-Instance-Schutz ergänzen; bestehende Finanz-, SDK-, Tray- und Updater-Funktionen regressionsprüfen.
+4. Angenommenes Widget-System modular ergänzen, Sicherheitsprüfung und praktische Kompatibilitätstests getrennt dokumentieren. Unabhängige Arbeiten bei Blockaden fortsetzen.
+5. Automatische Tests, Windows-Build, praktische Hörtests und Overlay-Tests durchführen; fehlende Testumgebung ausdrücklich benennen. Tests für große/negative/Nullbeträge, Sprache, Fallback, doppelte Instanzen, ETA-Abbruch, fehlende Telemetrie, Uhrformat, Widget-Sperre, Klickdurchleitung, DPI, Neustart und gespeicherte Einstellungen vorsehen.
+6. Nach jedem Block `CLIN_MASTER_UEBERGABE.md`, `PROJECT_STATUS.md`, `ROADMAP.md`, `CHANGELOG.md`, `KNOWN_ISSUES.md`, `SDK_CAPABILITIES.md`, `TEST_RESULTS.md` aktualisieren. Vollständige verwendbare Dateien oder anwendbare Patches liefern. Keine ungefragten Pushes, Tags oder Releases. v0.5.7 erst nach Fehlerbehebung und Benutzerfreigabe veröffentlichen.
+
+Die Reihenfolge ist eine Arbeitsplanung, keine Behauptung über bereits erfolgte Umsetzung. Bei „Weiter“, „Code weiter“ oder „Dann los“ tatsächlich am Quellcode arbeiten, nicht erneut konzipieren. Bestandsschutz hat oberste Priorität.
+
+## G. Verbindliche UI-Weiterentwicklung – nachträgliche Entscheidungen vom 20.12.2026
+
+**Programmierfreigabe steht ausdrücklich noch aus.** Der Benutzer möchte zuerst diese Übergabe ins Projekt laden und danach sein Go geben. Bis dahin keine Quellcodeänderungen, Builds oder Veröffentlichungen. Die folgenden Entscheidungen ergänzen A–F und haben bei Widersprüchen Vorrang. Bestandsschutz gilt insbesondere für funktionierende Systeme: UI und Darstellung modular ändern, nicht die funktionierende Fachlogik ersetzen.
+
+### G.1 Design und Navigation (angenommen)
+
+Verbindliche visuelle Grundlage ist das vom Benutzer ausgewählte Bild `Futuristisches Telemetrie-Dashboard im Weltraum.webp`. Dunkles Cockpit-Design, dezente bronzefarbene Akzente in originaler CLIN-Farbe #897257, originale Schriftgestaltung und vorhandene CLIN-Logos/abgenommenes Schiffssymbol beibehalten; generierte Ersatzlogos nicht übernehmen. Klare Abstände, gut lesbare Werte, einheitliche Bedienelemente, wenig unnötige Rahmen. Kompakte Verbindungs-/Statusleiste, einklappbare linke Navigation, kontextbezogene Untermenüs statt überladener Reiter. Alle vorhandenen Funktionen und Einstellungen erreichbar halten.
+
+| Hauptmenü | Inhalt |
+|---|---|
+| Cockpit | Hauptübersicht, Warnungen, Schiffsstatus |
+| Telemetrie | Flugdaten, Systeme, Navigation, Live-Diagramme |
+| Bordcomputer | Quantum Travel, ATC, Checklisten |
+| Copilot | Ansagen, Warnungen, Höhenansagen, Sprachsynthese, Aussprache |
+| Schiffsprofile | Standardprofile, eigene Profile, Schiffszuordnung |
+| Widgets | Quantum, lokale Uhr, Overlay-Einstellungen |
+| Verwaltung | Finanzen, Missionen, Ruf, Blaupausen |
+| Diagnose | SDK-Inspector, Game.log, Ereignisse, Aufzeichnungen |
+| Einstellungen | Allgemein, Darstellung, Verbindungen, Datensicherung, Updates |
+
+Die weiteren generierten Mockups für Cockpit, Copilot, Schiffsprofile, Widgets, Verwaltung und Bordcomputer sind gestalterische Inspiration; Benutzer erlaubt gestalterische Ausarbeitung, aber keine neuen unbestätigten Funktionen allein aufgrund der Bilder. Diagnose und Einstellungen im selben Stil ausarbeiten. Insbesondere zeigt das Bordcomputer-Mockup irrtümlich PC-Monitoring statt der vereinbarten Inhalte; maßgeblich ist die Tabelle. Keine Live-Spielkamera, erfundenen Komponenten, automatisch erkannten Fracht-/Transferdetails, Sprachkommandos oder Spiel-Schnellaktionen aus den Bildern ableiten. Alle Beispielwerte sind fiktiv. Keine Wiederaktivierung entfernter Flight Procedures/Makros. Originale Assets nur mit geklärten Nutzungsrechten.
+
+### G.2 Grafische Telemetrie (angenommen, Datenverfügbarkeit teilweise offen)
+
+Modulare Instrumente für Geschwindigkeit, Radarhöhe, absolute Höhe, Vertikalgeschwindigkeit, Boost, Flugphase, SCM/NAV, Fahrwerk, VTOL, Triebwerke, Türen, Treibstoff, Schilde und Fluglage (künstlicher Horizont nur bei bestätigten Lagewerten). Künstlicher Horizont als Instrument ist unabhängig vom verbindlichen Raumschiff-Icon. Skalen, digitale Werte, Balken und Statusindikatoren passend zur jeweiligen Messgröße. Keine fehlenden Werte als Null oder Normalzustand darstellen. SDK-Inspector als separates technisches Rohdatenwerkzeug erhalten.
+
+Live-Diagramme für Geschwindigkeit, Höhe, Radarhöhe, Vertikalrate, Boost, Treibstoffverbrauch, Quantum-Geschwindigkeit und Restzeit, jeweils nur bei verifizierter Datenbasis. Zeitfenster 30 s, 1 min, 5 min, 15 min, gesamte Aufzeichnung. Individuelle Diagrammauswahl, Einheitenumrechnung, Vollbild und Zweitmonitor. Datenlücken kenntlich machen; keine erfundenen Messwerte. Bestehende Aufzeichnungen und Warnlogik unverändert erhalten.
+
+### G.3 Abdockbare Module und Layouts
+
+Angenommen: Instrumente frei verschieben, skalieren, ausblenden, sperren, Layout speichern und zurücksetzen, schiffsspezifische Layouts, Modulbibliothek, einzelne Telemetriemodule abdocken und wieder andocken. Separate Fenster auf beliebigen Monitoren, optional immer im Vordergrund, gespeicherte Position/Größe und Sperre. Weiterbetrieb bei minimiertem Hauptfenster im Tray. Eine gemeinsame Telemetriequelle, keine zweite CLIN-Instanz, keine doppelte Sprachqueue oder Finanzbuchung. Abdocken meint ausschließlich UI-Fenster, nicht Schiffsaktionen.
+
+Gruppierung mehrerer Module in einem Fenster und Layout-Vorlagen Standard, Cockpit, Landing, Quantum, Systeme, Minimal, Benutzerdefiniert sind verbindlich angenommen. Gruppen gemeinsam abdocken, verschieben, skalieren, sperren, speichern, wieder auflösen und andocken können. Fenster bei Monitorverlust/DPI-Wechsel wieder sichtbar machen. Schließen eines Moduls darf keine Fachfunktion abschalten. Layout-Reset darf keine anderen Einstellungen oder Daten löschen. Ingame-Overlays bleiben getrennt von normalen abdockbaren Desktopfenstern; Abschnitt E gilt unverändert. Weitere Ingame-Widgets nur nach gesonderter Freigabe und Sicherheitsprüfung.
+
+### G.4 Umsetzung nach ausdrücklichem Go
+
+Zuerst tatsächlichen aktuellen Quellcode und Dokumentation prüfen (A/F). Voice-Fehler, Single Instance und Widget-Aufgaben bleiben bestehen. UI in zusammenhängenden, regressionsgeprüften Schritten ergänzen: gemeinsame Navigation und Styles, vorhandene Ansichten einbinden, grafische Telemetriemodule und Layoutpersistenz, Fenster-Docking, Widget-Verwaltung, übrige Ansichten. Bestehende Datenmodelle, Dienste, Einstellungen, Profile, Sprachsteuerung, Finanzbuchung, SDK, Tray, Updater, Installer und Deployment erhalten. Keine unnötigen Refactorings. Bei technischen Blockaden unabhängige Aufgaben weiterführen. Tests für Erreichbarkeit aller bisherigen Funktionen, Einstellungen/Migration, Layoutspeicherung, Sperren, Abdocken/Wiederandocken, mehrere Monitore/DPI, Tray, fehlende/veraltete SDK-Daten, Ressourcenverbrauch und Regressionen. Praktische Windows- und Overlay-Tests separat nachweisen. Alle sieben Projektdokumente nach Entwicklungsblöcken aktualisieren.
+
+Status: Menüstruktur, grafische modulare Telemetrie und Abdocken angenommen; ausgewähltes Telemetrie-Mockup als Designgrundlage angenommen; weitere Mockups als Inspiration erstellt; Umsetzung und Tests ausstehend. Aktueller v0.5.7-Quellcode wurde für diese reine Dokumentaktualisierung nicht erneut geprüft. Keine neue Version oder Veröffentlichung. Die Programmierfreigabe muss nach dieser Übergabe ausdrücklich erfolgen; frühere allgemeine Weiter-Befehle ersetzen sie nicht.
+
+## H. Abschließende Umfangsfreigabe und Fehlerberichte – 20.12.2026
+
+Der Benutzer hat sämtliche in A–G beschriebenen aktuellen Entwicklungsaufgaben einschließlich der zusätzlichen Warnsystemprüfung angenommen. Dies ist die verbindliche Umfangsfreigabe, nicht die ausdrücklich noch ausstehende Freigabe zum Programmieren. Keine erneute Konzeptdiskussion oder Einzelzustimmung für diese Aufgaben verlangen. Historische, verworfene oder sicherheitsbedingt gesperrte Funktionen bleiben davon unberührt.
+
+### H.1 Oxygen critical – Fehlwarnung im Hangar
+
+Benutzerbericht: Beim Betreten des eigenen Hangars ertönt eine kritische Sauerstoffwarnung, obwohl kein Sauerstoffmangel vorliegt. Beleg: `image(20261220-084238).webp`, Ereignisprotokoll 09:41:54 `Oxygen critical · en_US-hfc_female-medium`. Um 09:20:46 waren Flugansagen wegen fehlender Fahrzeugdaten pausiert. Das Protokoll belegt die Ansage, nicht den auslösenden SDK-Wert. Ursache unbekannt; fehlende, ungültige, veraltete oder kurzzeitig fehlerhafte Telemetrie beim Kontextwechsel ist lediglich eine Hypothese.
+
+- Tatsächliche Sauerstoffquelle, Einheit, Gültigkeit, Aktualität, Kontext und Warnregel im aktuellen Quellcode und SDK prüfen. Bei Bedarf gezielte Aufzeichnung beim Betreten/Verlassen des Hangars anfordern.
+- Keine pauschale Deaktivierung im Hangar oder auf Stationen. Bei tatsächlich kritischem Sauerstoffmangel auch dort unverzüglich warnen, soweit zuverlässige Daten vorliegen.
+- Fehlende/ungültige Werte nicht als Null interpretieren; Kontextwechsel und kurzzeitige Messfehler gezielt behandeln, ohne echte kritische Zustände zu verzögern. Warnstatus bei bestätigter Erholung korrekt zurücksetzen.
+- Regressionstests: normaler Hangar, Station, Schiffsein-/ausstieg, Datenverlust, ungültige/veraltete Werte, kurzer Messfehler, echter kritischer Zustand einschließlich Hangar, Erholung und erneute Warnung.
+- Status: Fehler gemeldet, Korrektur angenommen; Ursache, Implementierung und Tests offen.
+
+### H.2 Finanzansagen und Sprachsynthese
+
+Derselbe Screenshot zeigt um 09:15:25 `Kontostand 1309854 · Microsoft Zira Desktop`, während andere Ansagen HFC verwenden. Dies bestätigt die abweichende Engine im Protokoll, nicht ihre technische Ursache. Geldtransfer und Kontostand ausdrücklich gemeinsam prüfen, ebenso alle weiteren dynamischen Ansagen. Abschnitt C vollständig umsetzen: zuletzt ergänzten Synthesizer diagnostizieren, einheitliche ausgewählte Stimme/Klangprofil, kein stiller Windows-Fallback, sprachgerechte Zahlenaussprache, dynamische Vorschau, HFC-Wörterbuch migrationssicher übernehmen, Touchdown akustisch optimieren. Gespeicherte Finanzwerte, Buchungslogik und individuelle Aussprache unverändert schützen. Fehlerbehebung angenommen, noch nicht implementiert oder getestet.
+
+### H.3 Zusätzliche verbindliche Warnsystemprüfung
+
+| Warnsystem | Prüfauftrag | Status |
+|---|---|---|
+| Sauerstoff | Fehlwarnungen, Kontext, Gültigkeit | Angenommen |
+| Wasserstoff | Füllstand, Warnschwellen | Angenommen |
+| Quantum-Treibstoff | Füllstand, Warnschwellen | Angenommen |
+| Schilde | Status, kritische Zustände | Angenommen |
+| Triebwerke | Status, Fehlermeldungen | Angenommen |
+| Energieversorgung | Plausibilität der Warnungen | Angenommen |
+| Kollisionswarnungen | Unberechtigte Warnungen, echte Gefahr erhalten | Angenommen |
+| Flughöhe | Ungültige Messwerte | Angenommen |
+| Sinkgeschwindigkeit | Flugphasenabhängige Warnungen | Angenommen |
+
+Prüfauftrag bedeutet keine pauschale Neuentwicklung aller Regeln. Nur nachgewiesene Fehler korrigieren, funktionierende Systeme und Einstellungen erhalten. Fehlende SDK-Unterstützung dokumentieren, keine Werte oder Warnungen erfinden. Bestehende PROX-, Start-/Lande- und kritische Warnregressionen erneut prüfen.
+
+### H.4 Verbindliche Reihenfolge nach Programmier-Go
+
+1. Aktuellen Quellcode, Dokumentation, Testpaket und Repository-Stand prüfen.
+2. Sprachfehler und Sauerstoff-Fehlwarnung diagnostizieren und beheben.
+3. Alle Warnsysteme aus H.3 prüfen und nachgewiesene Fehler korrigieren.
+4. Single-Instance-Schutz umsetzen.
+5. Modulares Fenster- und Widget-System einschließlich Gruppen und aller angenommenen Layouts entwickeln.
+6. Navigation und Benutzeroberfläche gemäß G überarbeiten.
+7. Grafische Telemetrie und Live-Diagramme umsetzen; verifizierte SDK-Daten verwenden.
+8. Sämtliche bestehenden Funktionen und Einstellungen in die neue Oberfläche integrieren.
+9. Regressionstests, Windows-Build und praktische Abnahmen durchführen, soweit tatsächlich möglich.
+10. Alle sieben Projektdokumente aktualisieren und verwendbare Testversion bereitstellen.
+
+Unabhängige Aufgaben bei Blockaden weiterführen. Keine Veröffentlichung ohne Freigabe. Die aktuelle Dokumentaktualisierung ist kein Entwicklungsblock: kein Quellcode geändert, kein neuer Test ausgeführt, keine Fehlerursache verifiziert. Aktuelle Quellen und tatsächliche Testumgebung müssen vor Umsetzung geprüft werden. Overlay-Zulässigkeit und SDK-Datenverfügbarkeit bleiben offene technische Prüfungen.
+
+**BESTANDSSCHUTZ HAT OBERSTE PRIORITÄT.**
+
+---
+
+# Erhaltene Grundspezifikation vom 19.12.2026
+
+Die folgenden Kapitel bleiben als fachliche Grundlage erhalten. Bei Widersprüchen gelten die Abschnitte A–H oben. Insbesondere sind ältere Planungen zu Flight Procedures/Makros, Versionsstand, Icon und Quantum-Zeitansagen durch die aktuellen Entscheidungen ersetzt.
+
 # CLIN FLIGHT ASSIST
 ## Verbindliche Master-Projektanweisung und Entwicklungsübergabe
-Stand: 19.12.2026
+Historischer Stand der Grundspezifikation: 19.12.2026
 
 # 1. Projektübernahme
 
@@ -10,7 +357,7 @@ Es handelt sich ausdrücklich nicht um eine Neuentwicklung.
 
 Das Programm existiert bereits, verfügt über einen funktionierenden Quellcode, eine GitHub-Infrastruktur, automatisierte Tests, einen Installer und einen funktionierenden Veröffentlichungsprozess.
 
-Der zuletzt bestätigte veröffentlichte Versionsstand ist v0.5.3.
+Der zuletzt bestätigte veröffentlichte Versionsstand ist v0.5.6; v0.5.7 Voice ist unveröffentlicht in Testphase.
 
 Vor Beginn der Entwicklung muss der tatsächlich aktuelle Quellcode geprüft werden.
 
@@ -228,7 +575,7 @@ Statusfarben sollen sinnvoll eingesetzt werden:
 - Rot: kritische Warnung
 - Grau: inaktiv oder nicht verfügbar
 
-Die abgenommene Raumschiff-Silhouette CLIN_FlightAssist_Ship.ico gilt für Tray, Fenster, Kopfzeile, Taskleiste, EXE und Installer.
+Das abgenommene Programmsymbol ist die Raumschiff-Silhouette `CLIN_FlightAssist_Ship.ico` in CLIN-Farbe (siehe aktuelle Entscheidung B).
 
 Anforderungen an das Symbol:
 
@@ -856,7 +1203,7 @@ Keine automatische Bestätigung ohne ausreichende Telemetrie.
 
 # 22. Flight Procedures und Makros
 
-Ein eigenständiges Modul namens „Flight Procedures“ ergänzen.
+Historische Planung: Ein eigenständiges Modul namens „Flight Procedures“ war vorgesehen. Der sichtbare Reiter wurde auf Benutzerwunsch entfernt; keine Reaktivierung ohne neue Freigabe (siehe B).
 
 Ziel ist die Unterstützung standardisierter Flugabläufe.
 
@@ -1605,9 +1952,7 @@ Tatsächliche Gefahren müssen weiterhin erkannt werden, sofern die vorhandenen 
 
 # 40. Aktueller Entwicklungsstand
 
-Zuletzt bestätigte veröffentlichte Basis:
-
-v0.5.3.
+Historischer Stand dieses Kapitels: v0.5.3. Aktueller Stand siehe A: v0.5.6 veröffentlicht, v0.5.7 Voice in Testphase.
 
 Bereits vorhandene beziehungsweise implementierte Bereiche, deren tatsächlicher aktueller Stand im Quellcode zu prüfen ist:
 
@@ -1849,16 +2194,3 @@ Keine Veröffentlichung ohne Freigabe des Benutzers.
 **CLIN Flight Assist wird weiterentwickelt und nicht neu erfunden.**
 
 **BESTANDSSCHUTZ HAT OBERSTE PRIORITÄT.**
-# 48. Übergabe 19.12.2026 · lokaler Teststand 0.5.4
-
-Letzte bestätigte Veröffentlichung v0.5.3. Als Basis diente der vollständige Quellordner des 0.5.3-Sprachupdates. Live-Abgleich mit main ausstehend. Die Statusdateien dieses Pakets ergänzen die Kapitel 40 bis 47. Im Konfliktfall gilt die Schiffssilhouette im Tray. Alle bisherigen Zusagen bleiben erhalten. Neue Erweiterungen einzeln abschaltbar und bearbeitbar auslegen. Keine aktive SDK-Steuerung, keine Veröffentlichung.
-
-Die Asgard-Aufnahme enthält einen Stationsanflug. Der Radar-Platzhalter ist keine Entfernung. Benni hat eine zweite Funkanfrage zum Öffnen des bereits freigegebenen Hangars bestätigt. Keine zweite Freigabe und kein Torstatus daraus ableiten. Quantum-Reisedauer, Restzeit, Ankunftsuhrzeit und Entfernung separat behandeln. Nächste Schritte siehe ROADMAP.md.
-
-# 49. Übergabe 0.5.5 · 19.12.2026
-
-Neueste Entscheidung von Benni hat Vorrang vor den Kapiteln 22–24 und 48. Flight Procedures aus der Oberfläche entfernen und den Ablauf sowie die Eingabeüberwachung deaktivieren. Bestehende Checklisten und unabhängige Überwachungsfunktionen behalten. Die Definitionen für eine spätere Entscheidung im Quellcode erhalten. Automatische Buchführung und bisherige Importe gehören in Finanzen. Erfassung und Sicherung getrennt schaltbar. Stand, Migration und offene Abnahme siehe PROJECT_STATUS.md und START_0.5.5.txt. Keine Veröffentlichung.
-
-# 50. Übergabe 0.5.6
-
-Benni hat die Schiffssilhouette für sämtliche Programmsymbole freigegeben. Der alte Horizont bleibt ausschließlich als ungenutzte Quelldatei erhalten. Keine Veröffentlichung.

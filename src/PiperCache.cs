@@ -18,7 +18,7 @@ internal sealed class PiperCache
 
     private readonly string cache;
     private readonly SemaphoreSlim mutex=new(1,1);
-    public const string Greeting="Flight System Online.";
+    public const string Greeting="Flight System On.";
     private readonly int tempo;
     public bool German {get;}
     public string Label=>Path.GetFileNameWithoutExtension(model);
@@ -54,7 +54,15 @@ internal sealed class PiperCache
         }
         finally{mutex.Release();}
     }
-    private void Render(string[] missing,CancellationToken cancel)
+    public async Task<byte[]> Transient(string phrase,CancellationToken cancel)
+    {
+        using var buffer=new MemoryStream();
+        await mutex.WaitAsync(cancel);
+        try{await Task.Run(()=>Render(new[]{phrase},cancel,buffer),cancel);}
+        finally{mutex.Release();}
+        return buffer.ToArray();
+    }
+    private void Render(string[] missing,CancellationToken cancel,MemoryStream? buffer=null)
     {
         if(new FileInfo(model).Length<1000000)throw new IOException("ONNX-Datei zu klein. Bitte Modell prüfen.");
         using var config=JsonDocument.Parse(File.ReadAllBytes(model+".json"));
@@ -92,16 +100,16 @@ internal sealed class PiperCache
             string dest=Path.Combine(cache,Name(phrase)),tmp=dest+Guid.NewGuid().ToString("N");
             try
             {
-                using(var w=new BinaryWriter(File.Create(tmp)))
+                using(var w=new BinaryWriter(buffer is null?File.Create(tmp):buffer,Encoding.UTF8,buffer!=null))
                 {
                     w.Write("RIFF"u8);w.Write(36+samples.Length*2);w.Write("WAVEfmt "u8);w.Write(16);
                     w.Write((short)1);w.Write((short)1);w.Write(rate);w.Write(rate*2);w.Write((short)2);w.Write((short)16);
                     w.Write("data"u8);w.Write(samples.Length*2);
                     foreach(float sample in samples)w.Write((short)(sample/peak*29500));
                 }
-                File.Move(tmp,dest,true);
+                if(buffer==null)File.Move(tmp,dest,true);
             }
-            finally{File.Delete(tmp);}
+            finally{if(buffer==null)File.Delete(tmp);}
         }
     }
 }

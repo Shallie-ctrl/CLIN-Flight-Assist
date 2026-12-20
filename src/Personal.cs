@@ -15,6 +15,7 @@ public sealed class Personal
     public bool Learn {get;set;}
     public bool Chime {get;set;}
     public bool Hotkey {get;set;}
+    public int[] Keys {get;set;}=Shortcut.Defaults();
     public bool EnglishUI {get;set;}
     public string Device {get;set;}="";
     public int Routine {get;set;}=100;

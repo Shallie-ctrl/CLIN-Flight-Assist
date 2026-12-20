@@ -1,0 +1,46 @@
+CLIN Flight Assist 0.5.7 · Windows x64 · lokaler Test
+
+Beim beobachteten Quantum-Start folgt einmal die geschätzte Dauer auf die Startmeldung. Die Pause beträgt standardmäßig 300 ms ab Wiedergabeende. Kritische Warnungen haben Vorrang. Restzeit und Flugzeit am Ende sind standardmäßig stumm. Anzeigen bleiben unabhängig.
+
+Unter Bordcomputer → Flugüberwachung und Quantum die Zeitansagen und Reisedauer aktivieren, falls ein früherer Teststand stumm gespeichert wurde. Bei 0.5.6 mit allen drei Zeitoptionen aktiv wird die neue Voreinstellung geladen. Gemischte Auswahlen bleiben erhalten.
+
+Unter Stimme ein Modell aktivieren. Bei Bedarf über die Modellkarte die Bedingungen prüfen und eine Stimme lokal laden. Modelle sind nicht enthalten. HFC bleibt verfügbar. Die fünf zusätzlichen Angebote sind Alba, Cori, Jenny, Amy und Lessac. Es gibt keine RSI-Originalstimme und keinen Stimmklon.
+
+Stimme → Klang und Aussprache
+• Sprache und Ansage auswählen, etwa jump oder ops.Reisedauer. Vorhören nutzt für die Dauer 2 Minuten 17 Sekunden. Änderungen mit „Klang und Aussprache speichern“ übernehmen.
+• Beispiel für einen eigenen Text auf Deutsch „Reisezeit etwa {duration}.“ Das Wörterbuch akzeptiert eine Ersetzung je Zeile, etwa CLIN=Klinn. {text} übernimmt den bisherigen Text, {m} die Höhe. Für dynamische Zeitangaben funktioniert auch {0}.
+• Standardzeiten funktionieren in Piper ohne eSpeak NG. Für frei formulierten Text und Wörterbuch in Piper eSpeak NG installieren oder IPA eintragen. IPA hat in Piper Vorrang. Windows spricht den Text. Bei fehlender Piper-Ausgabe zeigt CLIN die Ersatzstimme an. Nach einem Piper-Start entfällt eine nicht erzeugbare Dauer, um den Sprecher beizubehalten.
+• Original lässt den Klangfilter aus. Custom bietet Filter und Echo. Globale und individuelle Tonhöhe verändern auch die Dauer. Für die Pause vor der Reisedauer den Eintrag jump bearbeiten.
+• Import lädt einen Entwurf. Export sichert Klang und Aussprache separat. Ablage unter %LOCALAPPDATA%\CLIN\FlightAssist\voice-studio-v1.json. Vor einem Test den Datenordner sichern, da vorhandene Einstellungen gemeinsam genutzt werden.
+
+
+CLIN im Tray vollständig beenden. Separat entpacken, bisherige Installation behalten.
+Im Quellpaket START_TEST.cmd aufrufen. Benötigt .NET 8 SDK und ggf. Internet für NuGet.
+Im fertigen Windows-Paket App\CLIN.FlightAssist.exe direkt starten.
+Bei aktiviertem Tray-Start das Schiffssymbol doppelklicken. Oben v0.5.7 prüfen.
+
+Finanzen
+• Live-Kontostand und Automatisch buchen und speichern aktivieren. Beide Schalter speichern sofort.
+  Bei einer frischen Konfiguration sind beide an. Bei Übernahme gelten die bisherigen Einstellungen.
+  Unter Bordcomputer → Flugüberwachung und Quantum muss der Hauptschalter aktiv sein.
+• Nach Aufbau der SDK-Verbindung auf „Aufzeichnung“ und stabilen Betrag achten.
+  Der erste Wert dient als Ausgangspunkt. Keine Aufnahme im Inspector notwendig.
+  Die erste stabile Änderung erscheint in Finanzen. Auch im Tray bleibt die Auswertung aktiv.
+• Kontrolltest mit bekanntem kleinen Betrag. Datum, Betrag und Vorzeichen prüfen.
+  Nach Neustart dieselbe Zeile kontrollieren. Filter auf Alle setzen.
+• Mit Kategorie und Notiz ergänzen, etwa Spielertransfer und Name. Ändern bearbeitet die
+  markierte Zeile. Neu buchen fügt eine weitere Zeile mit aktuellem Zeitstempel ein.
+  Ganze Beträge ohne Tausendertrennzeichen eingeben. Ausgaben mit Minus.
+• Der angezeigte SDK-Saldo bleibt vom lokalen Buch getrennt. Netto summiert die gefilterten
+  Buchungen. CSV exportiert den Ausschnitt, Sicherung alle Buchungen als JSON.
+  Import führt JSON-Sicherungen oder frühere SDK-Aufnahmen (.jsonl) zusammen.
+• 0.5.4-Journalbuchungen mit Betrag werden beim ersten Aufbau des Finanzbuchs kopiert.
+  Das Original bleibt erhalten. Alte Finanzimporte bei Bedarf aus den JSONL-Dateien neu laden.
+  Die früheren Notizen werden über den passenden Buchungsschlüssel zugeordnet.
+• Ablage unter %LOCALAPPDATA%\CLIN\FlightAssist in finance-v2.json.
+  Bei Aktualisierung wird die Vorversion als .bak gesichert. Finanzexporte privat halten.
+
+Die bisherigen Checklisten bleiben erhalten. Standardprofile stehen in Schiffsprofil.
+Flugphasen, Quantum, Türen, Game.log und Modulimport sind im Bordcomputer.
+Vorlagen stehen unter Ansagen. Missionen, Ruf, Blaupausen und ATC bleiben im Journal.
+Keine Prozedur oder zugehörige Tastatur- oder Joystickabfrage startet.

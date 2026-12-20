@@ -8,7 +8,7 @@ public static class GermanSpeech
 {
     static readonly string[] Small={"nʊl","aɪns","tsvaɪ","dʁaɪ","fiːɐ","fʏnf","zɛks","ziːbən","axt","nɔʏn","tseːn","ɛlf","tsvœlf","dʁaɪtseːn","fiːɐtseːn","fʏnftseːn","zɛçtseːn","ziːptseːn","axtseːn","nɔʏntseːn"};
     static readonly string[] Decades={"","","tsvantsɪç","dʁaɪsɪç","fɪʁtsɪç","fʏnftsɪç","zɛçtsɪç","ziːptsɪç","axtsɪç","nɔʏntsɪç"};
-    static string Number(int n)
+    internal static string Number(int n)
     {
         if(n<20)return Small[n];
         if(n<100)return (n%10==0?"":(n%10==1?"aɪn":Small[n%10])+"ʊnt")+Decades[n/10];

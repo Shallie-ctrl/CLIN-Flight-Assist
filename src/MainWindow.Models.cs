@@ -20,10 +20,21 @@ public partial class MainWindow
     }
     private static readonly Pack[] packs={
         new("en_US-hfc_female-medium","HFC Female · EN ♀","CC BY-NC-SA 4.0"),
+        new("en_GB-alba-medium","Alba · UK ♀","CC BY 4.0 · MODEL_CARD"),
+        new("en_GB-cori-medium","Cori Medium · UK ♀","NVIDIA Hi-Fi TTS · CC BY 4.0"),
+        new("en_GB-cori-high","Cori High · UK ♀","LibriVox · Datensatz gemeinfrei · Piper-Repository MIT"),
+        new("en_GB-jenny_dioco-medium","Jenny · UK ♀","Dioco · MODEL_CARD prüfen"),
+        new("en_US-amy-medium","Amy · US ♀","Datensatzbedingungen im MODEL_CARD prüfen"),
+        new("en_US-lessac-low","Lessac Low · US ♀","Blizzard 2013 · Freigabe offen"),
+        new("en_US-lessac-medium","Lessac Medium · US ♀","Blizzard 2013 · Freigabe offen"),
+        new("en_US-lessac-high","Lessac High · US ♀","Blizzard 2013 · Freigabe offen"),
         new("en_US-ljspeech-medium","LJ Speech · EN ♀","Public domain"),
         new("en_US-hfc_male-medium","HFC Male · EN ♂","CC BY-NC-SA 4.0"),
         new("en_US-ryan-medium","Ryan · EN ♂","CC BY-NC-SA 4.0"),
-        new("de_DE-kerstin-low","Kerstin · DE ♀","CC0"),
+        new("de_DE-kerstin-low","Kerstin Low · DE ♀","CC0"),
+        new("de_DE-kerstin-medium","Kerstin Medium · DE ♀","rhasspy · Kerstin CC0 · MODEL_CARD vor Download prüfen"),
+        new("de_DE-eva_k-x_low","Eva K · X-Low · DE ♀","M-AILABS © 2017–2019 · Lizenzhinweise in STIMMEN.md"),
+        new("de_DE-ramona-low","Ramona Low · DE ♀","M-AILABS © 2017–2019 · Lizenzhinweise in STIMMEN.md"),
         new("de_DE-thorsten-medium","Thorsten · DE ♂","CC0")};
     private const string Hub="https://huggingface.co/rhasspy/piper-voices/";
     private string ModelDir=>Path.Combine(dataDir,"Models");
@@ -31,7 +42,7 @@ public partial class MainWindow
     private List<Pack> available=new();
     private PiperCache VoiceCache(int speed,string id)
     {
-        var pack=available.FirstOrDefault(x=>x.Id==id)??available.FirstOrDefault(x=>x.Id==packs[0].Id);
+        var pack=available.FirstOrDefault(x=>x.Id==(string.IsNullOrEmpty(id)?packs[0].Id:id));
         return new PiperCache(dataDir,speed,pack?.Source??"",pack?.German==true);
     }
     private void LoadModels(string? pick=null)
@@ -40,12 +51,26 @@ public partial class MainWindow
         foreach(var pack in packs)
         {
             string path=Path.Combine(ModelDir,pack.Id+".onnx");
-            if(!File.Exists(path)&&pack==packs[0])path=PiperCache.Legacy();
+#if CLIN_DESKTOP_TRIAL
+            var installed=Path.Combine(regularDir+"-DesktopT22","Models",pack.Id+".onnx");
+            if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-DesktopT21","Models",pack.Id+".onnx");
+            if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-DesktopT2","Models",pack.Id+".onnx");
+            if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-DesktopT1","Models",pack.Id+".onnx");
+            if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir,"Models",pack.Id+".onnx");
+            if(!File.Exists(path)&&File.Exists(installed)&&File.Exists(installed+".json"))path=installed;
+#endif
+            if((!File.Exists(path)||!File.Exists(path+".json"))&&pack==packs[0])path=PiperCache.Legacy();
             available.Add(pack with{Source=File.Exists(path)&&File.Exists(path+".json")?path:""});
         }
         try
         {
-            if(Directory.Exists(ModelDir))foreach(string path in Directory.GetFiles(ModelDir,"*.onnx"))
+            var folders=new List<string>{ModelDir};
+#if CLIN_DESKTOP_TRIAL
+            folders.Add(Path.Combine(regularDir+"-DesktopT22","Models"));
+            folders.Add(Path.Combine(regularDir+"-DesktopT21","Models"));
+#endif
+            foreach(string folder in folders.Where(Directory.Exists))
+            foreach(string path in Directory.GetFiles(folder,"*.onnx"))
             {
                 string key=Path.GetFileNameWithoutExtension(path);
                 if(!File.Exists(path+".json")||available.Any(x=>x.Id==key))continue;
@@ -59,7 +84,7 @@ public partial class MainWindow
     private void ModelChanged(object sender,SelectionChangedEventArgs e)
     {
         if(Choice is not Pack m||ModelNote==null)return;
-        ModelNote.Text=(m.Source==""?T("Zum Download","Available"):T("Installiert","Installed"))+"   ·   "+T("Datensatz","Dataset")+" "+m.Terms+
+        ModelNote.Text=(m.Source==""&&m.Id.StartsWith("en_US-lessac-",StringComparison.Ordinal)?"Lizenzprüfung offen":m.Source==""?T("Zum Download","Available"):T("Installiert","Installed"))+"   ·   "+T("Datensatz","Dataset")+" "+m.Terms+
             (m.Source!=""&&prefs.UseHfc&&(custom.Model==m.Id||custom.Model==""&&m.Id==packs[0].Id)?T("   ·   Aktiv","   ·   Active"):"");
     }
     private static bool Inspect(string path)
@@ -94,6 +119,8 @@ public partial class MainWindow
     private async void DownloadModel(object sender,RoutedEventArgs e)
     {
         if(transferring||Choice is not Pack m||m.Source!=""){Transfer.Text=T("Bitte eine fehlende Stimme auswählen.","Select an uninstalled voice.");return;}
+        if(m.Id.StartsWith("en_US-lessac-",StringComparison.Ordinal))
+        {Transfer.Text="Lessac · Modellrechte für CLIN noch offen. Kein automatischer Download.";return;}
         string link=Hub+"blob/main/"+m.Folder+"MODEL_CARD";
         if(MessageBox.Show(this,m.Title+" · "+m.Terms+"\n"+link+"\n\n"+T("Hinweise zum Datensatz beachten. Modell und JSON von Hugging Face herunterladen?","Review dataset terms. Download model and JSON from Hugging Face?"),"CLIN",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
         string tmp=Path.Combine(ModelDir,Guid.NewGuid()+".part");
@@ -109,7 +136,7 @@ public partial class MainWindow
             }
             Transfer.Text=T("Modell prüfen …","Checking model …");await InstallPair(tmp,m.Id,m.German);
         }
-        catch(Exception ex){Transfer.Text=ex.Message;}
+        catch(Exception ex){Transfer.Text="Piper · "+m.Id+" · "+ex.GetBaseException().Message;}
         finally{transferring=false;try{File.Delete(tmp);File.Delete(tmp+".json");}catch{}}
     }
     private async void ImportModel(object sender,RoutedEventArgs e)
@@ -144,16 +171,31 @@ public partial class MainWindow
         {
             var cache=VoiceCache((int)RateBox.Value,m.Id);
             await cache.Prepare(new[]{m.German?"100 Meter":"100 meters"},audioLife.Token);
-            if(Choice!=m||closing||liveAudio&&priority>=2)return;
-            StopSpeech();Speak(new("preview","100 meters","100 Meter",0),true,cache);
+            if(Choice!=m||closing)return;
+            if(liveAudio&&priority>=2){Transfer.Text="Aktive Warnung · bitte erneut testen";return;}
+            StopSpeech();Speak(new("preview","100 meters","100 Meter",0),true,cache,trial:previewSettings?.Invoke());
         }
         catch(Exception ex){Transfer.Text=ex.Message;}
     }
-    private void ActivateModel(object sender,RoutedEventArgs e)
+    private async void ActivateModel(object sender,RoutedEventArgs e)
     {
         if(Choice is not Pack m||m.Source==""){Transfer.Text=T("Bitte zuerst herunterladen oder importieren.","Download or import first.");return;}
+        if(transferring)return;
+        try
+        {
+            transferring=true;Transfer.Text="Piper · "+m.Id+" · Modelltest …";
+            var test=VoiceCache((int)RateBox.Value,m.Id);
+            await test.Transient(m.German?"100 Meter":"100 meters",audioLife.Token);
+            if(Choice!=m||closing)return;
+        }
+        catch(Exception ex)
+        {
+            Transfer.Text="Piper · "+m.Id+" · "+ex.GetBaseException().Message;
+            return;
+        }
+        finally{transferring=false;}
         string old=custom.Model;custom.Model=m.Id;LanguageBox.SelectedIndex=m.German?1:0;HfcBox.IsChecked=true;
-        if(!ApplySettings(true)){custom.Model=old;return;}
+        if(!ApplySettings(true)){custom.Model=old;LanguageBox.SelectedIndex=prefs.German?1:0;HfcBox.IsChecked=prefs.UseHfc;return;}
         ModelChanged(sender,null!);Transfer.Text=T("Aktiv · ","Active · ")+m.Title;
     }
 }

@@ -294,6 +294,8 @@ Assert(!VoicePolicy.MayStart(2,false,0,1.19,1)&&VoicePolicy.MayStart(2,false,0,1
 Assert(VoicePolicy.Lifetime("height")<.5&&VoicePolicy.Rank(Cue.ById["engineOn"].Call())>VoicePolicy.Rank(Cue.ById["nav"].Call()),"discard stale heights and order system cues");
 Assert(new Preferences().AltitudeText(1,false)=="1 meter"&&Pronunciation.For("1 meter").Length>3,"singular meter");
 Assert(Personal.Landing.Single(x=>x.Key=="prox").English=="Warning!"&&Cue.ById["proxHigh"].De=="Gefahr!","short proximity words");
+StudioTests.Run(Assert);
 OperationsTests.Run(args,Assert);
+PanelTests.Run(Assert);
 FinanceTests.Run(Assert);
 Console.WriteLine("All tests passed.");

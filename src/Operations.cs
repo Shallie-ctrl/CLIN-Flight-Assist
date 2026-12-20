@@ -85,9 +85,10 @@ public class OpsConfig
     public bool KilometerAnzeigen {get;set;}=true;
     public bool FortschrittAnzeigen {get;set;}=true;
     public bool FlugzeitAnzeigen {get;set;}=true;
+    public bool QuantumZeitansagen {get;set;}=true;
     public bool DauerAnsagen {get;set;}=true;
-    public bool FlugzeitAnsagen {get;set;}=true;
-    public bool RestzeitAnsagen {get;set;}=true;
+    public bool FlugzeitAnsagen {get;set;}
+    public bool RestzeitAnsagen {get;set;}
     public string Sekunden {get;set;}="60,30,10";
     public bool EntfernungAnsagen {get;set;}
     public string Kilometer {get;set;}="1000000,100000,10000";
@@ -145,6 +146,8 @@ public class OpsConfig
     {
         var c=JsonSerializer.Deserialize<OpsConfig>(data,json)??throw new InvalidDataException();
         using var root=JsonDocument.Parse(data);
+        if(!root.RootElement.TryGetProperty(nameof(QuantumZeitansagen),out _) && c.DauerAnsagen && c.RestzeitAnsagen && c.FlugzeitAnsagen)
+            c.RestzeitAnsagen=c.FlugzeitAnsagen=false;
         if(!root.RootElement.TryGetProperty(nameof(GeldSpeichern),out _)&&root.RootElement.TryGetProperty(nameof(Verlauf),out _))
             c.GeldSpeichern=c.Verlauf;
         c.Validate();return c;

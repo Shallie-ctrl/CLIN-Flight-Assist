@@ -17,14 +17,29 @@ public class LogReader
     public string State="Aus";
     public static bool Granted(string line)=>line.Contains("[Notice] <SHUDEvent_OnNotification> Added notification \"Hangaranfrage genehmigt: \" [",StringComparison.Ordinal)
         &&line.Contains("] to queue.");
-    public static string[] Paths()=>new[]{"LIVE","PTU","EPTU"}.Select(v=>Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"Roberts Space Industries","StarCitizen",v,"Game.log")).ToArray();
+    public static string[] Paths()
+    {
+        var roots=new List<string>{Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"Roberts Space Industries","StarCitizen")};
+        if(OperatingSystem.IsWindows())
+            foreach(var d in DriveInfo.GetDrives().Where(d=>d.DriveType==DriveType.Fixed))
+                foreach(string sub in new[]{"Roberts Space Industries","Program Files/Roberts Space Industries","Games/Roberts Space Industries","Games",""})
+                    roots.Add(Path.Combine(d.Name,sub,"StarCitizen"));
+        return new[]{"LIVE","PTU","EPTU"}.SelectMany(v=>roots.Select(root=>Path.GetFullPath(Path.Combine(root,v,"Game.log")))).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+    }
+    public static string Resolve(string selected,IEnumerable<string> paths)
+    {
+        if(selected!="")return selected;
+        return paths.Where(File.Exists).OrderByDescending(File.GetLastWriteTimeUtc).FirstOrDefault()??"";
+    }
     public List<DateTimeOffset> Read(string file)
     {
         var result=new List<DateTimeOffset>();
         try
         {
-            if(file=="")file=Paths().FirstOrDefault(File.Exists)??Paths()[0];
+            if(file=="")file=path!=""&&File.Exists(path)?path:Resolve("",Paths());
+            if(file==""){State="Nicht gefunden · automatische Suche";return result;}
             if(!Local(file,".log"))throw new IOException("Lokale Logdatei auswählen");
+            if(!File.Exists(file)){State="Wartet auf Spielstart · "+file;return result;}
             using var stream=new FileStream(file,FileMode.Open,FileAccess.Read,FileShare.ReadWrite|FileShare.Delete);
             var created=File.GetCreationTimeUtc(file);
             if(file!=path){offset=stream.Length;partial="";path=file;}
@@ -50,7 +65,7 @@ public class LogReader
             partial=lines[^1].Length<32768?lines[^1]:"";
             foreach(var line in lines.SkipLast(1))
                 if(Granted(line)&&line.StartsWith('<')&&line.IndexOf('>') is >1 and <50&&DateTimeOffset.TryParse(line[1..line.IndexOf('>')],CultureInfo.InvariantCulture,DateTimeStyles.AssumeUniversal,out var stamp))result.Add(stamp);
-            State="Aktiv · "+Path.GetFileName(Path.GetDirectoryName(file));
+            State="Aktiv · "+file;
         }
         catch(Exception e){State="Log · "+e.Message;}
         return result;
@@ -64,7 +79,12 @@ public class Travel
     private bool moving,seen,full;
     private readonly HashSet<string> spoken=new();
     public string View="";
+    public double? Eta=>moving?previousEta:null;
+    public double? Km=>moving?previousKm:null;
+    public double? Progress=>moving&&full&&firstKm>0&&previousKm.HasValue?Math.Clamp(1-previousKm.Value/firstKm.Value,0,1):null;
+    public double? Elapsed(double now)=>moving&&full?Math.Max(0,now-start):null;
     public static string Duration(double value)=>TimeSpan.FromSeconds(Math.Round(value)).ToString(@"hh\:mm\:ss");
+    static string Seconds(double value)=>((int)Math.Ceiling(value)).ToString(System.Globalization.CultureInfo.InvariantCulture);
     public static string Words(double value)
     {
         int seconds=(int)Math.Round(value);
@@ -81,7 +101,7 @@ public class Travel
             {
                 View=(full?"Flugzeit ":"Beobachtet ")+Duration(now-start)+" · "+(previousEta<=2?"Planzeit erreicht":"Ende unbestätigt");
                 if(!c.FlugzeitAnzeigen)View="";
-                if(c.FlugzeitAnsagen&&full)say("Flugzeit",Words(now-start));
+                if(c.QuantumZeitansagen&&c.FlugzeitAnsagen&&full)say("Flugzeit",Seconds(now-start));
             }
             moving=false;seen=true;return;
         }
@@ -91,10 +111,14 @@ public class Travel
         {
             if(before==null||current==null)return;
             var hits=OpsConfig.Levels(levels).Where(t=>before>t&&current<=t&&spoken.Add(key+t)).ToArray();
-            if(hits.Length>0)say(key,key=="Restzeit"?Words(current.Value):$"{current:N0} Kilometer");
+            if(hits.Length>0)say(key,key=="Restzeit"?Seconds(current.Value):$"{current:N0} Kilometer");
         }
-        if(eta.HasValue&&c.DauerAnsagen&&spoken.Add("start"))say(full?"Reisedauer":"Restzeit",Words(eta.Value));
-        if(c.RestzeitAnsagen)Cross(previousEta,eta,c.Sekunden,"Restzeit");
+        if(c.QuantumZeitansagen)
+        {
+            if(eta is >0&&(!full||now-start<=6)&&(full?c.DauerAnsagen:c.RestzeitAnsagen)&&spoken.Add("start"))
+                say(full?"Reisedauer":"Restzeit",Seconds(eta.Value));
+            if(c.RestzeitAnsagen)Cross(previousEta,eta,c.Sekunden,"Restzeit");
+        }
         if(c.EntfernungAnsagen)Cross(previousKm,km,c.Kilometer,"Distanz");
         View="Quantum"+(c.RestzeitAnzeigen&&eta is double t?"   ·   Rest "+Duration(t):"")+
             (c.ETAAnzeigen&&eta is double seconds?$"   ·   ETA {DateTime.Now.AddSeconds(seconds):HH:mm:ss}":"")+

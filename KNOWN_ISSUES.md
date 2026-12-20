@@ -1,3 +1,58 @@
+# CLIN Flight Assist 0.5.7 · Desktop T2.3 · 20.12.2026
+
+Unveröffentlichter Teststand auf Desktop T2.2. Diese Angaben haben Vorrang vor früheren Statusmeldungen. Alle übrigen angenommenen Aufgaben bleiben gültig.
+
+## Offene Nachweise und Grenzen
+
+- Kein Windows-Desktop, kein Spiel, keine ONNX-Stimmen und kein Audiogerät in dieser Umgebung. Fensterrahmen, Ziehen auf gemischten DPI-Stufen, Registrieren globaler Tasten, Aktivierung und Klang, Stopp der Testreihe, Sauerstoff im Hangar, Finanzansagen, Game.log-Wechsel und Schiffsautomatik praktisch prüfen. Kein neuer Schwellenwert für Sauerstoff. In T2.2 abgenommene Bedienpfade aus T2.1 weiter schützen.
+- W02 bleibt blockiert. W34 zeigt den gestarteten Sprachtext ohne Bestätigung durch das Gerät. Die Tonhöhenregelung beeinflusst weiterhin die Dauer. Noch keine neuen Synthese-Engines, kein Modelltraining und keine lokale Mikrofonsteuerung. Vollständiger Lizenznachweis und akustische Abnahme je Modell offen.
+- Testprofil DesktopT23, getrennte App. DEPLOY.cmd und .github/workflows fehlen in der Ausgangskopie. Im Hauptrepository beibehalten. Keine Änderung von Installer, Buildskripten oder Release. Kein Git-Abgleich mit main.
+
+---
+
+# CLIN Flight Assist 0.5.7 · Desktop T2.2 · 20.12.2026
+
+Unveröffentlichte Testkopie auf T2.1. Dieser Abschnitt und die Ergänzung T2.1 haben Vorrang vor früheren Angaben.
+
+## Grenzen und Bestandsschutz
+
+- Windows-Interaktion, Bildschirmskalierung, Globaltasten bei laufendem Spiel, Tray, Audiogeräte, MP3 und echte Stimmen ausstehend. Die Fensterkorrektur ist noch nicht praktisch abgenommen. Sauerstoffwarnung im Hangar, Finanzansagen und Game.log-Rotation mit echten Situationen erneut prüfen. Bestehende Sauerstofflogik unverändert.
+- Klangbibliothek speichert VoiceStudio-Parameter. Modellwahl, Sprache und separate Programmeinstellungen sind noch nicht Teil eines Gesamtprofils. Tonhöhe über Wiedergaberate beeinflusst die Dauer. Noch kein unabhängiger Equalizer, Modelltraining oder lokale Spracherkennung. Neue Stimmen und weitere Sprachsysteme einschließlich deutscher Alternativen erst nach Lizenz- und Modellprüfung. Keine Freigabe fremder Originalstimmen.
+- Ergänzung T2.1 und offene T2-Punkte bleiben gültig. HUD-Automatik je Schiff, frei benannte vollständige Layoutgruppen, mehrere gleichzeitige Aufträge je Timerart und zusätzliche Ereignisregeln bleiben in Entwicklung. Kein künstlicher Horizont aus Steuereingaben. SDK-Aktionsketten bleiben gesperrt.
+- DEPLOY.cmd und .github/workflows fehlen in der gelieferten Quellkopie. Im Hauptrepository erhalten. Keine Git-Synchronisierung, kein Push oder Release. Testprofil DesktopT22 getrennt. Test-DLL mit CLIN_DESKTOP_TRIAL kompiliert. Regulärer Build ohne Symbol nutzt das normale Profil.
+
+---
+
+# CLIN Flight Assist 0.5.7 · Desktop T2.1 · 20.12.2026
+
+Keine Originalaufnahmen im Arbeitsstand. Benutzungsrechte für die lokale Zuordnung separat prüfen. Die getestete WAV-Konvertierung belegt keine Kompatibilität mit jedem Format. Keine automatische Profilauswertung, keine Modell- oder Stimmenextraktion. Nur statische, explizit verknüpfte Ereignisse verwenden Clips. Bei fehlender Datei gilt die bestehende Sprachlogik. Das Befehlsmodul ist standardmäßig aus und unterscheidet bei Aktivierung keine Prozesse desselben Windows-Benutzers. Im Spiel weiter keine Freigabe. Frühere offene Punkte bleiben bestehen.
+
+---
+
+# CLIN Flight Assist 0.5.7 · Desktop T2 · Fehlerkorrekturen 1 · 20.12.2026
+
+Die Windows-Fensterinteraktion, Monitorwechsel, Klickdurchleitung über dem Spiel, Audio mit realen Modellen, Skriptstart und Langzeitbetrieb sind offen. Im automatischen Suchmodus wird bei mehreren Zweigen die jüngste gefundene Datei gewählt und weiter überwacht. Ein fest gewählter fehlender Pfad wartet auf Wiederkehr. Beim Wechsel des Installationsorts neu wählen oder das Feld leeren. Für das Fenster „Nur im Spiel“ beim Platzieren den Bearbeitungsmodus nutzen.
+
+Die historischen offenen Punkte gelten weiter, insbesondere Sauerstoff im Hangar ohne passendes Replay, Synthesizerfehler ohne Modell-ID, Finanzansagen, Touchdown, lange Verläufe und parallele Starts. Automatische Tests sind keine Benutzerabnahme.
+
+---
+
+# 0.5.7 Voice · Desktop T1 · 20.12.2026
+
+Die zwei Replays enthalten durchgehend Sauerstoff 1 von 1. Der gemeldete Hangarfall ist nicht reproduziert. Ein abrupter Sprung aus über 50 % auf höchstens 25 % in atembarer Umgebung oder auf null braucht einen zweiten gültigen Messpunkt binnen zwei Sekunden. Das kann die Meldung um ein Messintervall verzögern. Persistente falsche Werte können weiterhin auslösen. Keine ortsabhängige Stummschaltung.
+
+Der konkret gemeldete Synthesizerfehler ist ohne das betroffene Modell und dessen Fehlermeldung offen. Keine ONNX-Modelle im Arbeitsstand. Download, Audio, persönliche Vorlagen und Touchdown-Hörtest offen. Bei deaktiviertem Ersatz kann Piper-Freitext ohne eSpeak NG stumm bleiben. Dynamische Zahlenausgabe außerhalb von Kontostand, Zeit und vorhandenen Höhen-/Boost-Vorlagen ist noch unvollständig.
+
+Die neue Oberfläche ist ein Zwischenstand. Freies Raster per Drag-and-drop, vollständige visuelle Angleichung, Übersetzungen, Verlaufslücken bei Langzeitdarstellung, Verbrauchsableitung und Instrumentenvollbild bleiben zu prüfen bzw. auszubauen. Reihenfolge über Pfeile, Fenster über Titelleiste. Sitzungsverlauf im RAM auf 172800 Punkte beschränkt. Keine bestätigte Fluglage. SDK- und Overlay-Kompatibilität, DPI, Windows-Klickdurchleitung und konkurrierende Starts offen. Kein frischer Paketrestore, MSBuild-Publish oder Installerlauf.
+
+---
+
+# 0.5.7 · 19.12.2026
+
+Windows-Oberfläche, Gerät, Audio und Modell-Downloads sind nicht praktisch geprüft. Kein Zugang zu einer freigegebenen RSI-Stimme. Eigener Piper-Freitext benötigt eSpeak NG oder Lautschrift. Bei kritischen Warnungen kann die Windows-Ersatzstimme einspringen. Tonhöhenänderung beeinflusst das Tempo. Ein explizit gespeicherter stummer Hauptschalter bleibt aus. Bei fehlendem oder verspätetem Messwert, abgebrochenem Sprung oder Stimmenkonflikt kann die Dauer entfallen.
+
+---
+
 # 0.5.6 · 19.12.2026
 
 Bereits angeheftete Verknüpfungen können eine frühere EXE öffnen oder ihr Symbol behalten. Zuerst die Version prüfen und bei Bedarf die richtige laufende Anwendung neu anheften.

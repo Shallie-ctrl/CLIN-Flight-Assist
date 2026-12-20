@@ -31,6 +31,27 @@ static class OperationsTests
         g.Stop();g.Start(proc,snap,0,false);g.Tick(null,1);check(g.Plan==null,"disconnect aborts");
         g.Start(proc,snap,0,false);g.Tick(snap,100);check(g.Plan==null,"step timeout");
         check(!snap.Check(Guard.SichereÜbergabe)&&!snap.Check(Guard.ÜberMindesthöhe),"guard limits");
+        var prior=OpsConfig.Parse("""{"DauerAnsagen":true,"RestzeitAnsagen":false,"FlugzeitAnsagen":true,"Sekunden":"45,20"}""");
+        check(prior.QuantumZeitansagen&&prior.DauerAnsagen&&!prior.RestzeitAnsagen&&prior.FlugzeitAnsagen&&prior.Sekunden=="45,20","0.5.6 selections preserved");
+        var quiet=new OpsConfig{QuantumZeitansagen=false,EntfernungAnsagen=true,Kilometer="50"};
+        var muted=new Travel();var calls=new List<string>();
+        void Speak(string key,string value)=>calls.Add(key);
+        muted.Feed(2,null,null,0,quiet,Speak);
+        muted.Feed(4,70,60000,1,quiet,Speak);
+        muted.Feed(4,58,49000,13,quiet,Speak);
+        check(muted.View.Contains("Rest 00:00:58")&&muted.View.Contains("ETA ")&&muted.View.Contains("Flugzeit"),"ETA and time remain visible");
+        muted.Feed(2,null,null,71,quiet,Speak);
+        check(calls.SequenceEqual(new[]{"Distanz"})&&muted.View.Contains("00:01:10"),"only enabled distance spoken, final duration visible");
+        calls.Clear();muted=new Travel();
+        muted.Feed(4,45,null,0,quiet,Speak);
+        check(calls.Count==0,"joining mid-flight stays silent");
+        prior.QuantumZeitansagen=true;prior=OpsConfig.Parse(OpsConfig.Write(prior));
+        muted=new Travel();muted.Feed(4,50,null,0,prior,Speak);muted.Feed(4,19,null,31,prior,Speak);
+        check(calls.Count==0,"mid-flight uses remaining time preference");
+        muted=new Travel();muted.Feed(2,null,null,0,prior,Speak);muted.Feed(4,50,null,1,prior,Speak);
+        muted.Feed(4,19,null,32,prior,Speak);muted.Feed(2,null,null,51,prior,Speak);
+        check(calls.SequenceEqual(new[]{"Reisedauer","Flugzeit"}),"re-enable respects individual switches after restart");
+        c.QuantumZeitansagen=c.RestzeitAnsagen=true;
         var trip=new Travel();var messages=new List<string>();
         void Feed(int state,double? t,double now)=>trip.Feed(state,t,null,now,c,(k,v)=>messages.Add(k));
         Feed(2,null,0);Feed(4,70,1);Feed(4,59,12);Feed(4,61,13);Feed(4,58,14);Feed(2,null,15);
@@ -75,6 +96,7 @@ static class OperationsTests
             if(file.EndsWith(".log")){check(File.ReadLines(file).Count(LogReader.Granted)==1,"one real hangar grant");continue;}
             if(!file.EndsWith(".jsonl"))continue;
             int frames=0,prox=0,before=0,after=0,missions=0;
+            var defaultTrip=new Travel();var defaultConfig=new OpsConfig();int voiceCount=0,visibleTime=0;
             var balances=new BalanceTracker();decimal delta=0;var raw=new FlightRules();r=new FlightRules{Config=c};trip=new Travel();messages.Clear();
             foreach(var line in File.ReadLines(file))
             {
@@ -90,6 +112,8 @@ static class OperationsTests
                 string V(string k)=>Get("vehicle.state."+k);
                 double N(string k)=>double.TryParse(V(k),NumberStyles.Float,CultureInfo.InvariantCulture,out var num)?num:double.NaN;
                 int q=V("quantum_travel.state") switch{"Traveling"=>4,""=>0,_=>2};
+                defaultTrip.Feed(q,N("quantum_travel.eta_seconds"),N("quantum_travel.remaining_distance_m"),at,defaultConfig,(k,v)=>voiceCount++);
+                if(q==4&&defaultTrip.View.Contains("Rest ")&&defaultTrip.View.Contains("ETA "))visibleTime++;
                 trip.Feed(q,N("quantum_travel.eta_seconds"),N("quantum_travel.remaining_distance_m"),at,c,(k,v)=>messages.Add(k));
                 var frame=new FlightSample(V("name"),V("class_name"),Get("actor.state.crew_role")=="Pilot"&&q!=4,V("flight.state.is_landed")=="True",true,
                     N("flight.instruments.radar_altitude"),N("flight.instruments.vertical_speed_indicator"),N("flight.instruments.speed"),
@@ -99,6 +123,8 @@ static class OperationsTests
                 if(r.Evaluate(frame,p,at)?.Key is "prox" or "proxHigh")after++;
             }
             Console.WriteLine($"Frames {frames}, PROX {prox}, raw {before}, filtered {after}, mission frames {missions}, delta {delta}");
+            if(visibleTime>0)Console.WriteLine($"Quantum replay: {visibleTime} frames with ETA, {voiceCount} default calls");
+            if(messages.Contains("Reisedauer"))check(visibleTime>0&&voiceCount==1,"recorded flight default once with visible ETA");
             if(messages.Contains("Reisedauer"))check(before>0&&after==0&&messages.Count(k=>k=="Reisedauer")==1&&messages.Count(k=>k=="Restzeit")==3,"Asgard replay and QT");
             else check(before>0&&after==0&&missions>0,"recorded mission fields");
         }

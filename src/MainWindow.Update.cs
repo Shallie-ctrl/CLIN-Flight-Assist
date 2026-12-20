@@ -53,6 +53,7 @@ public partial class MainWindow
     }
     private async void FetchSetup(object sender,RoutedEventArgs e)
     {
+        if(dataDir!=regularDir){UpdateState.Text="Testprofil · Installation deaktiviert";return;}
         if(verifiedCandidate is not Version v || !IsOfficial(UpdateUrl.Text) || closing)return;
         if(inspector.Active){UpdateState.Text=T("Zuerst SDK-Aufnahme stoppen.","Stop recording first.");return;}
         string filename=$"CLIN-Flight-Assist-{v}-Setup.exe";

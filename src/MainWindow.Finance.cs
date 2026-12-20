@@ -82,6 +82,7 @@ public partial class MainWindow
         Dispatcher.BeginInvoke(new Action(()=>{
             try
             {
+                if(!demo&&ops.Finanzen){transfer=change.Delta;netIncome+=transfer;transferUntil=clock.Elapsed.TotalSeconds+7;}
                 if(ops.SaldoAnsagen&&ops.Finanzen)OpsSay("Kontostand",change.After.ToString());
                 if(!save||bookLocked)return;
                 var copy=new List<Booking>(accounts);

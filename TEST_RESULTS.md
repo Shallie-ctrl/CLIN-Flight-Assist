@@ -1,3 +1,55 @@
+# CLIN Flight Assist 0.5.7 · Desktop T2.3 · 20.12.2026
+
+Unveröffentlichter Teststand auf Desktop T2.2. Diese Angaben haben Vorrang vor früheren Statusmeldungen. Alle übrigen angenommenen Aufgaben bleiben gültig.
+
+## Prüfungen
+
+409 automatische Prüfungen mit zwei JSONL-Replays und Game(1).log, davon 39 neu. Ohne externe Replays 405. Die Mengen überlappen. Zusätzlich zwei WAV-Konvertierungen mit der aktuellen ReadClip-Methode bei 44,1 kHz Mono und Stereo. Beide ergaben 44100 Bytes Mono-PCM. Nachweise in T23-*.txt. Tests umfassen Timergrenzen, ungültige Daten, Layoutspeicherung, Gruppenmetadaten, Stimmprofile, DSP und Anflugrisiken. Roslyn unter Linux mit und ohne CLIN_DESKTOP_TRIAL und vorhandenen generierten WPF- und Protobuf-Dateien. CS1701-Verweiswarnungen. Kein regulärer Windows-Publish oder Installerlauf.
+
+---
+
+# CLIN Flight Assist 0.5.7 · Desktop T2.2 · 20.12.2026
+
+Unveröffentlichte Testkopie auf T2.1. Dieser Abschnitt und die Ergänzung T2.1 haben Vorrang vor früheren Angaben.
+
+## Nachweise
+
+370 automatische Prüfungen mit zwei JSONL-Replays und Game(1).log, davon 33 neu gegenüber der nachgeprüften T2.1-Basis mit 337. Ohne externe Dateien 366. Beide Zahlen überlappen. Separat zwei WAV-Konvertierungen mit der entnommenen ReadClip-Methode, 44,1 kHz Mono und Stereo. Je 44100 Bytes Mono-PCM. Siehe T22-*.txt. Profilvergleich auf synthetischem Signal, kein Hörtest. Roslyn unter Linux mit vorhandenen WPF-Ressourcen und generiertem Proto-Code. CS1701-Verweiswarnungen. Kein Windows-Publish, Installerlauf oder WPF-Laufzeittest.
+
+---
+
+# CLIN Flight Assist 0.5.7 · Desktop T2.1 · 20.12.2026
+
+337 PASS mit zwei JSONL-Aufzeichnungen und Game(1).log, 333 ohne externe Aufzeichnungen. 19 neue Prüfungen gegenüber T2. Zusätzlich wurden mit der aus MainWindow.Companion.cs entnommenen ReadClip-Methode zwei synthetische WAV-Dateien mit 44,1 kHz in Mono und Stereo konvertiert. Beide lieferten je 44100 Bytes nichtstummes Mono-PCM bei 22050 Hz. Protokolle T21-*.txt. Die Tests messen keine Sprachqualität.
+
+Roslyn-Kompilierung unter Linux mit CLIN_DESKTOP_TRIAL und vorhandenen generierten WPF- und Protobuf-Dateien. CS1701-Warnungen zu Google.Protobuf und im separaten WAV-Test zu NAudio. Kein regulärer Windows-Publish, kein Installerlauf, kein echter VoiceAttack-, WPF-, MP3- oder AURORA-Hörtest.
+
+---
+
+# CLIN Flight Assist 0.5.7 · Desktop T2 · Fehlerkorrekturen 1 · 20.12.2026
+
+T1 vor Änderungen 298 PASS. T2 mit zwei CLIN-JSONL-Dateien und Game(1).log 318 PASS, ohne externe Daten 314 PASS. 20 neue Prüfungen zu Sperrzuständen, Fensterflags, Modullisten, Protokollpfaden, Konfigurationsspeicherung und synthetischen PCM-Signalen. Protokolle in T2-Tests.txt und T2-Tests-ohne-Replays.txt.
+
+Windows-Test-DLL mit CLIN_DESKTOP_TRIAL über Roslyn unter Linux kompiliert. Generierte WPF- und Protobuf-Dateien und Ressourcen aus dem vorhandenen Build verwendet. App.xaml und MainWindow.xaml gegen diesen Stand identisch. CS1701-Warnungen zu Google.Protobuf siehe T2-Compiler.txt. Kein frischer Restore, MSBuild-Publish, Installerlauf oder Windows-Praxistest. Für eine eigene getrennte Testversion beim Publish -p:DefineConstants=CLIN_DESKTOP_TRIAL verwenden. Ohne Symbol wird der reguläre Datenpfad angesprochen.
+
+---
+
+# 0.5.7 Voice · Desktop T1 · 20.12.2026
+
+298 PASS mit beiden CLIN-JSONL-Aufzeichnungen und Game(1).log, 294 PASS ohne externe Daten. Vor den Änderungen 252 PASS mit externen Daten. 46 neue Prüfungen in PanelTests.cs. Sie prüfen Logik und Zeichenfolgen. Keine WPF-Interaktion oder Sprachqualität getestet. Einzelprotokoll siehe T1-Tests.txt.
+
+Neun Prüfbereiche gesichtet. Sauerstoff erhielt neue Tests für Einzelwerte, Ausfälle, Bestätigung und Erholung. Bestehende Prüfungen für H₂ und Quantum-Treibstoff (Schwellen und leere Tanks), Schilde (Abfall und Erholung), Triebwerke und Energie (Zustandswechsel), PROX (Priorität), Radarhöhe (ungültige Messwerte) und Sinkrate (Vorrang und Flugphase) liefen durch. Keine neuen Schwellen für diese acht Bereiche. Keine praktische Vollabnahme.
+
+.NET SDK 8.0.408 unter Linux, direkter Roslyn-Aufruf gegen vorhandene .NET-8- und Windows-Assemblies, generierte Protobuf-/WPF-Quellen und eingebettete Ressourcen des identischen XAML-Stands. Compilerwarnungen CS1701 bei Google.Protobuf für System.Runtime, System.Collections und System.Memory. Windows-DLL mit CLIN_DESKTOP_TRIAL kompiliert. Für regulären Build nach Paketrestore die vorhandenen Skripte in einer separaten Kopie verwenden. Für das getrennte Testprofil beim Publish zusätzlich -p:DefineConstants=CLIN_DESKTOP_TRIAL setzen. Ohne dieses Symbol gilt der reguläre Datenpfad.
+
+---
+
+# 0.5.7 · 19.12.2026
+
+252 Prüfungen mit zwei SDK-Aufnahmen und Game(1).log bestanden, 248 ohne externe Daten. 854 und 740 Frames, davon 132 mit sichtbarer ETA und genau ein Standardaufruf im Quantum-Replay. Geprüft sind auch Reihenfolge nach Priorität, Pausenregel, Einstieg während eines Sprungs, Datenlücken am Start, IPA-Erzeugung, Einstellungen und Klangfilter. Windows-x64-Publish erfolgreich. Keine Windows-Ausführung, kein akustischer Test, kein Installerlauf.
+
+---
+
 # 0.5.6 · 19.12.2026
 
 Release-Publish für win-x64 erfolgreich. Alle 223 Prüfungen mit beiden Telemetrieaufnahmen und Game.log bestanden. Die EXE enthält die Originalbilddaten für 16, 20, 24, 32, 48, 64 und 256 Pixel. Kein Bild des alten Symbols in der EXE. Die WPF-DLL enthält die unveränderte Schiff-ICO und keine Horizont-ICO. Setup.iss verweist auf die Schiff-ICO. Inno Setup und Windows-Oberfläche hier nicht ausgeführt.

@@ -1,10 +1,56 @@
-# Teststand 0.5.6
+# CLIN Flight Assist 0.5.7 · Desktop T2.3 · 20.12.2026
 
-Flight Procedures und zugehörige Eingaben sind abgeschaltet. Unter Finanzen Live-Kontostand und automatische Speicherung prüfen. Weitere Hinweise in START_0.5.6.txt. Ältere Hinweise gelten nur für die damaligen Versionen.
+Unveröffentlichter Teststand auf Desktop T2.2. Diese Angaben haben Vorrang vor früheren Statusmeldungen. Alle übrigen angenommenen Aufgaben bleiben gültig.
 
-# CLIN Flight Assist 0.5.6 · Windows 11 x64
+## Implementiert, praktische Abnahme offen
 
-Aktueller Teststand siehe START_0.5.6.txt, PROJECT_STATUS.md und TEST_RESULTS.md. Die folgenden älteren Versionsabschnitte dokumentieren die Vorgänger.
+- HUD-Bibliothek mit benannten Layouts, Positionen, Bildschirmkoordinaten, Darstellungsoptionen, Gruppen und optionaler Zuordnung zur erkannten Schiffsklasse. Hotkeys und Timer bleiben unabhängig. Die Gruppenbewegung greift beim Loslassen für sichtbare entsperrte Fenster. Zusatzanzeigen haben eine integrierte Werte-Vorschau.
+- Mehrere parallele Countdowns, Erinnerungen und manuelle Raffinerieaufträge mit UTC-Endzeiten und optionalem Tray-Hinweis. Maximal 500 gespeicherte Einträge insgesamt. Erinnerungen sind ab Fälligkeit 30 Sekunden sichtbar. Bei Programmende erfolgt keine Hintergrundbenachrichtigung. Änderungen des beobachteten Auftrags lassen sich für 12 Sekunden einblenden.
+- Voice Studio mit Bass, Höhen, Wärme, Roboter und Funk, einklappbaren Bereichen und Entwurfsanzeige. Stimmprofil enthält Stimmauswahl, Sprache, Tempo, Lautstärke und VoiceStudio-Daten. Stimmaktivierung und Speichern des Klangs sind getrennte Schritte. Dateien, globale Alt-Einstellungen und lokale Aufnahmezuordnungen bleiben separat.
+- Neue Katalogoptionen, Kosten- und Lizenzgrenzen sowie Machbarkeitsprüfung in STIMMEN.md. Hilfe aktualisiert. Der Katalog lädt nichts automatisch. Vorhandene Lessac-Modelle bleiben erhalten, neue Downloads sind bis zur Klärung deaktiviert.
+## Prüfungen
+
+409 automatische Prüfungen mit zwei JSONL-Replays und Game(1).log, davon 39 neu. Ohne externe Replays 405. Die Mengen überlappen. Zusätzlich zwei WAV-Konvertierungen mit der aktuellen ReadClip-Methode bei 44,1 kHz Mono und Stereo. Beide ergaben 44100 Bytes Mono-PCM. Nachweise in T23-*.txt. Tests umfassen Timergrenzen, ungültige Daten, Layoutspeicherung, Gruppenmetadaten, Stimmprofile, DSP und Anflugrisiken. Roslyn unter Linux mit und ohne CLIN_DESKTOP_TRIAL und vorhandenen generierten WPF- und Protobuf-Dateien. CS1701-Verweiswarnungen. Kein regulärer Windows-Publish oder Installerlauf.
+
+---
+
+# CLIN Flight Assist 0.5.7 · Desktop T2.2 · 20.12.2026
+
+Unveröffentlichte Testkopie auf T2.1. Dieser Abschnitt und die Ergänzung T2.1 haben Vorrang vor früheren Angaben.
+
+## Implementiert, Windows-Abnahme offen
+
+- Komplette Telemetrie mit eigenem CLIN-Rahmen und gespeicherten Normalmaßen, Fensteraktionen auch für entsperrte Module. Das frühere native Fenster entstand in MainWindow.Live.Detach. Layoutwechsel und Widget-Dragpfad beibehalten.
+- Einstellungen → Tastenkürzel für Stimme, Quantum, Uhr und alle Widgets. Individuelle Zusatzbelegungen im Widget-Editor. Registrierung über RegisterHotKey. Keine Eingabe ins Spiel.
+- Copilot → Voice Studio. Zwei neue Klangprofile, acht zweisprachige Hörproben, einzeln oder als Reihe, auswählbares Piper-Modell, eigene lokale Aufnahmen, benannte Klangentwürfe mit Bearbeitung und JSON-Transfer. Standard „Flight System On.“ inklusive IPA. Bezahlpaket entfernt. Optionale lokale Befehle bleiben. Keine fremden Modelle mitgeliefert.
+- Widgets W01 und W03–W35 als erste Implementierung einschließlich Uhr und Quantum, zusätzlich Schildanzeige. W02 blockiert. Sechs HUD-Vorlagen und eigene Auswahl. Standardmäßig keine neuen Einblendungen. Siehe T22-Widgetstatus.md und TESTSTART.txt.
+## Nachweise
+
+370 automatische Prüfungen mit zwei JSONL-Replays und Game(1).log, davon 33 neu gegenüber der nachgeprüften T2.1-Basis mit 337. Ohne externe Dateien 366. Beide Zahlen überlappen. Separat zwei WAV-Konvertierungen mit der entnommenen ReadClip-Methode, 44,1 kHz Mono und Stereo. Je 44100 Bytes Mono-PCM. Siehe T22-*.txt. Profilvergleich auf synthetischem Signal, kein Hörtest. Roslyn unter Linux mit vorhandenen WPF-Ressourcen und generiertem Proto-Code. CS1701-Verweiswarnungen. Kein Windows-Publish, Installerlauf oder WPF-Laufzeittest.
+
+---
+
+# Teststand 0.5.7
+
+Beim beobachteten Quantum-Start folgt einmal die geschätzte Dauer auf die Startmeldung. Die Pause beträgt standardmäßig 300 ms ab Wiedergabeende. Kritische Warnungen haben Vorrang. Restzeit und Flugzeit am Ende sind standardmäßig stumm. Anzeigen bleiben unabhängig.
+
+Unter Bordcomputer → Flugüberwachung und Quantum die Zeitansagen und Reisedauer aktivieren, falls ein früherer Teststand stumm gespeichert wurde. Bei 0.5.6 mit allen drei Zeitoptionen aktiv wird die neue Voreinstellung geladen. Gemischte Auswahlen bleiben erhalten.
+
+Unter Stimme ein Modell aktivieren. Bei Bedarf über die Modellkarte die Bedingungen prüfen und eine Stimme lokal laden. Modelle sind nicht enthalten. HFC bleibt verfügbar. Die fünf zusätzlichen Angebote sind Alba, Cori, Jenny, Amy und Lessac. Es gibt keine RSI-Originalstimme und keinen Stimmklon.
+
+Stimme → Klang und Aussprache
+• Sprache und Ansage auswählen, etwa jump oder ops.Reisedauer. Vorhören nutzt für die Dauer 2 Minuten 17 Sekunden. Änderungen mit „Klang und Aussprache speichern“ übernehmen.
+• Beispiel für einen eigenen Text auf Deutsch „Reisezeit etwa {duration}.“ Das Wörterbuch akzeptiert eine Ersetzung je Zeile, etwa CLIN=Klinn. {text} übernimmt den bisherigen Text, {m} die Höhe. Für dynamische Zeitangaben funktioniert auch {0}.
+• Standardzeiten funktionieren in Piper ohne eSpeak NG. Für frei formulierten Text und Wörterbuch in Piper eSpeak NG installieren oder IPA eintragen. IPA hat in Piper Vorrang. Windows spricht den Text. Bei fehlender Piper-Ausgabe zeigt CLIN die Ersatzstimme an. Nach einem Piper-Start entfällt eine nicht erzeugbare Dauer, um den Sprecher beizubehalten.
+• Original lässt den Klangfilter aus. Custom bietet Filter und Echo. Globale und individuelle Tonhöhe verändern auch die Dauer. Für die Pause vor der Reisedauer den Eintrag jump bearbeiten.
+• Import lädt einen Entwurf. Export sichert Klang und Aussprache separat. Ablage unter %LOCALAPPDATA%\CLIN\FlightAssist\voice-studio-v1.json. Vor einem Test den Datenordner sichern, da vorhandene Einstellungen gemeinsam genutzt werden.
+
+
+Flight Procedures und zugehörige Eingaben sind abgeschaltet. Unter Finanzen Live-Kontostand und automatische Speicherung prüfen. Weitere Hinweise in START_0.5.7.txt. Ältere Hinweise gelten nur für die damaligen Versionen.
+
+# CLIN Flight Assist 0.5.7 · Windows 11 x64
+ 
+Aktueller Teststand siehe START_0.5.7.txt, PROJECT_STATUS.md und TEST_RESULTS.md. Die folgenden älteren Versionsabschnitte dokumentieren die Vorgänger.
 
 ## Sprachsteuerung · Teststand 0.5.3
 

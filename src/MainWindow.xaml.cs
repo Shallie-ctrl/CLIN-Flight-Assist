@@ -16,7 +16,12 @@ namespace Clin.FlightAssist;
 
 public partial class MainWindow : Window
 {
-    private readonly string dataDir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"CLIN","FlightAssist");
+    private static readonly string regularDir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"CLIN","FlightAssist");
+#if CLIN_DESKTOP_TRIAL
+    private readonly string dataDir=regularDir+"-DesktopT23";
+#else
+    private readonly string dataDir=regularDir;
+#endif
     private readonly Telemetry connection=new();
     private readonly FlightRules rules=new();
     private readonly FlightRules liveRules=new();
@@ -85,6 +90,27 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+#if CLIN_DESKTOP_TRIAL
+        Title+=" · Desktop T2.3";
+        Login.IsEnabled=false;
+        try
+        {
+            if(!Directory.Exists(dataDir))
+            {
+                Directory.CreateDirectory(dataDir);
+                foreach(var file in new[]{"settings.json","voice-studio-v1.json","procedures-v1.json","flight-panels-v1.json","companion-v1.json","tutorial-v1.done","sound-presets.json","widgets-v2.json","telemetry-window.json","custom-hud.json","hud-library.json"})
+                {
+                    var path=Path.Combine(regularDir+"-DesktopT22",file);
+                    if(!File.Exists(path))path=Path.Combine(regularDir+"-DesktopT21",file);
+                    if(!File.Exists(path))path=Path.Combine(regularDir+"-DesktopT2",file);
+                    if(!File.Exists(path))path=Path.Combine(regularDir+"-DesktopT1",file);
+                    if(!File.Exists(path))path=Path.Combine(regularDir,file);
+                    if(File.Exists(path))File.Copy(path,Path.Combine(dataDir,file),false);
+                }
+            }
+        }
+        catch(Exception ex){Log("Testprofil · "+ex.Message);}
+#endif
         LoadPrefs();
         english=custom.EnglishUI;if(english)Localize(this);
         NormalMix.ValueChanged+=(_,_)=>UpdateMix();AlertMix.ValueChanged+=(_,_)=>UpdateMix();
@@ -98,7 +124,7 @@ public partial class MainWindow : Window
         SetupPersonal();SetupChecks();ReloadEditors();LoadSource();
         BuildCues();
         SourceInitialized+=(_,_)=>InstallKey();
-        InitOperations();InitFinance();
+        InitOperations();InitFinance();InitStudio();InitKeys();InitDesktop();
         connection.Sample+=Receive;
         connection.Status+=s=>{ lock(gate){status=s;if(s!="Verbunden"){inspector.Gap();cashTracker.Break();latest=null;received=-100;liveRules.Reset();extras.Reset();epoch++;}} };
         using(var resource=System.Windows.Application.GetResourceStream(new Uri("CLIN_FlightAssist_Ship.ico",UriKind.Relative))!.Stream)
@@ -273,6 +299,7 @@ public partial class MainWindow : Window
         bool fresh=s!=null&&age<1.5;
         CashStatus(fresh&&!demo);
         UpdateOperations(fresh&&!demo?s:null,now);
+        try{RenderPanels(fresh&&!demo?s:null,now);}catch(Exception ex){if(!panelError){panelError=true;Log("Instrumente · "+ex.Message);}}
         RefreshInspector(fresh&&!demo,now);
         demoMeter=demo?s:null;if(IsVisible||satellite!=null)ShowLive(fresh,now);
         if(IsVisible){ShowStats(fresh?s:null);RefreshChecks(fresh?s:null);}
@@ -295,7 +322,7 @@ public partial class MainWindow : Window
         if(s.Menu)mode+=Translate(" · Menü offen");
         if(mode!=priorMode){priorMode=mode;Log(Translate(state)+" · "+mode);}
         ModeText.Text=mode;
-        if(!demo&&ops.Enabled&&ops.ShowPhase)ModeText.Text+="   ·   "+liveRules.Phase;
+        if(!demo&&ops.Enabled&&ops.ShowPhase)ModeText.Text+="   ·   "+PhaseLabel;
         RadarText.Text=FlightRules.Clearance(s,prefs)!=null?Format(s.Radar)+" m":"—";
         VerticalText.Text=double.IsFinite(s.Vertical)?Format(s.Vertical)+" m/s":"—";
         SpeedText.Text=double.IsFinite(s.Speed)?Format(s.Speed)+" m/s":"—";
@@ -326,10 +353,10 @@ public partial class MainWindow : Window
     {LogBox.Items.Insert(0,DateTime.Now.ToString("HH:mm:ss")+"   "+message);while(LogBox.Items.Count>200)LogBox.Items.RemoveAt(LogBox.Items.Count-1);}
     private void Clear_Click(object sender,RoutedEventArgs e)=>LogBox.Items.Clear();
     private void Tray_Click(object sender,RoutedEventArgs e)=>Hide();
-    private void ShowWindow(){Show();WindowState=WindowState.Normal;Activate();}
+    internal void ShowWindow(){Show();if(WindowState==WindowState.Minimized)WindowState=WindowState.Normal;Activate();}
     private void OnClosing(object? sender,CancelEventArgs e)
     {
         closing=true;
-        satellite?.Close();RemoveKey();audioLife.Cancel();timer.Stop();connection.Dispose();inspector.Stop();StopSpeech();speech?.Dispose();tray.Visible=false;tray.ContextMenuStrip?.Dispose();tray.Dispose();clinIcon?.Dispose();
+        StopPanels();satellite?.Close();RemoveKey();audioLife.Cancel();timer.Stop();connection.Dispose();inspector.Stop();StopSpeech();speech?.Dispose();tray.Visible=false;tray.ContextMenuStrip?.Dispose();tray.Dispose();clinIcon?.Dispose();
     }
 }

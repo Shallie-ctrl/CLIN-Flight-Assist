@@ -139,6 +139,7 @@ public partial class MainWindow
     {
         if(demo)return true;
         if(Suppressed(call)||!Checklist.Current(call,latest,prefs)||!custom.Allows(custom.Select(latest),call,prefs))return false;
+        if(call.Key=="ops.Reisedauer")return ops.Enabled&&ops.Quantum&&ops.QuantumZeitansagen&&ops.DauerAnsagen&&latest?.Data?.Quantum==4;
         if(call.Key=="touchdown")return latest?.Landed==true;
         if(call.Key=="missile")return latest?.Missile>=3;
         if(call.Key!="height")return true;
@@ -154,7 +155,8 @@ public partial class MainWindow
         lock(gate)backlog.RemoveAll(b=>b.Epoch!=epoch||!prefs.Enabled||now-b.Time>VoicePolicy.Lifetime(b.Call.Key)||!FreshCall(b.Call,b.Up));
         if(backlog.Count==0)return;
         var next=backlog.OrderByDescending(b=>VoicePolicy.Rank(b.Call)).First();
-        if(!VoicePolicy.MayStart(VoicePolicy.Rank(next.Call),busy,activeRank,now,finishedVoice))return;
+        if(!VoicePolicy.MayStart(VoicePolicy.Rank(next.Call),busy,activeRank,now,finishedVoice,lastPause))return;
+        if(next.Call.Key=="ops.Reisedauer"&&now-next.Time<.3)return;
         backlog.Remove(next);
         Speak(next.Call,queuedAt:next.Time,up:next.Up);
     }

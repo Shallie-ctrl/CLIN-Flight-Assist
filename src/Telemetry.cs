@@ -94,7 +94,7 @@ public sealed class Telemetry : IDisposable
         var qt=v?.QuantumTravel;
         var power=v?.Power;
         var vit=f.Actor?.Vitals;
-        static double? Ratio(Gauge? g)=>g!=null&&g.Max>0?(double)g.Current/g.Max:null;
+        static double? Ratio(Gauge? g)=>g!=null&&g.Max>0&&float.IsFinite(g.Max)&&g.Current>=0&&g.Current<=g.Max?(double)g.Current/g.Max:null;
         bool pilot=actor!=null && (int)actor.CrewRole==1 && v!=null && (int)v.Type==1 && (int)actor.Locomotion is not (1 or 2);
         Systems? data=f.Game==null || (int)f.Game.State!=3 || actor==null ? null : new Systems(
             Pilot:pilot,Landed:st?.IsLanded??false,Power:power?.Powerplants,Spooled:v?.MasterMode?.Spooled,Quantum:(int?)qt?.State??0,Ready:qt!=null&&qt.SpoolRatio>=.999f&&qt.CalibrationRatio>=.999f,

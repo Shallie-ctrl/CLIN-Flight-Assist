@@ -5,7 +5,7 @@ public static class Pronunciation
 {
     static readonly string[] Small={"zˈiəɹoʊ","wˈʌn","tˈuː","θɹˈiː","fˈoːɹ","fˈaɪv","sˈɪks","sˈɛvən","ˈeɪt","nˈaɪn","tˈɛn","ɪlˈɛvən","twˈɛlv","θɜːɾˈiːn","foːɹtˈiːn","fɪftˈiːn","sɪkstˈiːn","sɛvəntˈiːn","eɪtˈiːn","naɪntˈiːn"};
     static readonly string[] Tens={"","","twˈɛnti","θˈɜːɾi","fˈoːɹɾi","fˈɪfti","sˈɪksti","sˈɛvənti","ˈeɪɾi","nˈaɪnti"};
-    static string Number(int n)
+    internal static string Number(int n)
     {
         if(n<20)return Small[n];
         int unit=n>=1000?1000:n>=100?100:10;
@@ -21,6 +21,7 @@ public static class Pronunciation
         if(cue!=null)return cue.Ipa;
         return text switch
         {
+            "Flight System On."=>Audition.Set[0].EnglishPhones,
             "Flight System Online."=>"flˈaɪt sˈɪstəm ɑːnlˈaɪn.",
             "Flight assist ready. One hundred meters."=>"flˈaɪt ɐsˈɪst ɹˈɛdi, wˈʌn hˈʌndɹəd mˈiːɾɚz.",
             "Warning. Pull up."=>"wˈɔːɹnɪŋ, pˈʊl ˈʌp!",

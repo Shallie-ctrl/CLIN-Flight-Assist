@@ -187,18 +187,18 @@ public partial class MainWindow
     }
     private void InstallKey()
     {
-        RemoveKey();if(!custom.Hotkey)return;
+        RemoveKey();KeyLabels();if(!custom.Hotkey||custom.Keys[0]==0)return;
         var source=HwndSource.FromHwnd(new WindowInteropHelper(this).Handle);
-        if(source==null||!RegisterHotKey(source.Handle,3217,0x4003,0x4D))
+        if(source==null||!Bind(source.Handle,3217,custom.Keys[0]))
         {
             KeyBox.IsChecked=false;custom.Hotkey=false;
-            MessageBox.Show(this,T("Strg + Alt + M ist bereits belegt.","Ctrl + Alt + M is unavailable."));return;
+            MessageBox.Show(this,KeyName(custom.Keys[0])+T(" ist bereits belegt."," is unavailable."));return;
         }
         keySource=source;source.AddHook(KeyEvent);
     }
     private IntPtr KeyEvent(IntPtr hwnd,int message,IntPtr w,IntPtr l,ref bool handled)
     {
-        if(message==0x312&&w.ToInt32()==3217)
+        if(listening<0&&message==0x312&&w.ToInt32()==3217)
         {
             handled=true;EnabledBox.IsChecked=EnabledBox.IsChecked!=true;
             tray.ShowBalloonTip(1000,"CLIN",prefs.Enabled?T("Ansagen aktiv","Voice on"):T("Stumm","Muted"),System.Windows.Forms.ToolTipIcon.Info);
@@ -229,7 +229,7 @@ public partial class MainWindow
                 p.PullUpSeconds is <1 or >20||p.RepeatSeconds is <2 or >120)throw new InvalidDataException();
             if(MessageBox.Show(this,T("Gespeicherte Einstellungen ersetzen?","Replace saved settings?"),"CLIN",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
             lock(gate){prefs=p;ResetRules();}
-            ready=false;ReadSettingsToUi();SetupPersonal();SetupChecks();ReloadEditors();BuildCues();ready=true;InstallKey();
+            ready=false;ReadSettingsToUi();SetupPersonal();SetupChecks();ReloadEditors();BuildCues();ready=true;InstallKey();BindWidgets();
             OffsetBox.Text=Format(prefs.Offsets.GetValueOrDefault(shipClass));
             StopSpeech();piper=VoiceCache(prefs.Rate,custom.Model);Warm(false);PersistSafe();
             MessageBox.Show(this,T("Importiert. Bei Sprachwechsel neu starten.","Imported. Restart if the interface language changed."));
@@ -269,7 +269,7 @@ public partial class MainWindow
         try
         {
             using var client=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false,UseCookies=false}){Timeout=TimeSpan.FromSeconds(10),MaxResponseContentBufferSize=524288};
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("CLIN-Flight-Assist/0.5.6");
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("CLIN-Flight-Assist/0.5.7");
             using var data=JsonDocument.Parse(await client.GetStringAsync(uri));
             var version=Version.Parse(data.RootElement.GetProperty(github?"tag_name":"version").GetString()!.TrimStart('v','V'));
             if(github)

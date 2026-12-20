@@ -1,3 +1,47 @@
+# CLIN Flight Assist 0.5.7 · Desktop T2.3 · 20.12.2026
+
+Unveröffentlichter Teststand auf Desktop T2.2. Diese Angaben haben Vorrang vor früheren Statusmeldungen. Alle übrigen angenommenen Aufgaben bleiben gültig.
+
+## Schnittstellen
+
+Die bestehende FlightRules-Berechnung für Sinkrate und Hochziehen wird auch von W13 verwendet. Radarhöhe mit Schiffsoffset, gemessene Vertikalgeschwindigkeit und bestehende Schiffsgrenzen. PROX bleibt eine separate, ungerichtete Anzeige. Keine abgeleiteten Lagewinkel aus Steuerachsen. Schiffsklasse aus ShipClass, Mission aus TrackedContract.Details und aktueller Aufgabe. Keine zusätzlichen Schreibzugriffe oder automatischen SDK-Aktionen.
+
+---
+
+# CLIN Flight Assist 0.5.7 · Desktop T2.2 · 20.12.2026
+
+Unveröffentlichte Testkopie auf T2.1. Dieser Abschnitt und die Ergänzung T2.1 haben Vorrang vor früheren Angaben.
+
+## Datenquellen
+
+Vorhandene SDK-Verbindung und FlightSample, Game.Debug für FPS und Ping, Actor.Vitals für Vitalwerte, Actor.State.TrackedContract.Details mit ObjectivesCompleted, ObjectivesTotal und optionalem EndsAtUnixMs. Fahrzeugwarnungen über Vehicle.State.Annunciators, MISL und PROX ab Stufe 3. PROX ist keine eindeutige Bodenrichtung. Geld über BalanceTracker, keine zweite Buchung. Zeitmessung lokal. Keine neuen Schreibzugriffe auf das Spiel.
+
+---
+
+# CLIN Flight Assist 0.5.7 · Desktop T2.1 · 20.12.2026
+
+Keine neue SDK-Funktion. Die laufende CLIN-Instanz empfängt nur die acht festgelegten lokalen Anzeigebefehle. Kein Tastaturversand, keine Spielaktionen, kein Laden von VoiceAttack-Profilen. AURORA ist eine lokale Audioquelle für vorhandene Ereignisse.
+
+---
+
+# CLIN Flight Assist 0.5.7 · Desktop T2 · Fehlerkorrekturen 1 · 20.12.2026
+
+Keine zusätzliche SDK-Schnittstelle. Vorhandene Flugphase und manuelle Übersteuerung werden getrennt angezeigt. Game.log bleibt eine lokale Lesequelle. Keine neue Fluglagenmessung, Spielsteuerung oder automatisierte SDK-Aktionskette.
+
+---
+
+# 0.5.7 Voice · Desktop T1 · 20.12.2026
+
+Das mitgelieferte types.proto definiert ActorVitals.oxygen als Blutsauerstoff mit current/max. BreathableAtmosphere bezieht sich auf die Umgebung. Keine direkte Aussage über einen Hangar oder Helm. Daten aus VehicleFlightInstruments liefern Geschwindigkeit, Radarhöhe, optionale absolute Höhe und Vertikalrate. Master Mode und Sammelstatus der Türen sind enthalten. Rotationsachsen der Eingabe liefern keine bestätigte Fluglage. Quantum nutzt ausschließlich den vorhandenen Travel-Zustand, optionale ETA und Streckenwerte. Bei Einstieg während einer Reise bleiben Gesamtdauer und Gesamtfortschritt unbekannt. Quantum-Tempo zeigt die allgemeine Instrumentengeschwindigkeit während der Reise, eine eigene Quantum-Messgröße ist unbestätigt. Keine neuen SDK-Aktionen.
+
+---
+
+# 0.5.7 · 19.12.2026
+
+Unveränderte SDK-Anbindung. Beim Übergang in Traveling gilt der erste gültige Wert von eta_seconds über 0 und unter 86400 innerhalb von sechs Sekunden als Schätzung. Kein Hochrechnen aus Entfernung. Eine laufende Reise ohne beobachteten Start löst keine Standardzeitansage aus. Zeit und Entfernung bleiben getrennt.
+
+---
+
 # 0.5.6 · 19.12.2026
 
 Die Symboländerung lässt SDK-Schema, Datenquellen und Lesezugriffe unverändert.

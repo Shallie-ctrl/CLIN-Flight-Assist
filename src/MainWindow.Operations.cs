@@ -38,6 +38,18 @@ public partial class MainWindow
     {
         if(!prefs.Enabled||demo||!ops.Enabled||closing)return;
         if(PrivateView.IsChecked==true&&key is "Mission" or "Kontostand")return;
+        if(key is "Reisedauer" or "Restzeit" or "Flugzeit" && int.TryParse(value,out int seconds))
+        {
+            var call=VoiceStudio.TimeCall(key,seconds,ops.Texte.GetValueOrDefault(key));
+            if(!string.IsNullOrWhiteSpace(call.English))Enqueue(call,epoch,clock.Elapsed.TotalSeconds,false);
+            return;
+        }
+        if(key=="Kontostand"&&long.TryParse(value,out var balance))
+        {
+            var call=BalanceSpeech.Call(balance,ops.Texte.GetValueOrDefault(key));
+            if(!string.IsNullOrWhiteSpace(call.English))Enqueue(call,epoch,clock.Elapsed.TotalSeconds,false);
+            return;
+        }
         var phrase=ops.Texte.GetValueOrDefault(key,phrases.GetValueOrDefault(key,"{0}"))?.Replace("{0}",value);
         if(string.IsNullOrWhiteSpace(phrase))return;
         Enqueue(new("ops."+key,phrase,phrase,1),epoch,clock.Elapsed.TotalSeconds,false);
@@ -77,6 +89,8 @@ public partial class MainWindow
     }
     private void UpdateOperations(FlightSample? s,double now)
     {
+        if(s?.Data?.Quantum!=4)jumpVoice=null;
+        if(liveAudio&&speakingKey=="ops.Reisedauer"&&(s?.Data?.Quantum!=4||!ops.Enabled||!ops.QuantumZeitansagen||!ops.DauerAnsagen||!ops.Quantum))StopSpeech();
         if(!ops.Enabled){OpsSummary.Text=opLive.Text="";opStatus.Text="Deaktiviert";return;}
         if(now>=pollAt&&ops.LogLesen&&!demo)
         {
@@ -116,9 +130,10 @@ public partial class MainWindow
         static string Component(int? value)=>value switch{1=>"eingefahren",2=>"fährt aus",3=>"ausgefahren",4=>"fährt ein",_=>"—"};
         var lines=new List<string>{monitor.Door,hide?"":monitor.Destination,monitor.Trip.View,atc,hide?"":monitor.Mission,hide||!ops.Finanzen||shownBalance==null?"":$"{shownBalance:N0} aUEC"};
         OpsSummary.Text=string.Join("\n",lines.Where(x=>x!=""));
-        opLive.Text=(snapshot==null?"Keine aktuellen Daten":$"{snapshot.Hull.Name}   ·   {snapshot.Phase}   ·   PROX {s?.Proximity} {(liveRules.Quiet?"(gefiltert)":"")}   ·   Fahrwerk {Component(s?.Gear)}   ·   VTOL {Component(s?.Data?.Vtol)}   ·   Motor {(s?.Data?.Engines switch{true=>"an",false=>"aus",_=>"—"})}   ·   {(s?.Data?.Master switch{1=>"NAV",2=>"SCM",3=>"Stealth",_=>"—"})}")+
-            "\n"+OpsSummary.Text+"\nGame.log · "+logTail.State;
+        opLive.Text=(snapshot==null?"Keine aktuellen Daten":$"{snapshot.Hull.Name}   ·   {PhaseLabel}   ·   PROX {s?.Proximity} {(liveRules.Quiet?"(gefiltert)":"")}   ·   Fahrwerk {Component(s?.Gear)}   ·   VTOL {Component(s?.Data?.Vtol)}   ·   Motor {(s?.Data?.Engines switch{true=>"an",false=>"aus",_=>"—"})}   ·   {(s?.Data?.Master switch{1=>"NAV",2=>"SCM",3=>"Stealth",_=>"—"})}")+
+            "\n"+OpsSummary.Text+"\nGame.log · "+(ops.LogLesen?logTail.State:"Aus");
     }
+    private string PhaseLabel=>liveRules.Intent==""?"Auto · "+liveRules.Phase:"Manuell · "+liveRules.Intent+" / "+liveRules.Phase;
     private DateTimeOffset lastApproval;
     private void SaveOps()
     {
@@ -158,7 +173,9 @@ public partial class MainWindow
                 draft=imported;BuildOperations();opNote.Text="Entwurf geladen · Game.log zur Prüfung ausgeschaltet";
             }
         });
-        var modeBar=new WrapPanel();OpsHost.Children.Add(modeBar);
+        var modeBar=new WrapPanel();
+        OpsHost.Children.Add(new Expander{Header="Erweiterte Einstellungen · Flugphase manuell wählen",Content=modeBar,Foreground=ivory});
+        Btn(modeBar,"Automatik",()=>{liveRules.Intent="";opNote.Text="Automatische Flugphase aktiv";});
         foreach(var mode in Enum.GetValues<Mode>())Btn(modeBar,mode.ToString(),()=>{
             if(snapshot?.Flight.Active==true&&ops.Enabled){liveRules.Intent=mode.ToString();opNote.Text="Modus · "+mode;}
             else opNote.Text="Aktuelle Pilotendaten erforderlich.";
@@ -176,11 +193,20 @@ public partial class MainWindow
         settings.Children.Add(LabelOps("Geschwindigkeiten in m/s, Höhen in Metern. Schwellen mit Komma trennen. WiederholenSek = 0 meldet einmal. Buchführung direkt unter Finanzen aktivieren."));
         Btn(settings,"Game.log wählen",()=>{
             var dlg=new OpenFileDialog{Filter="Game.log|*.log"};
-            if(dlg.ShowDialog(this)==true){draft.GameLog=dlg.FileName;BuildOperations();opNote.Text="Pfad gewählt. LogLesen aktivieren und speichern.";}
+            if(dlg.ShowDialog(this)!=true)return;
+            if(!LogReader.Local(dlg.FileName,".log"))throw new IOException("Lokale Logdatei auswählen");
+            var next=OpsConfig.Parse(OpsConfig.Write(ops));
+            next.LogLesen=true;
+            next.GameLog=dlg.FileName;
+            Atomic(OpsFile,OpsConfig.Write(next));
+            lock(gate){ops=next;liveRules.Config=next;}
+            draft.LogLesen=true;draft.GameLog=next.GameLog;
+            logTail=new();pollAt=0;
+            BuildOperations();opNote.Text="Game.log gespeichert · "+next.GameLog+(ops.Enabled?"":" · Erweiterungen deaktiviert");
         });
         FormOps(settings,draft);Btn(settings,"Überwachung speichern",SaveOps);
         var speechPage=PhraseHost;SaveHere(speechPage);
-        speechPage.Children.Add(LabelOps("Platzhalter {0} übernimmt den Messwert. Leerer Text schaltet die Ansage aus."));
+        speechPage.Children.Add(LabelOps("{0} übernimmt den Messwert. Für Quantum-Zeiten auch {duration}. Sprachabhängige Standardtexte im Reiter Stimme. Leerer Text schaltet die Ansage aus."));
         foreach(var kv in phrases.Where(x=>x.Key is not ("Stop" or "Ende")))
         {
             var t=new TextBox{Text=draft.Texte.GetValueOrDefault(kv.Key,kv.Value)};
@@ -203,6 +229,10 @@ public partial class MainWindow
         return d.FileName;
     }
     private static string CaptionOps(string name)=>name switch{
+        "QuantumZeitansagen"=>"Quantum-Zeitansagen aktivieren",
+        "DauerAnsagen"=>"Voraussichtliche Reisedauer ansagen",
+        "RestzeitAnsagen"=>"Verbleibende Reisezeit ansagen",
+        "FlugzeitAnsagen"=>"Flugzeit am Ende ansagen",
         "Enabled"=>"Erweiterungen aktiv","ShowPhase"=>"Flugphase anzeigen","Filter"=>"PROX nach Flugphase filtern",
         "Start"=>"PROX beim Abheben filtern","Landung"=>"PROX beim Landeanflug filtern","Übergabe"=>"PROX beim Absetzen und Aufnehmen filtern",
         "NiedrigM"=>"Tiefflug bis (m)","LangMs"=>"Langdruck (ms)","DoppeltMs"=>"Doppeldruck (ms)",
@@ -211,6 +241,7 @@ public partial class MainWindow
         _=>System.Text.RegularExpressions.Regex.Replace(name,"([a-zäöü])([A-ZÄÖÜ])","$1 $2")};
     private void FormOps(Panel parent,object obj)
     {
+        CheckBox? timeSwitch=null;
         foreach(var prop in obj.GetType().GetProperties())
         {
             if(obj is OpsConfig && prop.Name is "Prozeduren" or "SchritteAnsagen" or "Sounds" or "Tastatur" or "Joystick" or "Abbrechen" or "Bestätigen" or "LangMs" or "DoppeltMs" or "Finanzen" or "GeldSpeichern")continue;
@@ -227,6 +258,12 @@ public partial class MainWindow
             if(value is bool flag)
             {
                 var check=new CheckBox{Content=title,IsChecked=flag};
+                if(prop.Name==nameof(OpsConfig.QuantumZeitansagen))timeSwitch=check;
+                else if(timeSwitch!=null&&prop.Name is nameof(OpsConfig.DauerAnsagen) or nameof(OpsConfig.RestzeitAnsagen) or nameof(OpsConfig.FlugzeitAnsagen))
+                {
+                    check.Margin=new Thickness(22,4,0,4);
+                    check.SetBinding(IsEnabledProperty,new System.Windows.Data.Binding("IsChecked"){Source=timeSwitch});
+                }
                 check.Click+=(_,_)=>prop.SetValue(obj,check.IsChecked==true);
                 row.Children.Add(check);continue;
             }

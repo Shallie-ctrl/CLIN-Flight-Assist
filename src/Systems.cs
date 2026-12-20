@@ -75,6 +75,30 @@ public record Systems(bool Pilot=false,int Quantum=0,bool Ready=false,int Mode=0
 public sealed class SystemRules
 {
     private Systems? prior;
+    private double? oxygen, suspectAt;
+    private bool oxygenConfirmed;
+    private void CheckOxygen(Systems s,double now,Action<string> say)
+    {
+        oxygenConfirmed=false;
+        if(s.Oxygen is not (>=0 and <=1)){suspectAt=null;return;}
+        double level=s.Oxygen.Value;
+        // A sudden collapse in breathable air or an isolated zero needs a second sample.
+        // Never delay an ongoing decline or a confirmed hostile atmosphere.
+        if(level<=.250001 && (level==0||s.Air==true) &&
+           (oxygen==null||oxygen>.5) && !(suspectAt is double t&&now>t&&now-t<=2))
+        {suspectAt=now;return;}
+        suspectAt=null;
+        oxygenConfirmed=true;
+        var before=oxygen;oxygen=level;
+        if(level>.13)latched.Remove("o10");
+        if(level>.28)latched.Remove("o25");
+        if(level<=.100001)
+        {
+            latched.Add("o25");
+            if(latched.Add("o10"))say("o10");
+        }
+        else if(level<=.250001 && before>.25 && latched.Add("o25"))say("o25");
+    }
     private readonly BoostMonitor boostMonitor=new();
     private BoostStep[] steps=Array.Empty<BoostStep>();
     private bool calibrating,complete;
@@ -131,12 +155,14 @@ public sealed class SystemRules
         "ready"=>prior is {Quantum:3,Ready:true},"spool"=>prior is {Quantum:3,Ready:false},
         "jump"=>prior?.Quantum==4,"exit"=>prior?.Quantum!=4,
         "engineOn"=>prior?.Engines==true,"engineOff"=>prior?.Engines==false,
+        "o10"=>oxygenConfirmed && oxygen<=.100001,
+        "o25"=>oxygenConfirmed && oxygen is >.100001 and <=.250001,
         "h10"=>HydrogenCritical,"h25"=>FuelValid&&hydrogen.Level is >.100001 and <=.250001,
         "q10"=>FuelValid&&quantumFuel.Level is <=.100001,"q25"=>FuelValid&&quantumFuel.Level is >.100001 and <=.250001,
         "shieldOn" or "shieldOff" or "shield50" or "shield25" or "shield0" or "restore" or "weaponOn" or "weaponOff"=>CombatValid,
         _=>true
     };
-    public void Reset(){boostMonitor.Reset();calibrating=complete=false;prior=null;latched.Clear();last.Clear();damaged=false;settle=0;hydrogen.Reset();quantumFuel.Reset();FuelValid=CombatValid=false;}
+    public void Reset(){boostMonitor.Reset();calibrating=complete=false;prior=null;oxygen=suspectAt=null;oxygenConfirmed=false;latched.Clear();last.Clear();damaged=false;settle=0;hydrogen.Reset();quantumFuel.Reset();FuelValid=CombatValid=false;}
     public List<Announcement> Evaluate(Systems? s,Preferences p,double now,string selected="Standard")
     {
         var calls=new List<Announcement>();
@@ -164,12 +190,13 @@ public sealed class SystemRules
         else if(boostMonitor.Feed(s.Reserve,steps) is Announcement boostCall && a!=null &&
                 p.Personalization.Allows(selected,boostCall,p))calls.Add(boostCall);
         Calibration(a,s,Say);
+        CheckOxygen(s,now,Say);
         if(a==null)return calls;
         void Say(string key)
         {
             var c=Cue.ById[key];
             if(!p.Personalization.Allows(selected,c.Call(),p))return;
-            if(last.TryGetValue(key,out var t)&&now-t<(key is "jump" or "exit" ? 0.5 : 2))return;
+            if(key!="o10" && last.TryGetValue(key,out var t)&&now-t<(key is "jump" or "exit" ? 0.5 : 2))return;
             last[key]=now;calls.Add(c.Call());
         }
         void Toggle(bool? before,bool? after,string on,string off)
@@ -187,7 +214,7 @@ public sealed class SystemRules
                 {Say(key);fired=true;}
             }
         }
-        Drop(a.Oxygen,s.Oxygen,(.1,"o10"),(.25,"o25"));
+
         Drop(a.Vital,s.Vital,(.25,"vital"));
         Drop(a.Drink,s.Drink,(.2,"drink"));Drop(a.Eat,s.Eat,(.2,"eat"));
         if(a.Air==true&&s.Air==false)Say("air");
