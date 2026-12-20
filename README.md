@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.11 · 20.12.2026
+
+Anleitung in START_0.5.11.txt. Regulären Windows-Build und Helfertest vor dem manuellen Update prüfen.
+
+---
+
 # CLIN Flight Assist 0.5.10 · Desktop T1 · 20.12.2026
 
 Kurzanleitung in START_0.5.10.txt. Unter Bordcomputer → Eigene Regeln die Vorlagen ausprobieren. Unter Verwaltung → Finanzen die Buchungsansagen einstellen. Arbeitsstand ohne Veröffentlichung. Testpaket und regulären Build getrennt halten.

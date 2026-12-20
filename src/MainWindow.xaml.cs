@@ -18,7 +18,7 @@ public partial class MainWindow : Window
 {
     private static readonly string regularDir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"CLIN","FlightAssist");
 #if CLIN_DESKTOP_TRIAL
-    private readonly string dataDir=regularDir+"-Desktop0510T1";
+    private readonly string dataDir=regularDir+"-Desktop0511T1";
 #else
     private readonly string dataDir=regularDir;
 #endif

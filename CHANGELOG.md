@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.11 · 20.12.2026
+
+Das Hauptfenster erhält seine Startadresse erst nach der Instanzprüfung. Helfer, Zweitstart und Companion setzen keine ungültige Startadresse mehr. Vorzeitiges Ende zeigt den Exitcode. Wartezeit bis 60 Sekunden. Versionsvergleich über drei Komponenten. Vorhandene Installer werden nur nach erneutem Größen- und SHA-256-Abgleich mit dem aktuellen Release verwendet.
+
+---
+
 # CLIN Flight Assist 0.5.10 · Desktop T1 · 20.12.2026
 
 Eigene Regeln mit konfigurierbaren Ausgaben und Profilen ergänzt. Unter Finanzen auf dieselben Einstellungen wie im Bordcomputer zugreifen. Kontostandansagen bleiben bei schnellen Buchungen einzeln in der Sprachwarteschlange. Die Wartefrist für Geldansagen beträgt jetzt 45 Sekunden. Vorhandene Sicherheitswarnungen haben Vorrang. Neuer optionaler Langzeittest über CLIN_LONG_REPLAY.

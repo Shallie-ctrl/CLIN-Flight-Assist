@@ -15,7 +15,6 @@ public partial class App : Application
     {
         if(e.Args.Length>0&&e.Args[0]==UpdateInstaller.Switch)
         {
-            StartupUri=null;
 #if CLIN_DESKTOP_TRIAL
             Shutdown(2);
 #else
@@ -26,7 +25,6 @@ public partial class App : Application
         var name=InstanceName;
         if(e.Args.Length>0&&e.Args[0]=="--clin")
         {
-            StartupUri=null;
             int result=1;
             if(Companion.Command(e.Args) is string command)
             {
@@ -50,10 +48,11 @@ public partial class App : Application
         if(!acquired)
         {
             activate.Set();
-            StartupUri=null;
             Shutdown();
             return;
         }
+        // WPF rejects a null StartupUri. Only the primary UI instance needs one.
+        StartupUri=new Uri("MainWindow.xaml",UriKind.Relative);
         base.OnStartup(e);
         // Keep a simultaneous second launch pending until the main window exists.
         Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle,new Action(()=>{

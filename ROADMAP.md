@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.11 · 20.12.2026
+
+Zuerst tests/UpdateHelper.Windows.ps1 mit regulärer App ausführen. Normalstart, Zweitstart und Companion prüfen. Danach manueller Wechsel auf 0.5.11 und später kompletter automatischer Wechsel mit Profilkontrolle. Abnahme eigener Regeln und bestehende Aufgaben bleiben offen.
+
+---
+
 # CLIN Flight Assist 0.5.10 · Desktop T1 · 20.12.2026
 
 Als Nächstes unter Windows getrennt testen. Zwei Regeln anlegen, duplizieren, speichern, neu starten, exportieren und importieren. Privatmodus, Warnpriorität und schnelles Buchen testen. Englisch und Deutsch einschließlich 1.115.557 Credits abhören. Beim Schiffswechsel das reale HUD und die Profilzuordnung prüfen. Ein-Klick-Update nur mit regulärer Installation und tatsächlich neuerem freigegebenem Release testen. Langzeitmessung von Speicher und Audio unter Windows offen. Keine automatische Veröffentlichung.

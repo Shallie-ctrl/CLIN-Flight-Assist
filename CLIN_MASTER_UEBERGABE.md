@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.11 · 20.12.2026
+
+Ausgangsstand 0.5.10 manuell installiert, Erhalt aller Daten von Benni bestätigt. Beim automatischen Versuch aus 0.5.9 fehlte das Bereitschaftssignal nach dem Download. Der WPF-Setter wirft bei null vor dem Helferaufruf. Korrektur implementiert. Windows-Abnahme offen. Kein Push oder Release. Nächster Schritt siehe START_0.5.11.txt. Vorige Entscheidungen und Bestandsschutz gelten weiter.
+
+---
+
 # CLIN Flight Assist 0.5.10 · Desktop T1 · 20.12.2026
 
 Basis ist main 75fbdd651b2005d55ca37f6afa16eb47ea1947c0 (0.5.9). Der src-Ordner entspricht dem bereitgestellten 0.5.9-Archiv. Aktuell lokaler Entwicklungsstand, ohne Push, Tag oder Release. Frühere Abschnitte bleiben als Historie erhalten. Die Projektregeln und angenommenen Aufgaben gelten weiter. Desktop T1 schreibt in FlightAssist-Desktop0510T1. Testhinweise in START_0.5.10.txt.

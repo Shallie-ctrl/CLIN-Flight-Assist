@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.11 · 20.12.2026
+
+Der Startfehler im bisherigen Code ist belegt. Ein Fehlerprotokoll des konkreten Absturzes liegt nicht vor. Bis einschließlich 0.5.10 manuell aktualisieren. Windows-Helfer, Installation und Neustart noch praktisch prüfen. Alte Versuchsordner können Speicher belegen. Für erneute Versuche sind Release und Prüfsumme weiterhin online erforderlich. Update.log kann lokale Pfade enthalten.
+
+---
+
 # CLIN Flight Assist 0.5.10 · Desktop T1 · 20.12.2026
 
 Die Auswertung erfolgt bei aktiver Spieltelemetrie ungefähr fünfmal pro Sekunde, zusätzlich bei bestätigten Geldbewegungen. Kurze Zwischenzustände können fehlen. Datenlücken und Schiffswechsel setzen die Regelzustände zurück. Ein Profil kann je Regel eine flache UND- oder ODER-Gruppe enthalten. Rohfelder sind technische SDK-Namen, deren Verfügbarkeit vom Zustand abhängt. Livewerte zeigen eine Momentaufnahme. Privatmodus pausiert eigene Regeln. Globale Stummschaltung, Minimalprofil, Audioauslastung, Beenden oder Wechsel der Sitzung können Ausgaben verhindern. Windows kann Benachrichtigungen bündeln. Piper-Freitext benötigt ggf. eSpeak NG. Für einen gewählten Modellnamen muss die Stimme lokal installiert sein.

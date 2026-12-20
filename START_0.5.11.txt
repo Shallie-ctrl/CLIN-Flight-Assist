@@ -1,0 +1,18 @@
+CLIN Flight Assist 0.5.11 | Windows x64 | Update-Helfer
+
+Aus dem Projektordner unter Windows mit .NET 8 SDK:
+1. CLIN im Tray beenden und BUILD_WINDOWS.cmd ausführen.
+2. Nach dem Start die Versionsanzeige und den zweiten Programmstart prüfen.
+3. In PowerShell aus dem Projektordner .\tests\UpdateHelper.Windows.ps1 ausführen.
+   Das Skript kopiert die reguläre App in einen neuen Testordner und verwendet
+   eine Textdatei als Platzhalter. Es gibt keine Installation frei. Nach rund
+   35 Sekunden muss PASS erscheinen. Im Fehlerfall Update.log prüfen.
+4. Vor BUILD_INSTALLER.cmd CLIN wieder im Tray beenden. Das Setup für den
+   ersten Wechsel von 0.5.10 auf 0.5.11 manuell starten, da der bisherige
+   Helfer noch den Startfehler enthält. Keine Deinstallation erforderlich.
+5. Version, Stimmen, Widgets, Einstellungen und Finanzbuchungen kontrollieren.
+   Den automatischen Wechsel mit einer späteren freigegebenen Version testen.
+
+Bei Fehlern unter %LOCALAPPDATA%\CLIN\UpdateBackups im neuesten
+Versuchsordner Update.log prüfen. Setup.log entsteht erst bei der Installation.
+Sicherungen enthalten persönliche Daten. Nur bereinigte Logauszüge weitergeben.

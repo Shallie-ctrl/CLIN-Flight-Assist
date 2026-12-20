@@ -299,4 +299,5 @@ OperationsTests.Run(args,Assert);
 PanelTests.Run(Assert);
 FinanceTests.Run(Assert);
 CustomRuleTests.Run(Assert);
+Update11Tests.Run(Assert);
 Console.WriteLine("All tests passed.");

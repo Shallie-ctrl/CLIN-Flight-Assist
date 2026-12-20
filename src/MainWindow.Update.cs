@@ -99,19 +99,28 @@ public partial class MainWindow
             CancelUpdate.Visibility=UpdateProgress.Visibility=Visibility.Visible;
             UpdateProgress.Value=0;UpdateProgress.IsIndeterminate=false;
             UpdateState.Text=T("Lade Prüfsumme …","Fetching checksum …");
-            string expected=UpdateOffer.Checksum(await client.GetStringAsync(url+".sha256",token));
             Directory.CreateDirectory(folder);
-            using var response=await client.GetAsync(url,HttpCompletionOption.ResponseHeadersRead,token);
-            response.EnsureSuccessStatusCode();
-            if(response.Content.Headers.ContentLength is long length&&length!=item.Bytes)throw new InvalidDataException();
-            await using(var input=await response.Content.ReadAsStreamAsync(token))
-            await using(var output=new FileStream(path+".part",FileMode.CreateNew,FileAccess.ReadWrite,FileShare.None,81920,true))
-                await UpdateOffer.Receive(input,output,item.Bytes,expected,pct=>{
-                    UpdateProgress.Value=pct/100d;
-                    UpdateState.Text=pct==100?T("Prüfe SHA-256 …","Checking SHA-256 …"):$"Download   {pct} %";
-                },token);
-            token.ThrowIfCancellationRequested();
-            File.Move(path+".part",path);
+            UpdateSession.Record(folder,"Fetching checksum");
+            string expected=UpdateOffer.Checksum(await client.GetStringAsync(url+".sha256",token));
+            UpdateSession.Record(folder,"Release "+item.Version+" / verify cache");
+            UpdateState.Text=T("Prüfe vorhandenen Installer …","Checking cached setup …");
+            if(await UpdateSession.Restore(UpdateInstaller.Root,path,item.Bytes,expected,token))
+                UpdateSession.Record(folder,"Cached setup verified");
+            else
+            {
+                using var response=await client.GetAsync(url,HttpCompletionOption.ResponseHeadersRead,token);
+                response.EnsureSuccessStatusCode();
+                if(response.Content.Headers.ContentLength is long length&&length!=item.Bytes)throw new InvalidDataException();
+                await using(var input=await response.Content.ReadAsStreamAsync(token))
+                await using(var output=new FileStream(path+".part",FileMode.CreateNew,FileAccess.ReadWrite,FileShare.None,81920,true))
+                    await UpdateOffer.Receive(input,output,item.Bytes,expected,pct=>{
+                        UpdateProgress.Value=pct/100d;
+                        UpdateState.Text=pct==100?T("Prüfe SHA-256 …","Checking SHA-256 …"):$"Download   {pct} %";
+                    },token);
+                token.ThrowIfCancellationRequested();
+                File.Move(path+".part",path);
+                UpdateSession.Record(folder,"Download verified");
+            }
             UpdateState.Text=T("Sichere Programmdateien …","Backing up program files …");
             var backup=Path.Combine(folder,"App");
             await Task.Run(()=>{
@@ -129,21 +138,29 @@ public partial class MainWindow
             foreach(string arg in new[]{UpdateInstaller.Switch,id,Environment.ProcessId.ToString(),item.Version.ToString(),expected,target})
                 start.ArgumentList.Add(arg);
             using var worker=Process.Start(start)??throw new IOException("Update-Helfer konnte nicht starten.");
-            int result=await Task.Run(()=>WaitHandle.WaitAny(new WaitHandle[]{ready,token.WaitHandle},30000));
+            UpdateSession.Record(folder,"Started helper PID "+worker.Id);
+            await Task.Run(()=>UpdateSession.WaitReady(worker,ready,token),token);
             token.ThrowIfCancellationRequested();
-            if(result!=0||worker.HasExited)throw new IOException("Update-Helfer nicht bereit.");
+            UpdateSession.Record(folder,"Ready received");
             if(closing||inspector.Active)throw new OperationCanceledException();
-            commit.Set();handoff=true;closing=true;Close();
+            if(!commit.Set())throw new IOException("Update-Freigabe fehlgeschlagen.");
+            handoff=true;closing=true;Close();
         }
-        catch(OperationCanceledException){if(!closing)UpdateState.Text=T("Abgebrochen, Aufnahme aktiv oder Zeitlimit erreicht.","Cancelled, recording active or timed out.");}
-        catch(InvalidDataException){UpdateState.Text=T("Größe oder SHA-256 stimmt nicht. Installation abgebrochen.","Size or SHA-256 mismatch. Installation stopped.");}
-        catch(Exception ex){if(!closing)UpdateState.Text=T("Update fehlgeschlagen. ","Update failed. ")+ex.Message;}
+        catch(OperationCanceledException){UpdateSession.Record(folder,"Cancelled");if(!closing)UpdateState.Text=T("Abgebrochen, Aufnahme aktiv oder Zeitlimit erreicht.","Cancelled, recording active or timed out.");}
+        catch(InvalidDataException){UpdateSession.Record(folder,"Invalid data");UpdateState.Text=T("Größe oder SHA-256 stimmt nicht. Installation abgebrochen.","Size or SHA-256 mismatch. Installation stopped.");}
+        catch(Exception ex)
+        {
+            UpdateSession.Record(folder,ex.ToString());
+            var log=Path.Combine(folder,"Update.log");
+            if(!closing)UpdateState.Text=T("Update fehlgeschlagen. ","Update failed. ")+ex.Message+
+                (File.Exists(log)?"\n"+log:"");
+        }
         finally
         {
             fetch.Dispose();fetch=null;
             if(!handoff)
             {
-                try{File.Delete(path+".part");File.Delete(path);}catch{}
+                try{File.Delete(path+".part");}catch{}
                 CancelUpdate.Visibility=UpdateProgress.Visibility=Visibility.Collapsed;
                 UpdateCheckButton.IsEnabled=UpdateUrl.IsEnabled=true;
                 DownloadUpdate.IsEnabled=offer==item;
