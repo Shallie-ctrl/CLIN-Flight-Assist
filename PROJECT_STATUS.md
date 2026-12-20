@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.10 · Desktop T1 · 20.12.2026
+
+Implementiert · Bordcomputer → Eigene Regeln, Vorlagen für Essen und Trinken, Feldsuche, Vergleiche, UND oder ODER pro Regel, Hysterese, Haltezeit, Wiederholung, Schiff und Flugphase, eigene Ansagen mit Platzhaltern, IPA, Stimme, Tempo, Lautstärke, Priorität und Windows-Hinweis. Getrennte Regelprofile, JSON-Import und Export. Neue Regeln sind aus. Verwaltung → Finanzen enthält Buchungsansagen. Prüfstand in TEST_RESULTS.md. Praktische Windows-Abnahme offen.
+
+---
+
 # CLIN Flight Assist 0.5.9 · Desktop T1 · 20.12.2026
 
 Lokaler Entwicklungsstand auf Grundlage des vorliegenden Quellpakets 0.5.8 Desktop T1. Frühere Abschnitte dokumentieren die Historie. Kein Tag und keine Veröffentlichung von 0.5.9. Der Git-Arbeitsbaum von main einschließlich DEPLOY.cmd und GitHub Actions lag hier nicht vor.

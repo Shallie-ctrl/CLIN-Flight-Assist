@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.10 · Desktop T1 · 20.12.2026
+
+Als Nächstes unter Windows getrennt testen. Zwei Regeln anlegen, duplizieren, speichern, neu starten, exportieren und importieren. Privatmodus, Warnpriorität und schnelles Buchen testen. Englisch und Deutsch einschließlich 1.115.557 Credits abhören. Beim Schiffswechsel das reale HUD und die Profilzuordnung prüfen. Ein-Klick-Update nur mit regulärer Installation und tatsächlich neuerem freigegebenem Release testen. Langzeitmessung von Speicher und Audio unter Windows offen. Keine automatische Veröffentlichung.
+
+---
+
 # CLIN Flight Assist 0.5.9 · Desktop T1 · 20.12.2026
 
 Lokaler Entwicklungsstand auf Grundlage des vorliegenden Quellpakets 0.5.8 Desktop T1. Frühere Abschnitte dokumentieren die Historie. Kein Tag und keine Veröffentlichung von 0.5.9. Der Git-Arbeitsbaum von main einschließlich DEPLOY.cmd und GitHub Actions lag hier nicht vor.

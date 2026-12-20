@@ -204,7 +204,7 @@ public partial class MainWindow
             logTail=new();pollAt=0;
             BuildOperations();opNote.Text="Game.log gespeichert · "+next.GameLog+(ops.Enabled?"":" · Erweiterungen deaktiviert");
         });
-        FormOps(settings,draft);Btn(settings,"Überwachung speichern",SaveOps);
+        BookingControls.Children.Clear();FormOps(settings,draft);Btn(settings,"Überwachung speichern",SaveOps);
         var speechPage=PhraseHost;SaveHere(speechPage);
         speechPage.Children.Add(LabelOps("{0} übernimmt den Messwert. Für Quantum-Zeiten auch {duration}. Sprachabhängige Standardtexte im Reiter Stimme. Leerer Text schaltet die Ansage aus."));
         foreach(var kv in phrases.Where(x=>x.Key is not ("Stop" or "Ende")))
@@ -255,6 +255,15 @@ public partial class MainWindow
             }
             var row=new DockPanel{Margin=new Thickness(0,3,8,3)};
             string title=CaptionOps(prop.Name);
+            void Mirror(System.Windows.Controls.Control source,System.Windows.DependencyProperty property,Control target)
+            {
+                if(obj is not OpsConfig||prop.Name is not ("SaldoAnsagen" or "Buchungsansage" or "EinnahmenAnsagen" or "AusgabenAnsagen" or "Mindestbetrag"))return;
+                target.Margin=new Thickness(5);
+                if(target is not CheckBox)BookingControls.Children.Add(LabelOps(title));
+                target.SetBinding(property,new System.Windows.Data.Binding(property.Name){Source=source,Mode=System.Windows.Data.BindingMode.TwoWay,UpdateSourceTrigger=System.Windows.Data.UpdateSourceTrigger.PropertyChanged});
+                BookingControls.Children.Add(target);
+                if(prop.Name=="Mindestbetrag")Cmd(BookingControls,"Speichern",()=>{try{SaveOps();BookState.Text="Überwachung gespeichert";}catch(Exception e){BookState.Text=e.Message;}});
+            }
             parent.Children.Add(row);
             if(value is bool flag)
             {
@@ -265,7 +274,9 @@ public partial class MainWindow
                     check.Margin=new Thickness(22,4,0,4);
                     check.SetBinding(IsEnabledProperty,new System.Windows.Data.Binding("IsChecked"){Source=timeSwitch});
                 }
-                check.Click+=(_,_)=>prop.SetValue(obj,check.IsChecked==true);
+                check.Checked+=(_,_)=>prop.SetValue(obj,true);
+                check.Unchecked+=(_,_)=>prop.SetValue(obj,false);
+                Mirror(check,CheckBox.IsCheckedProperty,new CheckBox{Content=title});
                 row.Children.Add(check);continue;
             }
             var label=LabelOps(title);label.Width=200;row.Children.Add(label);
@@ -273,7 +284,7 @@ public partial class MainWindow
             {
                 var combo=new ComboBox{ItemsSource=Enum.GetValues(type),SelectedItem=value};
                 combo.SelectionChanged+=(_,_)=>prop.SetValue(obj,combo.SelectedItem);
-                row.Children.Add(combo);
+                row.Children.Add(combo);Mirror(combo,ComboBox.SelectedItemProperty,new ComboBox{ItemsSource=combo.ItemsSource,Width=130});
             }
             else
             {
@@ -287,7 +298,7 @@ public partial class MainWindow
                     }
                     else prop.SetValue(obj,box.Text);
                 };
-                row.Children.Add(box);
+                row.Children.Add(box);Mirror(box,TextBox.TextProperty,new TextBox{Width=95});
             }
         }
     }

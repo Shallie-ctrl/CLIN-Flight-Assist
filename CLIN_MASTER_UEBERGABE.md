@@ -1,3 +1,11 @@
+# CLIN Flight Assist 0.5.10 · Desktop T1 · 20.12.2026
+
+Basis ist main 75fbdd651b2005d55ca37f6afa16eb47ea1947c0 (0.5.9). Der src-Ordner entspricht dem bereitgestellten 0.5.9-Archiv. Aktuell lokaler Entwicklungsstand, ohne Push, Tag oder Release. Frühere Abschnitte bleiben als Historie erhalten. Die Projektregeln und angenommenen Aufgaben gelten weiter. Desktop T1 schreibt in FlightAssist-Desktop0510T1. Testhinweise in START_0.5.10.txt.
+
+Implementiert sind der freie Regeleditor und der direkte Zugang zu den Buchungsansagen. Die Live-Finanzansage in 0.5.9 wurde vom Benutzer grundsätzlich gehört. Windows-Abnahme von 0.5.10, alle Hörtests und das echte Ein-Klick-Update bleiben offen. SDK-Aktionsketten und automatische Raffinerieerkennung bleiben blockiert. Bestehende AppId, Workflows und DEPLOY.cmd erhalten.
+
+---
+
 # CLIN Flight Assist 0.5.9 · Desktop T1 · 20.12.2026
 
 Lokaler Entwicklungsstand auf Grundlage des vorliegenden Quellpakets 0.5.8 Desktop T1. Frühere Abschnitte dokumentieren die Historie. Kein Tag und keine Veröffentlichung von 0.5.9. Der Git-Arbeitsbaum von main einschließlich DEPLOY.cmd und GitHub Actions lag hier nicht vor.

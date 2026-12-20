@@ -78,6 +78,7 @@ public partial class MainWindow
         string place=a.Location==null?"":string.Join(" › ",a.Location.Hierarchy.Select(x=>string.IsNullOrEmpty(x.DisplayName)?x.Id:x.DisplayName));
         var change=cashTracker.Feed(a.PlayerName,a.UecBalance,at,DateTimeOffset.Now,place,ops.Missionen?a.TrackedContract?.Details?.Title??"":"");
         if(change==null)return;
+        ruleDelta=change.Delta;
         bool save=ops.GeldSpeichern;
         Dispatcher.BeginInvoke(new Action(()=>{
             try

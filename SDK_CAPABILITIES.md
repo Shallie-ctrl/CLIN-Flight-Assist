@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.10 · Desktop T1 · 20.12.2026
+
+SDK 5.0.4 enthält actor.vitals.hunger und actor.vitals.thirst. Höhere Werte bedeuten größere Reserven. Prozent = 100 × current / max. Nur endliche Werte mit max > 0 und 0 ≤ current ≤ max sind zulässig. Gesundheit und Blutsauerstoff folgen derselben Berechnung. Die Feldauswahl nutzt das Protobuf-Schema und ergänzt beobachtete indizierte Felder. Der Inspector lässt Spielername und bestimmte IDs aus. Der Kontostand stammt aus der stabilisierten Buchhaltung. Zeit, Flugphase und Buchungsdifferenzen sind lokal ermittelte Werte. Keine neuen Spielaktionen.
+
+---
+
 # CLIN Flight Assist 0.5.9 · Desktop T1 · 20.12.2026
 
 Lokaler Entwicklungsstand auf Grundlage des vorliegenden Quellpakets 0.5.8 Desktop T1. Frühere Abschnitte dokumentieren die Historie. Kein Tag und keine Veröffentlichung von 0.5.9. Der Git-Arbeitsbaum von main einschließlich DEPLOY.cmd und GitHub Actions lag hier nicht vor.

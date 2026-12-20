@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.10 · Desktop T1 · 20.12.2026
+
+Eigene Regeln mit konfigurierbaren Ausgaben und Profilen ergänzt. Unter Finanzen auf dieselben Einstellungen wie im Bordcomputer zugreifen. Kontostandansagen bleiben bei schnellen Buchungen einzeln in der Sprachwarteschlange. Die Wartefrist für Geldansagen beträgt jetzt 45 Sekunden. Vorhandene Sicherheitswarnungen haben Vorrang. Neuer optionaler Langzeittest über CLIN_LONG_REPLAY.
+
+---
+
 # CLIN Flight Assist 0.5.9 · Desktop T1 · 20.12.2026
 
 Lokaler Entwicklungsstand auf Grundlage des vorliegenden Quellpakets 0.5.8 Desktop T1. Frühere Abschnitte dokumentieren die Historie. Kein Tag und keine Veröffentlichung von 0.5.9. Der Git-Arbeitsbaum von main einschließlich DEPLOY.cmd und GitHub Actions lag hier nicht vor.

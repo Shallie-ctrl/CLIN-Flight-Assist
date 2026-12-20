@@ -1,3 +1,11 @@
+# CLIN Flight Assist 0.5.10 · Desktop T1 · 20.12.2026
+
+Linux, .NET SDK 8.0.408. Vorher 474 Prüfungen ohne Replay. Jetzt 494 ohne Replay und 500 einschließlich Langzeitaufnahme. Die Zahlen überlappen. Release-Build für net8.0-windows ohne Warnungen und Fehler. Separater selbstständiger win-x64-Publish mit CLIN_DESKTOP_TRIAL. Keine Ausführung unter Windows.
+
+20.12.2026 · CLIN-20261220-153837.jsonl · 19.252 Frames, 6 Lücken, 18.867 gültige Wertepaare. 25 % löste keine Warnung aus, 60 % Trinken und 80 % Essen je eine. Zehn aufgezeichnete Buchungsereignisse durch FinanceStore und BalanceSpeech, erneutes Einfügen abgewiesen. Nettodifferenz +1.167.504 aUEC. Getrennte synthetische Prüfung der Neuinitialisierung nach einer Lücke. Text und IPA-Pfad für Millionenbetrag geprüft. Sechs Reisezeitansagen in der Logik, beobachtete Reisephasen 276,50 / 142,14 / 211,42 / 179,19 / 35,22 / 38,81 Sekunden. Schiffsklassenfolge Asgard → M80 → Asgard bestätigt. Die Aufnahme enthält keine Audioausgabe. Das Replay prüft Daten und Logik, keine mehrstündige Windows-Laufzeit. Private Aufnahme separat halten. Reproduktion über die Umgebungsvariable CLIN_LONG_REPLAY mit absolutem JSONL-Pfad und dotnet run --project tests/Rules.Tests.csproj -c Release.
+
+---
+
 # CLIN Flight Assist 0.5.9 · Desktop T1 · 20.12.2026
 
 Lokaler Entwicklungsstand auf Grundlage des vorliegenden Quellpakets 0.5.8 Desktop T1. Frühere Abschnitte dokumentieren die Historie. Kein Tag und keine Veröffentlichung von 0.5.9. Der Git-Arbeitsbaum von main einschließlich DEPLOY.cmd und GitHub Actions lag hier nicht vor.

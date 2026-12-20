@@ -1,3 +1,11 @@
+# CLIN Flight Assist 0.5.10 · Desktop T1 · 20.12.2026
+
+Die Auswertung erfolgt bei aktiver Spieltelemetrie ungefähr fünfmal pro Sekunde, zusätzlich bei bestätigten Geldbewegungen. Kurze Zwischenzustände können fehlen. Datenlücken und Schiffswechsel setzen die Regelzustände zurück. Ein Profil kann je Regel eine flache UND- oder ODER-Gruppe enthalten. Rohfelder sind technische SDK-Namen, deren Verfügbarkeit vom Zustand abhängt. Livewerte zeigen eine Momentaufnahme. Privatmodus pausiert eigene Regeln. Globale Stummschaltung, Minimalprofil, Audioauslastung, Beenden oder Wechsel der Sitzung können Ausgaben verhindern. Windows kann Benachrichtigungen bündeln. Piper-Freitext benötigt ggf. eSpeak NG. Für einen gewählten Modellnamen muss die Stimme lokal installiert sein.
+
+Kein praktischer WPF-, Audio-, Inno-Setup- oder Updatertest. Keine Freigabe für eine Veröffentlichung. Raffinerieerkennung und künstlicher Horizont bleiben blockiert.
+
+---
+
 # CLIN Flight Assist 0.5.9 · Desktop T1 · 20.12.2026
 
 Lokaler Entwicklungsstand auf Grundlage des vorliegenden Quellpakets 0.5.8 Desktop T1. Frühere Abschnitte dokumentieren die Historie. Kein Tag und keine Veröffentlichung von 0.5.9. Der Git-Arbeitsbaum von main einschließlich DEPLOY.cmd und GitHub Actions lag hier nicht vor.

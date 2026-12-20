@@ -18,7 +18,7 @@ public partial class MainWindow : Window
 {
     private static readonly string regularDir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"CLIN","FlightAssist");
 #if CLIN_DESKTOP_TRIAL
-    private readonly string dataDir=regularDir+"-Desktop059T1";
+    private readonly string dataDir=regularDir+"-Desktop0510T1";
 #else
     private readonly string dataDir=regularDir;
 #endif
@@ -26,6 +26,7 @@ public partial class MainWindow : Window
     private readonly FlightRules rules=new();
     private readonly FlightRules liveRules=new();
     private long epoch;
+    private bool ruleErrorLogged;
     private string priorMode="";
     private readonly SystemRules extras=new();
     private void ResetRules(){rules.Reset();lock(gate){liveRules.Reset();extras.Reset();epoch++;}}
@@ -48,6 +49,15 @@ public partial class MainWindow : Window
             }
             var calls=extras.Evaluate(frame.Data,prefs,at,chosen);
             var landing=liveRules.Evaluate(frame,prefs,at);
+            if(connection.Current is {} actual)
+            {
+                try{ScanRules(actual,at);}
+                catch(Exception ex)
+                {
+                    engineRules.Reset();ruleDelta=null;
+                    if(!ruleErrorLogged){ruleErrorLogged=true;Dispatcher.BeginInvoke(new Action(()=>Log("Regelprüfung · "+ex.Message)));}
+                }
+            }
             if(landing!=null && custom.Allows(chosen,landing,prefs))calls.Insert(0,landing);
             if(calls.Count==0)return;
             long generation=epoch;

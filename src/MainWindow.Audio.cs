@@ -116,7 +116,19 @@ public partial class MainWindow
         var studio=trial??voiceStudio;
         var edit=studio.Get(a.Key,german);
         int speed=studio.Tempo(prefs.Rate,edit.Speed);
-        if(sample==null&&speed!=prefs.Rate)cache=VoiceCache(speed,custom.Model);
+        if(a.User is {} rule)
+        {
+            speed=rule.Speed;
+            if(rule.Voice!="")
+            {
+                var pack=available.FirstOrDefault(x=>x.Id==rule.Voice&&x.Source!="");
+                if(pack==null){Log("Regelstimme fehlt · "+rule.Voice);return;}
+                german=pack.German;
+                cache=VoiceCache(speed,pack.Id);
+            }
+            else if(speed!=prefs.Rate)cache=VoiceCache(speed,custom.Model);
+        }
+        else if(sample==null&&speed!=prefs.Rate)cache=VoiceCache(speed,custom.Model);
         string phrase=studio.Phrase(a,custom.Phrase(a,german),german);
         bool duration=!preview&&a.Key=="ops.Reisedauer";
         string? pinned=duration&&jumpVoice?.Epoch==epoch?jumpVoice.Value.Route:null;
@@ -150,7 +162,7 @@ public partial class MainWindow
             }
             else
             {
-            bool use=sample!=null||(prefs.UseHfc&&cache.Problem==""&&(cache.German==german||a.Key=="online"));
+            bool use=sample!=null||a.User is {Voice.Length:>0}&&cache.Problem==""||(prefs.UseHfc&&cache.Problem==""&&(cache.German==german||a.Key=="online"));
             string sound=phrase==(german?a.German:a.English)&&a.Key!="manual"?phrase:"free:"+phrase;
             if(BoostStep.IsBoost(a.Key))sound=BoostStep.Sound(phrase,german);
             if(!german&&a.Key!="online"&&a.Key!="manual"&&custom.Ipa.TryGetValue(a.Key,out var ipa))sound="ipa:"+ipa;
@@ -158,11 +170,16 @@ public partial class MainWindow
             if(edit.Text.Length>0||phrase!=custom.Phrase(a,german))sound="free:"+phrase;
             sound=studio.Sound(a,phrase,german,sound);
             if(!german)sound=HfcDefaults.Sound(cache.Label,phrase,sound);
-            if(!preview&&a.Balance!=null&&PrivateView.IsChecked==true){StopSpeech();return;}
+            if(a.User is {} user)
+            {
+                var ipaText=german?user.IpaDe:user.IpaEn;
+                sound=ipaText.Length>0?"ipa:"+ipaText:"free:"+phrase;
+            }
+            if(!preview&&(a.User!=null||a.Balance!=null)&&PrivateView.IsChecked==true){StopSpeech();return;}
             if(pinned?.StartsWith("Windows · ")==true)use=false;
             var file=use?cache.Find(sound):null;
             bool dynamicText=sound.StartsWith("free:");
-            bool privateText=a.Balance!=null||a.Key is "ops.Kontostand" or "ops.Mission";
+            bool privateText=a.User!=null||a.Balance!=null||a.Key is "ops.Kontostand" or "ops.Mission";
             byte[]? transient=null;
             if(file==null&&use&&(!dynamicText||GermanSpeech.Tool!=null)&&(preview||VoicePolicy.Rank(a)<4))
             {
@@ -190,7 +207,7 @@ public partial class MainWindow
             }
             else
             {
-                if(sample!=null||prefs.UseHfc&&!studio.AllowWindowsFallback||pinned?.StartsWith("Piper · ")==true)
+                if(sample!=null||a.User is {Voice.Length:>0}||prefs.UseHfc&&!studio.AllowWindowsFallback||pinned?.StartsWith("Piper · ")==true)
                     throw new IOException("Piper · "+(cache.Problem!=""?cache.Problem:cache.German!=german?"Sprache prüfen":dynamicText&&GermanSpeech.Tool==null?"Freitext benötigt eSpeak NG":"Sprachsignal nicht bereit"));
                 var options=voices.Where(v=>v.VoiceInfo.Culture.TwoLetterISOLanguageName==(german?"de":"en")).ToList();
                 var voice=options.FirstOrDefault(v=>v.VoiceInfo.Name==prefs.Voice)??options.FirstOrDefault(v=>v.VoiceInfo.Gender==VoiceGender.Female)??options.FirstOrDefault();
@@ -225,7 +242,11 @@ public partial class MainWindow
                 }
                 Buffer.BlockCopy(pcm,0,all,2*n,pcm.Length);pcm=all;
             }
-            float gain=edit.Gain/100f*custom.Gain(a,sample==null?prefs.Volume:(int)VolumeBox.Value);
+            if(!preview&&(a.User!=null||a.Balance!=null)&&PrivateView.IsChecked==true){StopSpeech();return;}
+            if(!preview&&a.User!=null&&queuedAt is double ruleTime&&
+                (clock.Elapsed.TotalSeconds-ruleTime>VoicePolicy.Lifetime(a.Key)||clock.Elapsed.TotalSeconds-received>=1.5))
+                {StopSpeech();return;}
+            float gain=(a.User?.Volume??100)/100f*edit.Gain/100f*custom.Gain(a,sample==null?prefs.Volume:(int)VolumeBox.Value);
             for(int i=0;i+1<pcm.Length;i+=2)
             {
                 short scaled=(short)(BitConverter.ToInt16(pcm,i)*gain);

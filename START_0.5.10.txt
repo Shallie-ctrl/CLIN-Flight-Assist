@@ -1,0 +1,47 @@
+CLIN Flight Assist 0.5.10 | Desktop T1 | Windows x64
+
+Testpaket
+CLIN vollständig im Tray beenden. ZIP in einen neuen Ordner entpacken.
+CLIN.FlightAssist.exe direkt dort starten. Oben muss TEST / 0.5.10 stehen.
+Die Testkopie verwendet %LOCALAPPDATA%\CLIN\FlightAssist-Desktop0510T1.
+Sie übernimmt beim ersten Start ausgewählte Einstellungen, kann vorhandene
+Modelle lesen und führt ein separates Finanzbuch. SDK bei Bedarf neu verbinden.
+Keine Installation und kein Deployment für diesen Test erforderlich.
+
+Eigene Regeln
+1. Bordcomputer > Eigene Regeln > + Trinken wählen.
+2. Aktiv anhaken. Unter, 25, Hysterese 2 und Mindestdauer 2 s bedeutet:
+   Nach zwei Sekunden unter 25 % erfolgt eine Meldung. Erst ab 27 % wird
+   die Regel wieder scharf. Wiederholen 0 bedeutet einmal je Auslösung.
+3. Eigene Texte eintragen. {1} bezeichnet den ersten Messwert, {2} den zweiten.
+   Beispiel DE: Benni, trink etwas. Noch {1} Prozent.
+   Beispiel EN: Hydration at {1} percent. Please drink.
+   Für Piper-Freitext kann eSpeak NG nötig sein. IPA ersetzt den gesamten Satz.
+   Eine gewählte lokale Modellstimme verwendet ihre Modellsprache.
+4. Test mit Zielwerten drücken. Der Test prüft die Ausgabe mit Beispielwerten.
+   Speichern und aktivieren übernimmt das gewählte Profil mit seinen Regeln.
+5. Mit + Essen oder + Regel weitere Einträge anlegen. Mehrere Warnstufen
+   lassen sich durch Duplizieren und Anpassen erzeugen. Kopien aktivieren.
+6. Unter Livewerte aktualisieren die letzte Messung prüfen. Die Suche filtert
+   die Feldauswahl. Rohfelder tragen SDK-Namen. Für Zustände den beobachteten
+   Text übernehmen, z. B. Fahrwerk Gleich Deployed. Fehlende Werte bleiben —.
+   Schiff und Flugphase leer lassen oder den exakten Namen eintragen.
+7. Weitere Bedingung über + Bedingung ergänzen. UND verlangt alle Bedingungen,
+   ODER mindestens eine. Geändert und Buchung benötigen Mindestdauer 0.
+8. Vor Neu, Kopieren oder Umbenennen oben den neuen Profilnamen eintragen.
+   Export enthält alle Profile. Import ergänzt sie als Entwurf, bei gleichen
+   Namen mit Nummer. Die Datei user-rules-v1.json liegt im jeweiligen Profil.
+
+Hinweise
+Unter Telemetrie > Privat pausieren eigene Regeln. Globale Sprachausgabe,
+Profilfilter und Windows-Benachrichtigungsoptionen beachten. Standardwarnungen
+behalten Vorrang vor eigenen Regeln. Eine Regel steuert keine Spielaktion.
+Uhrzeit und Laufzeit werden mit aktiver Spieltelemetrie ausgewertet.
+Kurze Zustände zwischen den Abtastungen können entgehen.
+
+Finanzen
+Verwaltung > Finanzen > Live-Kontostand und Buchungsansagen aktivieren.
+Betrag, Einnahmen und Ausgaben wählen, Ab Betrag auf 0 setzen und speichern.
+Der Knopf speichert auch die übrigen offenen Überwachungseinstellungen.
+Die Testkopie führt keine Daten automatisch ins Hauptprofil zurück.
+Eigene Regeln bei Bedarf exportieren und später in 0.5.10 importieren.

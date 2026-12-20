@@ -22,6 +22,14 @@ public partial class MainWindow
     }
     private void RefreshPrivacy(object sender,RoutedEventArgs e)
     {
+        rulePrivacy=PrivateView.IsChecked==true;
+        if(rulePrivacy)
+        {
+            lock(gate){currentValues=new();engineRules.Reset();}
+            backlog.RemoveAll(b=>b.Call.User!=null||b.Call.Balance!=null);
+            if(speakingKey.StartsWith("ops.rule.")||speakingKey is "ops.Kontostand" or "ops.Buchung")StopSpeech();
+            DrawRules();
+        }
         refreshAt=0;
         var now=clock.Elapsed.TotalSeconds;
         bool fresh;

@@ -119,7 +119,7 @@ public partial class MainWindow
     {
         if(dataDir!=regularDir)
         {
-            var badge=new TextBlock{Text="TEST   /   0.5.9 DESKTOP T1",Foreground=ivory,Background=bronze,Padding=new Thickness(10,4,10,4)};
+            var badge=new TextBlock{Text="TEST   /   0.5.10 DESKTOP T1",Foreground=ivory,Background=bronze,Padding=new Thickness(10,4,10,4)};
             DockPanel.SetDock(badge,Dock.Top);
             ShellPanel.Children.Insert(ShellPanel.Children.IndexOf(Tabs),badge);
         }
@@ -141,7 +141,7 @@ public partial class MainWindow
         Tabs.Items.Add(instrumentsTab);Tabs.Items.Add(widgetsTab);
         var integration=CompanionPage();
         var help=HelpPage(old[0],integration);
-        Tabs.Items.Add(integration);Tabs.Items.Add(help);
+        var rulePage=RulePage();Tabs.Items.Add(rulePage);Tabs.Items.Add(integration);Tabs.Items.Add(help);
         destinations["cockpit"]=old[0];destinations["telemetrie"]=instrumentsTab;
         destinations["widgets"]=widgetsTab;destinations["hilfe"]=help;
         InitHud();ReadWorkspace();PrepareHuds();
@@ -165,7 +165,7 @@ public partial class MainWindow
                 var b=Cmd(nav,name,()=>pages[0].IsSelected=true);b.ToolTip=name;b.HorizontalContentAlignment=HorizontalAlignment.Left;
                 menu.Add((b,name,pages));
             }
-            Entry("Cockpit",old[0]);Entry("Telemetrie",instrumentsTab,old[1]);Entry("Bordcomputer",old[3],old[4]);
+            Entry("Cockpit",old[0]);Entry("Telemetrie",instrumentsTab,old[1]);Entry("Bordcomputer",old[3],rulePage,old[4]);
             Entry("Copilot",old[2],old[5],integration);Entry("Schiffsprofile",old[6]);Entry("Widgets",widgetsTab);
             Entry("Verwaltung",old[8],old[10]);Entry("Diagnose",old[9],old[11]);Entry("Einstellungen",old[7]);Entry("Hilfe",help);
             void Select()

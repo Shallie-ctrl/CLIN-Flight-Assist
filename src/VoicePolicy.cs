@@ -58,6 +58,7 @@ public static class VoicePolicy
 {
     public static int Rank(Announcement a)=>a.Key switch
     {
+        _ when a.User!=null=>a.User.Priority,
         "proxHigh" or "pullup" or "missile"=>6,
         "prox" or "gearCritical" or "vital" or "o10"=>5,
         "sink" or "gearwarn" or "gearWarn" or "gearEarly" or "slow" or "retract"=>4,
@@ -71,7 +72,7 @@ public static class VoicePolicy
         =>busy ? rank>=4&&rank>current : rank>=5||now-finished>=(rank>=3?.2:pause);
     public static double Lifetime(string key)=>key switch
     {
-        "ops.Buchung"=>20,"ops.Reisedauer"=>12,
+        "ops.Buchung" or "ops.Kontostand"=>45,"ops.Reisedauer"=>12,
         "height"=>.36,"prox" or "proxHigh" or "pullup" or "sink" or "missile"=>1.2,
         "touchdown" or "calStart" or "calLost"=>2.5,_=>6
     };

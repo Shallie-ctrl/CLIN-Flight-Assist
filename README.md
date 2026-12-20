@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.10 · Desktop T1 · 20.12.2026
+
+Kurzanleitung in START_0.5.10.txt. Unter Bordcomputer → Eigene Regeln die Vorlagen ausprobieren. Unter Verwaltung → Finanzen die Buchungsansagen einstellen. Arbeitsstand ohne Veröffentlichung. Testpaket und regulären Build getrennt halten.
+
+---
+
 # CLIN Flight Assist 0.5.9 · Desktop T1 · 20.12.2026
 
 Lokaler Entwicklungsstand auf Grundlage des vorliegenden Quellpakets 0.5.8 Desktop T1. Frühere Abschnitte dokumentieren die Historie. Kein Tag und keine Veröffentlichung von 0.5.9. Der Git-Arbeitsbaum von main einschließlich DEPLOY.cmd und GitHub Actions lag hier nicht vor.
