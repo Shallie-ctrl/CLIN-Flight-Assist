@@ -1,19 +1,52 @@
-M	BUILD_INSTALLER.cmd
-M	CHANGELOG.md
-M	CLIN_MASTER_UEBERGABE.md
-M	GITHUB.md
-M	INSTALL.txt
-M	KNOWN_ISSUES.md
-M	PROJECT_STATUS.md
-M	README.md
-M	ROADMAP.md
-M	SDK_CAPABILITIES.md
-A	START_0.5.6.txt
-M	Setup.iss
-M	TEST_RESULTS.md
-M	src/CLIN.FlightAssist.csproj
-M	src/MainWindow.Fleet.cs
-M	src/MainWindow.Language.cs
-M	src/MainWindow.Personal.cs
-M	src/MainWindow.xaml
-M	version.json
+Änderungen gegenüber dem lokalen Quellstand T2.3
+058-T1-Compiler-Test.txt
+058-T1-Compiler.txt
+058-T1-Tests-ohne-Replays.txt
+058-T1-Tests.txt
+BUILD_INSTALLER.cmd
+CHANGELOG.md
+CLIN_MASTER_UEBERGABE.md
+DATEIEN.txt
+GITHUB.md
+INSTALL.txt
+KNOWN_ISSUES.md
+PROJECT_STATUS.md
+QA.md
+README.md
+ROADMAP.md
+SDK_CAPABILITIES.md
+START_0.5.8.txt
+Setup.iss
+TESTSTART.txt
+TEST_RESULTS.md
+src/CLIN.FlightAssist.csproj
+src/MainWindow.Audio.cs
+src/MainWindow.Audition.cs
+src/MainWindow.Companion.cs
+src/MainWindow.Desktop.cs
+src/MainWindow.Finance.cs
+src/MainWindow.Fleet.cs
+src/MainWindow.Hud.cs
+src/MainWindow.HudGroups.cs
+src/MainWindow.HudLibrary.cs
+src/MainWindow.Keys.cs
+src/MainWindow.Language.cs
+src/MainWindow.Live.cs
+src/MainWindow.Models.cs
+src/MainWindow.Navigation.cs
+src/MainWindow.Operations.cs
+src/MainWindow.Personal.cs
+src/MainWindow.Systems.cs
+src/MainWindow.VoiceStudio.cs
+src/MainWindow.Workspace.cs
+src/MainWindow.xaml
+src/MainWindow.xaml.cs
+src/Operations.cs
+src/OperationsBalance.cs
+src/OperationsMonitor.cs
+src/OperationsWorkspace.cs
+src/Rules.cs
+src/VoicePolicy.cs
+tests/Desktop58Tests.cs
+tests/PanelTests.cs
+version.json

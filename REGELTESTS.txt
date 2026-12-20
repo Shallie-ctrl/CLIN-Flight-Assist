@@ -175,6 +175,28 @@ PASS: speech pause
 PASS: discard stale heights and order system cues
 PASS: singular meter
 PASS: short proximity words
+PASS: legacy defaults become start only
+PASS: saved mute respected
+PASS: joining mid-flight has no start time
+PASS: first valid ETA once and no time on exit
+PASS: discard late ETA
+PASS: jump precedes duration
+PASS: playback completion plus pause
+PASS: danger preempts ETA
+PASS: singular units
+PASS: localized template
+PASS: offline dynamic IPA True
+PASS: offline dynamic IPA False
+PASS: legacy placeholder
+PASS: whole words literal nonrecursive
+PASS: profile persistence and dictionary
+PASS: custom IPA with time
+PASS: invalid profile rejected
+PASS: original PCM untouched
+PASS: sound profile 1
+PASS: sound profile 2
+PASS: sound profile 3
+PASS: sound profile 4
 PASS: profile mapping and JSON
 PASS: safe takeoff
 PASS: PROX cannot mask pull up
@@ -189,6 +211,12 @@ PASS: manual never confirms telemetry
 PASS: disconnect aborts
 PASS: step timeout
 PASS: guard limits
+PASS: 0.5.6 selections preserved
+PASS: ETA and time remain visible
+PASS: only enabled distance spoken, final duration visible
+PASS: joining mid-flight stays silent
+PASS: mid-flight uses remaining time preference
+PASS: re-enable respects individual switches after restart
 PASS: ETA hysteresis and premature stop
 PASS: door transition, mission disappears, stable balance
 PASS: ignore old log
@@ -208,6 +236,8 @@ PASS: one real hangar grant
 Frames 854, PROX 7, raw 3, filtered 0, mission frames 849, delta 23625
 PASS: recorded mission fields
 Frames 740, PROX 22, raw 7, filtered 0, mission frames 547, delta 0
+Quantum replay: 132 frames with ETA, 1 default calls
+PASS: recorded flight default once with visible ETA
 PASS: Asgard replay and QT
 PASS: 0.5.4 display only preserved
 PASS: 0.5.4 recording migrated
