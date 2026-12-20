@@ -23,7 +23,7 @@ public partial class MainWindow
         var host=(StackPanel)KeyBox.Parent;
         var block=new StackPanel();
         block.Children.Add(LabelOps(T("Belegung anklicken, dann Tastenkombination drücken. Esc bricht ab. Globale Einzeltasten können im Spiel fehlen.","Select a binding, then press a shortcut. Esc cancels. Single keys can be blocked in-game.")));
-        host.Children.Insert(host.Children.IndexOf(KeyBox)+1,new Expander{Header=T("Tastenkürzel","Shortcuts"),Content=block});
+        host.Children.Insert(host.Children.IndexOf(KeyBox)+1,new Expander{Foreground=ivory,Margin=new Thickness(14,7,6,7),Header=T("Tastenkürzel","Shortcuts"),Content=block});
         string[] names={T("Ansagen","Voice"),"Quantum",T("Uhr","Clock"),T("Alle Widgets","All widgets")};
         for(int j=0;j<4;j++)
         {

@@ -71,7 +71,7 @@ public static class VoicePolicy
         =>busy ? rank>=4&&rank>current : rank>=5||now-finished>=(rank>=3?.2:pause);
     public static double Lifetime(string key)=>key switch
     {
-        "ops.Reisedauer"=>12,
+        "ops.Buchung"=>20,"ops.Reisedauer"=>12,
         "height"=>.36,"prox" or "proxHigh" or "pullup" or "sink" or "missile"=>1.2,
         "touchdown" or "calStart" or "calLost"=>2.5,_=>6
     };

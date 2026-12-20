@@ -19,6 +19,7 @@ public partial class MainWindow
     {
         public string Name {get;set;}="";
         public int Style {get;set;}
+        public int LastStyle {get;set;}=1;
         public bool Locked {get;set;}=true;
         public bool Top {get;set;}=true;
         public bool Game {get;set;}
@@ -111,14 +112,14 @@ public partial class MainWindow
     }
     private void SavePanels()
     {
-        try{if(hud.Count>0)Atomic(HudPath,JsonSerializer.Serialize(hud.ToDictionary(x=>x.Key,x=>x.Value.Config)));Atomic(PanelFile,JsonSerializer.Serialize(panels.Select(x=>x.Config)));}
+        try{if(hud.Count>0)Atomic(HudPath,JsonSerializer.Serialize(hud.ToDictionary(x=>x.Key,x=>x.Value.Config)));Atomic(PanelFile,JsonSerializer.Serialize(panels.Select(x=>x.Config)));SaveActiveHud();}
         catch(Exception ex){Log("Layout · "+ex.Message);}
     }
     private void InitDesktop()
     {
         if(dataDir!=regularDir)
         {
-            var badge=new TextBlock{Text="TEST   /   DESKTOP T2.3",Foreground=ivory,Background=bronze,Padding=new Thickness(10,4,10,4)};
+            var badge=new TextBlock{Text="TEST   /   0.5.8 DESKTOP T1",Foreground=ivory,Background=bronze,Padding=new Thickness(10,4,10,4)};
             DockPanel.SetDock(badge,Dock.Top);
             ShellPanel.Children.Insert(ShellPanel.Children.IndexOf(Tabs),badge);
         }
@@ -143,6 +144,7 @@ public partial class MainWindow
         Tabs.Items.Add(integration);Tabs.Items.Add(help);
         destinations["cockpit"]=old[0];destinations["telemetrie"]=instrumentsTab;
         destinations["widgets"]=widgetsTab;destinations["hilfe"]=help;
+        InitHud();ReadWorkspace();PrepareHuds();
         if(old.Length==12)
         {
             var nav=new StackPanel{Width=174};
@@ -152,8 +154,12 @@ public partial class MainWindow
             var sub=new WrapPanel();
             DockPanel.SetDock(sub,Dock.Top);ShellPanel.Children.Insert(ShellPanel.Children.IndexOf(Tabs),sub);
             foreach(TabItem t in Tabs.Items){t.Height=0;t.Width=0;t.Padding=new Thickness(0);t.Focusable=false;}
-            bool compact=false;
-            Cmd(nav,"☰",()=>{compact=!compact;nav.Width=compact?62:174;foreach(var x in menu)x.B.Content=compact?x.Name[..2]:x.Name;});
+            bool compact=workspace.Compact;
+            nav.Width=compact?62:174;
+            Cmd(nav,"☰",()=>{
+                compact=!compact;nav.Width=compact?62:174;Select();
+                try{EditWorkspace(w=>w.Compact=compact);}catch(Exception e){Log("Navigation · "+e.Message);}
+            }).ToolTip="Navigation ein- oder ausklappen";
             void Entry(string name,params TabItem[] pages)
             {
                 var b=Cmd(nav,name,()=>pages[0].IsSelected=true);b.ToolTip=name;b.HorizontalContentAlignment=HorizontalAlignment.Left;
@@ -168,7 +174,10 @@ public partial class MainWindow
                 foreach(var x in menu)
                 {
                     bool selected=x.Pages.Any(t=>t.IsSelected);
-                    x.B.Background=selected?bronze:charcoal;
+                    x.B.Content=NavigationItem(x.Name,compact,selected);
+                    System.Windows.Automation.AutomationProperties.SetName(x.B,x.Name);
+                    x.B.BorderBrush=selected?bronze:charcoal;
+                    x.B.Background=selected?new SolidColorBrush(Color.FromRgb(61,50,40)):charcoal;
                     if(selected&&x.Pages.Length>1)foreach(var t in x.Pages)
                     {
                         var b=Cmd(sub,t.Header.ToString()??"",()=>t.IsSelected=true);
@@ -178,15 +187,18 @@ public partial class MainWindow
             }
             Tabs.SelectionChanged+=(_,e)=>{if(e.OriginalSource==Tabs)Select();};Select();
         }
-        InitHud();ReadWorkspace();BuildWidgets();BuildBoard();
+        BuildWidgets();BuildBoard();
         SourceInitialized+=(_,_)=>PanelKeys();
         Loaded+=(_,_)=>{foreach(var p in panels.Skip(2).Where(x=>x.Config.Detached))FloatPanel(p,false);BuildBoard();};
     }
     private void BuildWidgets()
     {
-        hudSample=null;widgetHost.Children.Clear();
+        widgetSections.Clear();overview=null;hudSample=null;widgetHost.Children.Clear();
         var global=Section(widgetHost,"Widgets   /   Desktop");
-        Option(global,"Alle ausblenden",hideAll,x=>hideAll=x);
+        var power=Cmd(global,hideAll?"Widgets   AUS":"Widgets   AN",()=>SetWidgets(hideAll));
+        power.Background=hideAll?Brushes.DimGray:Brushes.SeaGreen;
+        power.FontWeight=FontWeights.Bold;
+        power.ToolTip="Alle Desktop-Widgets umschalten · Ansagen bleiben unverändert";
         void SetLocks(bool value)
         {
             bool finish=editingWidgets;
@@ -205,10 +217,11 @@ public partial class MainWindow
         global.Children.Add(LabelOps("Tasten ändern unter Einstellungen → Tastenkürzel"));
         GroupActions(global);
         HudEditor(widgetHost);
-        foreach(var p in panels.Take(2).Append(hud[hudChoice]))
+        foreach(var p in panels.Take(2).Prepend(hud[hudChoice]))
         {
             var c=p.Config;bool qt=p==panels[0],extra=!qt&&p!=panels[1];
-            var area=Section(widgetHost,c.Name);
+            var area=Section(widgetHost,c.Name);widgetSections[p]=area;
+            Option(area,"Instrument aktiv",c.Style>0,on=>SwitchWidget(p,on));
             GroupEditor(area,p);
             var row=new WrapPanel();area.Children.Add(row);
             var sample=new TextBlock{FontSize=21,FontWeight=FontWeights.SemiBold,TextAlignment=TextAlignment.Center};
@@ -227,10 +240,11 @@ public partial class MainWindow
             Preview();
             void Update(){StylePanel(p);Preview();SavePanels();}
             Choices(row,new[]{"Aus","A · Minimal","B · Details","C · Kompakt"},c.Style,i=>{
+                if(c.Style>0)c.LastStyle=c.Style;
                 c.Style=i;p.Hidden=false;p.WasFlying=false;p.Manual=false;if(i==0)p.Preview=false;
-                if(!qt&&!extra)c.Seconds=c.Day=c.Date=i==2;Update();if(!qt)BuildWidgets();
+                if(!qt&&!extra&&i!=0)c.Seconds=c.Day=c.Date=i==2;Update();BuildWidgets();
             });
-            Cmd(row,"Desktop-Vorschau an / aus",()=>{p.Preview=!p.Preview;p.Hidden=false;});
+            Cmd(row,"Desktop-Vorschau an / aus",()=>{p.Preview=!p.Preview;p.Hidden=false;}).IsEnabled=!hideAll&&c.Style!=0;
             if(!editingWidgets)Option(row,"Sperren",c.Locked,x=>{c.Locked=x;Update();BuildWidgets();});
             Option(row,"Symbol",c.Symbol,x=>{c.Symbol=x;Update();});
             Option(row,"Überschrift",c.Heading,x=>{c.Heading=x;Update();});
@@ -257,7 +271,7 @@ public partial class MainWindow
             {
                 var label=LabelOps(name+" "+Math.Round(value*100)+" %");
                 var slider=new Slider{Minimum=min,Maximum=max,Value=value*100,Width=135,TickFrequency=1,IsSnapToTickEnabled=true,Margin=new Thickness(6)};
-                slider.ValueChanged+=(_,_)=>{set(slider.Value/100);label.Text=name+" "+Math.Round(slider.Value)+" %";Preview();StylePanel(p);};
+                slider.ValueChanged+=(_,_)=>{set(slider.Value/100);label.Text=name+" "+Math.Round(slider.Value)+" %";Preview();StylePanel(p);DrawOverview();};
                 slider.LostMouseCapture+=(_,_)=>SavePanels();
                 slider.KeyUp+=(_,_)=>SavePanels();
                 tools.Children.Add(label);tools.Children.Add(slider);
@@ -268,7 +282,7 @@ public partial class MainWindow
             Cmd(tools,"Farbe",()=>{using var d=new System.Windows.Forms.ColorDialog();if(d.ShowDialog()==System.Windows.Forms.DialogResult.OK){c.Color=$"#{d.Color.R:X2}{d.Color.G:X2}{d.Color.B:X2}";Update();}});
             var screens=System.Windows.Forms.Screen.AllScreens;
             Choices(tools,new[]{"Monitor wählen"}.Concat(screens.Select(x=>x.DeviceName)).ToArray(),0,i=>{
-                if(i==0)return;
+                if(i==0||hideAll||c.Style==0)return;
                 var screen=screens[i-1].WorkingArea;
                 p.Preview=true;p.Hidden=false;
                 if(p.Float==null)FloatPanel(p,true);
@@ -411,18 +425,16 @@ public partial class MainWindow
     {
         if(listening<0&&msg==0x312&&hud.TryGetValue(key.ToInt32()-3400,out var item))
         {
-            if(item.Config.Style==0){item.Config.Style=1;item.Hidden=false;SavePanels();BuildWidgets();}
-            else item.Hidden=!item.Hidden;
+            SwitchWidget(item,item.Config.Style==0);
             handled=true;return IntPtr.Zero;
         }
         if(listening<0&&msg==0x312&&key.ToInt32() is >=3350 and <=3352)
         {
             int id=key.ToInt32()-3350;
-            if(id==2)hideAll=!hideAll;else
+            if(id==2)SetWidgets(hideAll);else
             {
                 var panel=panels[id];
-                panel.Hidden=panel.Float?.IsVisible==true;
-                panel.Manual=!panel.Hidden;
+                SwitchWidget(panel,panel.Config.Style==0||id==0&&!hideAll&&!panel.Manual&&panel.Float?.IsVisible!=true);
             }
             handled=true;
         }
@@ -499,7 +511,7 @@ public partial class MainWindow
             };
             w.IsVisibleChanged+=(_,_)=>{if(w.IsVisible)StylePanel(p);};
             w.ContentRendered+=(_,_)=>StylePanel(p);
-            w.Closing+=(_,e)=>{if(!closing){e.Cancel=true;p.Hidden=true;w.Hide();}};
+            w.Closing+=(_,e)=>{if(!closing){e.Cancel=true;w.Hide();SwitchWidget(p,false);}};
         }
         else
         {
@@ -521,7 +533,7 @@ public partial class MainWindow
             if(GetWindowRect(h,out var r)&&!System.Windows.Forms.Screen.AllScreens.Any(s=>s.WorkingArea.IntersectsWith(new System.Drawing.Rectangle(r.Left,r.Top,60,35))))
             {w.Left=SystemParameters.WorkArea.Left+35;w.Top=SystemParameters.WorkArea.Top+35;}
         };
-        StylePanel(p);w.Show();
+        StylePanel(p);if(!widget||!hideAll&&c.Style!=0)w.Show();
     }
     [StructLayout(LayoutKind.Sequential)]private struct BoundsPx{public int Left,Top,Right,Bottom;}
     [DllImport("user32.dll")]static extern bool GetWindowRect(IntPtr h,out BoundsPx r);
@@ -544,7 +556,7 @@ public partial class MainWindow
                 if(!qt&&c.AutoEnd)p.Manual=false;
                 p.WasFlying=qt;
             }
-            if(editingWidgets?c.Style==0:hideAll||p.Hidden||!p.Preview&&(c.Style==0||c.Game&&!game&&p.Float?.IsActive!=true||!clockWidget&&!p.Manual))
+            if(!WidgetSwitch.Visible(hideAll,c.Style,editingWidgets||p.Preview,!p.Hidden&&(!c.Game||game||p.Float?.IsActive==true)&&(clockWidget||p.Manual)))
             {if(p.Float?.IsVisible==true)p.Float.Hide();continue;}
             string text;
             int mode=Math.Max(1,c.Style);

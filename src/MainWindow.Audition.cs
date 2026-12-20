@@ -49,7 +49,7 @@ public partial class MainWindow
         var bank=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
         var path=Path.Combine(dataDir,"sound-presets.json");
         var area=new StackPanel();
-        host.Children.Add(new Expander{Header="Eigene Klangprofile · Effekte, Aussprache und Wörterbuch",Content=area});
+        host.Children.Add(new Expander{Foreground=ivory,Margin=new Thickness(14,7,6,7),Header="Eigene Klangprofile · Effekte, Aussprache und Wörterbuch",Content=area});
         var pick=new ComboBox{Margin=new Thickness(3)};area.Children.Add(pick);
         var name=new TextBox{MaxLength=60,Margin=new Thickness(3)};area.Children.Add(name);
         pick.SelectionChanged+=(_,_)=>{if(pick.SelectedItem is string key)name.Text=key;};

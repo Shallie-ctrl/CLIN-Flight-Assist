@@ -20,8 +20,8 @@ public partial class MainWindow
     {
         if(!companion.VoiceAttack||closing)return;
         if(destinations.TryGetValue(command,out var tab)){ShowWindow();tab.IsSelected=true;return;}
-        if(command is "widgets-an" or "widgets-aus")hideAll=command=="widgets-aus";
-        if(command is "uhr-an" or "uhr-aus")panels[1].Hidden=command=="uhr-aus";
+        if(command is "widgets-an" or "widgets-aus")SetWidgets(command=="widgets-an");
+        if(command is "uhr-an" or "uhr-aus")SwitchWidget(panels[1],command=="uhr-an");
     }
 
     private static byte[] ReadClip(string path)
@@ -138,12 +138,13 @@ public partial class MainWindow
             "Telemetrie · Verbindung und Passphrase im Cockpit prüfen. Unter Aktiv wechselst du das Instrumentenlayout. Neue Gruppe fügt eine weitere Ansicht hinzu.",
             "Game.log · Unter Bordcomputer die lokale Datei für LIVE, PTU oder EPTU wählen. Für die automatische Suche das Feld leeren und die Überwachung speichern.",
             "Gruppen · Gleichen Namen bei mehreren Widgets zuordnen. Beim Loslassen bewegen sich sichtbare, entsperrte Gruppenmitglieder mit. Leerer Name löst die Zuordnung.",
-            "Layout · Unter Meine HUD-Layouts und Schiffszuordnung einen Namen vergeben, speichern und optional an das aktuelle Schiff binden. Die Automatik ist zunächst aus.",
+            "Layout · Unter Widgets ein HUD wählen oder duplizieren. Änderungen werden im aktiven HUD gespeichert. Unter Schiffszuordnung optional an das aktuelle Schiff binden. Die Automatik ist zunächst aus.",
             "Sprachprofil · Im Voice Studio die aktive Stimme in den Entwurf übernehmen. Profilstimme aktivieren lädt Sprache, Modell, Tempo und Lautstärke. Fehlende Modelle zuerst installieren.",
             "Stimmen · Kerstin Medium, Eva K, Ramona und Cori High kannst du unter Stimme einzeln auswählen. Modelle werden nur auf Wunsch geladen. Lessac wartet auf Lizenzklärung.",
             "Equalizer · Bass, Höhen, Wärme, Roboter und Funk sind getrennt regelbar. Original und Mit Profil vergleichen.",
-            "HUD · Unter Widgets ein Profil anwenden oder Zusatzanzeige wählen und Stil aktivieren. Custom HUD speichert die Auswahl. Alle ausblenden hat Vorrang.",
+            "HUD · Häkchen schalten einzelne Instrumente. Ein Klick auf den Namen öffnet die Einstellungen. Widgets AUS im Fenster oder Tray hat Vorrang. Ansagen bleiben aktiv.",
             "Zeit · Stoppuhr, Countdown, Erinnerung und Raffinerie unter Widgets auswählen. Minuten eingeben, hinzufügen und Stil wählen. Mehrere Timer sind möglich. Tray-Hinweise optional unter Meine HUD-Layouts aktivieren. Erinnerung erscheint für 30 Sekunden.",
+            "Buchungen · Unter Bordcomputer → Flugüberwachung und Quantum → Buchungen den Betrag, den Kontostand oder beides wählen und speichern. Erfassung unter Finanzen aktivieren.",
             "Ertrag · Bestätigte SDK-Änderungen während dieser CLIN-Laufzeit. Der Stundenertrag bezieht sich auf beobachtete Spielzeit. Privatmodus verbirgt Geld, Auftrag und letzte Ansage.",
             "Widgets · Uhr und Quantum benötigen ein Layout A, B oder C. Zum Verschieben entsperren oder die Positionen bearbeiten. Gesperrte Widgets lassen Klicks durch.",
             "Stimme · Für individuelles Tempo die globale Übernahme abwählen. Original und Klangprofil mit derselben Ansage vergleichen.",

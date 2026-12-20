@@ -43,7 +43,7 @@ public sealed class Preferences
 
 public sealed record FlightSample(string Ship, string ShipClass, bool Active, bool Landed,
     bool NearPlanet, double Radar, double Vertical, double Speed, int Gear, int Proximity, int Missile, string Pause="", bool Menu=false, Systems? Data=null);
-public sealed record Announcement(string Key, string English, string German, int Priority, int? Seconds=null){public long? Balance {get;init;}}
+public sealed record Announcement(string Key, string English, string German, int Priority, int? Seconds=null){public long? Balance {get;init;} public decimal? Movement {get;init;} public bool IncludeTotal {get;init;}}
 
 public sealed class FlightRules
 {

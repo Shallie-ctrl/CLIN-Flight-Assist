@@ -62,7 +62,7 @@ public partial class MainWindow
     }
     private void ResetMonitor()
     {
-        monitor=new(){Say=OpsSay,Add=r=>{if(ops.Verlauf)Record(r);}};
+        monitor=new(){SpeakBooking=SpeakBooking,Say=OpsSay,Add=r=>{if(ops.Verlauf)Record(r);}};
         opsTime=-100;snapshot=null;
     }
     static void Atomic(string path,string text)
@@ -174,7 +174,7 @@ public partial class MainWindow
             }
         });
         var modeBar=new WrapPanel();
-        OpsHost.Children.Add(new Expander{Header="Erweiterte Einstellungen · Flugphase manuell wählen",Content=modeBar,Foreground=ivory});
+        OpsHost.Children.Add(new Expander{Foreground=ivory,Margin=new Thickness(14,7,6,7),Header="Erweiterte Einstellungen · Flugphase manuell wählen",Content=modeBar});
         Btn(modeBar,"Automatik",()=>{liveRules.Intent="";opNote.Text="Automatische Flugphase aktiv";});
         foreach(var mode in Enum.GetValues<Mode>())Btn(modeBar,mode.ToString(),()=>{
             if(snapshot?.Flight.Active==true&&ops.Enabled){liveRules.Intent=mode.ToString();opNote.Text="Modus · "+mode;}
@@ -229,6 +229,7 @@ public partial class MainWindow
         return d.FileName;
     }
     private static string CaptionOps(string name)=>name switch{
+        "Buchungsansage"=>"Ansageinhalt","SaldoAnsagen"=>"Buchungen ansagen","Mindestbetrag"=>"Ab Betrag (aUEC)","EinnahmenAnsagen"=>"Einnahmen","AusgabenAnsagen"=>"Ausgaben",
         "QuantumZeitansagen"=>"Quantum-Zeitansagen aktivieren",
         "DauerAnsagen"=>"Voraussichtliche Reisedauer ansagen",
         "RestzeitAnsagen"=>"Verbleibende Reisezeit ansagen",
@@ -247,9 +248,9 @@ public partial class MainWindow
             if(obj is OpsConfig && prop.Name is "Prozeduren" or "SchritteAnsagen" or "Sounds" or "Tastatur" or "Joystick" or "Abbrechen" or "Bestätigen" or "LangMs" or "DoppeltMs" or "Finanzen" or "GeldSpeichern")continue;
             var value=prop.GetValue(obj);var type=prop.PropertyType;
             if(type.IsGenericType)continue;
-            if(obj is OpsConfig&&prop.Name is "Enabled" or "Filter" or "Automatik" or "Türen" or "Quantum" or "Missionen" or "LogLesen" or "Prozeduren" or "Tastatur")
+            if(obj is OpsConfig&&prop.Name is "Enabled" or "Filter" or "Automatik" or "Türen" or "Quantum" or "Missionen" or "SaldoAnsagen" or "LogLesen" or "Prozeduren" or "Tastatur")
             {
-                var heading=LabelOps(prop.Name switch{"Enabled"=>"ALLGEMEIN","Filter"=>"FLUGPHASEN","Automatik"=>"SCHIFFSPROFIL","Missionen"=>"MISSION UND JOURNAL","LogLesen"=>"GAME.LOG","Tastatur"=>"BELEGUNG",_=>prop.Name.ToUpperInvariant()});
+                var heading=LabelOps(prop.Name switch{"Enabled"=>"ALLGEMEIN","Filter"=>"FLUGPHASEN","Automatik"=>"SCHIFFSPROFIL","SaldoAnsagen"=>"BUCHUNGEN","Missionen"=>"MISSION UND JOURNAL","LogLesen"=>"GAME.LOG","Tastatur"=>"BELEGUNG",_=>prop.Name.ToUpperInvariant()});
                 heading.Foreground=Brushes.MediumTurquoise;heading.Margin=new Thickness(0,14,0,4);parent.Children.Add(heading);
             }
             var row=new DockPanel{Margin=new Thickness(0,3,8,3)};

@@ -43,14 +43,14 @@ public partial class MainWindow
     }
     private static HudLook Snapshot(PanelOptions c)=>new(c.Style,c.X,c.Y,c.Scale,c.Alpha,c.BackgroundAlpha,c.Color,
         c.Locked,c.Game,c.Heading,c.Symbol,c.Back,c.Frame,c.Seconds,c.Date,c.Day,c.AutoStart,c.AutoEnd,c.AutoLanding,
-        c.Detail,c.Arrival,c.Distance,c.Percent,c.Group);
-    private void RecallLayout(string key)
+        c.Detail,c.Arrival,c.Distance,c.Percent,c.Group,c.LastStyle);
+    private void RecallLayout(string key,bool initial=false)
     {
-        var layout=workspace.Layouts[key];
+        var layout=workspace.Layouts[key];workspace.Active=key;
         foreach(var (id,p) in HudItems())
         {
             var c=p.Config;var v=layout[id];
-            c.Group=v.Group;c.Style=v.Style;c.Scale=v.Size;c.Color=v.Color;c.Alpha=v.Text;c.BackgroundAlpha=v.Background;
+            c.LastStyle=v.LastStyle;c.Group=v.Group;c.Style=v.Style;c.Scale=v.Size;c.Color=v.Color;c.Alpha=v.Text;c.BackgroundAlpha=v.Background;
             c.Locked=v.Locked;c.Game=v.Game;c.Symbol=v.Symbol;c.Heading=v.Heading;c.Frame=v.Frame;c.Back=v.Back;
             c.Seconds=v.Seconds;c.Date=v.Date;c.Day=v.Day;c.AutoStart=v.AutoStart;c.AutoEnd=v.AutoEnd;
             c.AutoLanding=v.AutoLanding;c.Detail=v.Detail;c.Distance=v.Distance;c.Percent=v.Percent;c.Arrival=v.Arrival;
@@ -58,36 +58,69 @@ public partial class MainWindow
             c.X=v.X;c.Y=v.Y;
             if(p.Float is Window w){w.Left=v.X;w.Top=v.Y;StylePanel(p);}
         }
-        SavePanels();BuildWidgets();
+        if(!initial){SavePanels();BuildWidgets();}
     }
     private void LayoutEditor(Panel host)
     {
-        var panel=new StackPanel();
-        host.Children.Add(new Expander{Header="Meine HUD-Layouts und Schiffszuordnung",Content=panel});
-        var note=LabelOps(libraryBlocked?"Bibliothek konnte nicht geladen werden":"Speichert Positionen, Stile und Sichtbarkeit. Tasten und laufende Timer bleiben unabhängig.");
-        panel.Children.Add(note);
-        var row=new WrapPanel();panel.Children.Add(row);
-        var keys=workspace.Layouts.Keys.OrderBy(x=>x).ToArray();
-        var name=new TextBox{MaxLength=60,Width=190,Margin=new Thickness(4)};
-        var list=Choices(row,keys,keys.Length==0?-1:0,i=>name.Text=keys[i]);
-        name.Text=keys.FirstOrDefault()??"";row.Children.Add(name);
-        string Key()=>list.SelectedItem as string??throw new InvalidDataException("Layout auswählen");
+        var area=Section(host,"HUD-Profile");
+        var note=LabelOps(libraryBlocked?"Bibliothek gesperrt · hud-library.json prüfen":"Änderungen werden im aktiven HUD gespeichert. Timer und Tastenkürzel gelten für alle HUDs.");
+        area.Children.Add(note);
+        if(libraryBlocked)return;
+        var row=new WrapPanel();area.Children.Add(row);
         void Run(Action a){try{a();}catch(Exception e){note.Text=e.Message;}}
-        void Refresh(){BuildWidgets();}
-        Cmd(row,"Speichern unter",()=>Run(()=>{
+        void Refresh()=>BuildWidgets();
+        string Key()=>workspace.Active;
+        var keys=workspace.Layouts.Keys.OrderBy(x=>x).ToArray();
+        Choices(row,keys,Array.IndexOf(keys,Key()),i=>Run(()=>RecallLayout(keys[i])));
+        var name=new TextBox{MaxLength=60,Width=185,Margin=new Thickness(4),Text=Key(),ToolTip="Name für neues oder umbenanntes HUD"};
+        row.Children.Add(name);
+        string NewName()
+        {
             var key=name.Text.Trim();
-            if(key.Length==0)throw new InvalidDataException("Namen eingeben");
-            if(workspace.Layouts.ContainsKey(key)&&MessageBox.Show(this,key+" ersetzen?","CLIN",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
-            EditWorkspace(w=>w.Layouts[key]=HudItems().ToDictionary(x=>x.Key,x=>Snapshot(x.Value.Config)));
-            Refresh();
-        }));
-        Cmd(row,"Laden",()=>Run(()=>RecallLayout(Key())));
+            if(key.Length==0||key.Any(char.IsControl))throw new InvalidDataException("Namen eingeben");
+            return workspace.FreeName(key);
+        }
+        void Add(string key,Dictionary<int,HudLook> layout)
+        {
+            EditWorkspace(w=>w.Layouts.Add(key,layout));RecallLayout(key);
+        }
+        Cmd(row,"Neu · leer",()=>Run(()=>Add(NewName(),DefaultLayout(Array.Empty<int>()))));
+        Cmd(row,"Duplizieren",()=>Run(()=>Add(NewName(),CaptureHud())));
+        Cmd(row,"Umbenennen",()=>Run(()=>{EditWorkspace(w=>w.Rename(Key(),name.Text.Trim()));Refresh();}));
         Cmd(row,"Löschen",()=>Run(()=>{
-            string key=Key();
+            var key=Key();
+            if(workspace.Layouts.Count==1)throw new InvalidDataException("Letztes Profil kann nicht gelöscht werden.");
             if(MessageBox.Show(this,key+" und seine Zuordnungen löschen?","CLIN",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
-            EditWorkspace(w=>{w.Layouts.Remove(key);foreach(var ship in w.Ships.Where(x=>x.Value==key).Select(x=>x.Key).ToList())w.Ships.Remove(ship);});
-            Refresh();
+            EditWorkspace(w=>{w.Layouts.Remove(key);w.Active=w.Layouts.Keys.First();
+                foreach(var ship in w.Ships.Where(x=>x.Value==key).Select(x=>x.Key).ToList())w.Ships.Remove(ship);});
+            RecallLayout(Key());
         }));
+        Cmd(row,"Importieren",()=>Run(()=>{
+            var pick=new Microsoft.Win32.OpenFileDialog{Filter="HUD (*.json)|*.json"};
+            if(pick.ShowDialog(this)!=true)return;
+            if(new FileInfo(pick.FileName).Length>262144)throw new InvalidDataException("Maximal 256 KB");
+            var data=HudExchange.Read(File.ReadAllText(pick.FileName));
+            Add(workspace.FreeName(data.Name),data.Items);
+        }));
+        Cmd(row,"Exportieren",()=>Run(()=>{
+            var pick=new Microsoft.Win32.SaveFileDialog{Filter="HUD (*.json)|*.json",FileName="CLIN-HUD.json",OverwritePrompt=true};
+            if(pick.ShowDialog(this)==true)Atomic(pick.FileName,JsonSerializer.Serialize(new HudExchange(1,Key(),CaptureHud())));
+        }));
+        var templates=HudRules.Layouts.Keys.ToArray();
+        var defaults=Choices(row,templates,Math.Max(0,Array.IndexOf(templates,Key())),_=>{});
+        defaults.ToolTip="Standardprofil zum Zurücksetzen wählen";
+        Cmd(row,"Standard wiederherstellen",()=>Run(()=>{
+            var key=templates[defaults.SelectedIndex];
+            if(workspace.Layouts.ContainsKey(key)&&MessageBox.Show(this,key+" zurücksetzen? Der bisherige Stand bleibt als Kopie erhalten.","CLIN",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
+            EditWorkspace(w=>{
+                if(w.Layouts.TryGetValue(key,out var old))w.Layouts.Add(w.FreeName(key+" · Sicherung"),old);
+                w.Layouts[key]=DefaultLayout(HudRules.Layouts[key]);
+            });
+            RecallLayout(key);
+        }));
+        var panel=new StackPanel();
+        area.Children.Add(new Expander{Foreground=ivory,Margin=new Thickness(14,9,6,9),Header="Meine HUD-Layouts und Schiffszuordnung",Content=panel});
+        row=new WrapPanel();panel.Children.Add(row);
         Option(panel,"Bei Schiffswechsel automatisch laden",workspace.Automatic,x=>Run(()=>{EditWorkspace(w=>w.Automatic=x);autoHull="";}));
         Cmd(row,"Aktivem Schiff zuordnen",()=>Run(()=>{
             if(demo||latest?.Data?.Pilot!=true||clock.Elapsed.TotalSeconds-received>=1.5||string.IsNullOrWhiteSpace(activeShip)||latest.ShipClass!=activeShip)throw new InvalidDataException("Keine Schiffskennung verfügbar");
@@ -104,6 +137,8 @@ public partial class MainWindow
         area.Children.Add(tools);
         var title=new TextBox{Width=175,MaxLength=36,Margin=new Thickness(3)};
         var minutes=new TextBox{Text="60",Width=75,Margin=new Thickness(3)};
+        if(type==28)area.Children.Add(LabelOps("Raffinerie · Auftrag manuell starten. Titel und verbleibende Zeit in Minuten eingeben. 42 Stunden entsprechen 2520 Minuten."));
+        title.ToolTip="Titel";minutes.ToolTip="Restlaufzeit in Minuten";
         tools.Children.Add(title);tools.Children.Add(minutes);
         var list=new StackPanel();area.Children.Add(list);
         void Change(Action<WorkspaceOptions> action)
@@ -136,7 +171,7 @@ public partial class MainWindow
             if(workspace.Automatic&&!editingWidgets&&s.Data?.Pilot==true&&autoHull!=s.ShipClass)
             {
                 autoHull=s.ShipClass;
-                if(workspace.Ships.TryGetValue(autoHull,out var key))RecallLayout(key);
+                if(workspace.Ships.TryGetValue(autoHull,out var key)&&key!=workspace.Active)RecallLayout(key);
             }
         }
         if(s?.Data?.Pilot==false)autoHull="";

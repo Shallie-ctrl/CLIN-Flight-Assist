@@ -83,7 +83,7 @@ public partial class MainWindow
             try
             {
                 if(!demo&&ops.Finanzen){transfer=change.Delta;netIncome+=transfer;transferUntil=clock.Elapsed.TotalSeconds+7;}
-                if(ops.SaldoAnsagen&&ops.Finanzen)OpsSay("Kontostand",change.After.ToString());
+                if(BalanceSpeech.BookingCall(change,ops) is {} call)SpeakBooking(call);
                 if(!save||bookLocked)return;
                 var copy=new List<Booking>(accounts);
                 if(FinanceStore.Insert(copy,Booking.From(change,"SDK")))
@@ -157,6 +157,11 @@ public partial class MainWindow
         loadingRows=true;
         BookRows.ItemsSource=displayed.Select(x=>$"{x.When.LocalDateTime:dd.MM.yy HH:mm:ss}   {x.Amount,14:+#,0;-#,0;0}   {x.Category}   {x.Note}   {x.Location}   {x.Contract}   ·   {x.Source}").ToArray();
         BookRows.SelectedIndex=Array.FindIndex(displayed,b=>b.Id==selected);loadingRows=false;
+    }
+    private void SpeakBooking(Announcement call)
+    {
+        if(!closing&&prefs.Enabled&&!demo&&PrivateView.IsChecked!=true&&!string.IsNullOrWhiteSpace(call.English))
+            Enqueue(call,epoch,clock.Elapsed.TotalSeconds,false);
     }
     private void PickEntry(object sender,RoutedEventArgs e)
     {

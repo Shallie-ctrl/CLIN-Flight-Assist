@@ -37,10 +37,12 @@ public partial class MainWindow
     private void HudEditor(Panel host)
     {
         LayoutEditor(host);
+        InstrumentsEditor(host);
         var ids=hud.Keys.ToArray();
         var area=Section(host,"HUD   /   Zusatzanzeigen");
-        area.Children.Add(LabelOps("Profil anwenden ersetzt die sichtbare Auswahl. Für ein eigenes HUD einzelne Anzeigen auswählen und aktivieren. Fluglage ist mangels bestätigter Lagewinkel gesperrt."));
-        var row=new WrapPanel();area.Children.Add(row);
+        area.Children.Add(LabelOps("Auswahlvorlage ändert nur die Instrumente im aktuellen HUD. Für ein eigenes HUD einzelne Anzeigen auswählen und aktivieren. Fluglage ist mangels bestätigter Lagewinkel gesperrt."));
+        var row=new WrapPanel();
+        area.Children.Add(new Expander{Foreground=ivory,Margin=new Thickness(14,7,6,7),Header="Auswahlvorlagen und bisheriges Custom HUD",Content=row});
         var hudMessage=LabelOps("");area.Children.Add(hudMessage);
         void Attempt(Action run){try{run();}catch(Exception e){hudMessage.Text=e.Message;}}
         var options=HudRules.Layouts.Keys.Append("Custom HUD").ToArray();
@@ -54,7 +56,7 @@ public partial class MainWindow
             foreach(var pair in hud.Append(new(17,panels[0])).Append(new(18,panels[1])))
             {
                 var p=pair.Value;
-                p.Config.Style=selection.Contains(pair.Key)?Math.Max(1,p.Config.Style):0;
+                SwitchWidget(p,selection.Contains(pair.Key),false);
                 p.Preview=p.Hidden=p.WasFlying=p.Manual=false;
             }
             SavePanels();BuildWidgets();
@@ -134,7 +136,7 @@ public partial class MainWindow
                 if(showSample)hudSample!.Text="Privat";
                 showSample=false;
             }
-            bool suppressed=(hideAll&&!editingWidgets)||(!visible&&!preview);
+            bool suppressed=!WidgetSwitch.Visible(hideAll,c.Style,preview,visible);
             if(suppressed){if(p.Float?.IsVisible==true)p.Float.Hide();if(!showSample)continue;}
             string split=c.Style==2?"\n":"  ·  ";
             string money(decimal n)=>n.ToString("N0")+" aUEC";

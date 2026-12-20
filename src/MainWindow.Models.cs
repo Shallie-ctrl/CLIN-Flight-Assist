@@ -52,7 +52,8 @@ public partial class MainWindow
         {
             string path=Path.Combine(ModelDir,pack.Id+".onnx");
 #if CLIN_DESKTOP_TRIAL
-            var installed=Path.Combine(regularDir+"-DesktopT22","Models",pack.Id+".onnx");
+            var installed=Path.Combine(regularDir+"-DesktopT23","Models",pack.Id+".onnx");
+            if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-DesktopT22","Models",pack.Id+".onnx");
             if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-DesktopT21","Models",pack.Id+".onnx");
             if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-DesktopT2","Models",pack.Id+".onnx");
             if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-DesktopT1","Models",pack.Id+".onnx");
@@ -66,6 +67,7 @@ public partial class MainWindow
         {
             var folders=new List<string>{ModelDir};
 #if CLIN_DESKTOP_TRIAL
+            folders.Add(Path.Combine(regularDir+"-DesktopT23","Models"));
             folders.Add(Path.Combine(regularDir+"-DesktopT22","Models"));
             folders.Add(Path.Combine(regularDir+"-DesktopT21","Models"));
 #endif

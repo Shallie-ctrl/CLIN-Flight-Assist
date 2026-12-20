@@ -7,6 +7,7 @@ using System.IO;
 
 namespace Clin.FlightAssist;
 
+public enum Buchungsmodus { Betrag, Kontostand, Beides }
 public enum Goal { Manuell, StromAn, StromAus, MotorAn, MotorAus, TürenZu, TürenAuf, Verriegelt, VTOLAn, VTOLAus, FahrwerkAus, FahrwerkEin, SCM, NAV, HöheErreicht, Langsam }
 public enum Guard { Immer, AmBoden, InDerLuft, Langsam, ÜberMindesthöhe, SichereÜbergabe, KeineWarnung, ImAnflug }
 public enum Policy { Bestätigen, Überspringen, Ansagen, Abbrechen }
@@ -99,6 +100,10 @@ public class OpsConfig
     public bool Finanzen {get;set;}=true;
     public bool GeldSpeichern {get;set;}=true;
     public bool SaldoAnsagen {get;set;}
+    public Buchungsmodus Buchungsansage {get;set;}
+    public bool EinnahmenAnsagen {get;set;}=true;
+    public bool AusgabenAnsagen {get;set;}=true;
+    public int Mindestbetrag {get;set;}
     public bool Ruf {get;set;}=true;
     public bool Blaupausen {get;set;}=true;
     public bool Verlauf {get;set;}
@@ -128,7 +133,7 @@ public class OpsConfig
     public static IEnumerable<int> Levels(string s)=>s.Split(',',StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).Distinct().OrderBy(x=>x);
     public void Validate()
     {
-        if(Texte.Any(x=>x.Value==null||x.Value.Length>400)||MaxSinkrate is <1 or >50||NiedrigM is <1 or >1000||Schwebetempo is <1 or >50||WiederholenSek is <0 or >3600||
+        if(Mindestbetrag<0||!Enum.IsDefined(Buchungsansage)||Texte.Any(x=>x.Value==null||x.Value.Length>400)||MaxSinkrate is <1 or >50||NiedrigM is <1 or >1000||Schwebetempo is <1 or >50||WiederholenSek is <0 or >3600||
            LangMs is <200 or >5000||DoppeltMs is <100 or >1000||Profile.Count>200||Abläufe.Count>200||
            new[]{Sekunden,Kilometer,FristenSek}.Any(s=>Levels(s).Any(i=>i<=0))||
            Profile.Any(h=>string.IsNullOrWhiteSpace(h.Name)||h.TempoLimit is <1 or >200||h.Türtempo is <1 or >5000||h.MindesthöheM is <1 or >10000||h.ÜbergabeTempo is <0 or >100||h.ÜbergabeHöheM is <0 or >500)||

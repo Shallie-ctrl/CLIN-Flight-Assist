@@ -7,6 +7,7 @@ static class PanelTests
         CompanionTests.Run(check);
         Desktop22Tests.Run(check);
         Desktop23Tests.Run(check);
+        Desktop58Tests.Run(check);
         var rules=new SystemRules();
         var prefs=new Preferences();
         double now=0;

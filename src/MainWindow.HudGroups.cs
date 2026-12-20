@@ -39,8 +39,8 @@ public partial class MainWindow
         {
             var row=new WrapPanel();host.Children.Add(row);
             row.Children.Add(LabelOps(group.Key+" · "+group.Count()+" Anzeigen"));
-            Cmd(row,"Zeigen",()=>{foreach(var p in group){p.Hidden=false;if(p==panels[0])p.Manual=true;}});
-            Cmd(row,"Ausblenden",()=>{foreach(var p in group){p.Preview=false;p.Hidden=true;}});
+            Cmd(row,"Zeigen",()=>{foreach(var p in group)SwitchWidget(p,true,false);SavePanels();BuildWidgets();});
+            Cmd(row,"Ausblenden",()=>{foreach(var p in group)SwitchWidget(p,false,false);SavePanels();BuildWidgets();});
             Cmd(row,"Gruppe auflösen",()=>{foreach(var p in group)p.Config.Group="";SavePanels();BuildWidgets();});
         }
     }

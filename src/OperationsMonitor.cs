@@ -132,6 +132,7 @@ public class MonitorData
     public Travel Trip=new();
     public BalanceTracker Money=new();
     public string Mission="",Door="",Title="",Destination="";
+    public Action<Announcement> SpeakBooking=_=>{};
     public Action<string,string> Say=(_,_)=>{};
     public Action<JournalRow> Add=_=>{};
     private int open,locked;
@@ -190,7 +191,7 @@ public class MonitorData
             if(change!=null)
             {
                 Add(new(change.When,"Finanzen","Grund unbekannt",Title,"SDK",change.Delta));
-                if(c.SaldoAnsagen)Say("Kontostand",change.After.ToString());
+                if(BalanceSpeech.BookingCall(change,c) is {} call)SpeakBooking(call);
             }
         }
     }

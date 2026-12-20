@@ -124,9 +124,9 @@ public partial class MainWindow
     {
         if(!demo&&(Suppressed(call)||!custom.Allows(custom.Select(latest),call,prefs)))return;
         var group=Family(call.Key);
-        backlog.RemoveAll(b=>Family(b.Call.Key)==group);
+        if(call.Movement==null)backlog.RemoveAll(b=>Family(b.Call.Key)==group);
         if(call.Key=="touchdown" || VoicePolicy.Rank(call)>=4)backlog.RemoveAll(b=>b.Call.Key=="height");
-        if(busy&&speakingKey==call.Key&&call.Key!="height")return;
+        if(call.Movement==null&&busy&&speakingKey==call.Key&&call.Key!="height")return;
         if(backlog.Count>=24)
         {
             var lowest=backlog.OrderBy(x=>VoicePolicy.Rank(x.Call)).First();
@@ -139,6 +139,7 @@ public partial class MainWindow
     {
         if(demo)return true;
         if(Suppressed(call)||!Checklist.Current(call,latest,prefs)||!custom.Allows(custom.Select(latest),call,prefs))return false;
+        if(call.Balance!=null&&(PrivateView.IsChecked==true||!ops.Enabled||!ops.Finanzen||!ops.SaldoAnsagen))return false;
         if(call.Key=="ops.Reisedauer")return ops.Enabled&&ops.Quantum&&ops.QuantumZeitansagen&&ops.DauerAnsagen&&latest?.Data?.Quantum==4;
         if(call.Key=="touchdown")return latest?.Landed==true;
         if(call.Key=="missile")return latest?.Missile>=3;

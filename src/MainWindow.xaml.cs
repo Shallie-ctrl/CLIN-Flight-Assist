@@ -18,7 +18,7 @@ public partial class MainWindow : Window
 {
     private static readonly string regularDir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"CLIN","FlightAssist");
 #if CLIN_DESKTOP_TRIAL
-    private readonly string dataDir=regularDir+"-DesktopT23";
+    private readonly string dataDir=regularDir+"-Desktop058T1";
 #else
     private readonly string dataDir=regularDir;
 #endif
@@ -91,7 +91,10 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
 #if CLIN_DESKTOP_TRIAL
-        Title+=" · Desktop T2.3";
+        Title="CLIN Flight Assist • 0.5.8 · Test T1";
+        if(StatusText.Parent is Panel header)
+            foreach(var text in header.Children.OfType<TextBlock>())
+                if(text.Text=="v0.5.7")text.Text="v0.5.8";
         Login.IsEnabled=false;
         try
         {
@@ -100,11 +103,12 @@ public partial class MainWindow : Window
                 Directory.CreateDirectory(dataDir);
                 foreach(var file in new[]{"settings.json","voice-studio-v1.json","procedures-v1.json","flight-panels-v1.json","companion-v1.json","tutorial-v1.done","sound-presets.json","widgets-v2.json","telemetry-window.json","custom-hud.json","hud-library.json"})
                 {
-                    var path=Path.Combine(regularDir+"-DesktopT22",file);
+                    var path=Path.Combine(regularDir,file);
+                    if(!File.Exists(path))path=Path.Combine(regularDir+"-DesktopT23",file);
+                    if(!File.Exists(path))path=Path.Combine(regularDir+"-DesktopT22",file);
                     if(!File.Exists(path))path=Path.Combine(regularDir+"-DesktopT21",file);
                     if(!File.Exists(path))path=Path.Combine(regularDir+"-DesktopT2",file);
                     if(!File.Exists(path))path=Path.Combine(regularDir+"-DesktopT1",file);
-                    if(!File.Exists(path))path=Path.Combine(regularDir,file);
                     if(File.Exists(path))File.Copy(path,Path.Combine(dataDir,file),false);
                 }
             }
@@ -133,6 +137,9 @@ public partial class MainWindow : Window
         var menu=new Forms.ContextMenuStrip();
         menu.Items.Add(Translate("Öffnen"),null,(_,_)=>Dispatcher.BeginInvoke(new Action(ShowWindow)));
         menu.Items.Add(Translate("Ansagen ein/aus"),null,(_,_)=>Dispatcher.BeginInvoke(new Action(()=>EnabledBox.IsChecked=EnabledBox.IsChecked!=true)));
+        widgetMenu.Click+=(_,_)=>Dispatcher.BeginInvoke(new Action(()=>SetWidgets(hideAll)));
+        menu.Items.Add(widgetMenu);
+        menu.Items.Add(WidgetTray());
         menu.Items.Add(Translate("Beenden"),null,(_,_)=>Dispatcher.BeginInvoke(new Action(()=>{closing=true;Close();})));
         tray.ContextMenuStrip=menu;
         tray.DoubleClick+=(_,_)=>Dispatcher.BeginInvoke(new Action(ShowWindow));

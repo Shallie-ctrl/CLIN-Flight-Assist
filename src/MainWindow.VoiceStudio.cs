@@ -45,7 +45,7 @@ public partial class MainWindow
         var strength=Scale(T("Effektstärke %","Effect %"),0,100);
         var pitch=Scale(T("Tonhöhe · Halbtöne","Pitch · semitones"),-6,6);
         var toneBox=new StackPanel();
-        host.Children.Add(new Expander{Header="Equalizer und Effekte",Content=toneBox});
+        host.Children.Add(new Expander{Foreground=ivory,Margin=new Thickness(14,7,6,7),Header="Equalizer und Effekte",Content=toneBox});
         Slider ToneControl(string label,int min,int max)
         {
             var control=Scale(label,min,max);var row=(Panel)control.Parent;
@@ -215,7 +215,7 @@ public partial class MainWindow
             int index=host.Children.IndexOf(first),length=host.Children.IndexOf(last)-index+1;
             var content=new StackPanel();
             for(int i=0;i<length;i++){var part=host.Children[index];host.Children.RemoveAt(index);content.Children.Add(part);}
-            host.Children.Insert(index,new Expander{Header=heading,Content=content,Margin=new Thickness(0,6,0,6)});
+            host.Children.Insert(index,new Expander{Foreground=ivory,Margin=new Thickness(14,7,6,7),Header=heading,Content=content});
         }
         FoldRange(enabled,dictionary,T("Wörterbuch","Dictionary"));
         FoldRange(host.Children[host.Children.IndexOf(lang)-1],(UIElement)gain.Parent,T("Aussprache und individuelle Ansagen","Pronunciation and individual calls"));

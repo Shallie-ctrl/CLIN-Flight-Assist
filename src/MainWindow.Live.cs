@@ -107,7 +107,7 @@ public partial class MainWindow
                 move.Click+=(_,_)=>MoveCard(title,dir);head.Children.Add(move);
             }
             var body=new StackPanel{Margin=new Thickness(0,5,0,0)};
-            var exp=new Expander{Header=head,Content=body,Foreground=Brushes.LightSteelBlue};
+            var exp=new Expander{Foreground=ivory,Margin=new Thickness(14,7,6,7),Header=head,Content=body};
             var box=PanelBox(exp);box.Tag=title;box.VerticalAlignment=VerticalAlignment.Top;
             tile=new Tile(box,exp,new TextBlock[rows.Length],new ProgressBar[rows.Length]);cards[title]=tile;
             for(int j=0;j<rows.Length;j++)

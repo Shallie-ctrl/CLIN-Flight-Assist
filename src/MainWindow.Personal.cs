@@ -269,7 +269,7 @@ public partial class MainWindow
         try
         {
             using var client=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false,UseCookies=false}){Timeout=TimeSpan.FromSeconds(10),MaxResponseContentBufferSize=524288};
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("CLIN-Flight-Assist/0.5.7");
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("CLIN-Flight-Assist/0.5.8");
             using var data=JsonDocument.Parse(await client.GetStringAsync(uri));
             var version=Version.Parse(data.RootElement.GetProperty(github?"tag_name":"version").GetString()!.TrimStart('v','V'));
             if(github)

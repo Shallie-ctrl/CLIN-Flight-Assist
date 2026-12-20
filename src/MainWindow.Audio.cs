@@ -162,7 +162,7 @@ public partial class MainWindow
             if(pinned?.StartsWith("Windows · ")==true)use=false;
             var file=use?cache.Find(sound):null;
             bool dynamicText=sound.StartsWith("free:");
-            bool privateText=a.Key is "ops.Kontostand" or "ops.Mission";
+            bool privateText=a.Balance!=null||a.Key is "ops.Kontostand" or "ops.Mission";
             byte[]? transient=null;
             if(file==null&&use&&(!dynamicText||GermanSpeech.Tool!=null)&&(preview||VoicePolicy.Rank(a)<4))
             {
