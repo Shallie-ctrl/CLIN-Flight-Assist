@@ -35,6 +35,7 @@ public sealed class WorkspaceOptions
     public List<CountdownEntry> Timers {get;set;}=new();
     public Dictionary<string,Dictionary<int,HudLook>> Layouts {get;set;}=new();
     public Dictionary<string,string> Ships {get;set;}=new();
+    public Dictionary<string,HoverOptions> HoverProfiles {get;set;}=new();
     public bool WidgetsOff {get;set;}
     public bool Compact {get;set;}
     public string Active {get;set;}="";
@@ -50,6 +51,7 @@ public sealed class WorkspaceOptions
         if(target.Length is 0 or >60||target.Any(char.IsControl)||Layouts.Keys.Any(x=>x!=key&&x.Equals(target,StringComparison.OrdinalIgnoreCase)))
             throw new InvalidDataException("Eindeutigen Namen eingeben");
         var layout=Layouts[key];Layouts.Remove(key);Layouts.Add(target,layout);
+        if(HoverProfiles.Remove(key,out var hover))HoverProfiles[target]=hover;
         foreach(var ship in Ships.Keys.ToArray())if(Ships[ship]==key)Ships[ship]=target;
         if(Active==key)Active=target;
     }
@@ -66,16 +68,20 @@ public sealed class WorkspaceOptions
                 x.Value.Any(p=>p.Key is <1 or >36 or 2||p.Value?.Valid()!=true))||
             v.Ships.Any(x=>string.IsNullOrWhiteSpace(x.Key)||x.Value==null||!v.Layouts.ContainsKey(x.Value)))
             throw new InvalidDataException("HUD-Daten prüfen");
+        v.HoverProfiles??=new();
+        foreach(var key in v.HoverProfiles.Keys.ToArray())
+            if(!v.Layouts.ContainsKey(key)||v.HoverProfiles[key]?.Valid()!=true)v.HoverProfiles.Remove(key);
         return v;
     }
 }
 
 public sealed record HudExchange(int Version,string Name,Dictionary<int,HudLook> Items)
 {
+    public HoverOptions? Hover {get;init;}
     public static HudExchange Read(string json)
     {
         var data=JsonSerializer.Deserialize<HudExchange>(json);
-        if(data==null||data.Version!=1||string.IsNullOrWhiteSpace(data.Name)||data.Name.Length>60||
+        if(data==null||data.Hover?.Valid()==false||data.Version!=1||string.IsNullOrWhiteSpace(data.Name)||data.Name.Length>60||
            data.Name.Any(char.IsControl)||data.Items?.Count!=35||data.Items.Any(p=>
            p.Key is <1 or >36 or 2||p.Value?.Valid()!=true||
            !System.Text.RegularExpressions.Regex.IsMatch(p.Value.Color,@"\A#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?\z")||

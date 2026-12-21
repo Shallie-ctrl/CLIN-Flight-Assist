@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.14 · 21.12.2026
+
+2 m Standardziel, ab 20 m adaptive oder lineare Bewegung, Einblendung weiterhin bis 30 m. Einstellbare Stabilitätszeit, automatische Ausblendung, Schrift, Strich, Rahmen, Deckkraft und Positionssperre. Eigene Tastenkombination, Kalibrierung zurücksetzen und Standardwerte. HUD-Wechsel, Duplikat, Umbenennen, Import und Export berücksichtigen das Widget.
+
+---
+
 # CLIN Flight Assist 0.5.13 · 21.12.2026
 
 Eigenständiger Hover Assist mit VTOL-Automatik, zuschaltbarem Strg+Alt+H, verschiebbarer Vorschau, Größen- und Deckkraftregler, schiffsspezifischer Bodenreferenz und optionaler Ansage nach einer Sekunde innerhalb der Höhen- und Vertikalratengrenzen.

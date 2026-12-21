@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.14 · 21.12.2026
+
+Unveränderte SDK-Basis 5.0.4. Die Skala verwendet die bereits korrigierte Radarhöhe. Vertikalrate, VTOL, Pilot, Flug- und Landestatus bleiben Grundlage. Die bewegte DEMO in der Vorschau liefert keine Telemetrie an das Programm. Keine verifizierten Lagewinkel.
+
+---
+
 # CLIN Flight Assist 0.5.13 · 21.12.2026
 
 SDK 5.0.4, types.proto. VehicleFlightInstruments.radar_altitude in m und vertical_speed_indicator in m/s. VehicleFlightState.vtol = Deployed (3). ForceFeedbackFrame.angular enthält Achsenrückmeldungen, keine Lagewinkel. heading ist der Kompasskurs. Kein verifizierter Pitch/Roll oder separater Bodenabstand an Bug und Heck. Keine SDK-Aktionen.

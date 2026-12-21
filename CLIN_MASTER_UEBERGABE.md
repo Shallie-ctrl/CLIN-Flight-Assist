@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.14 · 21.12.2026
+
+Ausgangsstand 0.5.13. Nutzer bestätigt selbsttätige Einblendung, vermisst den Eintrag im Instrumentenraster und wünscht 2 m Zielhöhe sowie Bewegung ab 20 m. 0.5.14 implementiert diese Änderungen inklusive Einstellungsbereich und Profilanbindung. Windows-Praxistest und Deployment offen. Keine neuen SDK-Aktionen oder Änderung des Updaters.
+
+---
+
 # CLIN Flight Assist 0.5.13 · 21.12.2026
 
 0.5.12 und Auto Deploy 1.1 laut Nutzer erfolgreich, automatischer Wechsel aus 0.5.11 gelungen. Neuer Stand 0.5.13 lokal vorbereitet. Höhenhilfe implementiert, Windows-Abnahme offen. Neigung und separate Bodenabstände blockiert. Keine Änderung der Flugsteuerung, der bestehenden Warnschwellen oder des Updaters. Weiter mit den praktischen Tests aus START_0.5.13.txt.

@@ -119,7 +119,7 @@ public partial class MainWindow
     {
         if(dataDir!=regularDir)
         {
-            var badge=new TextBlock{Text="TEST   /   0.5.13 DESKTOP T1",Foreground=ivory,Background=bronze,Padding=new Thickness(10,4,10,4)};
+            var badge=new TextBlock{Text="TEST   /   0.5.14 DESKTOP T1",Foreground=ivory,Background=bronze,Padding=new Thickness(10,4,10,4)};
             DockPanel.SetDock(badge,Dock.Top);
             ShellPanel.Children.Insert(ShellPanel.Children.IndexOf(Tabs),badge);
         }
@@ -204,11 +204,11 @@ public partial class MainWindow
         {
             bool finish=editingWidgets;
             editingWidgets=false;
-            hoverEdit=false;ApplyHoverStyle();SaveHover();
+            hoverEdit=false;hover.Locked=value;ApplyHoverStyle();SaveHover();
             foreach(var item in AllWidgets){if(finish)item.Preview=false;item.Config.Locked=value;StylePanel(item);}
             SavePanels();BuildWidgets();
         }
-        Option(global,"Alle sperren",AllWidgets.All(p=>p.Config.Locked),SetLocks);
+        Option(global,"Alle sperren",hover.Locked&&AllWidgets.All(p=>p.Config.Locked),SetLocks);
         Cmd(global,"Alle entsperren",()=>SetLocks(false));
         Cmd(global,editingWidgets?"Positionen speichern und sperren":"Widget-Positionen bearbeiten",()=>{
             if(editingWidgets){SetLocks(true);return;}
@@ -218,8 +218,8 @@ public partial class MainWindow
             BuildWidgets();
         });
         global.Children.Add(LabelOps("Tasten ändern unter Einstellungen → Tastenkürzel"));
+        Cmd(global,"Hover Assist · Einstellungen",OpenHover);
         GroupActions(global);
-        HoverEditor();
         HudEditor(widgetHost);
         foreach(var p in panels.Take(2).Prepend(hud[hudChoice]))
         {

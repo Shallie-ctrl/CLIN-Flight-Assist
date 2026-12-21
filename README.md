@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.14 · 21.12.2026
+
+Unter Widgets → Instrumente neben Landeassistent auf Hover Assist klicken. Das Häkchen schaltet die Anzeige. Ausführliche Bedienung in START_0.5.14.txt.
+
+---
+
 # CLIN Flight Assist 0.5.13 · 21.12.2026
 
 Widgets → Hover Assist / VTOL. Bedienung und Grenzen in START_0.5.13.txt. Die aktuelle Radarhöhe relativ zur Bodenreferenz und die Vertikalrate dienen als Orientierung.

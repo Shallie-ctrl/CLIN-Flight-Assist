@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.14 · 21.12.2026
+
+Hover Assist ist in der Instrumentenliste, über einen direkten Einstellungsknopf und im Tray-Menü erreichbar. Die Vorschau unterscheidet LIVE und DEMO. HUD-Profile speichern Darstellung und Betriebswerte in HoverProfiles. Kalibrierung pro Schiff und Tastenkürzel bleiben profilübergreifend in hover-assist.json. Der bisherige Satz von 35 Standardinstrumenten bleibt im Dateiformat erhalten.
+
+---
+
 # CLIN Flight Assist 0.5.13 · 21.12.2026
 
 Die feste gestrichelte Ziellinie und der dynamische Höhenbalken nutzen das bestehende Widgetfenster. Standard 1 m, ±0,25 m, maximal 0,3 m/s, VTOL bis 30 m. Die Bestätigung bezieht sich nur auf die korrigierte Radarhöhe. Keine Freigabe zum Absetzen. Eigene Referenz je Schiffsklasse, globale Anzeigeoptionen und Position in hover-assist.json.

@@ -6,7 +6,7 @@ static class HoverTests
     internal static void Run(Action<bool,string> check)
     {
         var p=new Preferences();
-        var o=new HoverOptions();
+        var o=new HoverOptions{Target=1};
         var f=new FlightSample("Asgard","ANVL_Asgard",true,false,true,1,0,0,3,0,0,Data:new Systems(Pilot:true,Vtol:3));
         HoverReading? Read(FlightSample? frame,bool? manual=null)=>HoverLogic.Read(frame,p,o,manual);
         check(o.Valid()&&Read(f) is {Stable:true,Travel:0},"hover aligned at one metre");
@@ -40,7 +40,7 @@ static class HoverTests
         check(!latch.Step("A",stable!.Value with{Stable=false},1.15)&&!latch.Held,"hover immediately loses stable flag on excessive rate");
         check(!latch.Step("B",stable,1.2)&&!latch.Step("B",stable,3),"hover reset after change or gap");
         check(!latch.Step("B",null,3.8)&&!latch.Step("B",stable,4.1),"hover reset after signal loss");
-        check(!new HoverOptions{Band=1}.Valid()&&!new HoverOptions{Limit=.9}.Valid(),"hover reject impossible targets");
+        check(!new HoverOptions{Target=1,Band=1}.Valid()&&!new HoverOptions{Limit=.9}.Valid(),"hover reject impossible targets");
         var path=Environment.GetEnvironmentVariable("CLIN_LONG_REPLAY");
         if(string.IsNullOrEmpty(path))return;
         int matches=0,landed=0;

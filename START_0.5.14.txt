@@ -1,0 +1,37 @@
+CLIN Flight Assist 0.5.14 | Hover Assist
+
+1. Unter Widgets → Instrumente steht Hover Assist direkt neben Landeassistent.
+   Das Häkchen schaltet die Anzeige ein und aus. Ein Klick auf den Namen
+   öffnet die Einstellungen. Oben auf der Widgets-Seite gibt es zusätzlich
+   die Schaltfläche „Hover Assist · Einstellungen“.
+2. Die integrierte Vorschau zeigt LIVE mit passenden Flugdaten und sonst
+   ein bewegtes DEMO-Beispiel. „Vorschau / verschieben“ blendet eine
+   verschiebbare Demo auf dem Desktop ein. Erneut klicken, um sie zu beenden.
+   Für den Livebetrieb „Position sperren“ aktivieren. Der globale Schalter
+   für Widgets muss eingeschaltet sein.
+3. Zahlen und #RRGGBB-Farbe mit „Werte speichern“ übernehmen. Häkchen werden
+   sofort gespeichert. Ziel 2 m, Toleranz ±0,25 m, bis 0,3 m/s, Dauer 1 s.
+   Bei ausgefahrenem VTOL erscheint die Anzeige bis 30 m korrigierter Höhe.
+   Über 20 m steht die Linie oben. Ab 20 m bewegt sie sich zur Mitte.
+   Bei 2 m liegen die Striche übereinander. Unterhalb wandert sie nach unten.
+   „Adaptive Skalierung“ vergrößert den Nahbereich. Ohne Haken ist der
+   Verlauf oberhalb und unterhalb der Ziellinie jeweils linear.
+4. Zum manuellen Schalten auf „Hotkey“ klicken und Kombination drücken.
+   Esc bricht ab. „Zur Automatik“ entfernt die manuelle Vorgabe. Bei
+   deaktiviertem „Ohne VTOL ausblenden“ bleibt die Automatik nach dem
+   Einfahren aktiv, bis zum Beispiel gelandet oder das Schiff gewechselt wird.
+5. „Bodenhöhe merken“ nur im stehenden Schiff auf ebenem Grund verwenden.
+   „Kalibrierung zurücksetzen“ entfernt die eigene Referenz des aktiven
+   Schiffstyps. Danach gilt der bisherige Profiloffset oder null.
+6. HUD wechseln und zurückschalten. Anzeige, Position und Flugwerte gehören
+   zum HUD. Hotkey und Schiffskalibrierung bleiben lokal und profilübergreifend.
+   „Standard wiederherstellen“ setzt das aktuelle Hover-Widget und den Hotkey
+   zurück. Der gespeicherte Bodenbezug bleibt erhalten.
+
+Beim ersten Wechsel wird der alte Wert 1 m auf 2 m umgestellt, wenn die
+Aktivierungshöhe das zulässt. Andere Zielwerte bleiben bestehen. Wer 1 m
+bevorzugt, kann diesen Wert erneut speichern.
+
+Die Anzeige bewertet die korrigierte Radarhöhe und Vertikalrate. Bug, Heck,
+Rampenfreiheit, Pitch und Roll sind weiterhin nicht messbar. Die stabile
+Anzeige ist keine Freigabe zum Absetzen. Landewarnungen bleiben unabhängig.

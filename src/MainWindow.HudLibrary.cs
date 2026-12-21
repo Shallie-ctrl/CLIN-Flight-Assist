@@ -12,6 +12,10 @@ public partial class MainWindow
     private System.Windows.Forms.ToolStripMenuItem WidgetTray()
     {
         var list=new System.Windows.Forms.ToolStripMenuItem("Einzelne Widgets");
+        var assist=new System.Windows.Forms.ToolStripMenuItem("Hover Assist");
+        assist.Click+=(_,_)=>Dispatcher.BeginInvoke(new Action(()=>EnableHover(!hover.Enabled)));
+        list.DropDownItems.Add(assist);
+        list.DropDownOpening+=(_,_)=>assist.Checked=hover.Enabled;
         foreach(var p in AllWidgets.OrderBy(x=>x.Config.Name))
         {
             var entry=new System.Windows.Forms.ToolStripMenuItem(p.Config.Name);
@@ -85,6 +89,18 @@ public partial class MainWindow
         var list=new WrapPanel();area.Children.Add(list);
         foreach(var (id,p) in HudItems().OrderBy(x=>x.Key))
         {
+            if(id==3)
+            {
+                var cell=new DockPanel{Width=195};list.Children.Add(cell);
+                var enabled=new CheckBox{IsChecked=hover.Enabled,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(5),ToolTip="Hover Assist"};
+                System.Windows.Automation.AutomationProperties.SetName(enabled,"Hover Assist");
+                enabled.Click+=(_,_)=>EnableHover(enabled.IsChecked==true);
+                cell.Children.Add(enabled);
+                var open=Cmd(cell,"Hover Assist",OpenHover);
+                open.Padding=new Thickness(3,5,3,5);
+                open.Background=charcoal;
+                open.ToolTip="Hover Assist konfigurieren";
+            }
             var row=new DockPanel{Width=195};
             list.Children.Add(row);
             var check=new CheckBox{IsChecked=p.Config.Style>0,VerticalAlignment=VerticalAlignment.Center,ToolTip=p.Config.Name,Margin=new Thickness(5)};
@@ -113,7 +129,7 @@ public partial class MainWindow
         var canvas=new Canvas();
         var screen=SystemParameters.WorkArea;
         double x=screen.Left,y=screen.Top,right=screen.Right,bottom=screen.Bottom;
-        var items=AllWidgets.Where(p=>p.Config.Style>0).Select(p=>p.Config).ToArray();
+        var items=AllWidgets.Append(hoverPanel).Where(p=>p.Config.Style>0).Select(p=>p.Config).ToArray();
         foreach(var c in items){x=Math.Min(x,c.X);y=Math.Min(y,c.Y);}
         foreach(var c in items)
         {

@@ -38,6 +38,7 @@ public partial class MainWindow
     {
         LayoutEditor(host);
         InstrumentsEditor(host);
+        HoverEditor();
         var ids=hud.Keys.ToArray();
         var area=Section(host,"HUD   /   Zusatzanzeigen");
         area.Children.Add(LabelOps("Auswahlvorlage ändert nur die Instrumente im aktuellen HUD. Für ein eigenes HUD einzelne Anzeigen auswählen und aktivieren. Fluglage ist mangels bestätigter Lagewinkel gesperrt."));

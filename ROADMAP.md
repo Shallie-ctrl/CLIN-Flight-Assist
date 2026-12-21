@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.14 · 21.12.2026
+
+Praktisch prüfen, ob der Eintrag neben Landeassistent sichtbar ist und der Klick direkt zu den Einstellungen führt. Verlauf 30 → 20 → 10 → 2 m, VTOL, Hotkey, mehrere Monitore, Speichern, Export, Profilwechsel und Neustart kontrollieren. Auf bestätigte Lage- und Geländedaten für Pitch, Roll und Rampenfreiheit warten.
+
+---
+
 # CLIN Flight Assist 0.5.13 · 21.12.2026
 
 Im Spiel mit der Asgard Referenz, Position, Automatik, Ansage, manuelles Umschalten, Fokus und Datenverlust prüfen. Tray-Angebot für 0.5.13 und Erhalt der Einstellungen kontrollieren. Für Bug/Heck und Rollwinkel erst echte Fluglage und für Abstände geeignete Geländedaten verifizieren. Bestehende Wartungspunkte bleiben offen.

@@ -58,7 +58,7 @@ public partial class MainWindow
             c.X=v.X;c.Y=v.Y;
             if(p.Float is Window w){w.Left=v.X;w.Top=v.Y;StylePanel(p);}
         }
-        if(!initial){SavePanels();BuildWidgets();}
+        if(!initial){RecallHover();SavePanels();BuildWidgets();}
     }
     private void LayoutEditor(Panel host)
     {
@@ -80,18 +80,18 @@ public partial class MainWindow
             if(key.Length==0||key.Any(char.IsControl))throw new InvalidDataException("Namen eingeben");
             return workspace.FreeName(key);
         }
-        void Add(string key,Dictionary<int,HudLook> layout)
+        void Add(string key,Dictionary<int,HudLook> layout,HoverOptions? settings=null)
         {
-            EditWorkspace(w=>w.Layouts.Add(key,layout));RecallLayout(key);
+            EditWorkspace(w=>{w.Layouts.Add(key,layout);w.HoverProfiles[key]=settings?.Profile()??new HoverOptions{Enabled=false};});RecallLayout(key);
         }
         Cmd(row,"Neu · leer",()=>Run(()=>Add(NewName(),DefaultLayout(Array.Empty<int>()))));
-        Cmd(row,"Duplizieren",()=>Run(()=>Add(NewName(),CaptureHud())));
+        Cmd(row,"Duplizieren",()=>Run(()=>Add(NewName(),CaptureHud(),hover)));
         Cmd(row,"Umbenennen",()=>Run(()=>{EditWorkspace(w=>w.Rename(Key(),name.Text.Trim()));Refresh();}));
         Cmd(row,"Löschen",()=>Run(()=>{
             var key=Key();
             if(workspace.Layouts.Count==1)throw new InvalidDataException("Letztes Profil kann nicht gelöscht werden.");
             if(MessageBox.Show(this,key+" und seine Zuordnungen löschen?","CLIN",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
-            EditWorkspace(w=>{w.Layouts.Remove(key);w.Active=w.Layouts.Keys.First();
+            EditWorkspace(w=>{w.Layouts.Remove(key);w.HoverProfiles.Remove(key);w.Active=w.Layouts.Keys.First();
                 foreach(var ship in w.Ships.Where(x=>x.Value==key).Select(x=>x.Key).ToList())w.Ships.Remove(ship);});
             RecallLayout(Key());
         }));
@@ -100,11 +100,11 @@ public partial class MainWindow
             if(pick.ShowDialog(this)!=true)return;
             if(new FileInfo(pick.FileName).Length>262144)throw new InvalidDataException("Maximal 256 KB");
             var data=HudExchange.Read(File.ReadAllText(pick.FileName));
-            Add(workspace.FreeName(data.Name),data.Items);
+            Add(workspace.FreeName(data.Name),data.Items,data.Hover);
         }));
         Cmd(row,"Exportieren",()=>Run(()=>{
             var pick=new Microsoft.Win32.SaveFileDialog{Filter="HUD (*.json)|*.json",FileName="CLIN-HUD.json",OverwritePrompt=true};
-            if(pick.ShowDialog(this)==true)Atomic(pick.FileName,JsonSerializer.Serialize(new HudExchange(1,Key(),CaptureHud())));
+            if(pick.ShowDialog(this)==true)Atomic(pick.FileName,JsonSerializer.Serialize(new HudExchange(1,Key(),CaptureHud()){Hover=hover.Profile()}));
         }));
         var templates=HudRules.Layouts.Keys.ToArray();
         var defaults=Choices(row,templates,Math.Max(0,Array.IndexOf(templates,Key())),_=>{});
@@ -113,7 +113,12 @@ public partial class MainWindow
             var key=templates[defaults.SelectedIndex];
             if(workspace.Layouts.ContainsKey(key)&&MessageBox.Show(this,key+" zurücksetzen? Der bisherige Stand bleibt als Kopie erhalten.","CLIN",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
             EditWorkspace(w=>{
-                if(w.Layouts.TryGetValue(key,out var old))w.Layouts.Add(w.FreeName(key+" · Sicherung"),old);
+                if(w.Layouts.TryGetValue(key,out var old))
+                {
+                    var backup=w.FreeName(key+" · Sicherung");w.Layouts.Add(backup,old);
+                    if(w.HoverProfiles.TryGetValue(key,out var look))w.HoverProfiles[backup]=look.Profile();
+                }
+                w.HoverProfiles[key]=new HoverOptions();
                 w.Layouts[key]=DefaultLayout(HudRules.Layouts[key]);
             });
             RecallLayout(key);

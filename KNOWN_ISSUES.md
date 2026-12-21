@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.14 · 21.12.2026
+
+Die alte Datei unterscheidet bei 1 m nicht zwischen Standard und bewusster Wahl. Beim ersten Laden wird 1 m auf 2 m gesetzt, falls der Bereich es erlaubt. Danach kann 1 m wieder gewählt werden. Kein Windows- oder Ingame-Test der Oberfläche. Die Anzeige allein sagt nichts über Bodenabstände an Bug, Heck oder Rampe aus.
+
+---
+
 # CLIN Flight Assist 0.5.13 · 21.12.2026
 
 Ein Radarwert erlaubt keine getrennten Aussagen zu Bug, Heck, Rampe, Querneigung oder Hang. Geänderte Fahrwerksstellung kann die Referenz verfälschen. Nichtpositive Radarwerte blenden die Live-Anzeige aus. Kein Test der Oberfläche, Sprachausgabe oder Installation unter Windows. Keine Aussage über die Messgenauigkeit bei 1 m.
