@@ -5,6 +5,9 @@ namespace Clin.FlightAssist;
 
 public sealed record BoostStep(int Percent,bool Enabled,string En,string De,bool Recovery=false)
 {
+    public int Tone {get;init;}
+    public bool ToneOnly {get;init;}
+    public string ClipId {get;init;}="";
     public static BoostStep[] Defaults()=>new BoostStep[]{
         new(50,true,"Boost fifty percent","Boost fünfzig Prozent"),
         new(25,true,"Boost low","Boost niedrig"),
@@ -13,12 +16,13 @@ public sealed record BoostStep(int Percent,bool Enabled,string En,string De,bool
         new(100,false,"Boost restored","Boost wiederhergestellt",true)
     };
     public static bool Valid(BoostStep[]? steps)=>steps!=null && steps.Length<=101 &&
-        steps.All(s=>s!=null && s.Percent>=(s.Recovery?1:0) && s.Percent<=(s.Recovery?100:99)
+        steps.All(s=>s!=null && s.Tone is >=0 and <=3 && (!s.ToneOnly||s.Tone!=0)
+            && (s.Tone!=3||Guid.TryParseExact(s.ClipId,"N",out _)) && s.Percent>=(s.Recovery?1:0) && s.Percent<=(s.Recovery?100:99)
             && !string.IsNullOrWhiteSpace(s.En)&&!string.IsNullOrWhiteSpace(s.De)&&s.En.Length<=120&&s.De.Length<=120)
         && steps.Count(s=>s.Recovery)<=1 && steps.Select(s=>(s.Percent,s.Recovery)).Distinct().Count()==steps.Length;
     public Announcement Call()=>new(Recovery?"refilled":"reserve"+Percent,En,De,Recovery?1:Percent<=10?3:2);
     public static bool IsBoost(string id)=>id=="refilled"||id.StartsWith("reserve",StringComparison.Ordinal);
-    public static string Sound(string phrase,bool de)=>Defaults().Any(x=>(de?x.De:x.En)==phrase)?phrase:"free:"+phrase;
+    public static string Sound(string phrase,bool de)=>BoostAudio.Sound(phrase,de);
 }
 public sealed class BoostMonitor
 {

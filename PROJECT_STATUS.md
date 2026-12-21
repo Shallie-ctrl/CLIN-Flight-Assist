@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.15 · 21.12.2026
+
+Boost und Hover Assist sind implementiert und automatisch geprüft. Noch offen sind die Hörprobe und die visuelle Abnahme unter Windows. Keine Veröffentlichung.
+
+---
+
 # CLIN Flight Assist 0.5.14 · 21.12.2026
 
 Hover Assist ist in der Instrumentenliste, über einen direkten Einstellungsknopf und im Tray-Menü erreichbar. Die Vorschau unterscheidet LIVE und DEMO. HUD-Profile speichern Darstellung und Betriebswerte in HoverProfiles. Kalibrierung pro Schiff und Tastenkürzel bleiben profilübergreifend in hover-assist.json. Der bisherige Satz von 35 Standardinstrumenten bleibt im Dateiformat erhalten.

@@ -29,6 +29,7 @@ public partial class MainWindow
         public readonly Line Bar=new();
         public HoverFace()
         {
+            Body.Effect=new System.Windows.Media.Effects.DropShadowEffect{BlurRadius=3,ShadowDepth=1,Opacity=.9,Color=Colors.Black};
             var canvas=new Canvas{Width=300,Height=106};
             for(int i=-4;i<=4;i++)
             {

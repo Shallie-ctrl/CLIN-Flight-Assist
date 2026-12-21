@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.15 · 21.12.2026
+
+Linux mit .NET 8.0.408. 596 Prüfungen ohne Replay, 606 mit Replay bestanden. Der Boost-Monitor erzeugte aus 4359 Reservewerten der Asgard-Aufzeichnung 4, 3 und 2 Ereignisse bei 30, 20 und 15 Prozent. Separate simulierte SystemRules-Tests, Aussprachezuordnung, PCM, Speicherung und Hover-Migration bestanden. Release-Build ohne Fehler oder Warnungen und eigenständiger win-x64-Publish erfolgreich. Keine Hörprobe, Windows-GUI, Inno-Installation, Liveflug oder Veröffentlichung getestet.
+
+---
+
 # CLIN Flight Assist 0.5.14 · 21.12.2026
 
 Linux, .NET SDK 8.0.408. 577 bestandene Prüfungen ohne Replay, 584 mit CLIN_LONG_REPLAY. 24 neue Prüfungen zu Skala, Stabilität, VTOL, Migration, Profilen und Export. Verlauf von 0,01 bis 20 m in Zentimeterschritten rechnerisch geprüft. Windows-Release-Build ohne Fehler oder Warnungen. Eigenständiger win-x64-Publish erfolgreich. Keine Ausführung der Windows-Oberfläche, keine Inno-Installation und kein GitHub-Deployment.

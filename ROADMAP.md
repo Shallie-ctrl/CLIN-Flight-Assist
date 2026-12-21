@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.15 · 21.12.2026
+
+Implementiert sind Boost-Warntöne und die transparente Hover-Anzeige. Als Nächstes auf Windows ▶ und Flug mit 30, 20 und 15 Prozent prüfen. Auf hellem Hintergrund die Lesbarkeit und nach Neustart die Tonwahl prüfen.
+
+---
+
 # CLIN Flight Assist 0.5.14 · 21.12.2026
 
 Praktisch prüfen, ob der Eintrag neben Landeassistent sichtbar ist und der Klick direkt zu den Einstellungen führt. Verlauf 30 → 20 → 10 → 2 m, VTOL, Hotkey, mehrere Monitore, Speichern, Export, Profilwechsel und Neustart kontrollieren. Auf bestätigte Lage- und Geländedaten für Pitch, Roll und Rampenfreiheit warten.

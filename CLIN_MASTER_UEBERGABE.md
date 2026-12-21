@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.15 · 21.12.2026
+
+0.5.14 ist die Basis. Implementiert sind die Boost-Prozentaussprache DE/EN, Tonauswahl je Stufe und ein transparentes Hover-HUD. Windows-Hörprobe und Abnahme im Flug stehen aus. START_0.5.15.txt enthält die Testschritte. Deployment bleibt beim Nutzer.
+
+---
+
 # CLIN Flight Assist 0.5.14 · 21.12.2026
 
 Ausgangsstand 0.5.13. Nutzer bestätigt selbsttätige Einblendung, vermisst den Eintrag im Instrumentenraster und wünscht 2 m Zielhöhe sowie Bewegung ab 20 m. 0.5.14 implementiert diese Änderungen inklusive Einstellungsbereich und Profilanbindung. Windows-Praxistest und Deployment offen. Keine neuen SDK-Aktionen oder Änderung des Updaters.

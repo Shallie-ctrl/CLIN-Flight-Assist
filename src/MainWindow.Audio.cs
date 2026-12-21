@@ -1,3 +1,4 @@
+using System.Windows;
 using NAudio.Wave;
 using System.IO;
 using System.Text;
@@ -30,9 +31,9 @@ public partial class MainWindow
                 if(cache!=piper)return;
                 if(startup && !closing && prefs.Enabled && !busy)
                     Speak(new("online",PiperCache.Greeting,PiperCache.Greeting,0));
-                await cache.Prepare(Cue.All.Where(c=>c.Priority>=3).Select(c=>cache.German?c.De:c.En),audioLife.Token);
                 var boostSounds=settings.BoostSteps.Select(x=>BoostStep.Sound(cache.German?x.De:x.En,cache.German)).ToArray();
-                await cache.Prepare(cache.Phrases(settings).Concat(boostSounds.Where(x=>!x.StartsWith("free:"))),audioLife.Token);
+                await cache.Prepare(Cue.All.Where(c=>c.Priority>=3).Select(c=>cache.German?c.De:c.En).Concat(boostSounds.Where(x=>!x.StartsWith("free:"))),audioLife.Token);
+                await cache.Prepare(cache.Phrases(settings),audioLife.Token);
                 if(GermanSpeech.Tool!=null)
                 {
                     var texts=settings.Personalization.Texts.Where(x=>x.Key.StartsWith(cache.German?"de/":"en/")&&!x.Value.Contains("{m}")).Select(x=>"free:"+x.Value).Concat(boostSounds.Where(x=>x.StartsWith("free:"))).ToArray();
@@ -71,7 +72,7 @@ public partial class MainWindow
             {
                 var e=sourceStudio.Get(a.Key,de);
                 var phrase=sourceStudio.Phrase(a,custom.Phrase(a,de),de);
-                var fallback=phrase==(de?a.German:a.English)?phrase:"free:"+phrase;
+                var fallback=BoostStep.IsBoost(a.Key)?BoostStep.Sound(phrase,de):phrase==(de?a.German:a.English)?phrase:"free:"+phrase;
                 var sound=sourceStudio.Sound(a,phrase,de,fallback);
                 if(sound.StartsWith("free:")&&GermanSpeech.Tool==null)continue;
                 var speed=sourceStudio.Tempo(prefs.Rate,e.Speed);
@@ -104,7 +105,7 @@ public partial class MainWindow
         engine.Speak(text);engine.SetOutputToNull();
         return buffer.ToArray();
     }
-    private async void Speak(Announcement a,bool preview=false,PiperCache? sample=null,double? queuedAt=null,bool up=false,VoiceStudio? trial=null,string? clipPreview=null)
+    private async void Speak(Announcement a,bool preview=false,PiperCache? sample=null,double? queuedAt=null,bool up=false,VoiceStudio? trial=null,string? clipPreview=null,BoostStep? boostPreview=null)
     {
         if(closing||!preview&&!prefs.Enabled || busy&&(preview||VoicePolicy.Rank(a)<=activeRank))return;
         var cache=sample??piper;bool german=sample?.German??(prefs.German&&a.Key!="online");
@@ -146,6 +147,20 @@ public partial class MainWindow
             byte[] pcm;
             int rate=22050;
             string route;
+            var boost=boostPreview??(BoostStep.IsBoost(a.Key)?prefs.BoostSteps.FirstOrDefault(x=>x.Call().Key==a.Key):null);
+            byte[]? tone=null;
+            if(boost is {Tone:>0})
+            {
+                try{tone=await Task.Run(()=>ReadTone(boost),audioLife.Token);}
+                catch(Exception ex)
+                {
+                    if(closing||id!=serial)return;
+                    tone=BoostAudio.Beep(false);
+                    Log("Warnton · "+ex.Message);
+                    if(preview)MessageBox.Show(this,T("Warnton fehlt. Ersatzton aktiv.","Missing tone. Using default beep."));
+                }
+                if(closing||id!=serial)return;
+            }
             byte[]? clip=null;
             string? clipPath=clipPreview??(!preview?companion.Get(a):null);
             if(clipPath!=null)
@@ -154,7 +169,12 @@ public partial class MainWindow
                 catch(Exception ex) when(clipPreview==null){Log("Aufnahme · normale Stimme · "+ex.Message);}
                 if(id!=serial||closing)return;
             }
-            if(clip!=null)
+            if(tone!=null&&boost!.ToneOnly)
+            {
+                pcm=tone;route=T("Warnton","Warning tone");
+                Log(logPhrase+" · "+route);
+            }
+            else if(clip!=null)
             {
                 pcm=clip;
                 route="Eigene Aufnahme";
@@ -162,12 +182,14 @@ public partial class MainWindow
             }
             else
             {
+            try
+            {
             bool use=sample!=null||a.User is {Voice.Length:>0}&&cache.Problem==""||(prefs.UseHfc&&cache.Problem==""&&(cache.German==german||a.Key=="online"));
             string sound=phrase==(german?a.German:a.English)&&a.Key!="manual"?phrase:"free:"+phrase;
             if(BoostStep.IsBoost(a.Key))sound=BoostStep.Sound(phrase,german);
             if(!german&&a.Key!="online"&&a.Key!="manual"&&custom.Ipa.TryGetValue(a.Key,out var ipa))sound="ipa:"+ipa;
             if(a.Key.StartsWith("ops."))sound="free:"+phrase;
-            if(edit.Text.Length>0||phrase!=custom.Phrase(a,german))sound="free:"+phrase;
+            if(edit.Text.Length>0||phrase!=custom.Phrase(a,german))sound=BoostStep.IsBoost(a.Key)?BoostStep.Sound(phrase,german):"free:"+phrase;
             sound=studio.Sound(a,phrase,german,sound);
             if(!german)sound=HfcDefaults.Sound(cache.Label,phrase,sound);
             if(a.User is {} user)
@@ -218,6 +240,16 @@ public partial class MainWindow
                 pcm=await Task.Run(()=>Synthesize(phrase,name,speed));
                 if(id!=serial||closing)return;
             }
+            }
+            catch(Exception err) when(tone!=null)
+            {
+                if(closing||id!=serial)return;
+                pcm=tone;rate=22050;tone=null;
+                route=T("Nur Warnton · ","Tone only · ")+err.Message;
+                Log(route);
+                if(preview)MessageBox.Show(this,route);
+                if(closing||id!=serial)return;
+            }
             if(!preview&&a.Balance!=null&&PrivateView.IsChecked==true){StopSpeech();return;}
             }
             if(pinned!=null&&route!=pinned)throw new IOException("Quantum · Stimme gewechselt, Dauer verworfen");
@@ -230,9 +262,13 @@ public partial class MainWindow
             if(pcm.Length==0)throw new IOException("PCM");
             VoiceRoute.Text=(prefs.UseHfc&&route.StartsWith("Windows")?"Ersatzstimme · ":"")+route;
             if(trial!=null)studioNote.Text=VoiceRoute.Text+" · "+VoiceStudio.Profiles[studio.Profile]+(studio.Profile==0?"":" · "+studio.Strength+" %");
+            if(boost?.ToneOnly!=true&&(boost is not {Tone:>0}||tone!=null))
+            {
             studio.Process(pcm,rate);
             rate=(int)Math.Round(rate*Math.Pow(2,(studio.Pitch+edit.Pitch)/12.0));
-            if(custom.Chime&&a.Priority>=3)
+            if(tone!=null)pcm=BoostAudio.Prefix(tone,pcm,rate);
+            }
+            if(custom.Chime&&a.Priority>=3&&boost is not {Tone:>0})
             {
                 int n=rate/8;
                 var all=new byte[pcm.Length+2*n];
@@ -279,6 +315,7 @@ public partial class MainWindow
                 System.Media.SystemSounds.Exclamation.Play();
                 tray.ShowBalloonTip(2500,"CLIN · "+phrase,e.Message,System.Windows.Forms.ToolTipIcon.Warning);
             }
+            if(preview&&BoostStep.IsBoost(a.Key))MessageBox.Show(this,e.Message+"\n"+T("Voice Studio · Windows-Ersatzstimme prüfen.","Voice Studio · check Windows fallback."));
             VoiceRoute.Text=e.Message;if(trial!=null)studioNote.Text=e.Message;Log(T("Audiofehler · ","Audio error · ")+e.Message);}}
     }
     private void ReleaseOutput()

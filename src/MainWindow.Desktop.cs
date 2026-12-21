@@ -119,7 +119,7 @@ public partial class MainWindow
     {
         if(dataDir!=regularDir)
         {
-            var badge=new TextBlock{Text="TEST   /   0.5.14 DESKTOP T1",Foreground=ivory,Background=bronze,Padding=new Thickness(10,4,10,4)};
+            var badge=new TextBlock{Text="TEST   /   0.5.15 DESKTOP T1",Foreground=ivory,Background=bronze,Padding=new Thickness(10,4,10,4)};
             DockPanel.SetDock(badge,Dock.Top);
             ShellPanel.Children.Insert(ShellPanel.Children.IndexOf(Tabs),badge);
         }

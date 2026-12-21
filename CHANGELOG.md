@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.15 · 21.12.2026
+
+Piper erhält für übliche Boost-Prozentangaben von 0 bis 100 eine lokale Aussprache in Deutsch und Englisch. Die Zeilenvorschau meldet Audiofehler. Einzelton, Doppelton und importierte WAV/MP3 sind pro Boost-Stufe mit oder ohne Stimme verfügbar. Hover Assist erhält einen Schatten und startet transparent ohne Rahmen. Alte Rahmen mit 80 oder 80,75 % Hintergrund gelten einmalig als Standard. Andere Kombinationen bleiben erhalten.
+
+---
+
 # CLIN Flight Assist 0.5.14 · 21.12.2026
 
 2 m Standardziel, ab 20 m adaptive oder lineare Bewegung, Einblendung weiterhin bis 30 m. Einstellbare Stabilitätszeit, automatische Ausblendung, Schrift, Strich, Rahmen, Deckkraft und Positionssperre. Eigene Tastenkombination, Kalibrierung zurücksetzen und Standardwerte. HUD-Wechsel, Duplikat, Umbenennen, Import und Export berücksichtigen das Widget.

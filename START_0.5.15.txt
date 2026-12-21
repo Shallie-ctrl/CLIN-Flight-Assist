@@ -1,0 +1,21 @@
+CLIN Flight Assist 0.5.15 | Boost und Hover Assist
+
+Copilot → Ansagen → Boost · Warnstufen
+1. Prozente und beide Sprachtexte eintragen. Für Piper ohne eSpeak NG
+   beispielsweise „Boost 20 %“ in beiden Feldern oder „Boost twenty percent“
+   und „Boost zwanzig Prozent“ verwenden. Die gewählte Sprache entscheidet.
+2. Unter „Ton…“ je Zeile Ansage, Einzelton, Doppelton oder lokale WAV/MP3
+   mit oder ohne Ansage wählen. Eigene Töne maximal 2 Sekunden, 12 MB.
+3. Mit ▶ die Zeile testen. Für den Flug „Einstellungen speichern“ drücken.
+   Der normale Testflug simuliert Höhen, keine Boost-Reserve.
+4. Zum Flugtest das Standardprofil und aktive Ansagen verwenden. Nach
+   Vorbereitung der Stimme von über 30 % langsam unter 20 und 15 % gehen.
+   Bei einem Sprung über mehrere Stufen gewinnt die niedrigste Warnstufe.
+   Vor Wiederholung mindestens fünf Prozentpunkte über die Stufe aufladen.
+5. Bei Freitext die Meldung im Test beachten. Je nach Stimme eSpeak NG
+   installieren oder die Windows-Ersatzstimme im Voice Studio erlauben.
+
+Widgets → Instrumente → Hover Assist
+Im gesperrten HUD sind Hintergrund und Rahmen standardmäßig aus.
+Bei eigener Gestaltung Hintergrund auf 0 % setzen, Rahmen ausschalten
+und „Werte speichern“ wählen. Im Bearbeitungsmodus bleibt ein Griffrahmen.

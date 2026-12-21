@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.15 · 21.12.2026
+
+Copilot → Ansagen → Boost · Warnstufen → Ton… und ▶. Anleitung und Testablauf in START_0.5.15.txt. Hover Assist ist standardmäßig transparent.
+
+---
+
 # CLIN Flight Assist 0.5.14 · 21.12.2026
 
 Unter Widgets → Instrumente neben Landeassistent auf Hover Assist klicken. Das Häkchen schaltet die Anzeige. Ausführliche Bedienung in START_0.5.14.txt.

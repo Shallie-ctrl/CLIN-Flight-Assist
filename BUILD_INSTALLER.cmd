@@ -21,6 +21,6 @@ if errorlevel 1 (
  exit /b 1
 )
 if exist "%STAGE%\CLIN.FlightAssist.exe" rmdir /s /q "%STAGE%"
-powershell.exe -NoProfile -Command "$f='Installer\CLIN-Flight-Assist-0.5.14-Setup.exe'; (Get-FileHash -Algorithm SHA256 $f).Hash | Set-Content -Encoding ASCII ($f+'.sha256')"
+powershell.exe -NoProfile -Command "$f='Installer\CLIN-Flight-Assist-0.5.15-Setup.exe'; (Get-FileHash -Algorithm SHA256 $f).Hash | Set-Content -Encoding ASCII ($f+'.sha256')"
 start "" "%~dp0Installer"
 pause

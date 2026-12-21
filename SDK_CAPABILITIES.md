@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.15 · 21.12.2026
+
+Unveränderte Telemetrie. Der Boost-Monitor nutzt vehicle.state.flight.instruments.boost.reserves im Bereich 0 bis 1. Audio und HUD werden lokal erzeugt. Keine zusätzlichen SDK-Aktionen oder Lagewerte.
+
+---
+
 # CLIN Flight Assist 0.5.14 · 21.12.2026
 
 Unveränderte SDK-Basis 5.0.4. Die Skala verwendet die bereits korrigierte Radarhöhe. Vertikalrate, VTOL, Pilot, Flug- und Landestatus bleiben Grundlage. Die bewegte DEMO in der Vorschau liefert keine Telemetrie an das Programm. Keine verifizierten Lagewinkel.

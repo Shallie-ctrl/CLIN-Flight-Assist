@@ -303,4 +303,5 @@ Update11Tests.Run(Assert);
 TrayUpdateTests.Run(Assert);
 HoverTests.Run(Assert);
 Hover14Tests.Run(Assert);
+Boost15Tests.Run(Assert);
 Console.WriteLine("All tests passed.");

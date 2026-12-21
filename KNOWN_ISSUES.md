@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.15 · 21.12.2026
+
+Freitext außerhalb des Aussprachekatalogs benötigt je nach Konfiguration eSpeak NG oder eine zugelassene Windows-Stimme. Die exakte Ursache der stummen 15-%-Ansage am Nutzer-PC ist offen. Der Höhen-Testflug simuliert keinen Boost. ▶ prüft die jeweilige Zeile. Eigene Töne liegen lokal in BoostTones und reisen bei einem reinen Einstellungsexport nicht mit. Fehlende Töne werden durch einen Einzelton ersetzt. Alte bewusst gewählte Werte identisch zum Hover-Standard sind beim ersten Laden nicht unterscheidbar.
+
+---
+
 # CLIN Flight Assist 0.5.14 · 21.12.2026
 
 Die alte Datei unterscheidet bei 1 m nicht zwischen Standard und bewusster Wahl. Beim ersten Laden wird 1 m auf 2 m gesetzt, falls der Bereich es erlaubt. Danach kann 1 m wieder gewählt werden. Kein Windows- oder Ingame-Test der Oberfläche. Die Anzeige allein sagt nichts über Bodenabstände an Bug, Heck oder Rampe aus.

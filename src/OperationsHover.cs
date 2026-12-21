@@ -3,8 +3,20 @@ using System.Collections.Generic;
 
 namespace Clin.FlightAssist;
 
-public sealed class HoverOptions
+public sealed class HoverOptions : System.Text.Json.Serialization.IJsonOnDeserializing, System.Text.Json.Serialization.IJsonOnDeserialized
 {
+    public int AppearanceVersion {get;set;}=1;
+    void System.Text.Json.Serialization.IJsonOnDeserializing.OnDeserializing()=>AppearanceVersion=0;
+    void System.Text.Json.Serialization.IJsonOnDeserialized.OnDeserialized()
+    {
+        if(AppearanceVersion!=0)return;
+        if(Frame&&(Background==.8||Math.Abs(Background-.8075)<.00001))
+        {
+            Frame=false;
+            Background=0;
+        }
+        AppearanceVersion=1;
+    }
     public bool Enabled {get;set;}=true;
     public bool AutoVtol {get;set;}=true;
     public bool Speak {get;set;}=true;
@@ -15,14 +27,14 @@ public sealed class HoverOptions
     public int Key {get;set;}=0x348;
     public bool AutoHide {get;set;}=true;
     public bool Adaptive {get;set;}=true;
-    public bool Frame {get;set;}=true;
+    public bool Frame {get;set;}
     public bool Locked {get;set;}=true;
     public double Range {get;set;}=20;
     public double Hold {get;set;}=1;
     public double Font {get;set;}=16;
     public double Length {get;set;}=194;
     public double Stroke {get;set;}=4;
-    public double Background {get;set;}=.8;
+    public double Background {get;set;}
     public string BarColor {get;set;}="#EFE3CF";
     public double Target {get;set;}=2;
     public double Band {get;set;}=.25;
@@ -53,7 +65,6 @@ public sealed class HoverOptions
         {
             if(o.Target==1&&o.Limit>=2+o.Band)o.Target=2;
             o.Range=Math.Min(o.Limit,Math.Max(o.Target+o.Band,20));
-            o.Background=.85*o.Alpha;
         }
         if(!o.Valid())throw new System.IO.InvalidDataException("Hover Assist · Optionen prüfen");
         return o;
