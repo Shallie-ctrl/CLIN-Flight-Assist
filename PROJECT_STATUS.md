@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.13 · 21.12.2026
+
+Die feste gestrichelte Ziellinie und der dynamische Höhenbalken nutzen das bestehende Widgetfenster. Standard 1 m, ±0,25 m, maximal 0,3 m/s, VTOL bis 30 m. Die Bestätigung bezieht sich nur auf die korrigierte Radarhöhe. Keine Freigabe zum Absetzen. Eigene Referenz je Schiffsklasse, globale Anzeigeoptionen und Position in hover-assist.json.
+
+---
+
 # CLIN Flight Assist 0.5.12 · 21.12.2026
 
 Implementiert sind eine eigene WPF-Karte am Tray, Vorschau, Intervall, Ton, Fortschritt, Ergebnis und Erinnerung. Einstellungen und zuletzt gemeldete Version liegen im Profil in tray-updates.json. Die bisherige Startprüfung bleibt für vorhandene Profile erhalten. Bei neuen Profilen ist sie aktiv. Intervallprüfung standardmäßig alle 60 Minuten, unabhängig von der Startprüfung. Das externe Auto Deploy 1.1 meldet fehlenden Patch als normalen Abschluss.

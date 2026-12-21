@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.13 · 21.12.2026
+
+SDK 5.0.4, types.proto. VehicleFlightInstruments.radar_altitude in m und vertical_speed_indicator in m/s. VehicleFlightState.vtol = Deployed (3). ForceFeedbackFrame.angular enthält Achsenrückmeldungen, keine Lagewinkel. heading ist der Kompasskurs. Kein verifizierter Pitch/Roll oder separater Bodenabstand an Bug und Heck. Keine SDK-Aktionen.
+
+---
+
 # CLIN Flight Assist 0.5.12 · 21.12.2026
 
 Keine neuen SDK-Zugriffe oder Aktionen. Die Anzeigeoption nutzt die vorhandene Erkennung des Vordergrundprozesses. Keine Änderungen an Star Citizen oder den SDK-Sperren.

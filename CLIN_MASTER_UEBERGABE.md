@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.13 · 21.12.2026
+
+0.5.12 und Auto Deploy 1.1 laut Nutzer erfolgreich, automatischer Wechsel aus 0.5.11 gelungen. Neuer Stand 0.5.13 lokal vorbereitet. Höhenhilfe implementiert, Windows-Abnahme offen. Neigung und separate Bodenabstände blockiert. Keine Änderung der Flugsteuerung, der bestehenden Warnschwellen oder des Updaters. Weiter mit den praktischen Tests aus START_0.5.13.txt.
+
+---
+
 # CLIN Flight Assist 0.5.12 · 21.12.2026
 
 Ausgangsstand 0.5.11. Der Windows-Helfertest bestand laut Rückmeldung. 0.5.12 ergänzt die Tray-Karte inklusive Anzeige im Spiel. Die bestehende Freigabe und Updateprüfung bleiben erhalten. Auto Deploy 1.1 gehört in einen separaten Ordner. Veröffentlichung durch Benni. Praktische Abnahme gemäß START_0.5.12.txt offen.

@@ -301,4 +301,5 @@ FinanceTests.Run(Assert);
 CustomRuleTests.Run(Assert);
 Update11Tests.Run(Assert);
 TrayUpdateTests.Run(Assert);
+HoverTests.Run(Assert);
 Console.WriteLine("All tests passed.");

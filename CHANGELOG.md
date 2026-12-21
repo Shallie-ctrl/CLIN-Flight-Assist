@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.13 · 21.12.2026
+
+Eigenständiger Hover Assist mit VTOL-Automatik, zuschaltbarem Strg+Alt+H, verschiebbarer Vorschau, Größen- und Deckkraftregler, schiffsspezifischer Bodenreferenz und optionaler Ansage nach einer Sekunde innerhalb der Höhen- und Vertikalratengrenzen.
+
+---
+
 # CLIN Flight Assist 0.5.12 · 21.12.2026
 
 Update-Karte ohne automatische Fokusübernahme, mit Schiffssymbol, Versionen, Größe, Änderungsnotizen und direktem Update nach Klick. Später verschiebt um 24 Stunden. Anzeige 15 Sekunden, im Spiel an, Ton aus. Einstellbare Zeiten, Vorschau, Fortschritt und Erfolgsmeldung. Auto Deploy 1.1 separat mit frischem Buildordner und Prüfung der vorgemerkten Dateien.

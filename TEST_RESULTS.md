@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.13 · 21.12.2026
+
+Linux, .NET SDK 8.0.408. 553 Prüfungen ohne Replay, 560 einschließlich CLIN_LONG_REPLAY. 33 neue Prüfungen inklusive Replay. Gefilterte Asgard-Daten mit ausgefahrenem VTOL und Standardreferenz 0 m ergaben 147 passende Anzeigewerte und 376 ausgeblendete gelandete Messungen. Logiktest ohne Live-Fenster. Windows-Release-Build ohne Fehler oder Warnungen und eigenständiger win-x64-Publish erfolgreich. Kein Windows-Lauf, Inno Setup oder Deployment.
+
+---
+
 # CLIN Flight Assist 0.5.12 · 21.12.2026
 
 Linux mit .NET 8.0.408. 527 Prüfungen inklusive CLIN_LONG_REPLAY, davon 15 neue Tests zu Standardwerten, Spielmodus, Freigabestatus, Dubletten, Zeitgrenzen und gespeicherter Erinnerung. Release-Kompilierung für Windows und eigenständiger win-x64-Publish. Auto Deploy separat mit PowerShell 7 unter Linux und simulierten Diensten geprüft. Keine Ausführung der Windows-Oberfläche, keine Inno-Installation, keine Veröffentlichung oder automatische Installation in dieser Umgebung.

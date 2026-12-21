@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.13 · 21.12.2026
+
+Im Spiel mit der Asgard Referenz, Position, Automatik, Ansage, manuelles Umschalten, Fokus und Datenverlust prüfen. Tray-Angebot für 0.5.13 und Erhalt der Einstellungen kontrollieren. Für Bug/Heck und Rollwinkel erst echte Fluglage und für Abstände geeignete Geländedaten verifizieren. Bestehende Wartungspunkte bleiben offen.
+
+---
+
 # CLIN Flight Assist 0.5.12 · 21.12.2026
 
 Zuerst Auto Deploy und echten Wechsel 0.5.11 auf 0.5.12 mit Datenerhalt und Neustart überprüfen. Danach Vorschau mit mehreren Monitoren und unterschiedlicher Skalierung, Fokus und Spielmodus testen. Echte Angebotskarte, Erinnerung und Downloadanzeige beim folgenden Release abnehmen. Regeleditor und frühere offene Punkte bleiben bestehen.

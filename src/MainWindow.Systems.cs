@@ -142,6 +142,7 @@ public partial class MainWindow
         if(call.User!=null&&(PrivateView.IsChecked==true||clock.Elapsed.TotalSeconds-received>=1.5))return false;
         if(call.Balance!=null&&(PrivateView.IsChecked==true||!ops.Enabled||!ops.Finanzen||!ops.SaldoAnsagen))return false;
         if(call.Key=="ops.Reisedauer")return ops.Enabled&&ops.Quantum&&ops.QuantumZeitansagen&&ops.DauerAnsagen&&latest?.Data?.Quantum==4;
+        if(call.Key=="ops.HoverHeight")return hoverLatch.Held&&hover.Speak&&!hideAll&&!hoverEdit&&!editingWidgets&&HoverLogic.Read(HoverSample(),prefs,hover,hoverManual)?.Stable==true;
         if(call.Key=="touchdown")return latest?.Landed==true;
         if(call.Key=="missile")return latest?.Missile>=3;
         if(call.Key!="height")return true;

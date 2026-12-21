@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.13 · 21.12.2026
+
+Ein Radarwert erlaubt keine getrennten Aussagen zu Bug, Heck, Rampe, Querneigung oder Hang. Geänderte Fahrwerksstellung kann die Referenz verfälschen. Nichtpositive Radarwerte blenden die Live-Anzeige aus. Kein Test der Oberfläche, Sprachausgabe oder Installation unter Windows. Keine Aussage über die Messgenauigkeit bei 1 m.
+
+---
+
 # CLIN Flight Assist 0.5.12 · 21.12.2026
 
 Windows-Anzeige, Fokusverhalten, mehrere DPI-Stufen und echter Updatewechsel noch offen. Exklusives Vollbild kann die Anzeige verdecken. Spieloption bezieht sich auf Star Citizen im Vordergrund. Erinnerungen benötigen laufendes CLIN und Verbindung zum offiziellen Release. Fehler nach Übergabe bleiben beim separaten Helfer. Auto Deploy setzt sauberen main voraus. Nach Abbruch Git-Status kontrollieren, keine automatische Wiederaufnahme.

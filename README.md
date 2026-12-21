@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.13 · 21.12.2026
+
+Widgets → Hover Assist / VTOL. Bedienung und Grenzen in START_0.5.13.txt. Die aktuelle Radarhöhe relativ zur Bodenreferenz und die Vertikalrate dienen als Orientierung.
+
+---
+
 # CLIN Flight Assist 0.5.12 · 21.12.2026
 
 Anleitung und Testfolge in START_0.5.12.txt. Unter Sicherung und Updates → Update-Benachrichtigungen lässt sich die Karte gefahrlos anzeigen.

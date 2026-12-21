@@ -1,0 +1,27 @@
+CLIN Flight Assist 0.5.13 | Hover Assist
+
+1. Widgets einschalten. Unter Widgets → Hover Assist / VTOL auf Vorschau /
+   verschieben klicken, die Testanzeige an die gewünschte Stelle ziehen und
+   mit demselben Knopf die Vorschau beenden. DEMO zeigt keine Live-Daten.
+2. Auf ebenem Boden mit dem Piloten im Sitz und ruhendem Schiff Bodenhöhe
+   merken wählen. Das speichert die aktuelle Radarhöhe nur für diesen
+   Schiffstyp im Hover Assist. Bei einer Radarhöhe von null ist das gesperrt.
+   Profilwert verwenden entfernt diese eigene Referenz. Dann gilt der
+   bestehende Radar-Offset des Schiffs, sonst 0. Landewarnungen bleiben gleich.
+3. Zielhöhe, Toleranz, Anzeigebereich, Vertikalrate, Größe und Deckkraft
+   prüfen. Zahlen mit Werte speichern übernehmen. Schalter wirken sofort.
+4. Über ebenem, freiem Gelände zunächst mit größerer Zielhöhe testen. Im
+   Flug bei vollständig ausgefahrenem VTOL wird das Widget bis zur gewählten
+   korrigierten Höhe eingeblendet. Bei fehlendem VTOL manuell einblenden.
+   Strg+Alt+H ist optional. Zur Automatik beendet die manuelle Vorgabe.
+5. Die dicke Linie oberhalb der gestrichelten bedeutet zu hoch, unterhalb
+   zu tief. Außerhalb von ±5 m bleibt sie am Rand. Die Zahl zeigt weiter
+   die Abweichung. Nach einer Sekunde im Band bei geringer Vertikalrate
+   erscheint Zielhöhe stabil. Die Ansage berücksichtigt die Sprachoptionen.
+6. Bei Landung, Datenverlust, Menü oder Quantum-Reise wird die Live-Anzeige
+   ausgeblendet. Position und Optionen bleiben in hover-assist.json erhalten.
+
+Das Ziel ist relativ zur Radarreferenz. Fahrwerk, Rampenstellung, Neigung
+und Bodenform können den tatsächlichen Abstand erheblich verändern. Das
+Widget erkennt weder Bug- noch Heckfreiheit. Vor dem Absetzen die Rampe
+per Außenansicht oder durch ein Crewmitglied prüfen. Keine Flugsteuerung.

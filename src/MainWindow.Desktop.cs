@@ -119,7 +119,7 @@ public partial class MainWindow
     {
         if(dataDir!=regularDir)
         {
-            var badge=new TextBlock{Text="TEST   /   0.5.12 DESKTOP T1",Foreground=ivory,Background=bronze,Padding=new Thickness(10,4,10,4)};
+            var badge=new TextBlock{Text="TEST   /   0.5.13 DESKTOP T1",Foreground=ivory,Background=bronze,Padding=new Thickness(10,4,10,4)};
             DockPanel.SetDock(badge,Dock.Top);
             ShellPanel.Children.Insert(ShellPanel.Children.IndexOf(Tabs),badge);
         }
@@ -187,6 +187,7 @@ public partial class MainWindow
             }
             Tabs.SelectionChanged+=(_,e)=>{if(e.OriginalSource==Tabs)Select();};Select();
         }
+        InitHover();
         BuildWidgets();BuildBoard();
         SourceInitialized+=(_,_)=>PanelKeys();
         Loaded+=(_,_)=>{foreach(var p in panels.Skip(2).Where(x=>x.Config.Detached))FloatPanel(p,false);BuildBoard();};
@@ -203,6 +204,7 @@ public partial class MainWindow
         {
             bool finish=editingWidgets;
             editingWidgets=false;
+            hoverEdit=false;ApplyHoverStyle();SaveHover();
             foreach(var item in AllWidgets){if(finish)item.Preview=false;item.Config.Locked=value;StylePanel(item);}
             SavePanels();BuildWidgets();
         }
@@ -211,11 +213,13 @@ public partial class MainWindow
         Cmd(global,editingWidgets?"Positionen speichern und sperren":"Widget-Positionen bearbeiten",()=>{
             if(editingWidgets){SetLocks(true);return;}
             editingWidgets=true;
+            ApplyHoverStyle();
             foreach(var item in AllWidgets)StylePanel(item);
             BuildWidgets();
         });
         global.Children.Add(LabelOps("Tasten ändern unter Einstellungen → Tastenkürzel"));
         GroupActions(global);
+        HoverEditor();
         HudEditor(widgetHost);
         foreach(var p in panels.Take(2).Prepend(hud[hudChoice]))
         {
@@ -417,12 +421,14 @@ public partial class MainWindow
         if(panelSource==null)return;
         panelSource.AddHook(PanelKey);
         BindWidgets();
+        BindHover();
         foreach(var (id,p) in hud)
             if(p.Config.ShortcutKey is int k&&k!=0&&(!Shortcut.Valid(k)||!Bind(panelSource.Handle,3400+id,k)))
                 keyStatus.Text=p.Config.Name+" · Taste belegt";
     }
     private IntPtr PanelKey(IntPtr hwnd,int msg,IntPtr key,IntPtr value,ref bool handled)
     {
+        if(listening<0&&msg==0x312&&key.ToInt32()==3490){ToggleHover();handled=true;return IntPtr.Zero;}
         if(listening<0&&msg==0x312&&hud.TryGetValue(key.ToInt32()-3400,out var item))
         {
             SwitchWidget(item,item.Config.Style==0);
@@ -443,6 +449,8 @@ public partial class MainWindow
     private void StopPanels()
     {
         if(panelSource!=null){foreach(int id in hud.Keys)UnregisterHotKey(panelSource.Handle,3400+id);for(int i=0;i<3;i++)UnregisterHotKey(panelSource.Handle,3350+i);panelSource.RemoveHook(PanelKey);}
+        if(hoverKeyBound&&panelSource!=null)UnregisterHotKey(panelSource.Handle,3490);
+        hoverPanel.Float?.Close();
         SavePanels();foreach(var p in panels.Concat(hud.Values))p.Float?.Close();
     }
     private static void Decorate(PanelOptions c,Border shell,TextBlock text,bool edit)
@@ -489,6 +497,7 @@ public partial class MainWindow
             w.WindowStyle=WindowStyle.None;w.ResizeMode=ResizeMode.NoResize;w.AllowsTransparency=true;
             w.Background=Brushes.Transparent;w.SizeToContent=SizeToContent.WidthAndHeight;
             var stack=new StackPanel();stack.Children.Add(p.Text);stack.Children.Add(p.Progress);
+            if(p==hoverPanel){stack.Children.Clear();stack.Children.Add(p.Body);}
             p.Shell=new Border{Child=stack,BorderBrush=bronze,Padding=new Thickness(14,8,14,8)};
             w.Content=p.Shell;
             w.SourceInitialized+=(_,_)=>{
@@ -500,18 +509,18 @@ public partial class MainWindow
                         return new IntPtr(Editable(p)?2:-1);
                     }
                     if(message==0x231)StartGroupMove(p);
-                    if(message==0x232){FinishGroupMove(p);SavePanels();} // WM_EXITSIZEMOVE
+                    if(message==0x232){FinishGroupMove(p);if(p==hoverPanel)SaveHover();else SavePanels();} // WM_EXITSIZEMOVE
                     return IntPtr.Zero;
                 });
             };
             w.PreviewMouseLeftButtonDown+=(_,e)=>{
                 if(!Editable(p)||e.LeftButton!=MouseButtonState.Pressed)return;
                 e.Handled=true;
-                try{w.DragMove();}finally{SavePanels();}
+                try{w.DragMove();}finally{if(p==hoverPanel)SaveHover();else SavePanels();}
             };
             w.IsVisibleChanged+=(_,_)=>{if(w.IsVisible)StylePanel(p);};
             w.ContentRendered+=(_,_)=>StylePanel(p);
-            w.Closing+=(_,e)=>{if(!closing){e.Cancel=true;w.Hide();SwitchWidget(p,false);}};
+            w.Closing+=(_,e)=>{if(!closing){e.Cancel=true;w.Hide();if(p==hoverPanel){hoverManual=false;hoverEdit=false;ApplyHoverStyle();}else SwitchWidget(p,false);}};
         }
         else
         {

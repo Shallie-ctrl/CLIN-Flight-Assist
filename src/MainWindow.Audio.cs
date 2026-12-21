@@ -221,6 +221,7 @@ public partial class MainWindow
             if(!preview&&a.Balance!=null&&PrivateView.IsChecked==true){StopSpeech();return;}
             }
             if(pinned!=null&&route!=pinned)throw new IOException("Quantum · Stimme gewechselt, Dauer verworfen");
+            if(!preview&&a.Key=="ops.HoverHeight"&&!FreshCall(a,up)){StopSpeech();return;}
             if(duration&&(!FreshCall(a,up)||queuedAt is double time&&clock.Elapsed.TotalSeconds-time>VoicePolicy.Lifetime(a.Key)))
             {StopSpeech();return;}
             if(liveAudio && (Suppressed(a)||a.Key=="height" && queuedAt is double at &&

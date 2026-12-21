@@ -18,7 +18,7 @@ public partial class MainWindow : Window
 {
     private static readonly string regularDir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"CLIN","FlightAssist");
 #if CLIN_DESKTOP_TRIAL
-    private readonly string dataDir=regularDir+"-Desktop0512T1";
+    private readonly string dataDir=regularDir+"-Desktop0513T1";
 #else
     private readonly string dataDir=regularDir;
 #endif
@@ -319,6 +319,8 @@ public partial class MainWindow : Window
         bool fresh=s!=null&&age<1.5;
         CashStatus(fresh&&!demo);
         UpdateOperations(fresh&&!demo?s:null,now);
+        try{RenderHover(fresh&&!demo&&state=="Verbunden"?s:null,now,now-age);}
+        catch(Exception ex){hoverPanel.Float?.Hide();if(!hoverFault){hoverFault=true;Log("Hover · "+ex.Message);}}
         try{RenderPanels(fresh&&!demo?s:null,now);}catch(Exception ex){if(!panelError){panelError=true;Log("Instrumente · "+ex.Message);}}
         RefreshInspector(fresh&&!demo,now);
         demoMeter=demo?s:null;if(IsVisible||satellite!=null)ShowLive(fresh,now);
