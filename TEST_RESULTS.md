@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.12 · 21.12.2026
+
+Linux mit .NET 8.0.408. 527 Prüfungen inklusive CLIN_LONG_REPLAY, davon 15 neue Tests zu Standardwerten, Spielmodus, Freigabestatus, Dubletten, Zeitgrenzen und gespeicherter Erinnerung. Release-Kompilierung für Windows und eigenständiger win-x64-Publish. Auto Deploy separat mit PowerShell 7 unter Linux und simulierten Diensten geprüft. Keine Ausführung der Windows-Oberfläche, keine Inno-Installation, keine Veröffentlichung oder automatische Installation in dieser Umgebung.
+
+---
+
 # CLIN Flight Assist 0.5.11 · 20.12.2026
 
 Linux, .NET 8.0.408. Offline-Prüfprojekte mit vorhandenen DLLs und generiertem Protobuf-Code. Vorher 500, jetzt 512 bestandene Prüfungen einschließlich CLIN_LONG_REPLAY. 12 neue Fälle für Versionsvergleich, Bereitschaft, Exitcode, Zeitlimit, Abbruch, Cache und Protokoll. WPF-Prüfbuild mit aktuellem XAML und lokalen Referenzen ohne Fehler oder Warnungen. IL der vorhandenen PresentationFramework.dll bestätigt ArgumentNullException im StartupUri-Setter. Kein regulärer NuGet-Build, Windows-Lauf, Inno-Setup, GitHub-Deployment oder echter Updatewechsel. Windows-Testskript beigefügt und noch nicht ausgeführt.

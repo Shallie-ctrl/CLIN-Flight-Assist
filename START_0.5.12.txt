@@ -1,0 +1,25 @@
+CLIN Flight Assist 0.5.12 | Windows x64 | Update-Hinweise
+
+Test des echten Updates
+1. Die installierte 0.5.11 behalten. Nach dem Release in der installierten
+   Anwendung unter Sicherung und Updates auf Version prüfen klicken.
+2. Anzeige 0.5.11 auf 0.5.12, Größe und Quelle prüfen. Änderungen speichern,
+   SDK-Aufzeichnung beenden und Jetzt aktualisieren wählen.
+3. Den Neustart abwarten. Version 0.5.12, Stimmen, Widgets, eigene Regeln,
+   Einstellungen und Finanzbuchungen kontrollieren.
+4. Bei Problemen das aktuelle Update.log unter
+   %LOCALAPPDATA%\CLIN\UpdateBackups im passenden Versuchsordner prüfen.
+   Sicherungen enthalten private Daten und gehören nicht in öffentliche Issues.
+
+Test des neuen Hinweises
+Unter Sicherung und Updates den Abschnitt Update-Benachrichtigungen öffnen.
+Vorschau ohne Installation zeigt eine Testkarte mit deaktivierter Installation.
+Sie beeinflusst weder gespeicherte Erinnerungen noch die Versionsprüfung.
+Für einen Fokustest bei laufendem Spiel die Vorschau starten und zurück ins
+Spiel wechseln. Das echte Einblenden während des Spielens beim nächsten
+offiziellen Update mit aktiver Intervallprüfung kontrollieren.
+
+Beim nächsten Release den Hinweis einmal mit Später verschieben. CLIN neu
+starten und nach Ablauf der Erinnerung erneut prüfen. Schließen und Ablauf
+blenden die Karte für diese Version aus. Die Update-Seite bleibt nutzbar.
+Der automatische Check lädt keinen Installer ohne Klick herunter.

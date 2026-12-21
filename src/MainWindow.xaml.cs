@@ -18,7 +18,7 @@ public partial class MainWindow : Window
 {
     private static readonly string regularDir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"CLIN","FlightAssist");
 #if CLIN_DESKTOP_TRIAL
-    private readonly string dataDir=regularDir+"-Desktop0511T1";
+    private readonly string dataDir=regularDir+"-Desktop0512T1";
 #else
     private readonly string dataDir=regularDir;
 #endif
@@ -99,6 +99,7 @@ public partial class MainWindow : Window
 
     public MainWindow()
     {
+        existingProfile=File.Exists(Path.Combine(dataDir,"settings.json"));
         InitializeComponent();
         Title="CLIN Flight Assist • "+RunningVersion;
         if(StatusText.Parent is Panel header)
@@ -376,6 +377,7 @@ public partial class MainWindow : Window
     private void OnClosing(object? sender,CancelEventArgs e)
     {
         closing=true;
+        noticeTimer.Stop();HideNotice();
         StopPanels();satellite?.Close();RemoveKey();audioLife.Cancel();timer.Stop();connection.Dispose();inspector.Stop();StopSpeech();speech?.Dispose();tray.Visible=false;tray.ContextMenuStrip?.Dispose();tray.Dispose();clinIcon?.Dispose();
     }
 }

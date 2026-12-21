@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.12 · 21.12.2026
+
+Keine neuen SDK-Zugriffe oder Aktionen. Die Anzeigeoption nutzt die vorhandene Erkennung des Vordergrundprozesses. Keine Änderungen an Star Citizen oder den SDK-Sperren.
+
+---
+
 # CLIN Flight Assist 0.5.11 · 20.12.2026
 
 Keine Änderung an SDK, Telemetrie oder Spielsteuerung. Automatische SDK-Aktionsketten bleiben gesperrt.

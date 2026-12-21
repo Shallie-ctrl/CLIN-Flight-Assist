@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.12 · 21.12.2026
+
+Implementiert sind eine eigene WPF-Karte am Tray, Vorschau, Intervall, Ton, Fortschritt, Ergebnis und Erinnerung. Einstellungen und zuletzt gemeldete Version liegen im Profil in tray-updates.json. Die bisherige Startprüfung bleibt für vorhandene Profile erhalten. Bei neuen Profilen ist sie aktiv. Intervallprüfung standardmäßig alle 60 Minuten, unabhängig von der Startprüfung. Das externe Auto Deploy 1.1 meldet fehlenden Patch als normalen Abschluss.
+
+---
+
 # CLIN Flight Assist 0.5.11 · 20.12.2026
 
 Implementiert und offline geprüft. Startpfade getrennt, Helferüberwachung, lokales Update.log, erneute Prüfung früherer Downloads. Status der Windows-Installation und des Neustarts offen. Die manuelle Installation von 0.5.10 erhielt laut Benutzer alle Daten.

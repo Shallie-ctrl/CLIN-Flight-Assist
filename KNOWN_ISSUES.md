@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.12 · 21.12.2026
+
+Windows-Anzeige, Fokusverhalten, mehrere DPI-Stufen und echter Updatewechsel noch offen. Exklusives Vollbild kann die Anzeige verdecken. Spieloption bezieht sich auf Star Citizen im Vordergrund. Erinnerungen benötigen laufendes CLIN und Verbindung zum offiziellen Release. Fehler nach Übergabe bleiben beim separaten Helfer. Auto Deploy setzt sauberen main voraus. Nach Abbruch Git-Status kontrollieren, keine automatische Wiederaufnahme.
+
+---
+
 # CLIN Flight Assist 0.5.11 · 20.12.2026
 
 Der Startfehler im bisherigen Code ist belegt. Ein Fehlerprotokoll des konkreten Absturzes liegt nicht vor. Bis einschließlich 0.5.10 manuell aktualisieren. Windows-Helfer, Installation und Neustart noch praktisch prüfen. Alte Versuchsordner können Speicher belegen. Für erneute Versuche sind Release und Prüfsumme weiterhin online erforderlich. Update.log kann lokale Pfade enthalten.

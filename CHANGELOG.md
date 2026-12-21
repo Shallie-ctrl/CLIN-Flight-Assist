@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.12 · 21.12.2026
+
+Update-Karte ohne automatische Fokusübernahme, mit Schiffssymbol, Versionen, Größe, Änderungsnotizen und direktem Update nach Klick. Später verschiebt um 24 Stunden. Anzeige 15 Sekunden, im Spiel an, Ton aus. Einstellbare Zeiten, Vorschau, Fortschritt und Erfolgsmeldung. Auto Deploy 1.1 separat mit frischem Buildordner und Prüfung der vorgemerkten Dateien.
+
+---
+
 # CLIN Flight Assist 0.5.11 · 20.12.2026
 
 Das Hauptfenster erhält seine Startadresse erst nach der Instanzprüfung. Helfer, Zweitstart und Companion setzen keine ungültige Startadresse mehr. Vorzeitiges Ende zeigt den Exitcode. Wartezeit bis 60 Sekunden. Versionsvergleich über drei Komponenten. Vorhandene Installer werden nur nach erneutem Größen- und SHA-256-Abgleich mit dem aktuellen Release verwendet.

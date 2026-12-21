@@ -257,6 +257,7 @@ public partial class MainWindow
     private void ResetOffer()
     {
         releaseUri=null;offer=null;
+        if(offerVisible)HideNotice();
         DownloadUpdate.IsEnabled=false;ReleasePage.Visibility=Visibility.Collapsed;
         ReleaseNotes.Inlines.Clear();UpdateState.Text="";
         ShowVersion(null);
@@ -327,7 +328,7 @@ public partial class MainWindow
                 UpdateInstaller.CheckTarget(installPath,current.Version);
                 UpdateState.Text+="\n"+T("Installationsziel · ","Install location · ")+installPath;
                 offer=current;DownloadUpdate.IsEnabled=true;
-                if(AutoCheck.IsChecked==true)tray.ShowBalloonTip(5000,"CLIN Flight Assist",T("Update verfügbar · Einstellungen · ","Update available · Settings · ")+current.Version,System.Windows.Forms.ToolTipIcon.Info);
+                NotifyOffer(current);
             }
         }
         catch(IOException ex) when(releaseUri!=null)

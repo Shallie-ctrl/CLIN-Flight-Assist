@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.12 · 21.12.2026
+
+Zuerst Auto Deploy und echten Wechsel 0.5.11 auf 0.5.12 mit Datenerhalt und Neustart überprüfen. Danach Vorschau mit mehreren Monitoren und unterschiedlicher Skalierung, Fokus und Spielmodus testen. Echte Angebotskarte, Erinnerung und Downloadanzeige beim folgenden Release abnehmen. Regeleditor und frühere offene Punkte bleiben bestehen.
+
+---
+
 # CLIN Flight Assist 0.5.11 · 20.12.2026
 
 Zuerst tests/UpdateHelper.Windows.ps1 mit regulärer App ausführen. Normalstart, Zweitstart und Companion prüfen. Danach manueller Wechsel auf 0.5.11 und später kompletter automatischer Wechsel mit Profilkontrolle. Abnahme eigener Regeln und bestehende Aufgaben bleiben offen.

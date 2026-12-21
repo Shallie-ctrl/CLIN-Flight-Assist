@@ -1,3 +1,9 @@
+# CLIN Flight Assist 0.5.12 · 21.12.2026
+
+Ausgangsstand 0.5.11. Der Windows-Helfertest bestand laut Rückmeldung. 0.5.12 ergänzt die Tray-Karte inklusive Anzeige im Spiel. Die bestehende Freigabe und Updateprüfung bleiben erhalten. Auto Deploy 1.1 gehört in einen separaten Ordner. Veröffentlichung durch Benni. Praktische Abnahme gemäß START_0.5.12.txt offen.
+
+---
+
 # CLIN Flight Assist 0.5.11 · 20.12.2026
 
 Ausgangsstand 0.5.10 manuell installiert, Erhalt aller Daten von Benni bestätigt. Beim automatischen Versuch aus 0.5.9 fehlte das Bereitschaftssignal nach dem Download. Der WPF-Setter wirft bei null vor dem Helferaufruf. Korrektur implementiert. Windows-Abnahme offen. Kein Push oder Release. Nächster Schritt siehe START_0.5.11.txt. Vorige Entscheidungen und Bestandsschutz gelten weiter.

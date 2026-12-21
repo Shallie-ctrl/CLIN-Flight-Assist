@@ -29,7 +29,7 @@ public partial class MainWindow
             if(ok)
             {
                 File.Delete(PendingVersion);
-                tray.ShowBalloonTip(5000,"CLIN Flight Assist",T("Aktualisierung erfolgreich · ","Update installed · ")+RunningVersion,System.Windows.Forms.ToolTipIcon.Info);
+                if(notices.Success)ShowNotice(T("Update erfolgreich","Update installed"),"CLIN Flight Assist "+RunningVersion);
             }
         }
         catch{Log("Update-Status nicht lesbar");}
@@ -42,6 +42,8 @@ public partial class MainWindow
             Directory.CreateDirectory(dataDir);
             if(AutoCheck.IsChecked==true)File.WriteAllText(UpdateFlag,OfficialRepo);
             else File.Delete(UpdateFlag);
+            notices.Startup=AutoCheck.IsChecked==true;
+            if(!SaveNotices())throw new IOException();
         }
         catch{AutoCheck.IsChecked=File.Exists(UpdateFlag);UpdateState.Text=T("Option nicht gespeichert.","Option not saved.");}
     }
@@ -72,8 +74,8 @@ public partial class MainWindow
             });
         UpdateUrl.TextChanged+=(_,_)=>{ResetOffer();lastCheck.Text="";};
         ResetOffer();
+        InitNotices(host);
         CheckInstalledVersion();
-        AutoCheck.IsChecked=File.Exists(UpdateFlag);
         if(AutoCheck.IsChecked==true && UpdateOffer.Official(UpdateUrl.Text))
             CheckVersion(UpdateCheckButton,new RoutedEventArgs());
     }
@@ -81,11 +83,13 @@ public partial class MainWindow
     {
         if(fetch!=null||closing||dataDir!=regularDir||offer is not {State:ReleaseState.Ready} item||
             !UpdateOffer.Official(UpdateUrl.Text)||item.Version<=RunningVersion)return;
-        if(inspector.Active){UpdateState.Text=T("Zuerst SDK-Aufnahme stoppen.","Stop recording first.");return;}
+        if(inspector.Active){UpdateState.Text=T("Zuerst SDK-Aufnahme stoppen.","Stop recording first.");ShowNotice("CLIN Update",UpdateState.Text);return;}
         string id=Guid.NewGuid().ToString("N"),url=UpdateOffer.Download(item.Version);
         string folder=Path.Combine(UpdateInstaller.Root,id);
         string path=Path.Combine(folder,UpdateOffer.Filename(item.Version));
         bool handoff=false;
+        progressDismissed=false;
+        HideNotice();
         UpdateCheckButton.IsEnabled=UpdateUrl.IsEnabled=DownloadUpdate.IsEnabled=false;
         fetch=CancellationTokenSource.CreateLinkedTokenSource(audioLife.Token);
         var token=fetch.Token;
@@ -99,11 +103,13 @@ public partial class MainWindow
             CancelUpdate.Visibility=UpdateProgress.Visibility=Visibility.Visible;
             UpdateProgress.Value=0;UpdateProgress.IsIndeterminate=false;
             UpdateState.Text=T("Lade Prüfsumme …","Fetching checksum …");
+            DownloadNotice(UpdateState.Text);
             Directory.CreateDirectory(folder);
             UpdateSession.Record(folder,"Fetching checksum");
             string expected=UpdateOffer.Checksum(await client.GetStringAsync(url+".sha256",token));
             UpdateSession.Record(folder,"Release "+item.Version+" / verify cache");
             UpdateState.Text=T("Prüfe vorhandenen Installer …","Checking cached setup …");
+            DownloadNotice(UpdateState.Text);
             if(await UpdateSession.Restore(UpdateInstaller.Root,path,item.Bytes,expected,token))
                 UpdateSession.Record(folder,"Cached setup verified");
             else
@@ -116,12 +122,14 @@ public partial class MainWindow
                     await UpdateOffer.Receive(input,output,item.Bytes,expected,pct=>{
                         UpdateProgress.Value=pct/100d;
                         UpdateState.Text=pct==100?T("Prüfe SHA-256 …","Checking SHA-256 …"):$"Download   {pct} %";
+                        DownloadNotice(UpdateState.Text);
                     },token);
                 token.ThrowIfCancellationRequested();
                 File.Move(path+".part",path);
                 UpdateSession.Record(folder,"Download verified");
             }
             UpdateState.Text=T("Sichere Programmdateien …","Backing up program files …");
+            DownloadNotice(UpdateState.Text);
             var backup=Path.Combine(folder,"App");
             await Task.Run(()=>{
                 UpdateOffer.Backup(AppContext.BaseDirectory,backup,token);
@@ -132,6 +140,7 @@ public partial class MainWindow
             token.ThrowIfCancellationRequested();
             if(closing||inspector.Active)throw new OperationCanceledException();
             UpdateState.Text=T("Bereite Neustart vor …","Preparing restart …");
+            DownloadNotice(UpdateState.Text);
             using var ready=new EventWaitHandle(false,EventResetMode.ManualReset,UpdateInstaller.Signal(id));
             using var commit=new EventWaitHandle(false,EventResetMode.ManualReset,UpdateInstaller.Signal(id)+".Commit");
             var start=new ProcessStartInfo(Path.Combine(backup,UpdateInstaller.Exe)){UseShellExecute=false,WorkingDirectory=backup};
@@ -160,6 +169,8 @@ public partial class MainWindow
             fetch.Dispose();fetch=null;
             if(!handoff)
             {
+                HideNotice();
+                if(!closing)ShowNotice(T("Update angehalten","Update stopped"),UpdateState.Text);
                 try{File.Delete(path+".part");}catch{}
                 CancelUpdate.Visibility=UpdateProgress.Visibility=Visibility.Collapsed;
                 UpdateCheckButton.IsEnabled=UpdateUrl.IsEnabled=true;
