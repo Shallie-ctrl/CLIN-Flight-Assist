@@ -1,3 +1,174 @@
+# Flight Assist 0.5.31 · 29.12.2026
+
+1. Auf dem Spiel-PC Game Telemetry Actions aktivieren und die kopierbare SDK-Liste mit der Diagnose vergleichen. Neue Aktionsnamen nur nach Prüfung zuordnen.
+2. Licht, Rückmeldung, Rechteentzug, Gerätewechsel und freie Joysticktaste mit echten Geräten prüfen. Keine automatische Wiederholung.
+3. Nur bei vorhandenen SDK-Messwerten tatsächliche Energiezahlen ergänzen. Plan getrennt halten.
+4. Die Windows-Liveprüfung der automatischen Hangarverfolgung bleibt eigenständig offen.
+
+---
+
+# Flight Assist 0.5.30 · 29.12.2026
+
+1. Unter Windows 11 den gespeicherten Schalter mit vor und nach Flight Assist gestartetem Spiel prüfen. Im Tray starten, ins Cockpit wechseln, den ersten erkannten Schriftzug und die Windows-Markierung beobachten. Native Aufnahme, Berechtigungsfehler und Grafiktreiber protokollieren.
+2. Zwei Flüge mit Landung, erneutem Abheben, Wechsel auf den Desktop, Rückkehr, Menü, Sitzwechsel und Verlust der Telemetrie prüfen. Die Zielrichtung muss bei ungültigen Daten verschwinden. Beim Abbrechen muss die Pause bestehen bleiben.
+3. Latenz, Bildrate und Last in 1080p, 1440p, Ultrawide und 4K messen. Weitere nicht zum Abgleich verwendete Aufnahmen mit hellem Untergrund, dichter Beschriftung und mehreren Hangars prüfen.
+4. Eine eindeutige Verbindung zur tatsächlichen ATC-Zuweisung und verlässliche Entfernungsdaten bleiben offen. Die Schiffssteuerung verbleibt beim Piloten.
+
+---
+
+# Flight Assist 0.5.29 · 29.12.2026
+
+1. Den eingebauten Overlay-Test unter Windows 11 mit randlosem Star Citizen, mehreren Monitoren und verschiedener DPI-Skalierung prüfen. Beim Wechsel auf den Desktop muss das Overlay verschwinden. Durchklickbarkeit, Position und Zeitablauf praktisch prüfen.
+2. Ohne Telemetrie und anschließend im verbundenen Pilotensitz mit derselben Auflösung die Schriftklammern und den Zielversatz vergleichen. Verdeckungen, Fensterwechsel, helle Hangars, Sitzwechsel, Verlust der Telemetrie und Landung prüfen.
+3. Unabhängige Aufnahmen für die optische Erkennung ergänzen. Torzuweisung und räumliche Distanz bleiben offene Entwicklungsziele.
+
+---
+
+# Flight Assist 0.5.28 · 29.12.2026
+
+1. Windows 11 mit aktueller WebView2 Runtime prüfen. Erst Testflug und Video, dann die Auswahl genau eines Fensters, Ablehnung eines Monitors, Abbruch im Dialog, Stopp im Tray und Beenden der App beobachten. Bei Wiederstart darf keine Freigabe aktiv sein.
+2. Im Pilotensitz mit eingeblendeter Hangarschrift Start, zwischenzeitliches Verdecken, Wiedererkennung, Kamerawechsel, Verlust der Telemetrie und Landung prüfen. ATC-Automatik getrennt testen. Deckung von Kreis und HUD-Marker bei mehreren Sichtfeldern, DPI-Werten und Ultrawide untersuchen. Leistung im Vordergrund und bei verdeckter Vorschau messen.
+3. An unabhängigen, unbeschnittenen Cockpitaufnahmen dunkle und helle Hintergründe, Tageslicht über der Landefläche, Schiffshersteller, Sprachen und mehrere gleichzeitig sichtbare Beschriftungen prüfen. Fehlzuordnungen und Bildausfälle getrennt erfassen. Vor einer Lockerung des Schriftvergleichs die Gegenprobe mit Fahrwerksanzeigen wiederholen.
+4. Eine überprüfbare Verknüpfung zwischen Landegenehmigung und sichtbarem Ziel bleibt offen. Nur bei dokumentierter Grundlage zusätzliche SDK-Daten für Entfernung oder Torlage integrieren. Keine automatische Schiffssteuerung.
+
+---
+
+# Flight Assist 0.5.27 · 29.12.2026
+
+1. Unter Windows 11 Start und Beenden der Testkopie, Profilübernahme, alle Tasten, passives Overlay, DPI, Mehrmonitorbetrieb und Spiel im Vordergrund prüfen. Den Versuch mit und ohne aktivierte Geräte wiederholen.
+2. Im Pilotensitz einen neuen deutschen ATC-Vorgang prüfen. Reihenfolge von Freigabe, manuell gesetzter Peilung, Sprachausgabe, Annäherung, Aufsetzen und Rückkehr zur vorherigen Ansicht beobachten. Fehlende Daten, Menü, Sitzwechsel und Verbindungsabbruch testen.
+3. Bremsannahmen je Modell mit echten Anflügen abgleichen. Abweichungen zwischen Sichtlinie und HUD bei Seitenschub, Pitch, Roll, Kamerabewegung, anderen Sichtfeldern sowie horizontalen und vertikalen Toren protokollieren.
+4. Vollautomatische Zielverfolgung bleibt blockiert, bis eine zulässige, nachprüfbare Datenquelle für das zugewiesene Tor und die nötige Kamerageometrie vorliegt. Neue SDK-Versionen mit dem lokalen Vertrag vergleichen. Kein automatisches Auslesen des Spielbilds oder Steuern des Spiels einbauen, solange die Zulässigkeit ungeklärt bleibt.
+
+---
+
+# Flight Assist 0.5.26 · 29.12.2026
+
+Nächste praktische Abnahme unter Windows 11
+
+1. Im Spielmenü und anschließend in einer aktiven Sitzung die Startprüfung vergleichen.
+2. Übungston während einer Warnung prüfen, eine Gefahr deaktivieren und Kopfhörer oder Lautsprecher bei geringem Pegel wechseln.
+3. Tablet und Monitor verbinden. Am PC Endanflug und Schiff beobachten. Aufsetzen, Trennung, Rückkehr und bewusstes Abschalten prüfen.
+4. Eine Marke am Joystick setzen. Eine Sitzung zu Fuß abschließen und den anschließenden Eintrag im Flugbuch prüfen. Nach einem Neustart kontrollieren, dass gelöschte Berichte gelöscht bleiben.
+5. Schreibfehler bei den Systemeinstellungen in einem getrennten Testprofil prüfen. Installer und regulären Updatepfad separat abnehmen.
+
+---
+
+# Flight Assist 0.5.25 · 29.12.2026
+
+Alle zehn Punkte sind implementiert. Vor einer Abnahme unter Windows 11 sind folgende Prüfungen offen.
+
+1. Ohne Zusatzanzeigen starten und die Ersteinrichtung sowie stummen und gesprochenen Systemcheck prüfen.
+2. Mit geringen Pegeln Sprache und Töne einzeln, nacheinander und auf zwei Geräten testen. Während der Simulation eine echte Warnung auslösen und anschließend ein Gerät trennen.
+3. Auf Tablet und Handy gekoppelte Profile prüfen. Endanflug und Schiff über den PC-Designer vorführen, speichern und verwerfen. Ein Mobilgerät vom WLAN trennen, die Ersatzanzeige im Tray prüfen, dann wieder verbinden. Beim Abschalten der Anzeigen darf keine Ersatzanzeige bleiben.
+4. Eine freie Taste am T16000M zuweisen, Marke setzen, vor- und zurückspulen. Aufnahme deaktivieren und prüfen, dass keine weiteren Marken entstehen.
+5. Flugtrainer über einen Neustart testen. Zwei Schiffsmodelle, Ziele, Trend, Ansage, Privatmodus und Löschung kontrollieren.
+6. Installer, regulären Updatepfad und Profilübernahme in einer separaten Windows-Umgebung prüfen. Keine Veröffentlichung ohne Auftrag.
+
+---
+
+# Flight Assist 0.5.24 · 29.12.2026
+
+Nächste praktische Prüfung unter Windows 11
+
+1. Im Tray einen Monitor und ein echtes Mobilgerät beobachten, während der Hauptschalter bei laufender Vorschau ausgeschaltet wird. Wiederaufnahme und Unterbrechung durch WLAN-Wechsel getrennt testen.
+2. Mit geringer Lautstärke eine Schildwarnung und eine höher priorisierte Warnung vergleichen. Auf Headset und Lautsprechern Sprachabsenkung und Warnende kontrollieren.
+3. Anflug, Landung und erneuten Start mit dem Flugbuch vergleichen. Testprofilwechsel und regulären Installer separat prüfen.
+
+Vorgeschlagen, noch ohne Umsetzungsauftrag
+
+- Geräteübergabe bei Verbindungsverlust. Wichtige Kacheln eines ausgefallenen Tablets vorübergehend am PC anzeigen.
+- Feste Instrumentenzeile für Lieblingswerte, die bei Seitenwechseln sichtbar bleibt.
+- Konflikttest für Warntöne mit simulierten gleichzeitigen Gefahren und hörbarer Priorisierung.
+- Hörtraining mit zufälligem Signal, Auflösung und Hinweis auf leicht verwechselbare Töne.
+- Flugbuchmarke per eigener Taste, um später direkt vor einen kritischen Moment zu springen.
+- Lokaler Systemcheck vor dem Start mit Rückmeldung zu Audioausgabe, Datenalter und optionalen Anzeigen.
+
+---
+
+# Flight Assist 0.5.23 · 29.12.2026
+
+Der angenommene Umfang aus 0.5.22 ist implementiert. Als Nächstes praktische Abnahme auf Windows 11.
+
+1. Ohne Zusatzanzeigen verbinden und Ansagen, Widgets und Aufzeichnung prüfen.
+2. Kopfhörer und Lautsprecher mit niedrigem Pegel testen. Kritische Warnung während laufender Sprache, Kontostand im Privatmodus, Dauerton und Ende der Gefahr prüfen.
+3. Zwei Anzeigen einschalten, Seiten kopieren, Hochformat drehen und im Tray eine Phase wechseln. Bei laufender Vorschau den Hauptschalter abschalten.
+4. Eine Landung und einen Quantum-Sprung mit dem Flugbuch vergleichen. Das Spielmenü öffnen und die Berichtsspeicherung samt Deaktivierung prüfen.
+5. Installer und Updatepfad in separater Windows-Testumgebung prüfen. Veröffentlichung erst nach ausdrücklichem Auftrag.
+
+---
+
+# Flight Assist 0.5.22 · 29.12.2026
+
+Nächster Schritt ist die praktische Prüfung unter Windows 11 mit WebView2, zweitem Monitor und Smartphone. Relevant sind der Wechsel ins Tray, erneutes Koppeln, Anwenden und Schließen des Designers, eine unterbrochene Verbindung, Audioübernahme, der Privatmodus während einer Ansage und ein erneuter Einstieg nach Ablauf der Wartezeit.
+
+Weitere Ideen mit Status „Vorgeschlagen“, ohne Implementierungsauftrag
+
+- Geräteübergreifende Profile je Tätigkeit, etwa Tablet für Systeme, Handy für Warnungen und Monitor für Anflug.
+- Getrennte Anordnung für Hoch- und Querformat mit Umschaltung beim Drehen.
+- Erklärung fehlender Messwerte direkt an der Kachel mit konkretem Prüfschritt.
+- Lokaler Rückblick auf die letzte Landung mit Radarhöhe, Sinkrate und Zeitpunkt der Fahrwerksmeldung.
+- Ansageprotokoll mit dem Grund für unterdrückte Meldungen, ohne persönliche Texte im Privatmodus.
+- Vergleich der letzten Anflüge je Schiffsklasse mit frei wählbaren eigenen Zielwerten.
+
+---
+
+# Flight Assist 0.5.21 · 29.12.2026
+
+Die acht Erweiterungen sind implementiert. Als Nächstes steht die praktische Abnahme an.
+
+1. WPF-Navigation, WebView2, Bildschirmwechsel und Vorschau auf einem echten Telefon und Tablet in Hoch- und Querformat testen.
+2. Auf dem Zielgerät Übernehmen, Verwerfen, Geräteabbruch, Sperre und Rückkehr nach Hintergrundbetrieb kontrollieren. Batterieverbrauch des Wachhaltens beobachten.
+3. Im Flug den Landeassistenten, Wechsel der Phase, tatsächliche Datenlücken und große Warnungen prüfen. Die vier Designs bei Nacht und auf verschiedenen Monitoren abgleichen.
+4. Installer, bestehende Updatewege und Profilerhalt auf Windows separat abnehmen. Bis dahin kein veröffentlichter Release.
+
+---
+
+# Flight Assist 0.5.20 · 29.12.2026
+
+**Zur Abnahme** bleiben WPF-Navigation und Hilfesuche, Monitorwechsel, unterschiedliche DPI, WebView2, Kopplung am echten Mobilgerät, LAN-Wechsel und Wiederaufnahme nach Sperre, Privatmodus und ein Liveflug mit minimiertem Hauptfenster. Installation und Update einer Vorgängerversion separat prüfen.
+
+**Vorgeschlagen** sind eine freiwillige Option zum Wachhalten des mobilen Bildschirms, Verlaufskurven für die letzten 30 Sekunden, eine am PC bearbeitbare Vorschau der mobilen Anordnung und eine große, kurz eingeblendete Warnansicht. Die Vorschläge sind noch nicht umgesetzt.
+
+---
+
+# CLIN Flight Assist 0.5.19 · 29.12.2026
+
+Die zehn Display-Punkte und die vier Designs sind im Teststand umgesetzt. Als Nächstes folgt die Abnahme auf realer Hardware.
+
+1. Vollbild auf einem zweiten Monitor mit anderer DPI-Skalierung und Wiederherstellung beim Start testen. Bildschirm abziehen und erneut verbinden.
+2. Auf dem iPhone und dem Tablet HTTPS-Zertifikat, QR-Kopplung, Drehung, Touchbedienung und Wiederaufnahme nach Gerätesperre prüfen.
+3. Ingame-Flug durch mehrere Phasen mit CLIN im Tray und parallelen Ansagen testen. Aktualisierungsrate und Ressourcenverbrauch messen.
+4. Unterschiedliche Schiffsprofile, persönliche Einstellungen, Finanzfreigaben, Rücknahme der Berechtigungen und Windows-Firewall prüfen. Installer und reguläre Updatewege separat abnehmen.
+
+Weiterhin gesperrt bleiben automatische Spielaktionsketten. Die zusätzliche Anzeige erteilt keine Spielbefehle.
+
+---
+
+# CLIN Flight Assist 0.5.18 · 29.12.2026
+
+- Implementiert sind Modellname, konfigurierbare Nennung und lokale Lautschrift. Die Rückkehr bleibt kurz.
+- Nächste Prüfung unter Windows mit der eigenen Stimme, zwei Schiffsmodellen und einer längeren Pause außerhalb des Sitzes. Auf mögliche Aussprachefehler bei Abkürzungen und fremdsprachigen Namen achten.
+- Weiterhin blockiert bleibt das automatische Erkennen des Rampenübertritts. Die letzte aktive Schiffsklasse darf dafür nicht als Beleg dienen.
+
+---
+
+# CLIN Flight Assist 0.5.17 · 29.12.2026
+
+- Implementiert und zur Abnahme bereit sind die beiden Sitzansagen, die manuelle Meldung und der Hall. Testfolge in START_0.5.17.txt.
+- Offen bleiben der Vergleich unter Windows mit und ohne Hall, die Prüfung der Tastenkombination, ein realer Schiffswechsel und eine Rückkehr nach fünf Minuten.
+- Automatisches Betreten zu Fuß bleibt blockiert. Bei neuer SDK-Version zuerst einen vollständigen Abgleich mit zeitmarkiertem Betreten, Verlassen, Vorbeigehen, Mitflug und Schiffswechsel durchführen. Keine Heuristik über den Türzustand aktivieren.
+
+---
+
+# CLIN Flight Assist 0.5.16 · 29.12.2026
+
+Als Nächstes unter Windows den Vergleich aus START_0.5.16.txt prüfen, inklusive Rückkehr zur vorherigen Stimme. Für das männliche Hangaroriginal werden eindeutig passende Aufnahmen benötigt. Warnungen und Boost mit realen Replays sowie die Log-Erkennung für weitere Sprachen anhand belegter Zeilen prüfen.
+
+Vorgeschlagen sind eine optionale Sprecherwahl pro Schiffshersteller und ein lokaler Testlauf für alle selbst eingestellten Boost-Stufen. Keine automatische Aktivierung und keine Änderung der bisherigen Freigaben. Hub zurückgestellt.
+
+---
+
 # CLIN Flight Assist 0.5.15 · 21.12.2026
 
 Implementiert sind Boost-Warntöne und die transparente Hover-Anzeige. Als Nächstes auf Windows ▶ und Flug mit 30, 20 und 15 Prozent prüfen. Auf hellem Hintergrund die Lesbarkeit und nach Neustart die Tonwahl prüfen.

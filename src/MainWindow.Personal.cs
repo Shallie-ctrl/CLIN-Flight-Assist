@@ -148,17 +148,17 @@ public partial class MainWindow
                         if(string.IsNullOrWhiteSpace(value)||value.Trim()==standard)custom.Texts.Remove(key);else custom.Texts[key]=value.Trim();
                     }
                     Set("en/"+a.Key,en.Text,a.English);Set("de/"+a.Key,de.Text,a.German);
-                    custom.Gains[a.Key]=(int)gain.Value;PersistSafe();sub.Visibility=Visibility.Collapsed;
+                    custom.Gains[a.Key]=(int)gain.Value;PersistSafe();WarmEditedAlerts();sub.Visibility=Visibility.Collapsed;
                 };
                 reset.Click+=(_,_)=>{
                     ipa.Clear();custom.Ipa.Remove(a.Key);en.Text=a.English;de.Text=a.German;gain.Value=100;
                     lock(gate)custom.Choices.Remove(choice);
                     check.IsChecked=custom.Allows(custom.Profile,a,prefs);
-                    custom.Texts.Remove("en/"+a.Key);custom.Texts.Remove("de/"+a.Key);custom.Gains.Remove(a.Key);
+                    custom.Texts.Remove("en/"+a.Key);custom.Texts.Remove("de/"+a.Key);custom.Gains.Remove(a.Key);WarmEditedAlerts();
                     PersistSafe();
                 };
                 test.Click+=(_,_)=>{
-                    if(liveAudio&&priority>=3)return;
+                    if(liveAudio||busy&&activeRank>0)return;
                     StopSpeech();Speak(a.Key=="height"?new("height","100 meters","100 Meter",1):a,true);
                 };
                 DockPanel.SetDock(test,Dock.Right);DockPanel.SetDock(edit,Dock.Right);
@@ -201,13 +201,13 @@ public partial class MainWindow
         if(listening<0&&message==0x312&&w.ToInt32()==3217)
         {
             handled=true;EnabledBox.IsChecked=EnabledBox.IsChecked!=true;
-            tray.ShowBalloonTip(1000,"CLIN",prefs.Enabled?T("Ansagen aktiv","Voice on"):T("Stumm","Muted"),System.Windows.Forms.ToolTipIcon.Info);
+            tray.ShowBalloonTip(1000,"Flight Assist",prefs.Enabled?T("Ansagen aktiv","Voice on"):T("Stumm","Muted"),System.Windows.Forms.ToolTipIcon.Info);
         }
         return IntPtr.Zero;
     }
     private void Export(object sender,RoutedEventArgs e)
     {
-        var dialog=new SaveFileDialog{Filter="JSON|*.json",FileName="CLIN-Flight-Assist.json"};
+        var dialog=new SaveFileDialog{Filter="JSON|*.json",FileName="FlightAssist.json"};
         if(dialog.ShowDialog(this)!=true)return;
         try{File.WriteAllText(dialog.FileName,JsonSerializer.Serialize(prefs,new JsonSerializerOptions{WriteIndented=true}));}
         catch(Exception ex){MessageBox.Show(this,ex.Message);}
@@ -227,7 +227,7 @@ public partial class MainWindow
                 p.Levels().Length is 0 or >100||p.Offsets.Values.Any(v=>v<0||v>500)||p.Volume is <0 or >100||p.Rate is <75 or >135||
                 p.SinkLimit is <1 or >1000||p.WarningHeight is <10 or >10000||p.GearHeight is <5 or >10000||
                 p.PullUpSeconds is <1 or >20||p.RepeatSeconds is <2 or >120)throw new InvalidDataException();
-            if(MessageBox.Show(this,T("Gespeicherte Einstellungen ersetzen?","Replace saved settings?"),"CLIN",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
+            if(MessageBox.Show(this,T("Gespeicherte Einstellungen ersetzen?","Replace saved settings?"),"Flight Assist",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
             lock(gate){prefs=p;ResetRules();}
             ready=false;ReadSettingsToUi();SetupPersonal();SetupChecks();ReloadEditors();BuildCues();ready=true;InstallKey();BindWidgets();
             OffsetBox.Text=Format(prefs.Offsets.GetValueOrDefault(shipClass));
@@ -319,8 +319,8 @@ public partial class MainWindow
                 ReleaseState.LocalAhead=>T("Deine lokale Version ist neuer als die veröffentlichte Version.","Your local version is newer than the published release."),
                 ReleaseState.Waiting=>T("Update noch nicht verfügbar. Installer oder Prüfsumme fehlt oder ist ungültig.","Installer or checksum unavailable or invalid."),
                 ReleaseState.External=>T("Neuere Version gemeldet. Installation nur aus dem offiziellen Repository.","Newer version reported. Only official releases can be installed."),
-                _=>T("Update verfügbar. Ein Klick sichert deine Daten, installiert das unsignierte Setup und startet CLIN neu. Änderungen vorher speichern.",
-                     "Update available. One click backs up your data, installs the unsigned setup and restarts CLIN. Save edits first.")};
+                _=>T("Update verfügbar. Ein Klick sichert deine Daten, installiert das unsignierte Setup und startet Flight Assist neu. Änderungen vorher speichern.",
+                     "Update available. One click backs up your data, installs the unsigned setup and restarts Flight Assist. Save edits first.")};
             if(current.State==ReleaseState.Ready)
             {
                 if(dataDir!=regularDir){UpdateState.Text=T("Update verfügbar · Installation im Testprofil gesperrt.","Update available · installation disabled in test profile.");return;}

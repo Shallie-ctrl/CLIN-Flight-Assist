@@ -35,7 +35,14 @@ public partial class MainWindow
         new("de_DE-kerstin-medium","Kerstin Medium · DE ♀","rhasspy · Kerstin CC0 · MODEL_CARD vor Download prüfen"),
         new("de_DE-eva_k-x_low","Eva K · X-Low · DE ♀","M-AILABS © 2017–2019 · Lizenzhinweise in STIMMEN.md"),
         new("de_DE-ramona-low","Ramona Low · DE ♀","M-AILABS © 2017–2019 · Lizenzhinweise in STIMMEN.md"),
-        new("de_DE-thorsten-medium","Thorsten · DE ♂","CC0")};
+        new("de_DE-thorsten-medium","Thorsten · DE ♂","CC0"),
+        new("de_DE-thorsten-high","Thorsten High · DE ♂","Thorsten · CC0 · MODEL_CARD"),
+        new("de_DE-karlsson-low","Karlsson Low · DE","M-AILABS · Bedingungen in STIMMEN.md"),
+        new("de_DE-pavoque-low","Pavoque Low · DE","CC BY-NC-SA 4.0 · nicht kommerziell"),
+        new("en_US-kristin-medium","Kristin · US ♀","LibriVox · Public domain"),
+        new("en_US-john-medium","John · US ♂","LibriVox · Public domain"),
+        new("en_US-bryce-medium","Bryce · US ♂","Bryce Beattie · Public domain"),
+        new("en_US-ljspeech-high","LJ Speech High · US ♀","LJ Speech · Public domain")};
     private const string Hub="https://huggingface.co/rhasspy/piper-voices/";
     private string ModelDir=>Path.Combine(dataDir,"Models");
     private Pack? Choice=>Models.SelectedItem as Pack;
@@ -52,12 +59,22 @@ public partial class MainWindow
         {
             string path=Path.Combine(ModelDir,pack.Id+".onnx");
 #if CLIN_DESKTOP_TRIAL
-            var installed=Path.Combine(regularDir+"-DesktopT23","Models",pack.Id+".onnx");
+            var installed=Path.Combine(regularDir,"Models",pack.Id+".onnx");
+            if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-Desktop0525T1","Models",pack.Id+".onnx");
+            if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-Desktop0524T1","Models",pack.Id+".onnx");
+            if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-Desktop0523T1","Models",pack.Id+".onnx");
+            if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-Desktop0522T1","Models",pack.Id+".onnx");
+            if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-Desktop0521T1","Models",pack.Id+".onnx");
+            if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-Desktop0520T1","Models",pack.Id+".onnx");
+            if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-Desktop0519T1","Models",pack.Id+".onnx");
+            if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-Desktop0518T1","Models",pack.Id+".onnx");
+            if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-Desktop0517T1","Models",pack.Id+".onnx");
+            if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-Desktop0516T1","Models",pack.Id+".onnx");
+            if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-DesktopT23","Models",pack.Id+".onnx");
             if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-DesktopT22","Models",pack.Id+".onnx");
             if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-DesktopT21","Models",pack.Id+".onnx");
             if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-DesktopT2","Models",pack.Id+".onnx");
             if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir+"-DesktopT1","Models",pack.Id+".onnx");
-            if(!File.Exists(installed)||!File.Exists(installed+".json"))installed=Path.Combine(regularDir,"Models",pack.Id+".onnx");
             if(!File.Exists(path)&&File.Exists(installed)&&File.Exists(installed+".json"))path=installed;
 #endif
             if((!File.Exists(path)||!File.Exists(path+".json"))&&pack==packs[0])path=PiperCache.Legacy();
@@ -67,6 +84,17 @@ public partial class MainWindow
         {
             var folders=new List<string>{ModelDir};
 #if CLIN_DESKTOP_TRIAL
+            folders.Add(Path.Combine(regularDir,"Models"));
+            folders.Add(Path.Combine(regularDir+"-Desktop0525T1","Models"));
+            folders.Add(Path.Combine(regularDir+"-Desktop0524T1","Models"));
+            folders.Add(Path.Combine(regularDir+"-Desktop0523T1","Models"));
+            folders.Add(Path.Combine(regularDir+"-Desktop0522T1","Models"));
+            folders.Add(Path.Combine(regularDir+"-Desktop0521T1","Models"));
+            folders.Add(Path.Combine(regularDir+"-Desktop0520T1","Models"));
+            folders.Add(Path.Combine(regularDir+"-Desktop0519T1","Models"));
+            folders.Add(Path.Combine(regularDir+"-Desktop0518T1","Models"));
+            folders.Add(Path.Combine(regularDir+"-Desktop0517T1","Models"));
+            folders.Add(Path.Combine(regularDir+"-Desktop0516T1","Models"));
             folders.Add(Path.Combine(regularDir+"-DesktopT23","Models"));
             folders.Add(Path.Combine(regularDir+"-DesktopT22","Models"));
             folders.Add(Path.Combine(regularDir+"-DesktopT21","Models"));
@@ -104,7 +132,7 @@ public partial class MainWindow
     {
         if(Inspect(temp)!=german)throw new IOException("Sprache / Language");
         var trial=new PiperCache(dataDir,100,temp,german);
-        await trial.Prepare(new[]{german?"100 Meter":"100 meters"},audioLife.Token);
+        await trial.Transient(german?"100 Meter":"100 meters",audioLife.Token);
         var dest=Path.Combine(ModelDir,id+".onnx");
         if(File.Exists(dest)||File.Exists(dest+".json"))throw new IOException("Bereits vorhanden / Already installed");
         File.Move(temp+".json",dest+".json");
@@ -122,9 +150,9 @@ public partial class MainWindow
     {
         if(transferring||Choice is not Pack m||m.Source!=""){Transfer.Text=T("Bitte eine fehlende Stimme auswählen.","Select an uninstalled voice.");return;}
         if(m.Id.StartsWith("en_US-lessac-",StringComparison.Ordinal))
-        {Transfer.Text="Lessac · Modellrechte für CLIN noch offen. Kein automatischer Download.";return;}
+        {Transfer.Text="Lessac · Modellrechte noch offen. Kein automatischer Download.";return;}
         string link=Hub+"blob/main/"+m.Folder+"MODEL_CARD";
-        if(MessageBox.Show(this,m.Title+" · "+m.Terms+"\n"+link+"\n\n"+T("Hinweise zum Datensatz beachten. Modell und JSON von Hugging Face herunterladen?","Review dataset terms. Download model and JSON from Hugging Face?"),"CLIN",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
+        if(MessageBox.Show(this,m.Title+" · "+m.Terms+"\n"+link+"\n\n"+T("Hinweise zum Datensatz beachten. Modell und JSON von Hugging Face herunterladen?","Review dataset terms. Download model and JSON from Hugging Face?"),"Flight Assist",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
         string tmp=Path.Combine(ModelDir,Guid.NewGuid()+".part");
         try
         {
@@ -174,7 +202,7 @@ public partial class MainWindow
             var cache=VoiceCache((int)RateBox.Value,m.Id);
             await cache.Prepare(new[]{m.German?"100 Meter":"100 meters"},audioLife.Token);
             if(Choice!=m||closing)return;
-            if(liveAudio&&priority>=2){Transfer.Text="Aktive Warnung · bitte erneut testen";return;}
+            if(liveAudio||busy&&activeRank>0){Transfer.Text="Aktive Warnung · bitte erneut testen";return;}
             StopSpeech();Speak(new("preview","100 meters","100 Meter",0),true,cache,trial:previewSettings?.Invoke());
         }
         catch(Exception ex){Transfer.Text=ex.Message;}

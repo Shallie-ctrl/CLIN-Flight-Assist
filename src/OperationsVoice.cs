@@ -10,7 +10,7 @@ namespace Clin.FlightAssist;
 public sealed record SpeechEdit(string Text="",string Ipa="",int Speed=0,int Pitch=0,int Pause=300,int Gain=100);
 public sealed class VoiceStudio
 {
-    public static readonly string[] Profiles={"Original","Flight Computer","Starship","Radio","Custom","CLIN Ship Computer","CLIN AI Assistant"};
+    public static readonly string[] Profiles={"Original","Flight Computer","Starship","Radio","Custom","Ship Computer","AI Assistant"};
     public int Tempo(int global,int individual)=>individual!=0?individual:
         Profile==5?Math.Clamp((int)Math.Round(global*.95),75,135):global;
     public ToneMix Tone {get;set;}=new();

@@ -1,4 +1,4 @@
-name: CLIN Flight Assist Build
+name: Flight Assist Build
 
 on:
   push:
@@ -111,5 +111,5 @@ jobs:
         run: |
           $tag = $env:GITHUB_REF_NAME
           $files = @(Get-ChildItem release -File | ForEach-Object { $_.FullName })
-          gh release create $tag @files --repo $env:GITHUB_REPOSITORY --verify-tag --title "CLIN Flight Assist $tag" --generate-notes
+          gh release create $tag @files --repo $env:GITHUB_REPOSITORY --verify-tag --title "Flight Assist $tag" --generate-notes
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

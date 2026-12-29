@@ -23,7 +23,7 @@ public partial class MainWindow
     {
         if(inspector.Active){inspector.Stop();InspectTab.Header="SDK";nextInspect=0;return;}
         if(demo){MessageBox.Show(this,T("Testflug zuerst beenden.","End the simulation first."));return;}
-        var dialog=new SaveFileDialog{FileName="CLIN-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".jsonl",Filter="JSON Lines|*.jsonl"};
+        var dialog=new SaveFileDialog{FileName="FlightAssist-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".jsonl",Filter="JSON Lines|*.jsonl"};
         if(dialog.ShowDialog(this)!=true)return;
         try
         {
@@ -65,7 +65,7 @@ public partial class MainWindow
     {
         var rows=inspector.Read().Entries;
         if(rows.Length==0){MessageBox.Show(this,T("Noch keine Änderungen erfasst.","No changes yet."));return;}
-        var dialog=new SaveFileDialog{Filter="CSV|*.csv",FileName="CLIN-UEC-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".csv"};
+        var dialog=new SaveFileDialog{Filter="CSV|*.csv",FileName="FlightAssist-UEC-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".csv"};
         if(dialog.ShowDialog(this)!=true)return;
         static string Quote(string value)
         {

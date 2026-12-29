@@ -72,27 +72,40 @@ public record Systems(bool Pilot=false,int Quantum=0,bool Ready=false,int Mode=0
     bool? ShieldPower=null,double? Shield=null,bool? Engines=null,bool? Weapons=null,int Vtol=0,
     bool? Coupled=null,double? Reserve=null,double? Calibration=null,string? Target=null,double? Health=null,double? Hydrogen=null,double? Fuel=null,
     double? Vital=null,double? Oxygen=null,double? Drink=null,double? Eat=null,bool? Air=null,bool Landed=false,bool? Power=null,bool? Spooled=null);
-public sealed class SystemRules
+internal sealed class OxygenSignal
 {
-    private Systems? prior;
-    private double? oxygen, suspectAt;
-    private bool oxygenConfirmed;
-    private void CheckOxygen(Systems s,double now,Action<string> say)
+    internal const double Critical=.100001;
+    private double? suspectAt;
+    public double? Level {get;private set;}
+    public bool Confirmed {get;private set;}
+    public void Reset(){Level=suspectAt=null;Confirmed=false;}
+    public void Sample(Systems s,double now)
     {
-        oxygenConfirmed=false;
+        Confirmed=false;
         if(s.Oxygen is not (>=0 and <=1)){suspectAt=null;return;}
         double level=s.Oxygen.Value;
         // A sudden collapse in breathable air or an isolated zero needs a second sample.
         // Never delay an ongoing decline or a confirmed hostile atmosphere.
         if(level<=.250001 && (level==0||s.Air==true) &&
-           (oxygen==null||oxygen>.5) && !(suspectAt is double t&&now>t&&now-t<=2))
+           (Level==null||Level>.5) && !(suspectAt is double t&&now>t&&now-t<=2))
         {suspectAt=now;return;}
         suspectAt=null;
-        oxygenConfirmed=true;
-        var before=oxygen;oxygen=level;
+        Confirmed=true;
+        Level=level;
+    }
+}
+public sealed class SystemRules
+{
+    private Systems? prior;
+    private readonly OxygenSignal oxygen=new();
+    private void CheckOxygen(Systems s,double now,Action<string> say)
+    {
+        var before=oxygen.Level;
+        oxygen.Sample(s,now);
+        if(!oxygen.Confirmed||oxygen.Level is not double level)return;
         if(level>.13)latched.Remove("o10");
         if(level>.28)latched.Remove("o25");
-        if(level<=.100001)
+        if(level<=OxygenSignal.Critical)
         {
             latched.Add("o25");
             if(latched.Add("o10"))say("o10");
@@ -155,14 +168,16 @@ public sealed class SystemRules
         "ready"=>prior is {Quantum:3,Ready:true},"spool"=>prior is {Quantum:3,Ready:false},
         "jump"=>prior?.Quantum==4,"exit"=>prior?.Quantum!=4,
         "engineOn"=>prior?.Engines==true,"engineOff"=>prior?.Engines==false,
-        "o10"=>oxygenConfirmed && oxygen<=.100001,
-        "o25"=>oxygenConfirmed && oxygen is >.100001 and <=.250001,
+        "o10"=>oxygen.Confirmed && oxygen.Level<=OxygenSignal.Critical,
+        "o25"=>oxygen.Confirmed && oxygen.Level is >OxygenSignal.Critical and <=.250001,
         "h10"=>HydrogenCritical,"h25"=>FuelValid&&hydrogen.Level is >.100001 and <=.250001,
         "q10"=>FuelValid&&quantumFuel.Level is <=.100001,"q25"=>FuelValid&&quantumFuel.Level is >.100001 and <=.250001,
-        "shieldOn" or "shieldOff" or "shield50" or "shield25" or "shield0" or "restore" or "weaponOn" or "weaponOff"=>CombatValid,
+        "shieldOn"=>CombatValid&&prior?.ShieldPower==true,"shieldOff"=>CombatValid&&prior?.ShieldPower==false,
+        "weaponOn"=>CombatValid&&prior?.Weapons==true,"weaponOff"=>CombatValid&&prior?.Weapons==false,
+        "shield50" or "shield25" or "shield0" or "restore"=>CombatValid,
         _=>true
     };
-    public void Reset(){boostMonitor.Reset();calibrating=complete=false;prior=null;oxygen=suspectAt=null;oxygenConfirmed=false;latched.Clear();last.Clear();damaged=false;settle=0;hydrogen.Reset();quantumFuel.Reset();FuelValid=CombatValid=false;}
+    public void Reset(){boostMonitor.Reset();calibrating=complete=false;prior=null;oxygen.Reset();latched.Clear();last.Clear();damaged=false;settle=0;hydrogen.Reset();quantumFuel.Reset();FuelValid=CombatValid=false;}
     public List<Announcement> Evaluate(Systems? s,Preferences p,double now,string selected="Standard")
     {
         var calls=new List<Announcement>();

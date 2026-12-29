@@ -1,0 +1,42 @@
+CLIN Flight Assist 0.5.16 · 29.12.2026
+Stimmen und Audio – Windows x64
+
+1. Im Tray die bisherige Version vollständig beenden. Das Windows-Testpaket
+   in einen eigenen Ordner entpacken und CLIN.FlightAssist.exe starten.
+   Die Testkopie zeigt oben TEST / 0.5.16 DESKTOP T1 und verwendet
+   %LOCALAPPDATA%\CLIN\FlightAssist-Desktop0516T1.
+   Der normale Quellcode-Build verwendet weiterhin das reguläre Profil.
+   Kein Autostart und kein Installer für die Testkopie. Die Testkopie
+   übernimmt beim Erststart ausgewählte Einstellungen, keine Passphrase
+   und kein Finanzbuch. Für Hörproben ist keine Telemetrie notwendig.
+
+2. Copilot → Voice Studio → Star Citizen · Cockpit und Hangar öffnen.
+   Im Testpaket sollte Aegis 9 / 9 stehen. Ein Ereignis auswählen und
+   „Aegis vorhören“ anklicken. Den Haken für den Flug separat setzen.
+   Die englischen Aufnahmen ersetzen nur die neun passenden Standardtexte,
+   auch bei deutscher Hauptstimme. Die Einstellungen werden sofort gespeichert.
+   Weitere Freigaben wie Waffenansagen bleiben in deiner Hand.
+   Im normalen Build bei Bedarf „Aegis-Ordner laden“ wählen und den
+   Ordner Voices\FlightAssist\Aegis aus der entpackten Testkopie auswählen.
+   Bereits lokal importierte Dateien werden nicht überschrieben.
+
+3. „Hangar vorhören“ prüft die Sprache der aktiven Stimme. Mit dem zweiten
+   Haken wählst du die synthetische männliche Ansage aus. Für eine eigene
+   Datei im Abschnitt „Eigene Aufnahmen“ den Eintrag ops.ATC wählen und
+   die Verwendung eigener Aufnahmen einschalten. Eine echte Meldung setzt
+   die vorhandene deutsche Game.log-Bestätigung und aktive ATC-Ansagen voraus.
+   CLIN meldet weder eine Tornummer noch eine Startfreigabe daraus.
+
+4. Unter Copilot → Stimme ein Piper-Modell auswählen und auf Wunsch
+   herunterladen, vorhören und aktivieren. Dann unter Voice Studio dieselben
+   acht Beispiele vergleichen. Alle bisherigen Modelle bleiben verfügbar.
+   Die sieben zusätzlichen Modelle werden einzeln bei Bedarf geladen.
+
+5. Prüfe mit eigenen Einstellungen auch Boost bei 30, 20 und 15 Prozent,
+   Warnungen bei individueller Geschwindigkeit sowie 1 Meter und den
+   Countdown. Die Hörprobe ist kein Liveflug. Zum Zurückwechseln die
+   Testkopie im Tray beenden und die bisherige Installation starten.
+
+Die englischen Aegis-Clips sind von einem Community-Mitglied im Spiel
+aufgenommen worden. Quelle und Details in STIMMEN.md. Die männliche
+Hangarstimme ist eine Piper-Vertonung, kein Original aus dem Spiel.

@@ -11,4 +11,10 @@
   <Protobuf Include="../src/Proto/sc/game/telemetry/v1/types.proto" ProtoRoot="../src/Proto" GrpcServices="None"/>
   <Protobuf Include="../src/Proto/sc/game/telemetry/v1/api.proto" ProtoRoot="../src/Proto" GrpcServices="None"/>
  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="QRCoder" Version="1.7.0" />
+    <Compile Include="../src/Displays/*.cs" />
+    <EmbeddedResource Include="../src/Displays/Panel.html" LogicalName="CLIN.Panel.html" />
+  </ItemGroup>
 </Project>

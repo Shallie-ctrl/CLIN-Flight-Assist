@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../tests/Rules.Tests.csproj" />
+    <Compile Include="../../src/PiperCache.cs" Link="PiperCache.cs" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.20.1"/>
+  </ItemGroup>
+</Project>

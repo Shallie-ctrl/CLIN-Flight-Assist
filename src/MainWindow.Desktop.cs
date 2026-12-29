@@ -79,7 +79,7 @@ public partial class MainWindow
     private static string Caption(PanelOptions c,bool clock,int mode)
     {
         string icon=c.Symbol?(clock?"◷ ":"◈ "):"";
-        string title=mode==3?(clock?"":"QT "):(mode==2?"CLIN   /   ":"")+(clock?"LOCAL TIME":"QUANTUM TRAVEL")+"\n";
+        string title=mode==3?(clock?"":"QT "):(clock?"LOCAL TIME":"QUANTUM TRAVEL")+"\n";
         return icon+(c.Heading?title:"");
     }
     private double lastDraw=-1;
@@ -119,7 +119,7 @@ public partial class MainWindow
     {
         if(dataDir!=regularDir)
         {
-            var badge=new TextBlock{Text="TEST   /   0.5.15 DESKTOP T1",Foreground=ivory,Background=bronze,Padding=new Thickness(10,4,10,4)};
+            var badge=new TextBlock{Text="TEST   /   0.5.31 DESKTOP T1",Foreground=ivory,Background=bronze,Padding=new Thickness(10,4,10,4)};
             DockPanel.SetDock(badge,Dock.Top);
             ShellPanel.Children.Insert(ShellPanel.Children.IndexOf(Tabs),badge);
         }
@@ -139,9 +139,12 @@ public partial class MainWindow
         var widgetsTab=new TabItem{Header="Widgets",Content=new ScrollViewer{Content=widgetHost,VerticalScrollBarVisibility=ScrollBarVisibility.Auto}};
         var old=Tabs.Items.Cast<TabItem>().ToArray();
         Tabs.Items.Add(instrumentsTab);Tabs.Items.Add(widgetsTab);
+        Tabs.Items.Add(DisplaysPage());
+        var hangarPage=HangarPage();Tabs.Items.Add(hangarPage);
         var integration=CompanionPage();
         var help=HelpPage(old[0],integration);
         var rulePage=RulePage();Tabs.Items.Add(rulePage);Tabs.Items.Add(integration);Tabs.Items.Add(help);
+        var tones=AlertPage();var review=ReviewPage();Tabs.Items.Add(tones);Tabs.Items.Add(review);
         destinations["cockpit"]=old[0];destinations["telemetrie"]=instrumentsTab;
         destinations["widgets"]=widgetsTab;destinations["hilfe"]=help;
         InitHud();ReadWorkspace();PrepareHuds();
@@ -166,8 +169,8 @@ public partial class MainWindow
                 menu.Add((b,name,pages));
             }
             Entry("Cockpit",old[0]);Entry("Telemetrie",instrumentsTab,old[1]);Entry("Bordcomputer",old[3],rulePage,old[4]);
-            Entry("Copilot",old[2],old[5],integration);Entry("Schiffsprofile",old[6]);Entry("Widgets",widgetsTab);
-            Entry("Verwaltung",old[8],old[10]);Entry("Diagnose",old[9],old[11]);Entry("Einstellungen",old[7]);Entry("Hilfe",help);
+            Entry("Hangar Assist",hangarPage);Entry("Copilot",old[2],old[5],integration);Entry("Schiffsprofile",old[6]);Entry("Widgets",widgetsTab);Entry("Displays",displayTab);
+            Entry("Warntöne",tones);Entry("Flugbuch",review);Entry("Verwaltung",old[8],old[10]);Entry("Diagnose",old[9],old[11]);Entry("Einstellungen",old[7]);Entry("Hilfe",help);
             void Select()
             {
                 sub.Children.Clear();
@@ -315,7 +318,7 @@ public partial class MainWindow
                 cfg.Items=DesktopPolicy.Switch(cfg.Layouts,cfg.Name,cfg.Items,name,presets[name]);
                 cfg.Name=name;
 
-                if(primary.Float!=null)primary.Float.Title="CLIN   /   "+name;
+                if(primary.Float!=null)primary.Float.Title="Flight Assist   /   "+name;
             }
             SavePanels();BuildBoard();
         });
@@ -332,7 +335,7 @@ public partial class MainWindow
         int[] periods={30,60,300,900,int.MaxValue};
         Choices(tools,new[]{"30 s","1 min","5 min","15 min","Sitzung"},Array.IndexOf(periods,span),i=>span=periods[i]);
         Cmd(tools,"Layout ↺",()=>{
-            if(MessageBox.Show(this,"Nur Instrumentengruppen zurücksetzen?","CLIN",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
+            if(MessageBox.Show(this,"Nur Instrumentengruppen zurücksetzen?","Flight Assist",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
             foreach(var x in panels.Skip(2).ToArray()){panels.Remove(x);x.Float?.Close();}
             panels.Add(new(){Config=new(){Name="Standard",Items=presets["Standard"].ToList(),Locked=false,Top=false}});
             SavePanels();BuildBoard();
@@ -422,12 +425,14 @@ public partial class MainWindow
         panelSource.AddHook(PanelKey);
         BindWidgets();
         BindHover();
+        BindBoarding();
         foreach(var (id,p) in hud)
             if(p.Config.ShortcutKey is int k&&k!=0&&(!Shortcut.Valid(k)||!Bind(panelSource.Handle,3400+id,k)))
                 keyStatus.Text=p.Config.Name+" · Taste belegt";
     }
     private IntPtr PanelKey(IntPtr hwnd,int msg,IntPtr key,IntPtr value,ref bool handled)
     {
+        if(listening<0&&msg==0x312&&key.ToInt32()==BoardingId){ManualBoarding();handled=true;return IntPtr.Zero;}
         if(listening<0&&msg==0x312&&key.ToInt32()==3490){ToggleHover();handled=true;return IntPtr.Zero;}
         if(listening<0&&msg==0x312&&hud.TryGetValue(key.ToInt32()-3400,out var item))
         {
@@ -449,6 +454,7 @@ public partial class MainWindow
     private void StopPanels()
     {
         if(panelSource!=null){foreach(int id in hud.Keys)UnregisterHotKey(panelSource.Handle,3400+id);for(int i=0;i<3;i++)UnregisterHotKey(panelSource.Handle,3350+i);panelSource.RemoveHook(PanelKey);}
+        if(boardingBound&&panelSource!=null)UnregisterHotKey(panelSource.Handle,BoardingId);
         if(hoverKeyBound&&panelSource!=null)UnregisterHotKey(panelSource.Handle,3490);
         hoverPanel.Float?.Close();
         SavePanels();foreach(var p in panels.Concat(hud.Values))p.Float?.Close();
@@ -489,7 +495,7 @@ public partial class MainWindow
     private void FloatPanel(ScreenPanel p,bool widget)
     {
         var c=p.Config;
-        var w=new Window{Title="CLIN   /   "+c.Name,ShowActivated=false,ShowInTaskbar=!widget,Icon=Icon,Background=charcoal,Foreground=ivory};
+        var w=new Window{Title="Flight Assist   /   "+c.Name,ShowActivated=false,ShowInTaskbar=!widget,Icon=Icon,Background=charcoal,Foreground=ivory};
         p.Float=w;
         w.Left=c.X;w.Top=c.Y;
         if(widget)

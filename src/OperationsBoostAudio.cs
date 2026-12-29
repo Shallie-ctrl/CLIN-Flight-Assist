@@ -51,7 +51,7 @@ public static class BoostAudio
     }
     public static byte[] Prefix(byte[] tone,byte[] speech,int rate)
     {
-        int count=tone.Length/2*rate/22050;
+        int count=checked((int)((long)(tone.Length/2)*rate/22050));
         int offset=2*(count+rate/16);
         byte[] all=new byte[offset+speech.Length];
         for(int i=0;i<count;i++)

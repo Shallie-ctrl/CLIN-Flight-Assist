@@ -1,0 +1,143 @@
+Flight Assist 0.5.21 · Windows x64 · 29.12.2026
+Displays für Monitor, Tablet und Smartphone
+
+Zum Ausprobieren ohne Spiel
+
+• FlightAssist-0.5.21-Designer.html im Browser öffnen. Auf der PC-Seite
+  über ☰ das Design ändern oder unter „Bearbeiten“ Instrumente anordnen.
+  Die Ansicht daneben simuliert ein Handy oder Tablet. „Übernehmen“ gilt
+  in dieser Demo nur, solange die Seite offen bleibt.
+• FlightAssist-0.5.21-Demo.html zeigt eine einzelne simulierte Anzeige.
+
+PC-Designer mit echtem Mobilgerät
+
+• Vor dem Wechsel das Profil im Browser exportieren. Beim ersten Start
+  übernimmt die Testkopie vorhandene Monitorlayouts aus 0.5.20 oder 0.5.19.
+  Geräte bitte neu koppeln. LAN-Start und Finanzfreigaben bleiben getrennt.
+• Nach den Schritten 1 bis 4 unten am Mobilgerät die Anzeige offen lassen.
+  Editor und Menü schließen, Editorsperre lösen. Pro Gerät einen Tab nutzen.
+• Am PC unter Displays beim gewünschten Online-Gerät „PC-Designer“ wählen.
+  Das Gerät sendet nun sein Displayprofil an den PC. Den Entwurf am PC
+  bearbeiten. Am Gerät siehst du die Wirkung im richtigen Seitenverhältnis.
+  Die Automatik pausiert während der Bearbeitung.
+• „Übernehmen“ speichert im Browser des Zielgeräts. Die Bestätigung am PC
+  abwarten. „Verwerfen“, Schließen vor dem Speichern oder „Abbrechen“ auf
+  dem Gerät beendet den Entwurf. Bei Abbruch während der Übernahme das
+  Profil am Gerät prüfen. Bei Verbindungsverlust die Seite neu laden.
+• Hilfe → Displays-Tour → Neu in 0.5.21 führt direkt zum PC-Designer.
+  Die gesamte Displays-Tour hat 17 Schritte. Unter ☰ auf dem Gerät
+  findest du eine Kurzhilfe.
+
+Neue Optionen pro Anzeige
+
+• In der Vorlagenbibliothek eine von acht Ansichten als neue Seite
+  anlegen. Die aktuelle Seite bleibt erhalten. Bei zwölf eigenen Seiten
+  ist zuerst Platz für eine weitere Kopie nötig.
+• In „Bearbeiten“ bei Tempo, Radarhöhe, Höhe NN, Vertikal, Schilden oder
+  Boost als Darstellung „Verlauf · 30 s“ auswählen.
+• Unter ☰ Landeassistent, Großwarnung, automatische Helligkeit und
+  Verbindungsdiagnose unabhängig einschalten. Die Radarhöhe entspricht
+  nicht der Bodenfreiheit. Die Helligkeit folgt der lokalen Uhrzeit.
+• „Bildschirm wachhalten“ direkt auf dem Mobilgerät einschalten. Gilt
+  für die aktuelle Browsersitzung, soweit vom Gerät zugelassen.
+
+Schnellstart
+
+1. Bisherige Version im Tray beenden. Das gesamte ZIP in einen
+   neuen Ordner entpacken und FlightAssist.exe starten.
+   Oben steht TEST / 0.5.21 DESKTOP T1. Die Testkopie hat ihr eigenes
+   Profil in %LOCALAPPDATA%\CLIN\FlightAssist-Desktop0521T1.
+   Vorhandene Einstellungen können übernommen werden. Passphrase,
+   Finanzbuch, Display-Kopplungen und LAN-Freigaben bleiben getrennt.
+   Das selbstständige Paket benötigt für lokale Monitorfenster die
+   Microsoft Edge WebView2 Runtime. Die mobilen Displays benötigen
+   einen aktuellen Browser. Es gibt keinen externen Dienst.
+
+2. Star Citizen starten und die lokale Spieltelemetrie wie bisher mit
+   Flight Assist verbinden. Der Zugriff auf den Spieldienst bleibt „Local Only“.
+   Die Passphrase ausschließlich in Flight Assist auf dem Spiele-PC eingeben.
+   Weder Spielaktionen noch Debug-Daten werden für Displays benötigt.
+
+3. Nur zweiter Monitor
+   Links „Displays“ anklicken. Beim gewünschten Monitor „Vollbild“
+   oder „Fenster“ wählen. „Beim Start öffnen“ ist pro Monitor optional.
+   Dieser Weg benötigt keine Netzwerkfreigabe. Unter ☰ die Anzeige
+   einstellen. F11 wechselt das Vollbild, Esc verlässt das Vollbild.
+   Über ☰ lässt sich das Display schließen. Bei Änderungen der Windows-
+   Monitorreihenfolge die Zuordnung prüfen.
+
+4. Tablet oder Smartphone
+   Am PC unter „Displays“ die private IPv4-Adresse des Heimnetzes
+   auswählen. „Heimnetz starten“ schaltet den verschlüsselten Dienst
+   auf TCP-Port 2943 ein. Der PC kann per Kabel verbunden sein.
+   Das Mobilgerät muss den PC im selben vertrauenswürdigen Heimnetz
+   erreichen können. Nur das private Windows-Netzwerk freigeben.
+   Keine Router-Portfreigabe und kein öffentliches WLAN verwenden.
+
+   „Gerät koppeln“ anklicken. QR-Code in der Kamera scannen und die
+   Seite im Browser öffnen. Bei der Ersteinrichtung erzeugt der PC
+   ein lokales HTTPS-Zertifikat. Ein Browser kann deshalb eine
+   Vertrauenswarnung zeigen. Adresse und SHA-256-Fingerabdruck mit
+   der PC-Anzeige abgleichen. Nur bei eindeutig geprüfter Identität
+   koppeln. Ist der Abgleich auf dem Gerät nicht möglich, die Warnung
+   nicht blind bestätigen. Die lokale Monitoransicht bleibt nutzbar.
+
+   Einen Gerätenamen wählen und „Verbinden“ antippen. Der QR-Code gilt
+   zwei Minuten und für eine Kopplung. Bis zum Abschluss am PC auf der
+   Seite Displays bleiben. Bei Bedarf einen neuen Code erzeugen.
+   Danach die Adresse ohne QR-Zusatz als Lesezeichen speichern.
+   Den QR-Code niemals im Stream zeigen. Der Privatmodus sperrt
+   das Anzeigen des Codes. Für jedes weitere Gerät neu koppeln.
+
+5. Eigenes Cockpit
+   „Bearbeiten“ öffnet den Editor. Instrument antippen, verschieben,
+   mit einem anderen tauschen oder über Pfeile versetzen. Größe wählen.
+   Bei geeigneten Zahlenwerten Digital, Balken oder Rundinstrument
+   wählen. „+ Instrument“ fügt Werte hinzu. „Zurück“ macht Änderungen
+   innerhalb der Seite rückgängig. „Vorlage“ setzt die Seite zurück.
+   Die Anordnung passt sich an die verfügbare Breite an.
+
+   Unter ☰ gibt es vier Designs, Nachtmodus, Standby, Zifferngröße,
+   Warnleiste, Editorsperre und Profilexport. Die Option „Nur Instrumente“
+   blendet die Bedienleisten im Livebetrieb aus. Ein Tipp auf ein
+   Instrument holt sie für zwölf Sekunden zurück.
+   Profilimport ersetzt das aktuelle Displayprofil nach Bestätigung.
+   Finanzwerte werden nur bei aktiver Finanzfunktion und ausdrücklicher
+   Freigabe am PC angezeigt. Der Privatmodus sperrt die Übertragung.
+
+6. Automatik
+   Manuelle Seitenauswahl oder Wischen pausiert die Automatik. Zum Fortsetzen
+   „Manuell“ antippen. Vorlagen für Cockpit, Landung, Quantum,
+   Systeme, Kampf, Salvage, Mining, Außen und Crew sind enthalten.
+   „Systeme“ ist als frei wählbare Seite vorgesehen. Bei eingeschalteter
+   Automatik wird erst nach einem stabilen Phasenwechsel umgeschaltet.
+   Unter ☰ eine Seite kopieren und benennen. Im Pilotensitz in der
+   gewünschten Situation „Für dieses Schiff“ auf die eigene Zielseite
+   setzen. So kann die Asgard im Landeanflug eine andere Seite anzeigen
+   als die Fortune. Die Zuweisung gilt je Modell, Situation und Gerät.
+
+7. Hintergrundbetrieb
+   „Hauptfenster in den Tray“ anklicken. Die Displays und Ansagen laufen
+   weiter. Über das Tray-Menü „Displays …“ die Verwaltung zurückholen.
+   „Beenden“ schließt Flight Assist und den Dienst. „Alle Displays schließen“
+   schließt lokale Fenster. „Heimnetz stoppen“ beendet die Übertragung.
+   Der automatische LAN-Start ist eine separate Option und zunächst aus.
+
+Wenn etwas fehlt
+
+• „—“ bedeutet kein gültiges oder freigegebenes Signal. Quantum-Restzeit
+  und Entfernung nutzen die vorhandene Reiseberechnung. Kontostand
+  erfordert eine gültige Finanzquelle und die separate Freigabe.
+• Ohne Live-Signal folgt nach 15 Sekunden optional die Uhr, der Programmtitel
+  oder Schwarz. Antippen zum Aufwecken. Nach Empfang neuer Daten kehrt
+  die Anzeige zurück. Der Browser muss dafür wieder im Vordergrund sein.
+• Bei geänderter PC-IP, gelöschten Cookies, privatem Browserfenster
+  oder widerrufenem Zugang neu koppeln. Vor einem Browserwechsel die
+  Profile exportieren. „Zugriff entziehen“ sperrt ein einzelnes Gerät.
+• Das Display sendet keine Befehle ans Spiel. Nur eine vom PC gestartete
+  Designer-Sitzung tauscht das Displayprofil und Bestätigungen aus.
+• Für eine Vorschau ohne Spiel FlightAssist-0.5.21-Demo.html im normalen Browser
+  öffnen. Sie arbeitet ausschließlich mit Beispieldaten. Diese Datei
+  benötigt weder Zugriff auf das Spiel noch eine Netzwerkfreigabe.
+• Zur bisherigen Version zurückkehren, indem du die Testkopie über das
+  Tray beendest und die alte Installation öffnest.

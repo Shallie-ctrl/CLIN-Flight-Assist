@@ -1,3 +1,185 @@
+# Flight Assist 0.5.31 · 29.12.2026
+
+Basis ist der geprüfte Stand 0.5.30. Benni hat das optionale Control Deck, die Gerätefreigaben und die segmentierte Energieansicht angenommen. Dieses Update ergänzt nach ausdrücklicher Freigabe am PC einzelne manuelle SDK-Befehle. Die bisherige Beschränkung auf reine Anzeige bleibt der Standard. Makros, automatische Aktionsketten, Tastatursimulation und Spielzugriffe außerhalb des SDK für diese Befehle bleiben ausgeschlossen. Die Hangarautomatik löst keine Spielaktion aus.
+
+Deck.cs prüft lokale Schalter und Einmaltickets, Telemetry.Deck.cs verwendet den vorhandenen lokalen gRPC-Kanal. MainWindow.Deck.cs verwaltet Rechte, Diagnose und optionale Joystickzuordnungen. Panel.html, DisplayFleet und DisplayServer ergänzen den bestehenden Designer. Das Testprofil Desktop0531T1 übernimmt ausgewählte Einstellungen und Monitorlayouts aus 0530T1. Gerätefreigaben sind flüchtig. Kein Hub und kein GitHub-Push, Tag oder Release.
+
+Implementiert und im Testaufbau geprüft. Die Live-Abnahme steht aus. Die reale Verteilung von Pips ist mangels bestätigter SDK-Aktionen weiter blockiert. Nächster Schritt ist der Abgleich der SDK-Liste vom Spiel-PC. START_0.5.31.txt beschreibt die Bedienung. Ältere Kapitel dokumentieren den jeweiligen historischen Stand.
+
+---
+
+# Flight Assist 0.5.30 · 29.12.2026
+
+Basis ist das überprüfte Quellarchiv 0.5.29. Nutzer bestätigt die Sichtbarkeit des Overlay-Tests aus 0.5.29. Neue Anforderung ist die dauerhafte automatische Verfolgung ohne erneute Auswahl des Spielfensters. Windows-Testprofil %LOCALAPPDATA%\CLIN\FlightAssist-Desktop0530T1. Ausgewählte Einstellungen und Monitorlayouts berücksichtigen das Vorgängerprofil. Der neue Schalter AutoTrack ist in alten Profilen aus. Der ATC-Schalter bleibt unabhängig.
+
+- MainWindow.AutoHangar.cs steuert automatisch das aktive Star-Citizen-Fenster. WindowHangarSource.cs verarbeitet eine einzelne Windows-Fensterquelle lokal auf einem Arbeitsthread. OperationsAutoHangar.cs enthält Farbsuche, Schriftvergleich, zeitliche Zuordnung und Aktivierungslogik. Der separate WebView2-Dialog bleibt der manuelle Weg. Die Automatik verwendet kein getDisplayMedia und speichert keinen Freigabetoken.
+- Das Programmsymbol im Tray meldet die laufende Suche im Tooltip. Kein automatischer Programmstart mit Windows wurde hinzugefügt. Die Option gilt, solange Flight Assist läuft. Fensterwechsel, Privatmodus, Übung, deaktivierte Widgets, Vorschaufenster und ungültiger Pilot unterbrechen die automatische Quelle. Beim Aufsetzen wartet die Automatik auf den nächsten Flug. Ein manueller Abbruch pausiert bis zur Fortsetzung oder zum nächsten Start.
+- Die bisherige externe Anzeige, Ansagen, optionalen Geräte und das Flugbuch nutzen weiter den vorhandenen Anflugzustand. Ohne Telemetrie wird nur die optische Richtung angezeigt. Bei abgerissener Telemetrie wartet die Automatik auf Rückkehr oder ausdrückliche Fortsetzung. Keine Steuerung, keine SDK-Aktionen, keine Änderung an Spiel oder Anti-Cheat.
+- Die App kompiliert gegen net8.0-windows10.0.19041.0 für die Windows-APIs. Ausgabe bleibt eigenständig für Windows x64. GitHub Actions, Installer-, Build- und Deploymentabläufe erhalten. Kein Hub, Push, Tag oder Release.
+- Der automatische Codepfad ist implementiert und mit synthetischen Daten sowie Videobildern geprüft. Die native Erfassung unter Windows und ein tatsächlicher automatischer Anflug sind nicht abgenommen. Folgeschritte in ROADMAP.md.
+
+---
+
+# Flight Assist 0.5.29 · 29.12.2026
+
+Aufbauend auf dem geprüften Quellstand 0.5.28. Eigenständige Windows-Testversion ohne Hub. Das Testprofil %LOCALAPPDATA%\CLIN\FlightAssist-Desktop0529T1 berücksichtigt die selektive Übernahme aus 0.5.28. Die Fensterfreigabe bleibt sitzungsgebunden. Keine Änderung der SDK-Aktionssperre. Kein Push, Tag oder Release.
+
+- Auf Wunsch des Nutzers zeigt der Hangar Assist den Zielkreis, Klammern um die erkannte Schrift, den Korridor, die relative Abweichung und die Schriftähnlichkeit direkt über dem aktiven Spielfenster. MainWindow.Hangar.cs nutzt das vorhandene transparente, durchklickbare WPF-Fenster. HangarCanvas.cs zeichnet die Ergänzungen. Kein zweites Videobild über dem Spiel.
+- OperationsOverlay.cs trennt die zeitlich begrenzte Sichtprobe, die rein optische Anzeige ohne verfügbare Telemetrie und den bestehenden Live-Anflug. Der gesonderte Overlay-Test läuft nur auf dem PC. Die bisherige Testflug- und Dateivorschau bleibt von der Fluglogik getrennt. Nur die aktive Fluglogik kann die Geräteansicht, Ansagen und das Flugbuch auslösen.
+- In der eingebetteten Zielverfolgung heißt die Fensterauswahl jetzt „Im Spiel anzeigen“. Tracker.html übergibt zusätzlich die normierte Schriftposition, ihre Abmessungen und den Vergleichswert an OperationsTracking.cs. Kein Bildversand. Die bestehende Freigabe endet beim Verlust eines aktiven Telemetrieanflugs. Eine Prüfung der CIG-Zulässigkeit ist dadurch nicht ersetzt.
+- Bedienung über Hangar Assist und Tray. Hilfe und Tutorial erweitert. Die optionale Geräteansicht bleibt unverändert. Prüfstand in TEST_RESULTS.md. Native Windows- und Spielabnahme ausstehend.
+
+---
+
+# Flight Assist 0.5.28 · 29.12.2026
+
+Basis ist das geprüfte Quellpaket 0.5.27. Eigenständige Windows-Testversion ohne Hub. Profil %LOCALAPPDATA%\CLIN\FlightAssist-Desktop0528T1. Ausgewählte Einstellungen einschließlich hangar-v1.json und Monitorlayouts berücksichtigen das Profil 0.5.27. Für Einstellungen bleibt der Vorrang des regulären Profils erhalten. Fensterfreigabe, Passphrase, Netzwerkfreigabe und Gerätekopplungen werden nicht übernommen.
+
+- Auf Wunsch des Nutzers gibt es eine optische Verfolgung über eine bewusst gestartete Einzelfensterfreigabe. Keine Anfrage an CIG versandt. Die Einordnung durch CIG ist unbestätigt. Keine Eingriffe ins Spiel, keine SDK-Aktionen, keine Änderung der bisherigen Sperre für Aktionsketten.
+- src/Displays/Tracker.html enthält den lokal ausgeführten Schriftvergleich, die zeitliche Zuordnung, den Testflug und die Videovorschau. Die Datei wird in die Anwendung eingebettet. src/MainWindow.Tracking.cs stellt sie unter einer lokalen, abgefangenen WebView2-Adresse bereit. Keine Verbindung zu einem Webserver erforderlich. Die separate Browserdatei bleibt Vorschau.
+- src/OperationsTracking.cs verwirft veraltete, unplausible und ungeordnete Daten. MainWindow.Hangar.cs koppelt sie an Pilotensitz und Spielfokus. OperationsHangar.cs behandelt die optische Peilung getrennt von Kurs und Streckenschätzung. Verlust blendet die Richtung aus, ohne den letzten Anflugwinkel weiterzurechnen.
+- Betroffen sind das externe Overlay, die vorhandenen Richtungshinweise und optional bereits gekoppelte Zusatzanzeigen. Auf Geräten erscheinen abgeleitete Winkel und Anflugdaten. Lokale Videodateien und Testflüge senden keine Ziele an den Copiloten.
+- Implementiert und automatisiert geprüft. Keine Abnahme unter Windows. Die Schrift kann trotz eines stabilen Treffers zu einem anderen Hangar gehören. Exakte Torzuordnung, Kamerapose und Entfernungsbestimmung bleiben offen. Frühere Statusangaben zur laufenden Auswertung gelten für die jeweils aufgeführte Version.
+- Keine Änderung am Veröffentlichungsvorgang. Kein Push, Tag oder GitHub-Release. Nächste Schritte und Messgrenzen stehen in ROADMAP.md, SDK_CAPABILITIES.md und TEST_RESULTS.md.
+
+---
+
+# Flight Assist 0.5.27 · 29.12.2026
+
+Grundlage ist das geprüfte Quellarchiv 0.5.26. Version 0.5.27 ist ein eigenständiger Teststand. Ohne Hub. Das Modul Hangar Assist ist standardmäßig ausgeschaltet. Kein Push, Tag oder Release. Testprofil %LOCALAPPDATA%\CLIN\FlightAssist-Desktop0527T1. Die selektive Übernahme berücksichtigt 0.5.26. Die bisherige Reihenfolge mit Vorrang des regulären Profils für Einstellungen bleibt erhalten.
+
+- OperationsHangar.cs enthält Zustandswechsel, Winkelrechnung, optionale Koppelnavigation, vier lokal definierte Bremsprofile, acht Ansageereignisse, Anflugbewertung und Übung. OperationsHangarImage.cs prüft Einzelbilder auf farbige Beschriftungen. MainWindow.Hangar.cs verwaltet Bedienung, hangar-v1.json, Tasten und Fenster. HangarCanvas.cs zeichnet die Hinweise.
+- Der Start kann auf eine neue Game.log-Meldung reagieren. Die exakte Zuordnung des Tores ist blockiert. Die Freigabe enthält im bestätigten Muster keinen Zielvektor. Der Pilot bestätigt die Sichtlinie per Eingabe oder Taste. Das optionale Einzelbild liefert Winkel nach Klick. Kein automatischer Bildabruf, keine Hintergrundbeobachtung der Zwischenablage, keine Eingabe ins Spiel.
+- DisplayFeed übermittelt einen optionalen HangarView an bereits aktivierte Geräte, wenn der Nutzer die Weitergabe einschaltet. Die Aufnahme bleibt lokal. Panel.html blendet die Ansicht vorübergehend ein. Im Flugbuch erscheint die Auswertung bei der zugehörigen Landung und im optionalen letzten Bericht. Übung und Geräte bleiben voneinander getrennt.
+- Die Windows-Abnahme ist offen. Siehe ROADMAP, TEST_RESULTS und SDK_CAPABILITIES. Meldungen und Anflugwechsel nur als getestet und abgenommen einstufen, wenn die Praxisprüfung erfolgreich dokumentiert wurde.
+
+---
+
+# Flight Assist 0.5.26 · 29.12.2026
+
+Basis ist das ausgelieferte Quellpaket 0.5.25. Version 0.5.26 ist eine eigenständige Korrekturversion. Das separate Windows-Testprofil liegt unter %LOCALAPPDATA%\CLIN\FlightAssist-Desktop0526T1. Ausgewählte Einstellungen und Monitorlayouts berücksichtigen jetzt den Teststand 0.5.25. Finanzbuch, Gerätekopplungen, Freigaben, Passphrase, Berichte und Trainingsarchiv bleiben im Ausgangsprofil.
+
+- Systemcheck erkennt Menü, fehlende Spielerdaten, veraltete Pakete und Simulation. Eine automatische Ansage setzt einen nutzbaren Audioausgang voraus.
+- Hörtraining verbirgt die Lösung in der Statuszeile. Der Konfliktsimulator respektiert deaktivierte Gefahren. Echte Meldungen beenden laufende Übungstöne und Testansagen. Bei einem Wechsel des Reiters bleibt die vorläufige Geräteauswahl erhalten. Fehlende Ausgänge sind markiert.
+- Bei Gefahrenstufen gilt die Schwelle für den aktuellen Messwert. Die Toleranz von zwei Prozentpunkten greift nur für das erneute Auslösen. Ein fehlender Wert beendet die Wiederholung. Bei kurzem Aussetzer löst derselbe Wert keine doppelte Ansage aus.
+- Endanflug blendet die Sinkempfehlung am Boden und bei ungültigen Werten aus. Der Display-Manager zeigt die Werte der aktiven Großansicht. Unbekannte Schildaufteilungen bleiben leer. Nach dem Ausschalten werden alte Browsermeldungen im Manager verworfen.
+- Ereignismarker speichern nur den Zeitpunkt und das Modell. Die Zeitreihe behält ihren Abtastrhythmus. Beim Gehen nach dem manuellen Sitzungsende bleibt der Verlauf erhalten. Die erste Buchung nach einem Sitzungswechsel zählt zur neuen Sitzung.
+- Vorgemerkte Berichte werden bei Löschung verworfen. Bei einem Schreibfehler kehren die Schalter für das Trainingsarchiv, die Trendansage und den gesprochenen Systemcheck zum gespeicherten Zustand zurück.
+
+Der Status ist implementiert. Die automatisierten Prüfungen sind in TEST_RESULTS dokumentiert. Die praktische Windows-Abnahme ist offen. Keine neuen Spielaktionen, kein Push, Tag oder Release.
+
+---
+
+# Flight Assist 0.5.25 · 29.12.2026
+
+Basis ist das geprüfte Quellarchiv 0.5.24. Die zehn bestätigten Ergänzungen sind im eigenständigen Windows-Teststand implementiert. Die Versionsdateien und Installerbezeichnungen sind auf 0.5.25 gesetzt. Keine Veröffentlichung.
+
+Das Testprofil liegt unter %LOCALAPPDATA%\CLIN\FlightAssist-Desktop0525T1. Ausgewählte Einstellungen und Monitorlayouts werden beim ersten Start übernommen, zuvor reguläre Einstellungen, danach ältere Teststände ab 0.5.24. Die Testkopie übernimmt weder Geräteschlüssel noch Finanzbuch oder Berichte. Zusatzanzeigen und die Ersatzanzeige sind im neuen Testprofil zunächst aus. Die Schiffsansichten erweitern das bisherige Geräteprofil um optionale Felder für pins, visual und target.
+
+OperationsCockpit enthält die Regeln. MainWindow.Cockpit, MainWindow.AudioTools und MainWindow.Preflight integrieren sie in die bestehenden Seiten. cockpit-v25.json speichert Einstellungen, trainer-v1.json speichert nur freiwillig erfasste Landungen. Die Blackbox bleibt flüchtig. Automatische SDK-Aktionen bleiben gesperrt. Kein Push, Tag oder Release. Nächster Schritt ist der Windows-Praxistest gemäß ROADMAP.
+
+| Nr. | Funktion | Status | Verhalten |
+|---:|---|---|---|
+| 1 | Geräteübergabe | Implementiert | Ein bis sechs gewählte Werte am PC nach etwa sechs Sekunden ohne Status eines zuvor aktiven Browsers. |
+| 2 | Instrumentenzeile | Implementiert | Bis zu vier Werte pro Display. Auswahl bleibt über Seitenwechsel erhalten. |
+| 3 | Schiffsübersicht | Implementiert | Animiertes Schema mit Hülle, Systemzuständen und einer, zwei oder vier Schildflächen. |
+| 4 | Endanflug | Implementiert | Radar, Fahrwerk, Geschwindigkeit und bewegte Vertikalanzeige mit wählbarem Sinkziel. |
+| 5 | Konfliktsimulator | Implementiert | Zwei bis acht Gefahren, Prioritätsfolge, Beispielton bei fehlender Tonzuweisung, optionale Testansage. |
+| 6 | Hörtraining | Implementiert | Zufällige Auswahl aus zwei bis acht Werkstönen oder eigenen Tönen, Auflösung und Verwechslungsstatistik. |
+| 7 | Audioausgänge | Implementiert | Getrennte Pegel und Geräte für Sprach- und Tonanteil. Kritische Töne optional auf beiden. |
+| 8 | Ereignismarker | Implementiert | Freie Taste oder Schaltfläche im Flugbuch, bis zu fünf Sekunden Vorlauf im aktuellen Abschnitt. |
+| 9 | Systemcheck | Implementiert | Nach dem Start und auf Knopfdruck, optional mit kurzer Ansage bei freiem Kanal. |
+| 10 | Flugtrainer | Implementiert | Optionales lokales Archiv, Ziele und Bestwerte pro Modell, Trend und freiwillige Ansage. |
+
+---
+
+# Flight Assist 0.5.24 · 29.12.2026
+
+Basis ist das ausgelieferte Quellpaket 0.5.23. Flight Assist bleibt eigenständig. Das Windows-Testprofil liegt unter %LOCALAPPDATA%\CLIN\FlightAssist-Desktop0524T1. Ausgewählte Einstellungen kommen beim ersten Start aus der regulären Version oder früheren Testständen einschließlich 0.5.23. Die LAN-Berechtigungen, Passphrase, Kopplungen, Finanzbuch und der letzte Bericht werden weiterhin nicht übernommen.
+
+- Zusatzanzeigen bleiben optional. Beim bewussten Stopp signalisiert der PC verbundenen Browsern die Pause. Nach Neustart des Heimnetzes genügt bei unveränderter Kopplung „Erneut verbinden“. Die automatische Wiederverbindung bleibt bei einer Unterbrechung aktiv.
+- Temporäre Seiten aus dem Display-Manager überschreiben die manuelle Seitenwahl nicht mehr. Gespeicherte und exportierte Profile behalten die lokale Wahl. Ein zu großes Profil ersetzt den letzten gültigen Browserstand nicht.
+- Radarhöhe funktioniert in Zusatzanzeigen und Flugbuch unabhängig von der optionalen Höhe über dem Meeresspiegel.
+- Bei fälligen Warntonwiederholungen entscheidet die Priorität, bei Gleichstand die Wartezeit. Nur die aktuelle Schildstufe wiederholt sich. Fehlende Treibstoffwerte stoppen die jeweilige Wiederholung.
+- Die Wiedergabe folgt den Zeitstempeln. Bei letzter Probe im Steigflug oder gleichem Zeitstempel gibt es keine Landungsnote und keinen Kommentar. Ein Fahrwerkswechsel am Boden zählt nicht zum folgenden Anflug.
+- Hilfe, Tutorial, mobile Kurzhilfe und Testanleitung sind aktualisiert.
+
+Die automatisierten Ergebnisse sind in TEST_RESULTS dokumentiert. Die Freigabe am Windows-PC mit echter Audioausgabe, Cockpit und verbundenen Geräten ist offen. Keine neuen SDK-Aktionen, keine Änderung der Freigabepolitik, kein Push oder Tag. Neue Ideen stehen in ROADMAP als Vorschläge.
+
+---
+
+# Flight Assist 0.5.23 · 29.12.2026
+
+Basis ist das ausgelieferte Quellarchiv 0.5.22. Alle zehn bestätigten Punkte und die Warntonerweiterung sind im eigenständigen Teststand implementiert. Die Versionsdatei, Projekte und Installernamen stehen auf 0.5.23. Profil der Testkopie unter %LOCALAPPDATA%\CLIN\FlightAssist-Desktop0523T1. Ausgewählte Konfigurationen werden vom regulären Profil oder aus einem älteren Testprofil übernommen. Passphrase, Finanzbuch, Nachflugbericht, Geräteschlüssel und Freigaben bleiben getrennt.
+
+Die Hauptschalter für Zusatzanzeigen, Sprachansagen, Aufzeichnung, Finanzsummen und Landekommentar sind unabhängig. Neue Anlagen starten ohne Zusatzanzeigen. Die neuen Module sind über MainWindow.Signals, MainWindow.Review, MainWindow.FleetControl, OperationsSignals, OperationsReview und Displays/DisplayFleet angebunden. Status und Grenzen stehen in PROJECT_STATUS, KNOWN_ISSUES und TEST_RESULTS. Tutorial und Hilfe einschließlich mobiler Kurzhilfe wurden ergänzt. Automatische SDK-Aktionen bleiben gesperrt. Kein Push, Tag oder Release. Nächster Schritt ist der Windows-Praxistest.
+
+---
+
+# Flight Assist 0.5.22 · 29.12.2026
+
+Basis ist der geprüfte Quellstand 0.5.21. Die Anwendung bleibt eigenständig. Testprofil unter %LOCALAPPDATA%\CLIN\FlightAssist-Desktop0522T1. Reguläre Installation und alte Testprofile bleiben erhalten. Die Testkopie übernimmt ausgewählte Einstellungen, passende Warntöne, importierte Cockpitdateien und vorhandene Monitorlayouts. Geräte, LAN-Autostart, Zertifikate, Berechtigungen, Finanzbuch und Passphrase werden nicht übernommen.
+
+Implementiert sind Korrekturen zur Ansagenwarteschlange, manuellen Begrüßung, Telemetrieanzeige, Kopplung, Designerbedienung und Profilübernahme. Hilfe, Tour, mobile Kurzhilfe und Startdatei sind aktualisiert. Der nächste Schritt ist die praktische Prüfung unter Windows mit einem echten Mobilgerät und einem Flug. Automatische SDK-Aktionen bleiben gesperrt. Kein Push, Tag oder Release. Historische Übergaben folgen unterhalb der Trennlinie.
+
+---
+
+# Flight Assist 0.5.21 · 29.12.2026
+
+Die acht angenommenen Display-Erweiterungen aus 0.5.20 sind im Teststand umgesetzt. Die bisherige Anwendung, beide Symbole, vier Designs, Widgets und Sprachfunktionen bleiben erhalten. Grundlage war das mit dem ausgelieferten 0.5.20-Quellarchiv abgeglichene Projekt. Die Anwendung bleibt eigenständig. Keine neuen Spielaktionen oder automatischen Eingaben. Kein Push, Tag oder Release.
+
+Der Designer wird am PC unter Displays beim gewählten Online-Gerät gestartet. Browserprofil und Entwurf werden nur für diese Sitzung ausgetauscht. Übernehmen verlangt eine Rückmeldung des Geräts. PC-Fenster und Mobilgerät nutzen denselben Displaycode mit jeweils eigener Rasterbreite. Am Gerät kann die Vorschau abgebrochen werden. Ein gesperrter Editor verhindert neue Sitzungen. Zugriffsdaten werden nicht in Vorlagen oder Layoutdateien gespeichert.
+
+Testprofil Desktop0521T1, eigene Gerätefreigaben. Der Ablauf steht in START_0.5.21.txt. Technische Abnahmegrenzen in TEST_RESULTS.md und KNOWN_ISSUES.md beachten. Nächster Schritt ist der gemeinsame Windows-, Mobilgeräte- und Flugtest.
+
+---
+
+# Flight Assist 0.5.20 · 29.12.2026
+
+Produktname ab diesem Stand „Flight Assist“. Die Zuordnung „Von und für CLIN entwickelt“ steht in Hilfe → Programminfos. Die beiden nachgereichten Symbole ersetzen die frühere Schiffssilhouette. FlightAssist.ico ist das Programm- und Installersymbol. FlightAssist-Tray.ico ist das Symbol für Tray, Benachrichtigungen und Displaykopf. Die Originaldaten bleiben unverändert. Ältere Symbolvorgaben weiter unten sind historisch. Interne Dateikennungen der regulären Installation, Upgrade-ID, Ablagepfade, GitHub-Quelle und Schnittstellen für ältere Versionen bleiben kompatibel. Die getrennte Testausgabe startet über FlightAssist.exe und nutzt das Testprofil Desktop0520T1.
+
+Grundlage war der lokal gesicherte Quellstand 0.5.19. Korrekturen am Display, an der Begrüßung und der Heimnetzverwaltung sowie Einführung, Tour und Hilfe sind implementiert. Die Ergebnisgrenzen stehen in TEST_RESULTS.md und KNOWN_ISSUES.md. Standalone bleibt erhalten. Kein Push, Tag oder Release. Nächster Schritt ist der Abgleich auf Windows mit WebView2, Telefon, Tablet und echten Telemetriedaten.
+
+---
+
+# CLIN Flight Assist 0.5.19 · 29.12.2026
+
+Der vollständige Quellstand 0.5.18 wurde vor den Änderungen mit dem ausgelieferten Archiv abgeglichen. Der Auftrag umfasst alle zehn Multi-Display-Funktionen und vier Designs. Implementiert, automatisiert geprüft, ohne Abnahme auf dem Nutzer-PC. Siehe PROJECT_STATUS.md, TEST_RESULTS.md und START_0.5.19.txt. Keine GitHub-Aktion, kein Release, keine Anbindung an THE HUB.
+
+Die neue Navigation Displays ergänzt die bisherigen Instrumente, das herauslösbare Telemetriefenster, HUDs, Hover Assist, Tray und Audio. Hauptdateien sind MainWindow.Displays.cs und src/Displays. MainWindow.xaml.cs liefert nur die bereits gelesenen Telemetrieframes und ausgewählte Zusatzwerte. SDK-Zugriff bleibt am PC. Es gibt keine neuen Spielaktionen. Keine externen Browserressourcen. Neue Abhängigkeiten über NuGet und das ASP.NET-Core-Framework. Vorhandene CMD-Dateien, Installer und Actions beibehalten.
+
+Das Desktop-Testprofil heißt FlightAssist-Desktop0519T1. Geräteberechtigungen und lokale Zertifikate werden nicht aus alten Profilen importiert. Nächster Schritt ist der Windows-Test mit unterschiedlichen Monitor-Skalierungen, WebView2, privatem Netzwerk, Mobilbrowser und Liveflug. Blockaden älterer Versionen gelten weiter, insbesondere die fehlende sichere Rampenerkennung und die Originalaufnahme für die männliche Hangarstimme.
+
+---
+
+# CLIN Flight Assist 0.5.18 · 29.12.2026
+
+Basis ist der lokal mit dem vollständigen Quellarchiv 0.5.17 abgeglichene Stand. Die Erstbegrüßung enthält auf Wunsch das erkannte Schiffsmodell ohne Hersteller. Variante mit Rufnamen und leichtem Hall implementiert. Minimale Erweiterung des bestehenden Voice Studio. Kein Wechsel am Rückkehrverhalten, der Sitzlogik oder der lokalen Steuerung. Kein Push oder Release. Testprofil Desktop0518T1.
+
+Die automatische Auslösung am Pilotensitz bleibt die verfügbare Ausweichlösung. Das Überschreiten einer Rampe bleibt blockiert. Manuelle Meldungen zu Fuß enthalten kein vermeintlich aktuelles Schiff. Für den nächsten Schritt die Aussprache realer Modellvarianten, Namenswechsel und die Ausgabe unter Windows prüfen. Das Vorgehen steht in START_0.5.18.txt.
+
+---
+
+# CLIN Flight Assist 0.5.17 · 29.12.2026
+
+Basis ist das vollständige Quellarchiv 0.5.16. CLIN bleibt eigenständig. Bestandsschutz, Schiffsicon, Sprachprofile, Warnungen und Deployment beibehalten. Kein Push, Tag oder Release. Testprofil Desktop0517T1. Die reguläre Installation behält ihren Profilpfad.
+
+Implementiert sind eine optionale Begrüßung beim ersten bestätigten Pilotensitz je Schiffsklasse und Sitzung, eine unabhängig schaltbare Rückkehransage und abschaltbarer kurzer Raumhall. Der Rampenübertritt bleibt blockiert. Alternativ ist eine freiwillige manuelle Meldung zu Fuß möglich. Die Sitzlösung ist eine Ausweichlösung ohne Live-Abnahme. Stand und Tests siehe PROJECT_STATUS.md, TEST_RESULTS.md und START_0.5.17.txt.
+
+Als Nächstes Windows-Audio und Ingame-Wechsel abnehmen. Nur bei einem verifizierten eigenen Bordereignis die automatische Auslösung auf das Betreten zu Fuß vorziehen. Die Originalaufnahme des männlichen Hangarsprechers bleibt offen.
+
+---
+
+# CLIN Flight Assist 0.5.16 · 29.12.2026
+
+Basis ist das gelieferte Quellpaket 0.5.15. Der Dateivergleich mit main 3adc685264e46270407e9b9ec95be9224a64bfbd war identisch. Letztes bei der Prüfung gefundenes Release v0.5.15. Aktuelle Entscheidung von Benni am 29.12.2026 hat Vorrang. Die Hub-Anbindung ruht. Benni bestätigt die Verwendung der Cockpit- und Hangarstimmen. Keine Stimmklone, keine neue Spielsteuerung, kein Push oder Release.
+
+Implementiert sind sieben neue Piper-Auswahlmöglichkeiten, getrennte Cockpit- und Hangarschalter, Ordnerimport, Hörproben, eine zusätzliche Zuordnung ops.ATC und Audiofehlerkorrekturen. Das private Windows-Testpaket enthält neun zugeschnittene Aegis-Aufnahmen. Der reguläre Build kann sie aus dem Testpaket importieren. Die echte männliche Hangaraufnahme ist blockiert, da sich kein eindeutiger Mitschnitt finden ließ. Synthetische Alternative als solche ausgewiesen. Die Schalter liegen getrennt in flight-voices-v1.json und starten ausgeschaltet.
+
+630 automatische Prüfungen und zwei win-x64-Publishes erfolgreich. Windows-Interaktion, Ingame-Verhalten und akustische Abnahme offen. Siehe TEST_RESULTS.md und START_0.5.16.txt. Bei weiteren Änderungen den Stand erneut mit main abgleichen und bestehende Profile, HFC, Schiffsicon, Live-Warnungen, Update- und Buildwege erhalten.
+
+---
+
 # CLIN Flight Assist 0.5.15 · 21.12.2026
 
 0.5.14 ist die Basis. Implementiert sind die Boost-Prozentaussprache DE/EN, Tonauswahl je Stufe und ein transparentes Hover-HUD. Windows-Hörprobe und Abnahme im Flug stehen aus. START_0.5.15.txt enthält die Testschritte. Deployment bleibt beim Nutzer.

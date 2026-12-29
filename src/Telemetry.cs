@@ -7,7 +7,7 @@ using Sc.Game.Telemetry.V1;
 
 namespace Clin.FlightAssist;
 
-public sealed class Telemetry : IDisposable
+public sealed partial class Telemetry : IDisposable
 {
     public volatile TelemetryStreamResponse? Current;
     public event Action<FlightSample,ulong>? Sample;
@@ -21,7 +21,7 @@ public sealed class Telemetry : IDisposable
         lock(sync)cancel=cts;
         _=Task.Run(()=>Run(pass,cts));
     }
-    public void Stop() { CancellationTokenSource? c;lock(sync){c=cancel;cancel=null;} try { c?.Cancel(); } catch(ObjectDisposedException) { } }
+    public void Stop() { CancellationTokenSource? c;lock(sync){c=cancel;cancel=null;DisconnectDeck();} try { c?.Cancel(); } catch(ObjectDisposedException) { } }
     public void Dispose()=>Stop();
     private async Task Run(string pass,CancellationTokenSource owner)
     {
@@ -39,7 +39,7 @@ public sealed class Telemetry : IDisposable
                     idle.CancelAfter(TimeSpan.FromSeconds(6));
                     using var call=client.TelemetryStream(new TelemetryStreamRequest(),
                         new Metadata {{"authorization","Bearer "+pass}}, cancellationToken:idle.Token);
-                    ulong? last=null;
+                    Link? lastLink=null;ulong? last=null;
                     ActorContract? saved=null;
                     while(await call.ResponseStream.MoveNext(idle.Token).ConfigureAwait(false))
                     {
@@ -54,7 +54,8 @@ public sealed class Telemetry : IDisposable
                             var contract=f.Actor?.State?.TrackedContract;
                             if(contract==null || saved?.Revision!=contract.Revision || contract.Details!=null)saved=contract;
                             else if(saved?.Details!=null)contract.Details=saved.Details;
-                            Current=f;
+                            Current=f;frameAt=Environment.TickCount64;
+                            if(lastLink==null){lastLink=link=new(client,pass,idle.Token);_=Probe(link,++serial);}
                             Status?.Invoke("Verbunden");
                             Sample?.Invoke(Map(f),last.Value);
                         }
@@ -66,6 +67,7 @@ public sealed class Telemetry : IDisposable
                 { StatusIf("API nicht kompatibel (SDK / Spielversion)",owner); return; }
                 catch(Exception) when(!token.IsCancellationRequested)
                 { /* no exception contents or secret are written to logs */ }
+                finally {lock(sync)if(cancel==owner)DisconnectDeck();}
                 if(token.IsCancellationRequested) break;
                 StatusIf("Keine Live-Daten – neuer Versuch …",owner);
                 await Task.Delay(2500,token).ConfigureAwait(false);

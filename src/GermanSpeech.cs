@@ -19,7 +19,7 @@ public static class GermanSpeech
     {
         if(text.Length==1 && text[0] is >='1' and <='5')return "ˈ"+Number(text[0]-'0')+".";
         if(text.EndsWith(" Meter",StringComparison.Ordinal)&&int.TryParse(text[..^6],out int n)&&n is >=1 and <=10000)
-            return "ˈ"+Number(n)+" mˈeːtɐ.";
+            return n==1?"ˈaɪn mˈeːtɐ.":"ˈ"+Number(n)+" mˈeːtɐ.";
         return text switch
         {
             "Flugassistent bereit. Hundert Meter."=>"fluːkʔasɪstˈɛnt bəʁˈaɪt. hˈʊndɐt mˈeːtɐ.",

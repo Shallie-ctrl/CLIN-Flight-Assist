@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 tasklist /FI "IMAGENAME eq CLIN.FlightAssist.exe" /NH | findstr /I /L /C:"CLIN.FlightAssist.exe" >nul
 if not errorlevel 1 (
- echo CLIN laeuft noch. Bitte im Tray auf Beenden klicken und den Build neu starten.
+ echo Flight Assist laeuft noch. Bitte im Tray auf Beenden klicken und den Build neu starten.
  pause
  exit /b 1
 )

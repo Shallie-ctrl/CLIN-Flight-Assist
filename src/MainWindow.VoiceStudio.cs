@@ -71,15 +71,16 @@ public partial class MainWindow
         var rescue=new CheckBox{Content=T("Windows-Ersatzstimme bei Piper-Ausfall erlauben","Allow Windows fallback if Piper fails")};
         host.Children.Add(rescue);
         var enabled=new CheckBox{Content=T("Wörterbuch aktiv","Enable dictionary")};host.Children.Add(enabled);
-        var dictionary=Field(T("Je Zeile Begriff=Aussprache, z. B. CLIN=Klinn","One word=pronunciation per line, e.g. CLIN=Klin"),4000);
+        var dictionary=Field(T("Je Zeile Begriff=Aussprache, z. B. Asgard=Asgart","One word=pronunciation per line, e.g. Asgard=Azgard"),4000);
         dictionary.AcceptsReturn=true;dictionary.Height=82;dictionary.VerticalScrollBarVisibility=ScrollBarVisibility.Auto;
         var lang=Pick(T("Sprache der Ansage","Announcement language"),new[]{"English","Deutsch"});
         lang.SelectedIndex=prefs.German?1:0;
         var calls=new List<Announcement>{VoiceStudio.TimeCall("Reisedauer",137),Cue.ById["jump"].Call(),
             VoiceStudio.TimeCall("Restzeit",65),VoiceStudio.TimeCall("Flugzeit",121),new("online",PiperCache.Greeting,PiperCache.Greeting,0)};
+        calls.Add(FlightVoices.Atc);calls.AddRange(HangarCalls.All);
         calls.AddRange(Cue.All.Select(c=>c.Call()));calls.AddRange(Personal.Landing);
         calls.AddRange(prefs.BoostSteps.Select(x=>x.Call()));
-        foreach(var kv in phrases.Where(x=>x.Key is not ("Stop" or "Ende")))
+        foreach(var kv in phrases.Where(x=>x.Key is not ("Stop" or "Ende" or "ATC")))
         {
             string line=ops.Texte.GetValueOrDefault(kv.Key,kv.Value).Replace("{0}","100");
             calls.Add(new("ops."+kv.Key,line,line,1));

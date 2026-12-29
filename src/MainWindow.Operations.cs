@@ -37,7 +37,7 @@ public partial class MainWindow
     private void OpsSay(string key,string value)
     {
         if(!prefs.Enabled||demo||!ops.Enabled||closing)return;
-        if(PrivateView.IsChecked==true&&key is "Mission" or "Kontostand")return;
+        if(PrivateView.IsChecked==true&&VoicePolicy.PrivateKey("ops."+key))return;
         if(key is "Reisedauer" or "Restzeit" or "Flugzeit" && int.TryParse(value,out int seconds))
         {
             var call=VoiceStudio.TimeCall(key,seconds,ops.Texte.GetValueOrDefault(key));
@@ -48,6 +48,11 @@ public partial class MainWindow
         {
             var call=BalanceSpeech.Call(balance,ops.Texte.GetValueOrDefault(key));
             if(!string.IsNullOrWhiteSpace(call.English))Enqueue(call,epoch,clock.Elapsed.TotalSeconds,false);
+            return;
+        }
+        if(key=="ATC"&&(!ops.Texte.TryGetValue(key,out var atcText)||atcText==phrases[key]))
+        {
+            Enqueue(FlightVoices.Atc,epoch,clock.Elapsed.TotalSeconds,false);
             return;
         }
         var phrase=ops.Texte.GetValueOrDefault(key,phrases.GetValueOrDefault(key,"{0}"))?.Replace("{0}",value);
@@ -87,7 +92,7 @@ public partial class MainWindow
         ResetMonitor();
         BuildOperations();
     }
-    private void UpdateOperations(FlightSample? s,double now)
+    private void UpdateOperations(FlightSample? s,double now,Sc.Game.Telemetry.V1.TelemetryStreamResponse? source)
     {
         if(s?.Data?.Quantum!=4)jumpVoice=null;
         if(liveAudio&&speakingKey=="ops.Reisedauer"&&(s?.Data?.Quantum!=4||!ops.Enabled||!ops.QuantumZeitansagen||!ops.DauerAnsagen||!ops.Quantum))StopSpeech();
@@ -99,13 +104,14 @@ public partial class MainWindow
             {
                 if(!ops.ATC||stamp<=lastApproval||stamp>DateTimeOffset.UtcNow.AddMinutes(1))continue;
                 lastApproval=stamp;
+                if(HangarAssist.CurrentGrant(stamp,DateTimeOffset.UtcNow)&&hangarOptions is {Enabled:true,Automatic:true})hangarGrant=true;
                 atc=$"Letzte Hangargenehmigung {stamp.LocalDateTime:dd.MM. HH:mm:ss} · Tor unbekannt";
                 TraceOps(atc);
                 if(ops.Verlauf)Record(new(stamp,"ATC","Hangaranfrage genehmigt","","Game.log"));
                 if(ops.ATCAnsagen&&(DateTimeOffset.UtcNow-stamp).Duration().TotalSeconds<15)OpsSay("ATC","");
             }
         }
-        if(s?.Data==null||connection.Current is not {} f)
+        if(s?.Data==null||source is not {} f)
         {
             if(opsTime>=0)
             {
@@ -183,7 +189,7 @@ public partial class MainWindow
         void SaveHere(StackPanel host)
         {
             var msg=LabelOps("");
-            Btn(host,"Änderungen speichern",()=>{try{SaveOps();MessageBox.Show(this,"Gespeichert","CLIN");}catch(Exception e){msg.Text=e.Message;}});
+            Btn(host,"Änderungen speichern",()=>{try{SaveOps();MessageBox.Show(this,"Gespeichert","Flight Assist");}catch(Exception e){msg.Text=e.Message;}});
             host.Children.Add(msg);
         }
         SaveHere(HullHost);
@@ -389,7 +395,7 @@ public partial class MainWindow
         }
         var bar=new WrapPanel();page.Children.Add(bar);
         Btn(bar,"Eintragen",()=>SaveRow(false));Btn(bar,"Korrigieren",()=>SaveRow(true));
-        Btn(bar,"Entfernen",()=>{if(opsRows.ElementAtOrDefault(journalView.SelectedIndex) is {} r&&MessageBox.Show(this,"Eintrag entfernen?","CLIN",MessageBoxButton.YesNo)==MessageBoxResult.Yes)StoreRows(journal.Where(x=>x!=r));});
+        Btn(bar,"Entfernen",()=>{if(opsRows.ElementAtOrDefault(journalView.SelectedIndex) is {} r&&MessageBox.Show(this,"Eintrag entfernen?","Flight Assist",MessageBoxButton.YesNo)==MessageBoxResult.Yes)StoreRows(journal.Where(x=>x!=r));});
         Btn(bar,"Auswahl exportieren",()=>ExportJson(OpsConfig.Write(opsRows)));
         Btn(bar,"Zusammenführen",()=>{if(PickJson() is {} file){var rows=ReadRows(file);ImportLegacy(rows);StoreRows(journal.Concat(rows.Where(x=>x.Bereich!="Finanzen")));}});
         RefreshRows();

@@ -21,3 +21,6 @@ Piper/
 .env
 .env.*
 Recordings/
+
+!src/VoiceSamples/ATC-Thorsten.wav
+!src/VoiceSamples/ATC-John.wav

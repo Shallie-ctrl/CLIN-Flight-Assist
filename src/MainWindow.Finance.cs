@@ -78,6 +78,7 @@ public partial class MainWindow
         string place=a.Location==null?"":string.Join(" › ",a.Location.Hierarchy.Select(x=>string.IsNullOrEmpty(x.DisplayName)?x.Id:x.DisplayName));
         var change=cashTracker.Feed(a.PlayerName,a.UecBalance,at,DateTimeOffset.Now,place,ops.Missionen?a.TrackedContract?.Details?.Title??"":"");
         if(change==null)return;
+        if(reviewOptions.Record&&reviewOptions.Money&&!rulePrivacy)review.Transfer(change.Delta);
         ruleDelta=change.Delta;
         bool save=ops.GeldSpeichern;
         Dispatcher.BeginInvoke(new Action(()=>{
@@ -100,7 +101,7 @@ public partial class MainWindow
     {
         long? amount;
         lock(gate)amount=cashTracker.Stable;
-        shownBalance=fresh?amount:null;
+        shownBalance=fresh&&ops.Enabled&&ops.Finanzen&&!bookLocked&&PrivateView.IsChecked!=true?amount:null;
         CashLive.Text=bookLocked?"Speicherfehler · Erfassung gesperrt":!ops.Enabled?"Erweiterungen aus":!ops.Finanzen?"Erfassung aus":
             !fresh||amount==null?"Warte auf stabilen SDK-Kontostand":(ops.GeldSpeichern?"Aufzeichnung":"Nur Anzeige")+(PrivateView.IsChecked==true?" · Privat":$"   ·   {amount:N0} aUEC");
         if(ledgerDay!=DateTime.Today)FilterBook(this,new RoutedEventArgs());
@@ -112,7 +113,7 @@ public partial class MainWindow
     }
     private async void ImportBook(object sender,RoutedEventArgs e)
     {
-        var dialog=new OpenFileDialog{Filter="CLIN SDK / Sicherung|*.jsonl;*.json",Multiselect=true};
+        var dialog=new OpenFileDialog{Filter="Flight Assist SDK / Sicherung|*.jsonl;*.json",Multiselect=true};
         if(dialog.ShowDialog(this)!=true)return;
         var paths=dialog.FileNames;
         ImportButton.IsEnabled=false;BookState.Text="Lese Aufnahmen …";
@@ -184,7 +185,7 @@ public partial class MainWindow
             var next=new List<Booking>(accounts);
             if(sender==SaveMemo&&previous!=null)
             {
-                if(previous.Amount!=amount&&MessageBox.Show(this,"Betrag im lokalen Buch ändern? Der SDK-Kontostand bleibt unverändert.","CLIN",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
+                if(previous.Amount!=amount&&MessageBox.Show(this,"Betrag im lokalen Buch ändern? Der SDK-Kontostand bleibt unverändert.","Flight Assist",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
                 next[next.IndexOf(previous)]=previous with{Category=category,Note=note,Amount=amount};
             }
             else
@@ -199,14 +200,14 @@ public partial class MainWindow
     }
     private void BackupCash(object sender,RoutedEventArgs e)
     {
-        var dialog=new SaveFileDialog{Filter="CLIN Finanzen|*.json",FileName=$"CLIN-Finanzen-{DateTime.Now:yyyyMMdd-HHmmss}.json"};
+        var dialog=new SaveFileDialog{Filter="Flight Assist Finanzen|*.json",FileName=$"FlightAssist-Finanzen-{DateTime.Now:yyyyMMdd-HHmmss}.json"};
         if(dialog.ShowDialog(this)!=true)return;
         try{FinanceStore.Save(dialog.FileName,accounts);BookState.Text="Alle Buchungen gesichert.";}
         catch(Exception ex){BookState.Text=ex.Message;}
     }
     private void CsvBook(object sender,RoutedEventArgs e)
     {
-        var d=new SaveFileDialog{Filter="CSV|*.csv",FileName="CLIN-Finanzen.csv"};
+        var d=new SaveFileDialog{Filter="CSV|*.csv",FileName="FlightAssist-Finanzen.csv"};
         if(d.ShowDialog(this)!=true)return;
         static string Q(string value)
         {

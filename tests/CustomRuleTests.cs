@@ -59,6 +59,7 @@ static class CustomRuleTests
         var moves=new List<decimal>();
         var config=new OpsConfig{SaldoAnsagen=true};
         var trip=new Travel();int starts=0,frames=0,gaps=0,valid=0,low=0;
+        var review=new FlightReview();int approaches=0,observedJumps=0;bool pilotBefore=false,landedBefore=false;string modelBefore="";double before=-99;int prevQ=0;
         var ships=new List<string>();
         int drink=0,food=0;
         var drinkRule=new UserRule{Enabled=true,Conditions=new(){new(){Target="60"}}};
@@ -70,7 +71,7 @@ static class CustomRuleTests
         {
             using var doc=JsonDocument.Parse(line);var e=doc.RootElement;
             string kind=e.GetProperty("Kind").GetString()!;
-            if(kind=="GAP"){engine.Reset();gaps++;continue;}
+            if(kind=="GAP"){review.Gap();pilotBefore=false;engine.Reset();gaps++;continue;}
             if(kind=="aUEC"){
                 var change=e.GetProperty("Change").Deserialize<BalanceChange>()!;
                 var item=Booking.From(change,"SDK");
@@ -90,11 +91,27 @@ static class CustomRuleTests
             string V(string key)=>f.GetValueOrDefault("vehicle.state.quantum_travel."+key,"");
             double? N(string key)=>Criterion.Number(V(key),out var n)?n:null;
             int q=V("state") switch{"Traveling"=>4,""=>0,_=>2};
+            bool pilot=f.GetValueOrDefault("actor.state.crew_role")=="Pilot"&&f.GetValueOrDefault("game.menu_open")!="True";
+            string id=f.GetValueOrDefault("vehicle.state.class_name")??"";
+            bool landed=f.GetValueOrDefault("vehicle.state.flight.state.is_landed")=="True";
+            if(pilotBefore&&pilot&&id==modelBefore&&at-before is >=0 and <1.5)
+            {
+                if(!landedBefore&&landed&&q!=4&&prevQ!=4)approaches++;
+                if(prevQ!=4&&q==4)observedJumps++;
+            }
+            double Instrument(string name)=>double.TryParse(f.GetValueOrDefault("vehicle.state.flight.instruments."+name),
+                System.Globalization.NumberStyles.Float,System.Globalization.CultureInfo.InvariantCulture,out var number)?number:double.NaN;
+            review.Feed(new(id,id,pilot&&q!=4,landed,true,Instrument("radar_altitude"),Instrument("vertical_speed_indicator"),Instrument("speed"),
+                0,0,0,Data:new Systems(Pilot:pilot,Quantum:q)),at,Array.Empty<Announcement>());
+            pilotBefore=pilot;modelBefore=id;landedBefore=landed;before=at;prevQ=q;
             if(q==4)start??=at;
             else if(start is double from){periods.Add(at-from);start=null;}
             trip.Feed(q,N("eta_seconds"),N("remaining_distance_m"),at,config,(key,_)=>{if(key=="Reisedauer")starts++;});
         }
         Console.WriteLine($"frames={frames} gaps={gaps} valid={valid} alerts={low} drink={drink} food={food} durations={starts} seconds={string.Join(",",periods.Select(x=>Math.Round(x,2)))}");
+        check(review.Snapshot().Landings==approaches&&approaches>0,$"real replay · {approaches} continuous touchdown transitions");
+        check(review.Snapshot().Jumps==observedJumps&&observedJumps>0,$"real replay · {observedJumps} continuous jump starts");
+        check(review.Points().All(x=>before-x.Time<=600),"real replay · blackbox time limit");
         check(frames==19252&&gaps==6&&valid>17000,"full session and valid vitals");
         check(ships.SequenceEqual(new[]{"ANVL_Asgard","ORIG_m80","ANVL_Asgard"}),"ship sequence");
         check(ledger.Count==10&&moves.Sum()==1167504&&moves.TakeLast(3).SequenceEqual(new decimal[]{-1242,-40,-154}),"all ten changes and final rapid debits");

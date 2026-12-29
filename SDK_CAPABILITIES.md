@@ -1,3 +1,156 @@
+# Flight Assist 0.5.31 · 29.12.2026
+
+Das eingebundene Schema sc.game.telemetry.v1 bleibt unverändert. ListTriggerableActions liefert bei Verbindungsaufbau und auf Anforderung die Aktionsnamen. TriggerGameAction wird nur mit einem einzeln ausgelösten, am PC autorisierten und vom SDK gemeldeten Namen ohne Haltezeit angefragt. Die Passphrase bleibt am PC. Kein Wiederholungsversuch. Die optionale HTTPS-Route /deck prüft Kopplung, Origin, Format und Größe. Namen aus dem Netz können keinen freien SDK-Aufruf auslösen.
+
+17 feste Slots für Fahrwerk, VTOL, Türen, Licht, Waffen, Schilde, Antrieb, Hauptenergie und ATC. Kritisch sind Türen öffnen, Fahrwerk einfahren und Abschalten der vier Energiesysteme. Einmal-Ticket, Zeitfenster, Mindestabstand, Pilot, Menü, Verbindungsalter und Sitzungswechsel begrenzen Eingaben. Die lokalen Joysticks verwenden nur unkritische Zuordnungen. Keine Änderung der Flight Procedures.
+
+VehiclePowerState beschreibt Schaltzustände. Die untersuchte externe Liste enthält v_power_set_* und v_power_toggle_*, keine verifizierten Schritte für Energiepunkte. Der Filter für künftige Energieschritte ist eine Auswahlhilfe. Eine Zuordnung muss vor Verwendung geprüft werden. Keine Zuordnung aus einer vermuteten Reihenfolge.
+
+- https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/
+- https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclepowerstate/
+- https://github.com/Sokren/sc-telemetry-deck/blob/main/schema/actions.json
+
+---
+
+# Flight Assist 0.5.30 · 29.12.2026
+
+Die Star-Citizen-Telemetrie und Game.log bleiben unverändert. Die automatische Bildrichtung stammt aus einer lokalen Windows-Fensteraufnahme. „Automatisch nach ATC“ und „Hangar automatisch verfolgen“ sind getrennte Einstellungen. Weder die Spieltelemetrie noch der bestätigte Logeintrag liefern eine überprüfte Torposition.
+
+- Nur nach aktivierter und gespeicherter Option wird das aktive Fenster des Prozesses StarCitizen über [CreateForWindow](https://learn.microsoft.com/en-us/windows/win32/api/windows.graphics.capture.interop/nf-windows-graphics-capture-interop-igraphicscaptureiteminterop-createforwindow) ausgewählt. Fensterhandle, Prozess-ID, Prozessname, Vordergrund und Clientmaße werden geprüft. Bei Bedarf wird der äußere Fensterrahmen anhand der DWM-Abmessungen ausgegrenzt. Es gibt keine Monitorquelle und keine Unterdrückung des Windows-Aufnahmerahmens.
+- Direct3D 11 und [CreateFreeThreaded](https://learn.microsoft.com/en-us/uwp/api/windows.graphics.capture.direct3d11captureframepool.createfreethreaded) liefern BGRA-Bilder. Die Bilddaten werden lokal im Arbeitsspeicher verarbeitet. Nur der letzte geometrische Treffer mit Zeitstempel wird an den UI-Thread übergeben. Weder Audio noch Bilddateien werden angelegt. Über die bestehenden Displays werden nur freigegebene Anflugwerte übertragen.
+- Die native Suche prüft Farbregionen und zwei normalisierte Kontrastmuster. Drei passende neue Frames bestätigen das Ziel. Bei Verlust entfällt die Richtung. Der Vergleich mit dem bisherigen Ort läuft bis zu 280 ms. Ab 400 ms Bildalter wird ein Treffer verworfen. In der Automatik beträgt der gespeicherte Versatz standardmäßig 150 Prozent der Schrifthöhe. Der manuelle Dialog besitzt weiterhin einen eigenen Sitzungswert.
+- Die Windows-Aufnahme lässt sich unabhängig von WebView2 verwenden. Für die manuelle Auswahl und Vorschau bleibt WebView2 erforderlich. Die App zielt auf Windows 10 Build 19041 oder neuer, das vorgesehene Testsystem ist Windows 11 x64. Keine Spielaktionen, keine Eingabeautomatisierung und keine Änderung am SDK. Eine Betriebssystemfunktion allein bestätigt keine Freigabe durch den Spielanbieter.
+
+---
+
+# Flight Assist 0.5.29 · 29.12.2026
+
+Die SDK-Schnittstelle und Game.log sind unverändert. Ohne verfügbare Flugtelemetrie lässt sich die zuvor gewählte Fensterspur für eine rein lokale Bildrichtung nutzen. Der Bildmodus liefert keine Pilotenbestätigung, Entfernungs- oder Bewegungsdaten. Bei laufendem Telemetrieanflug gelten die bisherigen Prüfungen für Pilot, Status, Frische und Landung.
+
+Die WebView2-Nachricht bei einem Treffer enthält zusätzlich ein Feld box mit vier Zahlen für normierte vertikale Schriftmitte, Breite, Höhe und Schriftvergleich. Die horizontale Schriftmitte bleibt x. Der Zielpunkt y enthält den gewählten Versatz. Die Anwendung prüft die Werte. Die Zusatzdaten bleiben im PC-Overlay. Alte und unplausible Meldungen löschen den Treffer. Die Geräte erhalten weiter ausschließlich die bisher freigegebene Anflugansicht.
+
+Zwei getrennte lokale Steuernachrichten starten oder stoppen den Overlay-Test. Sie erzeugen keine Spielaktion. Die Anzeige verwendet das vorhandene durchklickbare WPF-Fenster über dem Clientbereich von Star Citizen. Keine DLL-Injection, keine Spielspeicherzugriffe und keine automatische SDK-Aktionskette.
+
+---
+
+# Flight Assist 0.5.28 · 29.12.2026
+
+Die lokale Telemetrie und die Game.log-Auswertung bleiben unverändert. Der optische Kanal verwendet die [Fensterfreigabe von WebView2](https://learn.microsoft.com/en-us/dotnet/api/microsoft.web.webview2.core.corewebview2.screencapturestarting). Eine Freigabe beginnt nur per Bedienaktion. Die [RSI-EULA](https://robertsspaceindustries.com/en/eula) enthält Beschränkungen für Drittsoftware. Daraus wird keine ausdrückliche Bestätigung für die laufende Bildauswertung abgeleitet.
+
+- getDisplayMedia fordert nur Video eines Fensters an. Nur eine einzelne Videospur mit gemeldeter Oberfläche window wird akzeptiert. Die Herkunft der Schrift und die Identität des gewählten Fensters sind nicht verifiziert. Die WPF-Anwendung überprüft zusätzlich das Star-Citizen-Vordergrundfenster und das Seitenverhältnis. Bei einer Abweichung über vier Prozent gibt es keine optische Peilung.
+- Die Seite verarbeitet neue Frames mit maximal 1600 × 1080 Pixeln und unverändertem Bildformat. Wenn verfügbar, liefert MediaStreamTrackProcessor frische Frames. Sonst dient requestVideoFrameCallback als Ersatz. Der Sucher fasst Farbbereiche zusammen und vergleicht den hinteren Wortteil mit zwei normierten Kontrastmustern. Ein Muster beruht auf zwei Beispielen aus der bereitgestellten Aufnahme, eines auf gesetzter Schrift. Keine freie OCR, kein Erkennen von Spielern oder Textinhalten außerhalb dieser Formprüfung.
+- Für den ersten Treffer müssen drei neue Bilder zusammenpassen. Die Weiterverfolgung prüft die Größe und die Bewegung zwischen Bildern. Ein fehlender Treffer blendet die Richtung aus. Bis zu 280 ms bleibt die vorherige Lage nur zum Vergleich erhalten. Mehrdeutige Treffer lösen die Bindung. Die Position unter der Schrift lässt sich um 0 bis 4 Schrifthöhen verschieben. Standardwert 1,5.
+- Zur Anwendung gelangen nur Typ, laufende Nummer, Zeitstempel, normalisierte Koordinaten und Seitenverhältnis. Die Anwendung verwirft alte Positionen ab 400 ms beim nächsten Prüftakt. Die Koordinaten werden mit dem horizontalen Sichtfeld in zwei Bildwinkel umgerechnet. Kein Kompass, keine Radarhöhe und keine vorherige Distanz werden als Ersatz für die optische Peilung eingesetzt.
+- Die Auswertung erzeugt keine Spielbefehle. Es werden keine Bilder durch Flight Assist gespeichert, aufgezeichnet oder über das Heimnetz verteilt. Für die optische Anzeige auf Zusatzgeräten genügt der bisherige HangarView. Es gibt keine Übertragung aus dem Testflug oder einer lokalen Videodatei in die Fluglogik.
+
+---
+
+# Flight Assist 0.5.27 · 29.12.2026
+
+Der lokale Schnittstellenvertrag in src/Proto/sc/game/telemetry/v1 bleibt unverändert. Abgleich am 29.12.2026 mit der [RSI-Telemetriereferenz](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/) und den [Fluginstrumenten](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehicleflightinstruments/).
+
+- Verwendet werden speed, vertical_speed_indicator, heading, radar_altitude, gear, is_landed, IFCS-Kopplung sowie die vorhandene Prüfung von Pilotensitz, Spielstatus und Quantum. Radarhöhe ist der Abstand zum Untergrund. ForceFeedbackFrame meldet Achsenfeedback. Daraus geht keine Kamerapose hervor.
+- Die erkannte deutsche Benachrichtigung in Game.log gilt nur für den Start. Das bestätigte Muster enthält keine zugewiesene Hangarkoordinate. Die Zahl in der Warteschlangenmeldung ist keine nachgewiesene Hangarnummer. ActorLocation liefert Ortsnamen. Im [RSI-Landeleitfaden](https://support.robertsspaceindustries.com/hc/en-us/articles/360020925254-How-to-Land-Your-Ship) ist der sichtbare Marker beschrieben. Der eingebundene Vertrag stellt ihn nicht als Zielvektor bereit.
+- Die manuelle Peilung speichert die aktuelle Kompassrichtung plus relativen Winkel für maximal 45 s. Ohne Distanz erfolgt nur der Kursvergleich. Eine Eingabe in Metern mit gekoppeltem Vorwärtsflug kann für eine kurze Koppelnavigation verwendet werden. Die Horizontalkomponente ist die Wurzel aus dem Quadrat der Gesamtgeschwindigkeit abzüglich des Quadrats des Vertikaltempos. Die Richtung wird aus dem Kompass angenähert. Es fehlt eine unabhängige Messung des Bewegungsvektors. Nach mehr als 0,55 s zwischen verarbeiteten Proben verfällt die Marke. Bei 1,5 s Datenalter endet der aktive Anflug.
+- Die Profile rechnen mit einer Sekunde Reaktionszeit und angenommenen Verzögerungen. Die Bremsstrecke ist v + v²/(2a) in Metern bei v in m/s und a in m/s². Für den entfernungsabhängigen Richtwert bleiben 8 m Reserve und eine untere Grenze von 2 m/s. Die Ergebnisse sind Hinweise.
+- Das gewählte Bild wird in der Anwendung ausgewertet. Für eine laufende automatische Bildschirmabfrage wurde keine ausdrückliche Freigabe belegt. Berücksichtigt wurden [RSI EULA](https://robertsspaceindustries.com/en/eula) und [Nutzungsbedingungen](https://robertsspaceindustries.com/en/tos). Automatische SDK-Aktionen, Spieleingaben, Speicherzugriff und Hooks bleiben außen vor.
+- Das lokale Displayprotokoll ergänzt hangar, visual=hangar und den optionalen Profilwert guide. Das Gerät erhält keine Bilder, Logzeilen, Rufnamen oder Standortkoordinaten. Übertragen werden nur Darstellungsparameter und die relativen Hinweise.
+
+---
+
+# Flight Assist 0.5.26 · 29.12.2026
+
+Die vorhandenen Spielschnittstellen bleiben unverändert. Für die Bereitschaft zählt ein aktuelles Paket mit Spielerdaten außerhalb des Menüs. Die Darstellung akzeptiert nur die vom eingebundenen SDK beschriebenen Schildaufteilungen mit einer, zwei oder vier Flächen. Das Signal für Bodenkontakt beendet den Zielhinweis der Endanflugansicht.
+
+Der Browser meldet dem lokalen Display-Manager die Darstellungsart tiles, ship oder final. Ohne Angabe gilt die Kachelansicht. Die Werte der Vorschau stammen weiter vom PC. Ereignismarker sind lokale Zeitmarken ohne eigene Messwerte. Automatische SDK-Aktionsketten bleiben gesperrt.
+
+---
+
+# Flight Assist 0.5.25 · 29.12.2026
+
+Der SDK-Vertrag bleibt unverändert. VehicleShields.faces in src/Proto/sc/game/telemetry/v1/types.proto beschreibt eine Schildblase, zwei Flächen in der Reihenfolge vorn und hinten oder vier Flächen vorn, hinten, links, rechts. Fehlende Sektoren bleiben neutral. Hülle, Schilde gesamt, Reaktoren, Triebwerke und Waffen verwenden die bereits aufbereiteten Werte des DisplayFeed. Die Silhouette ist modellunabhängig.
+
+Endanflug verwendet Radarhöhe und Vertikalgeschwindigkeit getrennt. Während Quantum sind diese Flugwerte ausgeblendet. Die horizontale Geschwindigkeit im Flugtrainer ist weiterhin eine lokale Schätzung. Statusmeldungen der Browser und die Eingabe per lokalem InputButtons-Polling dienen ausschließlich der Anzeige und dem Flugbuch. Es gibt keine Spielsteuerung, keinen Speicherzugriff und keine neuen SDK-Aktionsketten.
+
+---
+
+# Flight Assist 0.5.24 · 29.12.2026
+
+Die Datenbasis bleibt unverändert. In src/Proto/sc/game/telemetry/v1/types.proto sind altitude (Feld 6, optional) und radar_altitude (Feld 7) getrennt. Für die Anzeige von Radarhöhe ist HasAltitude keine Voraussetzung. Die bisherige Plausibilitätsprüfung und Ausblendung im Quantum-Flug bleiben erhalten.
+
+Die Landungsnote wird lokal aus dem früheren Messpunkt und dem Übergang zum Landestatus abgeleitet. Benötigt werden ein positiver Zeitabstand von höchstens 0,55 Sekunden und plausible Geschwindigkeiten. Der horizontale Wert ist eine Schätzung. Die Warntonpriorisierung und die Browserpause verwenden keine neuen Spielschnittstellen. Automatische SDK-Aktionsketten bleiben gesperrt.
+
+---
+
+# Flight Assist 0.5.23 · 29.12.2026
+
+Die Erweiterungen verwenden vorhandene, lesende Daten. Anzeigen liefern dem PC nur für die Übersicht normierte Kachelkennungen, Positionen, Größen, Seitenschlüssel, Design und Verbindungszustand. Beim aktiv angeforderten PC-Designer wird weiterhin das Layout ausgetauscht. Keine Spielaktionen und keine neue Schnittstelle zum Spiel.
+
+Das Flugbuch verwendet bestätigte Pilotendaten, Bodenkontakt, Vertikal- und Gesamtgeschwindigkeit, Radarhöhe, Fahrwerk, Schilde und Quantum-Status. Horizontaltempo wird als Quadratwurzel aus der Differenz der quadrierten Geschwindigkeiten geschätzt, sofern plausibel. Das Fahrwerksintervall beginnt mit beobachtetem Wechsel auf ausgefahren. Die Streuung basiert auf bis zu 50 Vertikalproben der letzten fünf Sekunden. Sanft bedeutet höchstens 2 m/s Sinken und 5 m/s horizontal, hart mindestens 6 m/s Sinken. Diese Einstufungen sind Anwendungsvorgaben. Der Bericht zählt beobachtete Übergänge und erkannte Warnereignisse. Bei Datenlücken ab 1,5 s werden keine Übergänge konstruiert.
+
+Finanzsummen basieren auf bestätigten Saldoänderungen und benötigen beide Freigaben. Die Kachel für fehlende Werte kennt keine geheimen Freigaben. In mehrdeutigen Fällen nennt sie Prüfschritte. Höhen über Grund oder Triebwerksdaten werden nicht ergänzt, wenn das SDK sie nicht liefert.
+
+---
+
+# Flight Assist 0.5.22 · 29.12.2026
+
+Keine neuen Datenfelder, Spielbefehle oder externen Dienste. Für Anzeigen wird derselbe lokale Telemetriedatensatz wie für die Flugauswertung verwendet. Eine Revision trennt wechselnde Akteure, Schiffsklassen, Pilotenstatus, Sprungzustände und Ziele. Späte Zusatzwerte aus dem vorigen Kontext werden verworfen. Der Spielername dient im Anzeigedienst ausschließlich dem lokalen Abgleich.
+
+Bei einem isolierten Sauerstoffwert null oder einem auffälligen Abfall in atembarer Luft nach hohem bzw. unbekanntem Stand ist eine zweite Probe innerhalb von zwei Sekunden erforderlich. Bildschirmabfragen zählen nicht als Sensorproben. Laufender Abfall bleibt erkennbar. Für das Betreten der Rampe gibt es weiterhin keinen belegten Trigger. Der automatische Gruß nutzt den bestätigten Übergang auf den Pilotensitz und unterscheidet Schiffsklassen.
+
+---
+
+# Flight Assist 0.5.21 · 29.12.2026
+
+Die neuen Anzeigen verwenden weiterhin die lokale, lesende Telemetrie. Die Landeleiste verlangt aktuelle Pilotendaten, positive gültige Radarhöhe und eine endliche Vertikalgeschwindigkeit. Bei ausgewählter Landeseite oder erkannter Landephase wird sie nur außerhalb von Quantum und vor dem Bodenkontakt angezeigt. Die Höhenmessung ist nicht um eine Schiffshöhe korrigiert. Keine Vorhersage des Aufsetzens. Warnungstypen entsprechen den bestehenden Signalen zu Rakete, Annäherung, Boost und Sauerstoff.
+
+Der PC startet eine gerätegebundene, flüchtige Designer-Sitzung. Über GET /events werden neben Messwerten eigene Designer-Ereignisse an dieses Gerät gesendet. POST /design akzeptiert nur im Rahmen der Sitzung das aktuelle Profil mit Anzeigegröße oder Bestätigungen und Abbruch. Nur der lokale PC erstellt und bestätigt Entwürfe. Der Browser bestätigt den Speichervorgang. HEAD /ping misst mit Gerätezugang die Antwortzeit. Alle drei Routen gehören zum optionalen lokalen TLS-Dienst. Keine Befehle an das Spiel, keine Netzwerkroute zum Ändern der PC-Einstellungen. Die vorhandene QR-Kopplung bleibt separat.
+
+---
+
+# Flight Assist 0.5.20 · 29.12.2026
+
+Die Anzeige wertet zusätzlich das bereits gelieferte Game.MenuOpen als Standby aus. Negative Restzeit und Reststrecke werden ausgeblendet. Eine unterbrochene Übertragung und ein Spielmenü haben unterschiedliche Zustände. Die Browserüberwachung prüft den Datenkanal zwischen PC und Browser. Die optionale Kopplung ändert keine Spielberechtigungen.
+
+Die 33 auswählbaren Kacheln enthalten auch berechnete und lokale Werte wie Ankunft, Restzeit und Uhrzeit. Die Schildseiten folgen der gemeldeten Zahl der Flächen. Das Schiffsmodell bei Begrüßungen erfordert weiterhin ein bestätigtes Pilotensitzsignal. Keine neue SDK-Aktion, keine Erkennung der Rampe oder eines Questabschlusses.
+
+---
+
+# CLIN Flight Assist 0.5.19 · 29.12.2026
+
+Es bleibt bei einem bestehenden lokalen gRPC-Telemetriestrom. Die Anzeige liest ausschließlich freigegebene Werte aus FlightSample, Systems und dem zugehörigen TelemetryStreamResponse. Fahrwerk, Flugmodus, Rollen, Crew und Fortbewegung erzeugen die Anzeigesituation. Der Wechsel nach mindestens 550 ms ändert nur die Darstellung. Quantum, Salvage und Mining werden aus den Statuswerten abgeleitet. Danach haben ausgefahrenes bzw. ausfahrendes Fahrwerk, Waffenmodus und Cockpit Vorrang in dieser Reihenfolge. Ein unbesetzter Pilotensitz liefert keine alten Schiffswerte.
+
+Der Gerätekanal ist von der Spielverbindung getrennt. Das optionale Kestrel-Modul stellt die Anzeige per HTTPS und Server-Sent Events bereit. Der einzige schreibende Netzwerkaufruf verbraucht eine befristete Kopplungseinladung. Keine Passphrase, Rohframes, Sitzkennung, Game.log-Zeilen, Missionsdetails oder SDK-Befehle im Browser. Kontostand nur zusätzlich bei freigegebenem Gerät, aktiven Finanzfunktionen und ausgeschalteter Privatsphäre. Die Zugriffsdaten pro Gerät werden als Fingerabdruck gespeichert. Das Zertifikat liegt benutzergebunden geschützt im Datenordner.
+
+Lokale Anzeige mit Zielintervall 50 ms, Netzwerk mit 100 ms und Unterdrückung identischer Frames bis zum nächsten Lebenszeichen. Nach 1,5 Sekunden ohne frisches SDK-Frame liefert der Dienst offline. Browser haben zusätzlich eine Frist von 2,6 Sekunden für ausbleibende Übertragung. Die Werte sind Zielintervalle und keine garantierten Leistungswerte.
+
+---
+
+# CLIN Flight Assist 0.5.18 · 29.12.2026
+
+Für die Erstbegrüßung verwendet CLIN VehicleState.name, manufacturer und class_name aus demselben bestätigten Raumschiff-Pilotenframe. Die tatsächlich aufgezeichneten Paare waren ANVL_Asgard mit Anvil Asgard und ORIG_m80 mit Origin M80. Der Hersteller kann in anderer Schreibweise vorliegen. Bekannte Herstellerpräfixe und Kürzel werden entfernt, Varianten bleiben erhalten.
+
+Falls das Anzeigefeld fehlt oder nur die interne Kennung enthält, wird allein eine bekannte normalisierte Modellbezeichnung nach dem Herstellerkürzel übernommen. Keine Wiedergabe roher technischer Kennungen. Zu Fuß wird kein Modell aus früheren Sitzungen übernommen. Das Sitzereignis, die Mindestdauer und die Erkennung der Rückkehr bleiben unverändert. Keine zusätzlichen SDK-Aufrufe oder Spielaktionen.
+
+---
+
+# CLIN Flight Assist 0.5.17 · 29.12.2026
+
+Im Projekt liegt das Schema sc.game.telemetry.v1 aus SDK 5.0.0. Abgeglichen mit der veröffentlichten RSI-Referenz für [ActorState](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/actorstate/), [GameEventType](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/enums/gameevent-gameeventtype/) und [TelemetryStreamResponse](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/telemetrystreamresponse/).
+
+- Verwendet werden fortlaufende Frames und InGame. Nach OnFoot oder EVA muss Seated mit Pilot, Spaceship und class_name mindestens 0,75 Sekunden bestätigt sein. Eine Verzögerung der Rollenzuweisung wird bis 15 Sekunden ab dem Hinsetzen toleriert. Der Beginn des Hinsetzens beendet die Zeitmessung für die Rückkehr.
+- Ein längerer Empfangsausfall ab 1,5 Sekunden, Menüs und unbekannte Zustände brechen die laufende Erkennung ab. FrontEnd leert die Besuchsliste. Ein beim Verbinden bereits besetzter Pilotensitz wird nach Bestätigung still vorgemerkt.
+- Das SDK dokumentiert Sitzwechsel. Ein eigener Übertritt über eine Rampe ist nicht belegt. In 15.125 aufgezeichneten OnFoot-Frames war vehicle.state.class_name durchgehend leer. Die überprüften Game.logs liefern keine belastbare Eintrittszeile. ClearDriver, ein Spawn, der Türzustand und die Kartenposition sind keine hinreichenden Auslöser.
+- Die optionale Tastenkombination verarbeitet nur eine lokale Benutzermeldung. Keine SDK-Befehle, keine Eingabe an das Spiel und keine Änderung der Protobuf-Dateien.
+
+---
+
+# CLIN Flight Assist 0.5.16 · 29.12.2026
+
+Es wurden keine neuen SDK-Felder, Freigaben oder Spielaktionen hinzugefügt. Neun Aegis-Ansagen verwenden die bestehenden Übergänge geardown, gearup, touchdown, engineOn, engineOff, shieldOn, shieldOff, weaponOn und weaponOff. Unbekannte Schild- oder Waffenwerte belegen kein Abschalten. ops.ATC kommt weiterhin ausschließlich aus der vorhandenen Erkennung einer genehmigten Hangaranfrage im deutschen Game.log. Ein Sprachclip selbst erzeugt kein Ereignis. Ein Hangarplatz, eine Toröffnung, eine Start- oder Landeerlaubnis werden daraus nicht abgeleitet.
+
+---
+
 # CLIN Flight Assist 0.5.15 · 21.12.2026
 
 Unveränderte Telemetrie. Der Boost-Monitor nutzt vehicle.state.flight.instruments.boost.reserves im Bereich 0 bis 1. Audio und HUD werden lokal erzeugt. Keine zusätzlichen SDK-Aktionen oder Lagewerte.

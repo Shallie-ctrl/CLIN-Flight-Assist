@@ -1,12 +1,12 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title CLIN Flight Assist - Deployment
+title Flight Assist - Deployment
 
 for /f "delims=" %%v in ('powershell -NoProfile -Command "(Get-Content version.json -Raw | ConvertFrom-Json).version"') do set "VERSION=%%v"
 if not defined VERSION goto failed
 
-echo CLIN Flight Assist v%VERSION%
+echo Flight Assist v%VERSION%
 
 for /f "delims=" %%b in ('git branch --show-current') do set "BRANCH=%%b"
 if not "%BRANCH%"=="main" goto failed
@@ -36,7 +36,7 @@ if errorlevel 1 goto dirty
 git push origin main
 if errorlevel 1 goto failed
 
-git tag -a v%VERSION% origin/main -m "CLIN Flight Assist v%VERSION%"
+git tag -a v%VERSION% origin/main -m "Flight Assist v%VERSION%"
 if errorlevel 1 goto failed
 
 git push origin v%VERSION%

@@ -85,7 +85,7 @@ public sealed record HudExchange(int Version,string Name,Dictionary<int,HudLook>
            data.Name.Any(char.IsControl)||data.Items?.Count!=35||data.Items.Any(p=>
            p.Key is <1 or >36 or 2||p.Value?.Valid()!=true||
            !System.Text.RegularExpressions.Regex.IsMatch(p.Value.Color,@"\A#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?\z")||
-           p.Value.Group.Any(char.IsControl)))throw new InvalidDataException("Ungültiges CLIN HUD-Profil.");
+           p.Value.Group.Any(char.IsControl)))throw new InvalidDataException("Ungültiges HUD-Profil.");
         return data;
     }
 }

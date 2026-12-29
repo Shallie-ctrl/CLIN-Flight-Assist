@@ -1,16 +1,24 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
     <UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable><ImplicitUsings>disable</ImplicitUsings>
     <AssemblyName>CLIN.FlightAssist</AssemblyName>
+    <Product>Flight Assist</Product>
+    <AssemblyTitle>Flight Assist</AssemblyTitle>
+    <Company>Flight Assist</Company>
+    <AssemblyName Condition="'$(FlightAssistTrial)' == 'true'">FlightAssist</AssemblyName>
+    <DefineConstants Condition="'$(FlightAssistTrial)' == 'true'">$(DefineConstants);CLIN_DESKTOP_TRIAL</DefineConstants>
     <RootNamespace>Clin.FlightAssist</RootNamespace>
-    <Version>0.5.15</Version>
-  <ApplicationIcon>CLIN_FlightAssist_Ship.ico</ApplicationIcon>
+    <Version>0.5.31</Version>
+  <ApplicationIcon>FlightAssist.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
-    <Resource Include="CLIN_FlightAssist_Ship.ico" />
+    <Resource Include="FlightAssist.ico" />
+    <Resource Include="FlightAssist-Tray.ico" />
+    <Content Include="VoiceSamples/ATC-*.wav" CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" TargetPath="Voices/FlightAssist/%(Filename)%(Extension)" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
     <PackageReference Include="NAudio" Version="2.2.1" />
     <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.20.1" />
@@ -20,5 +28,13 @@
     <PackageReference Include="System.Speech" Version="8.0.0" />
     <Protobuf Include="Proto/sc/game/telemetry/v1/types.proto" ProtoRoot="Proto" GrpcServices="None" />
     <Protobuf Include="Proto/sc/game/telemetry/v1/api.proto" ProtoRoot="Proto" GrpcServices="Client" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="QRCoder" Version="1.7.0" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+    <Content Include="Displays/Licenses/*.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Displays/Tracker.html" LogicalName="FlightAssist.Tracker.html" />
+    <EmbeddedResource Include="Displays/Panel.html" LogicalName="CLIN.Panel.html" />
   </ItemGroup>
 </Project>

@@ -1,3 +1,213 @@
+# Flight Assist 0.5.31 · 29.12.2026
+
+## Control Deck einrichten
+
+1. Die alte Version über das Tray beenden und das ZIP komplett in einen neuen Ordner entpacken. FlightAssist.exe starten. Das Testprofil FlightAssist-Desktop0531T1 übernimmt ausgewählte Einstellungen der Vorgängerversion. Telemetrie erneut verbinden und das Tablet neu koppeln.
+2. In Star Citizen Game Telemetry und Game Telemetry Actions einschalten. Die Passphrase nur am PC eingeben. Im Pilotensitz das Spielmenü schließen.
+3. In Flight Assist unter Displays die Zusatzanzeigen aktivieren. Für Tablet oder Handy das private Heimnetz starten und per QR koppeln. Bei einem zweiten Monitor das Fenster öffnen. Nur bei vertrauenswürdigen Geräten „Steuerung“ anhaken. Diese Freigabe endet beim Neustart.
+4. Am Gerät die untere Seitenleiste zur Seite „Control Deck“ schieben. „Bearbeiten“ erlaubt Platzierung, Größe und Reihenfolge. Die Kacheln lassen sich auch auf eigene Seiten setzen. Unter Einstellungen eine Seite je Schiffsmodell und Flugphase auswählen. Die PC-Vorschau bleibt für Spielbefehle gesperrt.
+5. Zuerst im sicheren Stand z. B. das Licht testen. Erst die Spielreaktion prüfen. „Vom Spiel angenommen“ ist eine Befehlsbestätigung. Der tatsächliche Zustand erscheint nur bei vorhandener Rückmeldung. Für Licht und ATC fehlt diese Anzeige. Kritische Schalter nach kurzer Pause innerhalb von vier Sekunden bestätigen. „Alle sperren“ am PC entzieht die Steuerfreigaben.
+
+## Energie und Eingabegeräte
+
+Auf der Seite „Energie“ verändern − und + ausschließlich den PLAN für Waffen, Schilde, Triebwerke, Kühler und Radar. Die Balken sind lokale Notizen je Browser und Schiffsmodell. Ohne Modell gilt ein allgemeiner Plan. Bis zu 20 Punkte sind je Zeile darstellbar. Es gibt keine Budgetprüfung und keine Telemetrie für die echte Pip-Anzahl. Die Planwerte bleiben außerhalb des exportierten Layouts.
+
+Unter Displays → Control Deck → SDK neu prüfen die Aktionsliste aktualisieren. „SDK-Liste kopieren“ kopiert nur die Aktionsnamen. Unter Diagnose werden passende Energieschritte zur manuellen Zuordnung angeboten. Erst nach geprüfter Zuordnung, Speichern und Freigabe erscheinen getrennte Live-Tasten. Ein Tastendruck fordert einen Schritt an. Die untersuchte Liste enthält keine solchen Einzelschritte. Waffen-PIPs bezeichnen Zielhilfen.
+
+Ein freier Windows-Joystickknopf oder eine Buttonbox kann im Diagnosefeld einzeln belegt werden. Eine Zeile wie J1:B8=lights+ verbindet Knopf 8 des ersten Geräts mit Licht an. Zuordnungen speichern und die Joystickfreigabe für diese Sitzung aktivieren. Das Spiel muss im Vordergrund sein. Doppelte Spielbelegung vermeiden. Kritische Befehle sind ausgeschlossen. Keine Tastatursimulation und keine Makros.
+
+---
+
+# Flight Assist 0.5.30 · 29.12.2026
+
+## Automatische Hangarverfolgung einschalten
+
+1. Bisherige Version über das Tray beenden. Das gesamte ZIP in einen neuen Ordner entpacken und FlightAssist.exe starten.
+2. Unter Hangar Assist die Optionen „Hangar Assist aktiv“, „Cockpit-Overlay“ und „Hangar automatisch verfolgen“ einschalten. Einstellungen speichern. Falls „Widgets einschalten“ erscheint, den Schalter betätigen.
+3. Das Vorschaufenster geschlossen lassen und ins Spiel wechseln. Flight Assist kann im Tray bleiben. Bei verbundenem Spiel im Pilotensitz abheben. Nach drei passenden Bildern erscheint die Peilung. Die Automatik bleibt für weitere Anflüge und Programmstarts gespeichert.
+
+Über „Zielverfolgung beenden“ pausierst du die Suche für die Sitzung. „Automatik fortsetzen“ im Hangar Assist oder „Hangar-Automatik fortsetzen“ im Tray schaltet sie wieder ein. Zum dauerhaften Abschalten den Haken entfernen und speichern. Der Test und die manuelle Fensterauswahl bleiben unter „Zielverfolgung öffnen“ verfügbar.
+
+Die App sucht die grüne Hangarschrift lokal im aktiven Spielfenster. Sie kann weder das zugewiesene Tor noch einen freien Flugweg garantieren. Den Funkkontakt mit ATC und die Steuerung übernimmst du selbst. Windows-Liveprüfung offen. Ausführliche Bedienung in START_0.5.30.txt. Frühere Anleitungen gelten für ihre jeweiligen Versionen.
+
+---
+
+# Flight Assist 0.5.29 · 29.12.2026
+
+## Den Anflug direkt im Spiel sehen
+
+1. FlightAssist.exe starten. Unter Hangar Assist „Hangar Assist aktiv“ und „Cockpit-Overlay“ einschalten und die Einstellungen speichern. Falls „Widgets einschalten“ erscheint, den Schalter drücken. Er betrifft alle Widgets.
+2. Für eine Sichtprobe „Overlay testen · 15 s“ wählen und innerhalb von 45 Sekunden mit Alt + Tab zu Star Citizen wechseln. Ein orangefarbenes Beispielziel bewegt sich 15 Sekunden über dem Spielfenster. Der Test benötigt keine Fensterfreigabe. „Testflug“ bleibt die unabhängige Vorschau.
+3. Für die optische Verfolgung „Zielverfolgung öffnen“ und „Im Spiel anzeigen“ wählen. Ausschließlich das Star-Citizen-Fenster freigeben. Die Freigabe offen lassen und ins Spiel wechseln. Im verbundenen Spiel startet die Führung im Pilotensitz nach dem Abheben. Ohne Telemetrie erscheint die lokale Bildrichtung mit dem Hinweis „NUR BILD“.
+4. Zum Beenden im Tray „Zielverfolgung beenden“ oder in der Verfolgung „Stopp“ drücken. Bei verdecktem Overlay den randlosen Fenstermodus ausprobieren.
+
+Der Korridor folgt der sichtbaren Hangarschrift. Er bestätigt weder Torzuweisung noch Hindernisfreiheit. Die Kamera zentrieren und die Landefläche selbst prüfen. Die native Anzeige über dem laufenden Spiel ist noch nicht praktisch abgenommen.
+
+Die Testkopie in einen neuen Ordner entpacken. Die ältere Version vorher im Tray beenden. Weitere Hinweise in START_0.5.29.txt. Die folgenden Abschnitte dokumentieren frühere Versionen.
+
+---
+
+# Flight Assist 0.5.28 · 29.12.2026
+
+## Automatische Hangarverfolgung ausprobieren
+
+Entpacke die Windows-Testkopie in einen eigenen Ordner und starte FlightAssist.exe. Aktiviere den Hangar Assist, speichere das horizontale Sichtfeld und öffne „Zielverfolgung öffnen“. Im Testflug bewegt sich ein Beispielziel. Die lokale Videovorschau funktioniert ohne Spiel. Die Browserdatei FlightAssist-0.5.28-Tracking.html kann die Führung in der Windows-App nicht auslösen.
+
+Für den Livebetrieb in der App „Spielfenster wählen“, nur Star Citizen auswählen und zurück ins Cockpit wechseln. Mit gültigen Flugdaten startet der Anflug, wenn die grüne Hangarschrift dreimal hintereinander erkannt wurde. Bei Verlust entfällt die Richtung. Der Kreis folgt einer Bildposition. Überprüfe deine Landeerlaubnis, das tatsächliche Tor und den freien Weg selbst. Stopp beendet die Fensterfreigabe. Weitere Hinweise stehen in START_0.5.28.txt.
+
+Experimenteller Windows-Teststand mit separatem Profil. Die Windows-Fensterauswahl und ein echter Star-Citizen-Anflug sind noch offen. Die [RSI-EULA](https://robertsspaceindustries.com/en/eula) regelt Drittsoftware. Eine ausdrückliche Bestätigung für die optische Auswertung liegt nicht vor. Die automatische Bildauswertung ist beim Start aus.
+
+---
+
+# Flight Assist 0.5.27 · 29.12.2026
+
+## Hangar Assist
+
+Der Anflugassistent ist zunächst aus. Auf der neuen Seite aktivieren, speichern und die Übung starten. Für den Livebetrieb gibt es Automatik nach erkannter ATC-Freigabe oder manuellen Start. Der Pilot setzt die Referenz. Eine markierte Sichtlinie ist keine Freigabe des Flugwegs. Die Anleitung steht in START_0.5.27.txt.
+
+Die Windows-Testkopie nutzt FlightAssist.exe und ein eigenes Profil. Der reguläre Windows-Build bleibt im bestehenden Installationspfad. Die Testkopie und der reguläre Build sind getrennte Ausgaben. Keine Veröffentlichung.
+
+---
+
+# Flight Assist 0.5.26 · 29.12.2026
+
+Korrekturen in dieser Testversion
+
+• Den bisherigen Stand über das Tray beenden und das vollständige ZIP in
+  einen neuen Ordner entpacken. FlightAssist.exe starten.
+• Für den Systemcheck eine aktive Spielsitzung öffnen. Im Menü,
+  bei Simulation und ab 1,5 s Datenalter gibt es keine Bereitschaft.
+• Der Konfliktsimulator überspringt deaktivierte Gefahren. Für den
+  Vergleich mindestens zwei aktive Gefahren wählen. Beim Hörtraining
+  erscheint die Lösung erst nach deiner Antwort.
+• Im Endanflug erscheint nach dem Aufsetzen „Gelandet“. Der Manager
+  zeigt die Werte der Großansicht. Die Kopie betrifft die Kachelseite.
+• Flugbuchmarken enthalten keine Messwerte. Beim Anklicken springst du
+  bis zu fünf Sekunden vor die Marke. Nach „Sitzung abschließen“ bleibt
+  der Verlauf beim Gehen erhalten, bis die neue Aufzeichnung beginnt.
+• Die Testkopie hat ein eigenes Profil. Browser vorher exportieren und
+  Geräte neu koppeln. Das Trainingsarchiv bleibt im jeweiligen Profil.
+
+Alle bisherigen Funktionen bleiben enthalten. Die vollständige Anleitung ist START_0.5.26.txt. Die Testgrenzen stehen in KNOWN_ISSUES.md und TEST_RESULTS.md.
+
+---
+
+# Flight Assist 0.5.25 · 29.12.2026
+
+Erster Test der zehn Ergänzungen
+
+• Bisherige Version über das Tray beenden. Das gesamte ZIP in einen
+  neuen Ordner entpacken und FlightAssist.exe starten.
+• Unter Hilfe das Tutorial mit 14 Schritten oder die Displays-Tour mit
+  26 Schritten öffnen. Für reine Sprachansagen und Warntöne kannst
+  du die Zusatzanzeigen ausgeschaltet lassen.
+• Unter Flugbuch nach dem Start den Systemcheck ansehen. Nach dem
+  Verbinden „Erneut prüfen“ wählen. Die Ansage ist freiwillig.
+• Unter Warntöne → Audioausgänge ein Gerät für die Töne wählen und
+  übernehmen. Mit niedrigem Pegel beide Ausgänge einzeln prüfen.
+  Bei Bedarf kritische Töne ab Priorität 4 auf beiden ausgeben.
+• Unter Warntöne den Konfliktsimulator mit mehreren Gefahren starten.
+  Im Hörtraining mit Strg zwei bis acht Töne wählen und raten.
+• Unter Flugbuch → Blackbox eine freie Taste wie J2:B4 oder Ctrl+F8
+  speichern. Während Star Citizen im Vordergrund läuft kurz drücken.
+  Im Flugbuch Live wählen und die Marke in der Liste anklicken.
+  Die Wiedergabe beginnt bis zu fünf Sekunden vor der Marke.
+• Für den Flugtrainer die lokale Aufzeichnung und das Speichern über
+  Sitzungen aktivieren. Ziele für Sinken und Horizontaltempo einstellen.
+  Der erste Trend braucht zehn gültige Landungen desselben Modells.
+  Der Privatmodus sperrt neue Trainingswerte und die Anzeige des Archivs.
+• In der Display-Demo oder auf dem Gerät ☰ öffnen. Unter Großansicht
+  zuerst Schiffsübersicht ausprobieren. Für Endanflug in der Demo
+  zusätzlich die Situation Landung wählen. Durch Antippen des Sinkziels
+  veränderst du das Band. Bis zu vier Lieblingswerte festlegen.
+  Die Automatik verwendet die Großansichten auf Systeme und Landung.
+• Im PC-Designer kannst du diese Änderungen vor dem Speichern am
+  verbundenen Gerät prüfen. „Verwerfen“ stellt dessen Profil wieder her.
+• Unter Displays die Geräteübergabe mit ein bis sechs Instrumenten
+  aktivieren und speichern. Einen verbundenen Browser schließen und bei
+  laufender Telemetrie etwa sechs Sekunden warten. Am Hauptmonitor
+  erscheint die Ersatzanzeige. Bei Rückkehr verschwindet sie wieder.
+  Ein bewusster Stopp des Heimnetzes beendet auch die Ersatzanzeige.
+• Vor dem Wechsel das Profil im Browser exportieren. Geräte müssen
+  in dieser getrennten Windows-Testkopie neu gekoppelt werden.
+
+Alle Änderungen und Testgrenzen stehen in PROJECT_STATUS, TEST_RESULTS und KNOWN_ISSUES. Die vollständige Anleitung ist START_0.5.25.txt.
+
+---
+
+# Flight Assist 0.5.24 · 29.12.2026
+
+Eigenständige Windows-Testversion. Bisherige Version über das Tray beenden, Paket vollständig in einen neuen Ordner entpacken und FlightAssist.exe öffnen. Anleitung in START_0.5.24.txt. Die Zusatzanzeigen sind im neuen Testprofil optional und zunächst aus. Testgrenzen stehen in TEST_RESULTS.md und KNOWN_ISSUES.md.
+
+- Zusatzanzeigen bleiben optional. Beim bewussten Stopp signalisiert der PC verbundenen Browsern die Pause. Nach Neustart des Heimnetzes genügt bei unveränderter Kopplung „Erneut verbinden“. Die automatische Wiederverbindung bleibt bei einer Unterbrechung aktiv.
+- Temporäre Seiten aus dem Display-Manager überschreiben die manuelle Seitenwahl nicht mehr. Gespeicherte und exportierte Profile behalten die lokale Wahl. Ein zu großes Profil ersetzt den letzten gültigen Browserstand nicht.
+- Radarhöhe funktioniert in Zusatzanzeigen und Flugbuch unabhängig von der optionalen Höhe über dem Meeresspiegel.
+- Bei fälligen Warntonwiederholungen entscheidet die Priorität, bei Gleichstand die Wartezeit. Nur die aktuelle Schildstufe wiederholt sich. Fehlende Treibstoffwerte stoppen die jeweilige Wiederholung.
+- Die Wiedergabe folgt den Zeitstempeln. Bei letzter Probe im Steigflug oder gleichem Zeitstempel gibt es keine Landungsnote und keinen Kommentar. Ein Fahrwerkswechsel am Boden zählt nicht zum folgenden Anflug.
+- Hilfe, Tutorial, mobile Kurzhilfe und Testanleitung sind aktualisiert.
+
+---
+
+# Flight Assist 0.5.23 · 29.12.2026
+
+[Einstieg und Bedienung](START_0.5.23.txt) · [Funktionsstatus](PROJECT_STATUS.md) · [Prüfprotokoll](TEST_RESULTS.md)
+
+Die Windows-Testkopie hat ein separates Profil. Zusatzanzeigen sind bei neuen Profilen ausgeschaltet. Aufzeichnung, Ansagen und Widgets arbeiten unabhängig. Die Navigation enthält jetzt Warntöne und Flugbuch. Die erste Tour umfasst neun, die Display-Tour 22 Schritte. Der Display-Manager verwendet das bestehende lokale HTTPS-Heimnetz.
+
+Das bestehende Windows-Buildverfahren bleibt erhalten. Separates Testpaket mit „dotnet publish src -c Release -r win-x64 --self-contained true -p:FlightAssistTrial=true -o Testausgabe“ erzeugen. Das Werkzeug „python tools/DisplayCheck/demo.py Testausgabe“ erzeugt beide HTML-Demos. Für die Warnton-Hörprobe „dotnet run --project tests -c Release -- --signal-samples samples.json“ und anschließend „python tools/DisplayCheck/sounds.py samples.json Testausgabe“ ausführen. Die privaten Aegis-Aufnahmen bleiben außerhalb des Quellarchivs.
+
+---
+
+# Flight Assist 0.5.22 · 29.12.2026
+
+Korrekturversion mit getrenntem Windows-Testprofil. [Kurzanleitung](START_0.5.22.txt) und [Prüfprotokoll](TEST_RESULTS.md). Beim Wechsel das Browserprofil vorher exportieren und Mobilgeräte neu koppeln. Die bisherige Installation bleibt erhalten. Der Display-Designer ist unter Displays beim gekoppelten Gerät erreichbar. Unter Hilfe → Displays-Tour führt „Zum PC-Designer“ direkt zum Abschnitt. Build und Demos entstehen wie in 0.5.21 beschrieben mit der neuen Versionsnummer. Zusätzliche englische Aegis-Dateien gehören ausschließlich zur privaten Testkopie.
+
+---
+
+# Flight Assist 0.5.21 · 29.12.2026
+
+Der Einstieg steht in [START_0.5.21.txt](START_0.5.21.txt). Unter Displays beim gekoppelten Gerät „PC-Designer“ wählen. Menü und Editor am Gerät vorher schließen. Änderungen erscheinen dort sofort als Vorschau. „Übernehmen“ speichert, „Verwerfen“ beendet die Vorschau. Einführungen unter Hilfe → Displays-Tour und direkt am Gerät unter ☰.
+
+Den Testbuild mit .NET 8 über `dotnet publish src -c Release -r win-x64 --self-contained true -p:FlightAssistTrial=true -o Testausgabe` in einen frischen Ordner schreiben. Die regulären Windows- und Installer-Skripte bleiben erhalten. Die beiden eigenständigen Browserdemos werden mit `python tools/DisplayCheck/demo.py Testausgabe` aus dem eingebetteten Display erstellt. Beide verwenden Beispieldaten. Die englischen Aegis-Aufnahmen bleiben ausschließlich in der privaten Testkopie.
+
+---
+
+# Flight Assist 0.5.20 · 29.12.2026
+
+Flight Assist ist ein eigenständiger Flugassistent für Star Citizen. Den Schnellstart findest du in [START_0.5.20.txt](START_0.5.20.txt). Unter Hilfe stehen Tutorial, Displays-Tour, Suchfilter und Programminfos. Im Display selbst öffnet ☰ → Kurzhilfe zum Display die Anleitung. Die vier Designs heißen Classic, Glass, Tactical und Minimal.
+
+Für den getrennten Windows-Testbuild mit .NET 8 aus dem Projektordner `dotnet publish src -c Release -r win-x64 --self-contained true -p:FlightAssistTrial=true -o Testausgabe` ausführen. In einem frischen Ausgabeverzeichnis FlightAssist.exe starten. Das reguläre Projekt verwendet die bisherigen Build- und Installer-Skripte. Die englischen Aegis-Spieldateien sind nur in der privaten Testkopie enthalten. Die lokale Vorschau src/Displays/Panel.html verwendet im normalen Dateibrowser ausschließlich Simulationsdaten.
+
+Die älteren Abschnitte sind der bisherige Verlauf. Die dortigen Versions- und Produktnamen beschreiben den damaligen Stand.
+
+---
+
+# CLIN Flight Assist 0.5.19 · 29.12.2026
+
+**Displays** ergänzt CLIN um eigenständige Monitorfenster, einen grafischen Editor und die optionale Anzeige auf Mobilgeräten im Heimnetz. Die vier Designs heißen CLIN Classic, Glass, Tactical und Minimal. Schnellstart und Kopplung in [START_0.5.19.txt](START_0.5.19.txt). Externe Freigaben sind beim Erststart aus. Für lokale Displayfenster wird die Microsoft Edge WebView2 Runtime benötigt.
+
+Die Browseroberfläche liegt in src/Displays/Panel.html. Direkt als lokale Datei geöffnet zeigt sie eine gekennzeichnete Simulation. Die normale CLIN-Anwendung lädt die eingebettete Oberfläche für ihre lokalen Fenster oder stellt sie nach Aktivierung über HTTPS bereit. Keine Verbindung zu einem externen Hosting-Dienst. Standalone bleibt erhalten.
+
+---
+
+# CLIN Flight Assist 0.5.18 · 29.12.2026
+
+**„Willkommen an Bord der Asgard, Commander Entrophie.“** Unter Copilot → Voice Studio → Begrüßung und Rückkehr · Pilotensitz die Erstbegrüßung einschalten, „Schiffsmodell in der Begrüßung nennen“ aktiviert lassen und den Rufnamen eintragen. Das Modell kommt vom aktuell bestätigten Pilotensitz. Details und Testanleitung in [START_0.5.18.txt](START_0.5.18.txt).
+
+---
+
+# CLIN Flight Assist 0.5.17 · 29.12.2026
+
+Unter **Copilot → Voice Studio → Begrüßung und Rückkehr · Pilotensitz** die Ansagen vorhören und einzeln aktivieren. Der erste bestätigte Wechsel auf den Pilotensitz löst die Begrüßung aus. Nach einer längeren Pause gibt es auf Wunsch eine kürzere Ansage. Leichter Hall lässt sich abschalten. Siehe [START_0.5.17.txt](START_0.5.17.txt) für den Testablauf, die optionale Taste und die Grenzen der Erkennung.
+
+---
+
+# CLIN Flight Assist 0.5.16 · 29.12.2026
+
+Die Windows-Testkopie startet mit eigenem Profil. Anleitung in [START_0.5.16.txt](START_0.5.16.txt). Cockpit und Hangar lassen sich im Voice Studio einzeln vorhören und aktivieren. Unter Copilot → Stimme stehen sieben weitere Piper-Modelle zur Auswahl. Die Aufnahmen, Herkunft und Grenzen sind in [STIMMEN.md](STIMMEN.md) beschrieben. Standalone bleibt erhalten. Keine Veröffentlichung.
+
+---
+
 # CLIN Flight Assist 0.5.15 · 21.12.2026
 
 Copilot → Ansagen → Boost · Warnstufen → Ton… und ▶. Anleitung und Testablauf in START_0.5.15.txt. Hover Assist ist standardmäßig transparent.

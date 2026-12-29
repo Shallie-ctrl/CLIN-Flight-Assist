@@ -1,3 +1,176 @@
+# Flight Assist 0.5.31 · 29.12.2026
+
+- Neue Seiten Control Deck und Energie mit 14 zusätzlichen Kacheltypen. PC-Designer, Gruppenprofile und Seiten je Schiff bleiben verwendbar.
+- Lokale SDK-Abfrage, kopierbare Liste, getrennte Freigabe je Gerät und Sitzung, Einmalanforderungen und Bestätigung kritischer Befehle. Joystick-Einzelbelegung optional.
+- Lokale Pip-Planung mit Farbbalken. Eigene Live-Schritte nur bei gemeldeter und zugeordneter Aktion.
+- Eigene Seiten werden über numerische Kopiekennungen erkannt. Die Energieseite zählt nicht mehr gegen das Limit von zwölf Kopien. Einführung, Tour, Kurzhilfe und Hinweise zur Steuerung aktualisiert.
+
+---
+
+# Flight Assist 0.5.30 · 29.12.2026
+
+- „Hangar automatisch verfolgen“ speichert die Entscheidung für weitere Anflüge und Neustarts. Kein manuelles Öffnen der Verfolgung oder Auswählen eines Fensters im Automatikbetrieb erforderlich.
+- Lokale Bildauswertung des aktiven Star-Citizen-Fensters ergänzt. Der bisherige manuelle Weg bleibt verfügbar. Die Automatik merkt sich einen eigenen Zielversatz in Prozent der Schrifthöhe.
+- Fokuswechsel und Aufsetzen geben die Bildquelle frei. Stoppen und Fortsetzen sind über Hangar Assist und Tray möglich. Bei verlorener Telemetrie kein stiller Wechsel zum reinen Bildbetrieb.
+- Abtastung für hohe Auflösungen angepasst, nachdem eine große Hangarbeschriftung bei 2560 × 1440 übersehen wurde.
+- Regressionstests, lokale Bildwiedergabe für Entwickler, Tutorial, Suchhilfe, Profilübernahme und Installationshinweise erweitert.
+
+---
+
+# Flight Assist 0.5.29 · 29.12.2026
+
+- Im Verfolgungsfenster führt „Im Spiel anzeigen“ zur Auswahl eines einzelnen Fensters. Bei deaktivierten Widgets oder abgeschaltetem Cockpit-Overlay erscheint ein Hinweis.
+- Die Zielmarkierung umfasst einen gelben Kreis, Schriftklammern und den Korridor. Im Spiel werden außerdem Bildversatz und Schriftähnlichkeit angezeigt. Ohne Telemetrie sind keine Geschwindigkeits- oder Bremswerte sichtbar.
+- Eigener Overlay-Test ab Spielfokus, 15 Sekunden Dauer und Abbruch nach 45 Sekunden ohne Wechsel ins Spiel. Aufruf auch aus dem Tray. Der Test sendet keine Beispielwerte in die Live-Führung.
+- Testprofil, Suchhilfe, Tutorial und Windows-Paket aktualisiert.
+
+---
+
+# Flight Assist 0.5.28 · 29.12.2026
+
+- Optionale Zielverfolgung über ein freigegebenes Fenster ergänzt. Die Führung startet nach drei passenden Bildern mit gültigen Flugdaten. Der vertikale Zielversatz ist einstellbar.
+- Der Hangar Assist zeigt jetzt horizontale und vertikale Bildrichtung im Cockpit und auf Wunsch auf verbundenen Displays. Bei unklarer Schrift oder Bildausfall erscheint kein Korridor.
+- Veraltete Bildmeldungen, Mehrdeutigkeiten und Sprünge werden verworfen. Ein erkannter Wechsel zu „LANDING GEAR“ darf die alte Peilung nicht verlängern. Bei Richtungsverlust werden offene Peilungsansagen entfernt.
+- Neuer lokaler Testflug, Videovorschau mit Pause und Zeitleiste, Stopp im Tray und separate HTML-Vorschau.
+- Tutorial, Displays-Tour, Suchhilfe, Testprofil, Installerverweise, Browserprüfungen und Regeltests erweitert.
+
+---
+
+# Flight Assist 0.5.27 · 29.12.2026
+
+- Neue Seite Hangar Assist mit automatischem Start bei erkannter Hangarfreigabe, manuellem Start, optionaler Tastatur- und Joystickbelegung, Abschaltung beim Landen und eigenem Übungsmodus.
+- Sichtlinie manuell setzen oder einen Marker auf einem ausgewählten Standbild anklicken. Rahmen und Trichter mit Sichtfeld, Akzent, Deckkraft und Nachtmodus. Schematische Draufsicht bei vorhandener Schätzung.
+- Geschwindigkeitsstufen, vier zuweisbare Profile und acht Ereignisse für Warntöne und Voice Studio. Flugbuch mit Tempobewertung und roten Phasen.
+- Automatischer Wechsel auf Wunsch für verbundene Geräte, Rückkehr und Einzelabschaltung. Anzeige in allen vier bisherigen Designs. Offline-Demo ergänzt.
+- Zeitstempel beim Start vereinheitlicht, Schwellenübertritt bei 50 Metern stabilisiert, veraltete Hinweise verworfen und Layout für kleine Geräte korrigiert.
+- Tutorial auf 17 und Displays-Tour auf 28 Schritte erweitert. Suchhilfe, Installationshinweis und Windows-Testprofil aktualisiert.
+
+---
+
+# Flight Assist 0.5.26 · 29.12.2026
+
+- Systemcheck erkennt Menü, fehlende Spielerdaten, veraltete Pakete und Simulation. Eine automatische Ansage setzt einen nutzbaren Audioausgang voraus.
+- Hörtraining verbirgt die Lösung in der Statuszeile. Der Konfliktsimulator respektiert deaktivierte Gefahren. Echte Meldungen beenden laufende Übungstöne und Testansagen. Bei einem Wechsel des Reiters bleibt die vorläufige Geräteauswahl erhalten. Fehlende Ausgänge sind markiert.
+- Bei Gefahrenstufen gilt die Schwelle für den aktuellen Messwert. Die Toleranz von zwei Prozentpunkten greift nur für das erneute Auslösen. Ein fehlender Wert beendet die Wiederholung. Bei kurzem Aussetzer löst derselbe Wert keine doppelte Ansage aus.
+- Endanflug blendet die Sinkempfehlung am Boden und bei ungültigen Werten aus. Der Display-Manager zeigt die Werte der aktiven Großansicht. Unbekannte Schildaufteilungen bleiben leer. Nach dem Ausschalten werden alte Browsermeldungen im Manager verworfen.
+- Ereignismarker speichern nur den Zeitpunkt und das Modell. Die Zeitreihe behält ihren Abtastrhythmus. Beim Gehen nach dem manuellen Sitzungsende bleibt der Verlauf erhalten. Die erste Buchung nach einem Sitzungswechsel zählt zur neuen Sitzung.
+- Vorgemerkte Berichte werden bei Löschung verworfen. Bei einem Schreibfehler kehren die Schalter für das Trainingsarchiv, die Trendansage und den gesprochenen Systemcheck zum gespeicherten Zustand zurück.
+
+---
+
+# Flight Assist 0.5.25 · 29.12.2026
+
+| Nr. | Funktion | Status | Verhalten |
+|---:|---|---|---|
+| 1 | Geräteübergabe | Implementiert | Ein bis sechs gewählte Werte am PC nach etwa sechs Sekunden ohne Status eines zuvor aktiven Browsers. |
+| 2 | Instrumentenzeile | Implementiert | Bis zu vier Werte pro Display. Auswahl bleibt über Seitenwechsel erhalten. |
+| 3 | Schiffsübersicht | Implementiert | Animiertes Schema mit Hülle, Systemzuständen und einer, zwei oder vier Schildflächen. |
+| 4 | Endanflug | Implementiert | Radar, Fahrwerk, Geschwindigkeit und bewegte Vertikalanzeige mit wählbarem Sinkziel. |
+| 5 | Konfliktsimulator | Implementiert | Zwei bis acht Gefahren, Prioritätsfolge, Beispielton bei fehlender Tonzuweisung, optionale Testansage. |
+| 6 | Hörtraining | Implementiert | Zufällige Auswahl aus zwei bis acht Werkstönen oder eigenen Tönen, Auflösung und Verwechslungsstatistik. |
+| 7 | Audioausgänge | Implementiert | Getrennte Pegel und Geräte für Sprach- und Tonanteil. Kritische Töne optional auf beiden. |
+| 8 | Ereignismarker | Implementiert | Freie Taste oder Schaltfläche im Flugbuch, bis zu fünf Sekunden Vorlauf im aktuellen Abschnitt. |
+| 9 | Systemcheck | Implementiert | Nach dem Start und auf Knopfdruck, optional mit kurzer Ansage bei freiem Kanal. |
+| 10 | Flugtrainer | Implementiert | Optionales lokales Archiv, Ziele und Bestwerte pro Modell, Trend und freiwillige Ansage. |
+
+Tutorial, Displays-Tour, Hilfesuche und mobile Kurzhilfe erweitert. Die Wiedergabe verwirft nach dem Löschen auch einen pausierten Ausschnitt. Die Sprachverarbeitung begrenzt übersteuerte PCM-Werte. Die Testkopie berücksichtigt das Profil von 0.5.24.
+
+---
+
+# Flight Assist 0.5.24 · 29.12.2026
+
+- Zusatzanzeigen bleiben optional. Beim bewussten Stopp signalisiert der PC verbundenen Browsern die Pause. Nach Neustart des Heimnetzes genügt bei unveränderter Kopplung „Erneut verbinden“. Die automatische Wiederverbindung bleibt bei einer Unterbrechung aktiv.
+- Temporäre Seiten aus dem Display-Manager überschreiben die manuelle Seitenwahl nicht mehr. Gespeicherte und exportierte Profile behalten die lokale Wahl. Ein zu großes Profil ersetzt den letzten gültigen Browserstand nicht.
+- Radarhöhe funktioniert in Zusatzanzeigen und Flugbuch unabhängig von der optionalen Höhe über dem Meeresspiegel.
+- Bei fälligen Warntonwiederholungen entscheidet die Priorität, bei Gleichstand die Wartezeit. Nur die aktuelle Schildstufe wiederholt sich. Fehlende Treibstoffwerte stoppen die jeweilige Wiederholung.
+- Die Wiedergabe folgt den Zeitstempeln. Bei letzter Probe im Steigflug oder gleichem Zeitstempel gibt es keine Landungsnote und keinen Kommentar. Ein Fahrwerkswechsel am Boden zählt nicht zum folgenden Anflug.
+- Hilfe, Tutorial, mobile Kurzhilfe und Testanleitung sind aktualisiert.
+
+---
+
+# Flight Assist 0.5.23 · 29.12.2026
+
+- Displays werden zur abschaltbaren Zusatzoption. Ohne aktive Zusatzanzeigen bleiben Bildschirmfenster und Heimnetzdienst aus.
+- Display-Manager mit vereinfachter Live-Vorschau, Seitenkopie und zentralen Profilen. Hochformatlayouts, dynamische Größen und Hilfen für fehlende Werte.
+- Flugbuch mit lokalem Flugrekorder, Landungsbewertung, nach Modell gefiltertem Vergleich, Ausgabeprotokoll und Nachflugbericht.
+- Warntöne mit vier Ausgabemodi, 40 Werkssignalen, Favoriten, Mehrfachzuweisung, Import und Profilen. Signaldesigner und dynamische Stufen für sechs Messgrößen. Adaptiver Copilot für Flugphasen.
+- Einführung, Hilfesuche, Display-Tour und mobile Kurzhilfe aktualisiert. Offline-Hörprobe hinzugefügt.
+
+---
+
+# Flight Assist 0.5.22 · 29.12.2026
+
+- Persönliche Live-Ansagen zu Missionen, Fristen, Kontostand, Buchungen und eigenen Regeln berücksichtigen den Privatmodus auch nach dem Einreihen. Anonyme Begrüßungen sind möglich.
+- Ein verfrühter oder deaktivierter manueller Gruß blockiert die spätere Rückkehr oder den Einstieg in ein anderes Modell nicht mehr.
+- Gemeinsame Sauerstoffprüfung für Sprache und Anzeige. Ein unplausibler Einzelwert reicht nicht zur Bestätigung. Die Schwelle berücksichtigt den SDK-Gleitkommawert für zehn Prozent.
+- Displaydaten werden zusammenhängend gelesen. Bei einem Kontextwechsel entfallen alte Reisezeiten und unpassende Kontostände. Dieselbe quittierte Warnung bleibt beim Öffnen und Schließen des Menüs quittiert.
+- Die Diagnose reagiert sofort auf erkannte Verbindungsabbrüche. Beim erneuten Koppeln mit gültigem Cookie wird das Gerät ersetzt.
+- Eine außerhalb der Instrumente beendete Mausbewegung sperrt den Designer nicht mehr. Beim Schließen während einer Übernahme wartet der Designer auf die Antwort oder das Zeitlimit.
+- Bei beschädigten Displayeinstellungen startet die Monitorseite mit sicheren Standardwerten. Vor dem Speichern wird eine Sicherung angelegt oder das Überschreiben gesperrt. Fehlgeschlagene Änderungen an Monitor-Start und lokaler Kontostandsfreigabe werden im Kontrollkästchen zurückgenommen.
+- Das Testprofil berücksichtigt 0.5.21, zugehörige Boost-Töne und freigegebene lokale Cockpitdateien. Vollbild ermittelt die Monitorgrenzen erneut. Startanleitung, Tutorial und Hilfe ergänzt.
+
+---
+
+# Flight Assist 0.5.21 · 29.12.2026
+
+- PC-Designer mit Live-Vorschau für gekoppelte Browsergeräte. Speichern erst nach Auswahl am PC. Rückmeldung und Abbruch vom Zielgerät. Eine getrennte Offline-Demo stellt die zwei Ansichten nebeneinander dar.
+- Acht Vorlagen, Zeitkurven, Landeanzeige, zeitlich begrenzte Warnansicht und Verbindungsdiagnose. Tageszeitabhängige Dimmung und optionales Wachhalten im Browser.
+- Frühere Profile werden ohne Zwangsumstellung gelesen. Zusätzliche Schalter sind anfangs aus. Ungültige Radarwerte und Radarhöhe im Quantum werden ausgeblendet. In der Vorschau kann durch längere Seiten gescrollt werden.
+- Displays-Tour um acht Schritte und Direkteinstieg ergänzt. Hilfesuche und mobile Kurzhilfe erweitert. Eigenständiges Windows-Testprofil mit Übernahme der bisherigen Monitorlayouts.
+
+---
+
+# Flight Assist 0.5.20 · 29.12.2026
+
+- Neue getrennte Symbole für Anwendung und Tray. Die Displayansicht übernimmt das Motiv von Tray V2.
+- Produktname Flight Assist. „Classic“ übernimmt bisherige Designprofile. Hinweis unter Hilfe → Programminfos. Neuer Befehlsschalter --flight-assist, frühere Befehle bleiben gültig.
+- Tutorial erweitert, Displays-Tour und Kurzhilfe ergänzt. Themenfilter und Textsuche für die Hilfethemen einschließlich der Änderungen aus 0.5.15 bis 0.5.19.
+- Ausbleibende Lebenszeichen starten die Browserverbindung neu. Verspätete Ereignisse einer alten Verbindung stören die neue Sitzung nicht mehr. Bei geöffnetem Spielmenü stehen keine Live- oder Kontodaten auf dem Display. Negative Quantum-Restwerte entfallen.
+- QR-Einladungen werden beim Verlassen der Seite, bei Privatmodus und beim Ausblenden des Fensters sofort zurückgenommen. Andere Netzwerkadapter ersetzen die gespeicherte IP beim Aktualisieren nicht. Eine beschädigte Geräteliste blockiert nur das Heimnetz.
+- Unvollständige Importe werden verworfen. Ein beschädigtes Original bleibt bis zum Import eines gültigen Profils geschützt. Umbenannte Vorlagen zählen nicht als Kopie. Ungenutzte Schiffszuordnungen belegen keinen Platz. Alle 33 Instrumente passen auf eine Seite mit Scrollen. Demo blendet unpassende Pilotendaten und Reisezeiten aus.
+- Falsche Rufnamen bleiben im Eingabefeld korrigierbar. Der Fehler wird beim Klick auf Speichern nicht mehr durch eine irreführende Bestätigung ersetzt.
+
+---
+
+# CLIN Flight Assist 0.5.19 · 29.12.2026
+
+- Neuer Bereich Displays und zwei zusätzliche Einträge im Tray. Unabhängige Windows-Fenster und Vollbild mit optionalem Start je Monitor.
+- Gemeinsam verwendete Anzeige für PC und Browser mit vier Designs, neun Grundseiten, eigenem Rastereditor, Seitenkopien, Profilimport und -export. Die Bedienleisten können bei Live-Daten ausblenden.
+- Optionale verschlüsselte Anzeige im Heimnetz mit privater IPv4-Auswahl, Einmal-QR, Geräteübersicht, Einzelwiderruf und separater Freigabe des Kontostands.
+- Automatische Phasen- und Modellzuordnung, Nachtmodus, Standby und Wiederverbindung. Fehlende Messwerte werden als Strich angezeigt. Die Warnleiste ergänzt die bestehenden lokalen Ansagen.
+- Zusätzliche .NET- und Browserprüfungen. Beschriftungen bei vergrößerter Schrift korrigiert. Testprofil und Versionsangaben aktualisiert.
+
+---
+
+# CLIN Flight Assist 0.5.18 · 29.12.2026
+
+- Die Erstbegrüßung nennt das Schiffsmodell ohne Hersteller. Die Option lässt sich unabhängig von Hall und Rückkehr deaktivieren.
+- Die Vorschau verwendet bei fehlendem Modell die Asgard als Beispiel. Die Live-Ansage bleibt bei fehlender Modellinformation neutral.
+- Ergänzt wurden lokale Lautschriften für Katalogbezeichnungen, M80 und Entrophie. Personalisierte Sätze werden mit Piper im Arbeitsspeicher erzeugt. Beim Einschalten der Privatsphäre wird eine laufende Erstbegrüßung gestoppt.
+- Das getrennte Windows-Testprofil kann auf Einstellungen und Modelle der Version 0.5.17 zurückgreifen.
+
+---
+
+# CLIN Flight Assist 0.5.17 · 29.12.2026
+
+- Begrüßung und Rückkehr haben eigene Schalter, Hörproben und einen gemeinsamen zuschaltbaren Raumhall. Beide Live-Ansagen sind zunächst aus. Unterstützt werden Deutsch und Englisch sowie ein optionaler Rufname.
+- Der Einstieg wird über die bestätigte Pilotenrolle in einem Raumschiff erkannt. Optional ersetzt Strg + Umschalt + F9 die nächste Sitzansage durch eine manuelle Meldung zu Fuß.
+- Keine erneute Erstbegrüßung bei kurzem Aufstehen, Wechsel des Geschützturms oder Wiederverbindung im Sitz. Dringende Warnungen dürfen beide Ansagen unterbrechen.
+- Die Windows-Testkopie nutzt ein eigenes Profil und kann auf vorhandene Stimmen des Testprofils 0.5.16 zurückgreifen.
+
+---
+
+# CLIN Flight Assist 0.5.16 · 29.12.2026
+
+- Neu unter Copilot → Stimme sind Karlsson Low, Pavoque Low, Thorsten High, Kristin, John, Bryce und LJ Speech High.
+- Voice Studio unterstützt Aegis-Aufnahmen für Fahrwerk, Triebwerke, Waffen, Schilde und Aufsetzen. Getrennte männliche Piper-Ansage bei bestätigter Hangaranfrage, mit optionaler eigener Aufnahme.
+- Warntexte verwenden beim Vorbereiten und beim Sprechen dieselbe Lautschrift. Individuelle Ansagetempi werden gruppiert vorbereitet. Modelltests hinterlassen keine temporären Sprachdateien im dauerhaften Cache.
+- Die deutsche Meteransage unterscheidet „ein Meter“ und „eins“. Neue Hörproben unterbrechen laufende Live-Ansagen nicht über die Modell- und persönliche Vorschau.
+- Veraltete Ansagen bei Wechsel von Fahrwerk, Schilden, Waffen und Boost werden erneut geprüft. Bei SDK-Ausfall wird die Flugwarteschlange vor der nächsten Game.log-Ansage bereinigt.
+- Überlauf beim Voranstellen eines zwei Sekunden langen Tons bei hoher Wiedergaberate beseitigt. Vollständig stumme Aufnahmen werden abgelehnt.
+
+---
+
 # CLIN Flight Assist 0.5.15 · 21.12.2026
 
 Piper erhält für übliche Boost-Prozentangaben von 0 bis 100 eine lokale Aussprache in Deutsch und Englisch. Die Zeilenvorschau meldet Audiofehler. Einzelton, Doppelton und importierte WAV/MP3 sind pro Boost-Stufe mit oder ohne Stimme verfügbar. Hover Assist erhält einen Schatten und startet transparent ohne Rahmen. Alte Rahmen mit 80 oder 80,75 % Hintergrund gelten einmalig als Standard. Andere Kombinationen bleiben erhalten.

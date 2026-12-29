@@ -60,6 +60,11 @@ public sealed class BoostMonitor
 }
 public static class VoicePolicy
 {
+    // One policy at scheduling, dequeue, synthesis completion and playback.
+    public static bool PrivateKey(string key)=>key is "ops.Hangar.start" or "ops.Trainer" or "ops.Mission" or "ops.Frist" or "ops.Kontostand" or "ops.Buchung"
+        ||key.StartsWith("ops.rule.",StringComparison.Ordinal);
+    public static bool Private(Announcement a)=>a.User!=null||a.Balance!=null||a.Boarding!=null||PrivateKey(a.Key);
+
     public static int Rank(Announcement a)=>a.Key switch
     {
         _ when a.User!=null=>a.User.Priority,
@@ -67,7 +72,7 @@ public static class VoicePolicy
         "prox" or "gearCritical" or "vital" or "o10"=>5,
         "sink" or "gearwarn" or "gearWarn" or "gearEarly" or "slow" or "retract"=>4,
         "touchdown" or "height"=>3,
-        "ops.Reisedauer"=>0,
+        "ops.Reisedauer" or Greeting.First or Greeting.Return=>0,
         "jump" or "exit" or "ready" or "spool" or "calStart" or "calDone" or "calLost"
         or "nav" or "scm" or "salvage" or "mine" or "flight" or "scan" or "combat" or "refuel"=>1,
         _=>a.Priority>=3||a.Key.StartsWith("damage",StringComparison.Ordinal)||a.Key.StartsWith("reserve",StringComparison.Ordinal)?4:2
@@ -76,6 +81,8 @@ public static class VoicePolicy
         =>busy ? rank>=4&&rank>current : rank>=5||now-finished>=(rank>=3?.2:pause);
     public static double Lifetime(string key)=>key switch
     {
+        Greeting.First or Greeting.Return=>5,
+        "ops.Hangar.left" or "ops.Hangar.right" or "ops.Hangar.slow" or "ops.Hangar.brake"=>1.5,
         "ops.Buchung" or "ops.Kontostand"=>45,"ops.Reisedauer"=>12,
         "height"=>.36,"prox" or "proxHigh" or "pullup" or "sink" or "missile"=>1.2,
         "touchdown" or "calStart" or "calLost"=>2.5,_=>6

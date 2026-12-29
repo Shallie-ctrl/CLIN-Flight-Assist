@@ -1,3 +1,269 @@
+# Flight Assist 0.5.31 · 29.12.2026
+
+| Bereich | Status | Nachweis oder Grenze |
+|---|---|---|
+| SDK-Diagnose und Schalter | Implementiert | 17 mögliche Einzelaktionen, Verfügbarkeit wird pro Verbindung erfragt |
+| Geräterecht und Bestätigung | Implementiert | Zwei Browser am lokalen HTTPS-Testserver mit simulierten Aktionen |
+| Energieplanung | Implementiert | Lokale Notizen pro Modell, vier Designs, fünf Bereiche |
+| Tatsächliche Pip-Steuerung | Blockiert | Anschluss für gemeldete Schritte implementiert, nur mit synthetischer Aktion geprüft |
+| Pip-Messwerte | Nicht unterstützt | Im eingebundenen Schema fehlen Zahlenwerte |
+| Joystick, Buttonbox, Windows und Live-SDK | Implementiert | Windows-Build erstellt, Geräte- und Spieltest offen |
+| Hangarautomatik 0.5.30 | Implementiert | Live-Abnahme durch Benni ausstehend |
+
+---
+
+# Flight Assist 0.5.30 · 29.12.2026
+
+| Bereich | Status | Nachweis oder Grenze |
+|---|---|---|
+| Cockpit-Overlay des Vorgängers | Implementiert | Nutzer konnte den Sichttest sehen |
+| Persistente Automatik und Pausensteuerung | Implementiert | Profil, zwei aufeinanderfolgende Anflüge und Verbindungszustände automatisiert geprüft |
+| Einzelfensteraufnahme mit Windows Graphics Capture | Implementiert | Windows-Build erfolgreich. Native Ausführung und Leistung offen |
+| Lokaler Schriftvergleich ohne Vorschaufenster | Implementiert | Sechs synthetische Bildgrößen und 640 Abtastungen des Referenzvideos |
+| Manuelle Auswahl, Testflug und Datei | Implementiert | Bisherigen Weg einschließlich Browserprüfungen erhalten |
+| Hilfe und Tutorial | Implementiert | 21 Einstiegsschritte und 29 Schritte in der Displays-Tour |
+| Sichere ATC-Torzuordnung und exakte optische Entfernung | Blockiert | Keine zuverlässige Zuordnung zwischen Schrift und Tor |
+
+Für die neue automatische Verfolgung steht die praktische Abnahme noch aus.
+
+---
+
+# Flight Assist 0.5.29 · 29.12.2026
+
+| Funktion | Stand | Grenze |
+|---|---|---|
+| Anflugkorridor, Zielklammern, Schriftvergleich und Bildversatz im Cockpit | Implementiert | Projektion automatisiert geprüft. Darstellung im Spiel offen |
+| Overlay-Test über Hangar Assist, Verfolgung und Tray | Implementiert | Eigener Zeitablauf ohne Telemetrie oder Freigabe. Fokuswechsel und Abbruch in der Logik geprüft |
+| NUR BILD ohne Telemetrie | Implementiert | Lokale Winkel ohne Ansagen, Protokollierung, Distanz, Geschwindigkeit oder Zusatzgeräte |
+| Bestehender Anflug mit Telemetrie und manueller Peilung | Implementiert | Bisherige Datenwege beibehalten |
+| Tutorial und Hilfe | Implementiert | 20 Einstiegsschritte und 29 Schritte in der Displays-Tour |
+| Exakte Torzuordnung und automatische Entfernung | Blockiert | Keine verifizierte räumliche Zuordnung |
+
+Die praktische Windows-Abnahme ist offen.
+
+---
+
+# Flight Assist 0.5.28 · 29.12.2026
+
+| Funktion | Status | Nachweis oder Grenze |
+|---|---|---|
+| Optische Erkennung und automatische Verfolgung sichtbarer Hangarschrift | Implementiert | Lokaler Testflug, Videodurchlauf und künstlicher Fensterstream. Liveflug offen |
+| WebView2-Fensterfreigabe und Cockpit-Overlay | Implementiert | Windows-Build. Systemdialog und Darstellung über dem echten Spiel noch nicht abgenommen |
+| Bildwinkel, Abbruch, Neuaufnahme, Ansagen und Displays | Implementiert | Zustandsprüfungen, synthetische Telemetrie und gekoppelte Browser. Keine akustische Abnahme |
+| Testflug und lokale Videodatei | Implementiert | Gemeinsame Erkennung, separater Vorschauweg |
+| Manuelle Peilung, Übung, ATC-Start und Einzelbild | Implementiert | Bestehende Pfade bleiben erhalten |
+| Anleitung und Hilfe | Implementiert | 19 Tutorialschritte und 29 Schritte in der Displays-Tour |
+| Verbindliche Zuordnung zum von ATC vergebenen Tor | Blockiert | Keine verifizierte Zielkennung für die erkannte Schrift |
+| Geometrie, Padmitte, Hindernisfreiheit und optische Entfernung | Nicht unterstützt | Aus dem Schriftzug nicht ableitbar |
+
+Automatische SDK-Aktionsketten bleiben gesperrt. Keine Freigabe durch CIG dokumentiert. Kein Merkmal der neuen Version ist als praktisch abgenommen eingestuft.
+
+---
+
+# Flight Assist 0.5.27 · 29.12.2026
+
+| Bereich | Status | Nachweis oder Grenze |
+|---|---|---|
+| Hangar Assist, Aktivierung und Ende | Implementiert | Deutschsprachige Logmeldung und Modellzustände automatisiert geprüft. Windows und Liveflug offen |
+| Peilung, Rahmen, Trichter, Nacht, Draufsicht | Implementiert | Manuelle Referenz und Winkel aus bestätigtem Einzelbild. Streckenrechnung optional |
+| Einzelbildsuche | Implementiert, experimentell | Farbige Textflächen in neun Videostandbildern geprüft. Fehlkandidaten möglich |
+| Automatische Erkennung und laufende Verfolgung des zugewiesenen Tors | Blockiert | Verifizierte Ziel- und Kameradaten fehlen |
+| Genaue Padmitte und Hindernisfreiheit | Nicht unterstützt | Es gibt keine nachgewiesene Padgeometrie |
+| Vier Bremsprofile, Warnstufen, Ansagen und Warntöne | Implementiert | Mathematische Regeln geprüft. Hörprobe auf Windows offen |
+| Zusatzanzeigen, Rückkehr und Einzelabschaltung | Implementiert | Zwei getrennte Browserprofile über lokalen HTTPS-Dienst |
+| Flugbuch, Nachflugbericht, Übung, Hilfe und Tutorial | Implementiert | Regeltests und Demo. Bedienung in Windows offen |
+
+Keine praktische Abnahme. Bestehende Automatik für SDK-Aktionsketten bleibt gesperrt.
+
+---
+
+# Flight Assist 0.5.26 · 29.12.2026
+
+| Bereich | Status | Prüfung |
+|---|---|---|
+| Systemcheck | Implementiert | Regeltests für Datenalter, Menü und Simulation |
+| Warntöne und Hörtraining | Implementiert | Stufen, Messlücken und PCM automatisch geprüft. Bedienung und Tonwiedergabe mit echter Hardware offen |
+| Displays und Geräteübergabe | Implementiert | Zwei Browser am lokalen Dienst, Live-Vorschau, Rücknahme, Großansicht und erneute Kopplung |
+| Flugbuch, Marker und Sitzungen | Implementiert | Automatische Messreihen und Sitzungswechsel. Nachflugbericht unter Windows noch praktisch prüfen |
+| Sicherung von Schalterzuständen | Implementiert | Windows-Build. Verhalten bei verweigertem Schreibzugriff praktisch offen |
+
+Die zehn Funktionen von 0.5.25 bleiben erhalten. Die Freigabe am Windows-PC ist offen.
+
+---
+
+# Flight Assist 0.5.25 · 29.12.2026
+
+| Nr. | Funktion | Status | Verhalten |
+|---:|---|---|---|
+| 1 | Geräteübergabe | Implementiert | Ein bis sechs gewählte Werte am PC nach etwa sechs Sekunden ohne Status eines zuvor aktiven Browsers. |
+| 2 | Instrumentenzeile | Implementiert | Bis zu vier Werte pro Display. Auswahl bleibt über Seitenwechsel erhalten. |
+| 3 | Schiffsübersicht | Implementiert | Animiertes Schema mit Hülle, Systemzuständen und einer, zwei oder vier Schildflächen. |
+| 4 | Endanflug | Implementiert | Radar, Fahrwerk, Geschwindigkeit und bewegte Vertikalanzeige mit wählbarem Sinkziel. |
+| 5 | Konfliktsimulator | Implementiert | Zwei bis acht Gefahren, Prioritätsfolge, Beispielton bei fehlender Tonzuweisung, optionale Testansage. |
+| 6 | Hörtraining | Implementiert | Zufällige Auswahl aus zwei bis acht Werkstönen oder eigenen Tönen, Auflösung und Verwechslungsstatistik. |
+| 7 | Audioausgänge | Implementiert | Getrennte Pegel und Geräte für Sprach- und Tonanteil. Kritische Töne optional auf beiden. |
+| 8 | Ereignismarker | Implementiert | Freie Taste oder Schaltfläche im Flugbuch, bis zu fünf Sekunden Vorlauf im aktuellen Abschnitt. |
+| 9 | Systemcheck | Implementiert | Nach dem Start und auf Knopfdruck, optional mit kurzer Ansage bei freiem Kanal. |
+| 10 | Flugtrainer | Implementiert | Optionales lokales Archiv, Ziele und Bestwerte pro Modell, Trend und freiwillige Ansage. |
+
+Die bisherige Kachelansicht und alle vier Designs bleiben verfügbar. Das Tutorial umfasst 14 Schritte und die Displays-Tour 26 Schritte. Automatisierte Teilprüfungen stehen in TEST_RESULTS. Eine Abnahme am Windows-PC ist noch offen.
+
+---
+
+# Flight Assist 0.5.24 · 29.12.2026
+
+Die bestehenden Funktionen aus 0.5.23 bleiben erhalten.
+
+| Bereich | Status | Prüfung |
+|---|---|---|
+| Pause und Wiederverbindung | Implementiert | Lokaler HTTPS-Test im Browser, einschließlich ausbleibender Anfragen und Wiederaufnahme |
+| Lokale Seitenwahl und Speichergrenzen | Implementiert | Profilwechsel und Schreibschutz in Chromium |
+| Warnwiederholungen | Implementiert | Reihenfolge und Schildgrenzen im Regeltest, Lautsprecher und Audioausgabe unter Windows offen |
+| Radar, Landung und Wiedergabe | Implementiert | Messreihen, zeitliche Grenzfälle und lokale Aufzeichnung |
+| Hilfe und Übernahme | Implementiert | Suchtests, Windows-Profilwechsel praktisch offen |
+
+Abnahme am Windows-PC steht aus. Die Aufstellung zu 0.5.23 beschreibt den bestehenden Funktionsumfang.
+
+---
+
+# Flight Assist 0.5.23 · 29.12.2026
+
+| Nr. | Funktion | Status | Umsetzung und Grenze |
+|---:|---|---|---|
+| 1 | Gemeinsame Cockpitprofile | Implementiert | Pro Tätigkeit und Gerät eine Grundseite, zentral oder nach Flugphase. |
+| 2 | Hoch- und Querformat | Implementiert | Getrennte Anordnung je Seite, Auswahl am PC und automatische Drehung im Browser. |
+| 3 | Fehlende Werte | Implementiert | Antippen liefert situationsabhängige Prüfschritte. |
+| 4 | Dynamische Instrumente | Implementiert | Zeitweilige Vergrößerung bei Beschuss, niedrigen Schilden, Sauerstoff, Boost und Anflug. |
+| 5 | Display-Manager | Implementiert | Vereinfachte Live-Kacheln, Browsergröße, Verbindung und bestätigte Seitenkopie. |
+| 6 | Blackbox | Implementiert | Zehn Minuten lokaler Verlauf mit Zeitachse, Ereignissprüngen und Wiedergabe. |
+| 7 | Landungsbewertung | Implementiert | Sinkrate, geschätztes Horizontaltempo, Fahrwerk, Streuung, Vergleich und optionaler Kommentar. |
+| 8 | Ansagendiagnose | Implementiert | 120 Ausgabeentscheidungen. Nur Ereignisse, die die Ausgabe erreichen. |
+| 9 | Adaptiver Copilot | Implementiert | Filter je Situation, standardmäßig unverändert. |
+| 10 | Nachflugbericht | Implementiert | Zusammenfassung mit optionalen Finanzsummen und abschaltbarer Speicherung. |
+| 11 | Warntöne | Implementiert | Vier Ausgaben, 40 Werkstöne, Vorhören, Importe, Mehrfachauswahl, Favoriten, Profile, Pegel, Tonhöhe, Tempo, Wiederholung, Abstand und Sprachabsenkung. |
+| 12 | Warnton-Designer und Gefahrenstufen | Implementiert | Acht Klangformen, Impulsfolgen, Frequenzverlauf, sechs Messwerte mit je fünf Stufen. |
+| 13 | Displays als Zusatzoption | Implementiert | Zentrales Abschalten mit Erhalt der Konfiguration. |
+| 14 | Tutorial und Hilfe | Implementiert | Suchbare Hilfetexte, neun Einführungsschritte, 22 Display-Schritte und Kurzhilfe. |
+
+Die praktische Abnahme der Windows-Anwendung und der angeschlossenen Hardware steht aus. Die Tests sind im Prüfprotokoll getrennt ausgewiesen.
+
+---
+
+# Flight Assist 0.5.22 · 29.12.2026
+
+| Bereich | Status | Prüfung |
+|---|---|---|
+| Privatmodus und persönliche Ansagen | Implementiert | Gemeinsame Filterregel getestet. Laufende Audioausgabe unter Windows offen. |
+| Bordbegrüßung und Rückkehr | Implementiert | Grenzfälle und vier Aufzeichnungen geprüft. |
+| Sauerstoff, ETA, Finanzfreigaben | Implementiert | Sensordaten, Übergänge und verspätete Aktualisierung geprüft. |
+| Warnansicht, Diagnose und PC-Designer | Implementiert | Chromium mit echtem lokalen HTTPS-Dienst und simulierten PC-Nachrichten. |
+| Browser erneut koppeln | Implementiert | Alter Zugang erlischt. Individuelle Freigabe zurückgesetzt. |
+| Einstellungen und Audioübernahme | Implementiert | Dateikopie getestet. Fehlerdialoge, Schreibschutz, Monitorwechsel und WPF-Fenster noch praktisch prüfen. |
+| Hilfe und Tour | Implementiert | Suchtests sowie mobile Kurzhilfe geprüft. |
+
+Automatisch geprüfte Teile bleiben bis zur Nutzerabnahme im Status „Implementiert“.
+
+---
+
+# Flight Assist 0.5.21 · 29.12.2026
+
+| Nr. | Funktion | Status | Umsetzung und Prüfgrenze |
+|---:|---|---|---|
+| 1 | Bildschirm wachhalten | Implementiert | Freiwillige Browseroption mit Status, Freigabe und erneutem Versuch. API simuliert, echte Geräte offen. |
+| 2 | Verlaufskurven | Implementiert | Bis zu 30 Sekunden für sechs Werte, Bereinigung bei Datenverlust oder Modellwechsel. |
+| 3 | Display-Designer am PC | Implementiert | Einzelgerät, Live-Vorschau, Verwerfen, Abbruch am Gerät, Speicherung mit Bestätigung. Browser und HTTPS getestet, Windows-WebView offen. |
+| 4 | Dynamische Warnansicht | Implementiert | Neue Warnung bis drei Sekunden, antippbar, getrennte Warnleiste. |
+| 5 | Landeassistent | Implementiert | Radarhöhe und Vertikalgeschwindigkeit, fehlende oder ungeeignete Daten unterdrückt. |
+| 6 | Vorlagenbibliothek | Implementiert | Acht Vorlagen als eigene Kopien, neun bisherige Grundseiten bleiben. |
+| 7 | Verbindungsdiagnose | Implementiert | Paketrate, Alter und im LAN Antwortzeit zum PC. Keine Aussage über die Bildrate des Spiels. |
+| 8 | Automatische Helligkeit | Implementiert | Uhrzeitabhängige Dimmung der Anzeige zwischen 50 und 100 Prozent, Nachtmodus höchstens 65 Prozent. |
+
+Hilfe und Tutorial sind implementiert. Sechs Einführungsschritte, 17 Schritte in der Displays-Tour, 70 durchsuchbare Texte und aktualisierte Kurzhilfe. Die praktische Nutzerabnahme ist offen.
+
+---
+
+# Flight Assist 0.5.20 · 29.12.2026
+
+| Bereich | Status | Stand |
+|---|---|---|
+| Name und Programminfos | Implementiert | Flight Assist in Oberfläche, Tray, Widgets, Designs und Test-EXE. Interne Kompatibilität bleibt erhalten. |
+| Symbole | Implementiert | Neues Programmsymbol für Fenster, EXE und Setup. Tray V2 im Infobereich, in Hinweisen und im Displaykopf. |
+| Tutorial | Implementiert | Sechs Einführungsschritte und neun Schritte für Displays. Einstieg über Hilfe und Displays. |
+| Hilfe | Implementiert | 53 durchsuchbare Texte einschließlich aller zehn Displaypunkte, 33 Instrumente, vier Designs, Kopplung, Fehlerhilfe, Boost, Stimmen, Begrüßung und Rückkehr. Kurzhilfe auf dem Gerät. |
+| Geräteverbindung und Daten | Implementiert | Verbindungsüberwachung, Schutz beim Adapterwechsel, sofortige Rücknahme der Einladung, Standby im Spielmenü. |
+| Editor und Profile | Implementiert | Importprüfung, Schutz beschädigter lokaler Profile, zwölf Kopien zusätzlich zu neun umbenennbaren Vorlagen. |
+| Sprachoptionen | Implementiert | Fehlerhafter Rufname bleibt zur Korrektur stehen. |
+| Bedienung auf realen Geräten | In Entwicklung | Praktische Abnahme unter Windows und im Flug offen. |
+
+Keine Nutzerabnahme vorweggenommen. Die folgenden Abschnitte dokumentieren historische Stände.
+
+---
+
+# CLIN Flight Assist 0.5.19 · 29.12.2026
+
+| Nr. | Funktion | Status | Umsetzung und Abnahmegrenze |
+|---:|---|---|---|
+| 1 | Menü Displays | Implementiert | Navigation und Tray-Menü, Windows-Abnahme offen |
+| 2 | Dashboard-Editor | Implementiert | Raster, Ziehen, Größe, Anzeigeart, eigene Seiten, Sperre, Rückgängig, Import und Export |
+| 3 | Zusätzliche Monitore | Implementiert | Fenster, rahmenlose Vollbildansicht, F11, Esc, Start pro Monitor. Reale Monitore offen |
+| 4 | Handy und Tablet | Implementiert | Responsive Browseransicht in Hoch- und Querformat. Reale Geräte offen |
+| 5 | Lokaler Dienst und QR | Implementiert | Optionales HTTPS mit einmaliger QR-Einladung, Loopback-Test bestanden |
+| 6 | Geräteprofile | Implementiert | Monitorprofil auf PC, Browserprofil im lokalen Browserspeicher, einzeln widerrufbare Berechtigungen |
+| 7 | Automatische Seiten | Implementiert | Acht Situationen und frei auswählbare Systemseite, stabiler Wechsel, manuelle Wahl pausiert |
+| 8 | Schiffsspezifische Cockpits | Implementiert | Eigene Zielseiten je erkanntem Modell, Situation und Display |
+| 9 | Nacht und Standby | Implementiert | Nacht manuell oder 20 bis 6 Uhr, Standby nach 15 Sekunden, Uhr, Logo, Schwarz oder aus |
+| 10 | Wiederverbindung | Implementiert | Automatischer Neuaufbau nach Verbindungsfehler, fehlende Daten werden ausgeblendet |
+| + | CLIN Classic, Glass, Tactical, Minimal | Implementiert | In Chromium geprüft. Eigene Designwahl je Gerät und Nur-Instrumente-Ansicht |
+
+Status der Gesamtabnahme bleibt offen. Der Windows-Testbuild ist getrennt von der regulären Installation. Keine Freigabe über GitHub.
+
+---
+
+# CLIN Flight Assist 0.5.18 · 29.12.2026
+
+| Funktion | Status | Nachweis oder Grenze |
+|---|---|---|
+| Schiffsmodell in der ersten Begrüßung | Implementiert | Deutsche und englische Ausgabe, Hersteller entfällt, Schalter im Voice Studio |
+| Rufname und Modell mit lokalem Piper | Implementiert | Vorbereitete Lautschrift für Entrophie sowie die 232 Katalogbezeichnungen und M80 |
+| Erkennung beim Modellwechsel | Implementiert | Replays mit Asgard und M80, weitere Modelle als künstliche Testfälle |
+| Persönlicher Taufname eines Schiffs | Nicht unterstützt | Hier wird das Modell aus den Fahrzeugdaten verwendet |
+| Automatische Erkennung an der Rampe | Blockiert | Weiterhin kein verifiziertes Ereignis |
+| Windows- und Ingame-Abnahme | Vorgeschlagen | Testschritte in START_0.5.18.txt |
+
+Die neue Einstellung IncludeModel ist bei vorhandenen und neuen Profilen standardmäßig aktiv. Die bisherigen Schalter für Live-Ansagen behalten ihre Werte. Keine Vorgabe des persönlichen Rufnamens.
+
+---
+
+# CLIN Flight Assist 0.5.17 · 29.12.2026
+
+| Funktion | Status | Nachweis oder Grenze |
+|---|---|---|
+| Erste Begrüßung auf dem Pilotensitz | Implementiert | SDK-Zustandswechsel, je Klasse und Sitzung, vier Replays |
+| Rückkehr | Implementiert | Eigener Schalter und 1, 3, 5 oder 10 Minuten Mindestabstand seit dem Aufstehen |
+| Begrüßung direkt auf der Rampe | Blockiert | Kein verifizierter automatischer Auslöser in SDK oder zwei Game.logs |
+| Manuelle Einstiegsmeldung | Implementiert | Freiwillige globale Taste mit Sperre für den folgenden Pilotensitz, Windows-Test offen |
+| Hall, Rufname und Vorschau | Implementiert | 14 erzeugte Standardproben mit Hall, Windows-Hörtest und individueller Rufname offen |
+| THE HUB | Zurückgestellt | Standalone bleibt erhalten |
+
+Die eigene Datei greetings-v1.json speichert nur Optionen und optional den Rufnamen. Besuchsverlauf im Arbeitsspeicher. Keine Änderung an Spielsteuerung oder SDK-Aktionen.
+
+---
+
+# CLIN Flight Assist 0.5.16 · 29.12.2026
+
+| Bereich | Status | Nachweis oder Grenze |
+|---|---|---|
+| Piper-Katalog | Implementiert | Sieben zusätzliche Modelle, jeweils elf generierte WAV-Proben |
+| Aegis-Cockpit | Implementiert | Neun feste Ereignisse, Ordnerimport und Hörprobe, standardmäßig aus |
+| Hangargenehmigung | Implementiert | Thorsten DE und John EN als lokale Piper-Aufnahmen, eigene Aufnahme über ops.ATC |
+| Originale männliche Hangarstimme | Blockiert | Kein bestätigter isolierter Mitschnitt für die Meldung gefunden |
+| Warnungen und Aussprache | Implementiert | Gemeinsame Aussprache im Flug und bei der Vorbereitung, aktuelle Zustände, „ein Meter“ |
+| Windows- und Flugabnahme | In Entwicklung | Kompilierung und automatisierte Prüfungen bestanden, Praxistest offen |
+
+Die Hub-Anbindung ist auf Wunsch zurückgestellt. Bisherige Freigaben gelten weiter.
+
+---
+
 # CLIN Flight Assist 0.5.15 · 21.12.2026
 
 Boost und Hover Assist sind implementiert und automatisch geprüft. Noch offen sind die Hörprobe und die visuelle Abnahme unter Windows. Keine Veröffentlichung.

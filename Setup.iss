@@ -3,18 +3,17 @@
 #endif
 [Setup]
 AppId=CLIN.FlightAssist
-AppName=CLIN Flight Assist
-AppVersion=0.5.15
-AppPublisher=CLIN
-DefaultDirName={localappdata}\Programs\CLIN Flight Assist
-DefaultGroupName=CLIN Flight Assist
+AppName=Flight Assist
+AppVersion=0.5.31
+DefaultDirName={localappdata}\Programs\Flight Assist
+DefaultGroupName=Flight Assist
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 UninstallDisplayIcon={app}\CLIN.FlightAssist.exe
-SetupIconFile=src\CLIN_FlightAssist_Ship.ico
+SetupIconFile=src\FlightAssist.ico
 OutputDir=Installer
-OutputBaseFilename=CLIN-Flight-Assist-0.5.15-Setup
+OutputBaseFilename=CLIN-Flight-Assist-0.5.31-Setup
 WizardStyle=modern
 Compression=lzma2
 SolidCompression=yes
@@ -28,22 +27,23 @@ Name: "de"; MessagesFile: "compiler:Languages\German.isl"
 Name: "en"; MessagesFile: "compiler:Default.isl"
 
 [InstallDelete]
+Type: files; Name: "{userprograms}\CLIN Flight Assist.lnk"; Check: not FreshInstall
 Type: files; Name: "{localappdata}\CLIN\FlightAssist\tray.flag"; Check: FreshInstall
 
 [Files]
 Source: "github.txt"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#PublishRoot}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "README.md"; DestDir: "{app}"
-Source: "START_0.5.15.txt"; DestDir: "{app}"
+Source: "START_0.5.31.txt"; DestDir: "{app}"
 Source: "LICENSE"; DestDir: "{app}"
 Source: "NOTICE"; DestDir: "{app}"
 Source: "SDK_VERSION.md"; DestDir: "{app}"
 
 [Icons]
-Name: "{userprograms}\CLIN Flight Assist"; Filename: "{app}\CLIN.FlightAssist.exe"; WorkingDir: "{app}"
+Name: "{userprograms}\Flight Assist"; Filename: "{app}\CLIN.FlightAssist.exe"; WorkingDir: "{app}"
 
 [Run]
-Filename: "{app}\CLIN.FlightAssist.exe"; Description: "{cm:LaunchProgram,CLIN Flight Assist}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\CLIN.FlightAssist.exe"; Description: "{cm:LaunchProgram,Flight Assist}"; Flags: nowait postinstall skipifsilent
 
 [Code]
 var

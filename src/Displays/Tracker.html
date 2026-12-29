@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Flight Assist · Hangarverfolgung</title>
+<style>
+:root{color-scheme:dark;--a:#6df4d4;--dim:#a1b6c8;--edge:#294051;--base:#09131e;background:#060d16;color:#f1f7fa;font:15px/1.45 'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:1260px;padding:clamp(12px,2.4vw,32px);margin:auto}header,.row,.top,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:16px}small,.cap{font:600 11px/1.4 'Segoe UI',sans-serif;letter-spacing:1.55px;color:var(--dim);text-transform:uppercase}
+.cap{color:var(--a)}h1{font-size:clamp(20px,3vw,28px);font-weight:550;margin:2px 0 0;letter-spacing:-.7px}b{font-weight:600}
+button,select{line-height:1.3;font-family:inherit;font-weight:600;font-size:14px;padding:10px 15px;min-height:41px;border-radius:6px;border:1px solid #375062;background:#132435;color:inherit;cursor:pointer}
+button:hover:enabled,select:hover{border-color:var(--a);background:#193445}button:disabled{opacity:.42;cursor:default}
+#share,#share:hover{background:var(--a);border-color:var(--a);color:#06241e}#share:hover{background:#a7ffe7}#stop:enabled{color:#ffb4a2;border-color:#94493e;background:#301c22}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#badge{font:bold 12px/1.3 'Segoe UI',sans-serif;letter-spacing:1.35px;padding:7px 12px;border:1px solid var(--edge);border-radius:20px;color:var(--dim)}
+#badge.live{color:#ffcf80;border-color:#8f6633}#source{font-size:13px;color:var(--dim);margin:10px 0}
+.grid{display:grid;grid-template-columns: minmax(0,1fr) 248px;gap:14px}
+section,aside{border:1px solid var(--edge);border-radius:10px;background:var(--base);overflow:hidden}
+.top{justify-content:space-between;padding:11px 15px;border-bottom:1px solid var(--edge)}
+#lock{color:#f5ce85}#lock.ok{color:var(--a)}#preview{width:100%;height:clamp(240px,calc(100vh - 350px),590px);display:block;object-fit:contain;background:#030a11}
+aside{padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+#move{font-variant-numeric:tabular-nums;font-size:21px;color:var(--a);line-height:1.45;min-height:2.9em;margin:6px 0 0}
+p{margin:0;color:var(--dim);font-size:14px}.line{padding-top:12px;border-top:1px solid var(--edge)}#score{font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--a);min-width:80px;width:100%;margin:12px 0}output{color:var(--a);font-variant-numeric:tabular-nums}
+.bar{margin:8px 14px}.bar[hidden],video,[hidden]{display:none!important}.bar input{width:auto;flex:1}
+#notice{padding:11px 15px;color:#c3d6e0;min-height:43px;border-top:1px solid var(--edge)}
+footer{margin-top:14px;color:var(--dim);font-size:13px}
+@media(max-width:770px){.grid{grid-template-columns:1fr}aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}#preview{height:min(53vh,440px)}.row{gap:7px}button{padding:9px 10px}.line{border:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="cap">Flight Assist &nbsp; / &nbsp; Hangar &nbsp; / &nbsp; 0.5.31</div><h1>Automatische Zielverfolgung</h1></div><span id="badge">LOKAL</span></header>
+<div class="row"><button id="share">Spielfenster wählen</button><button id="open">Video öffnen</button><button id="demo">Testflug</button><button id="overlay" hidden>Overlay testen · 15 s</button><button id="stop" disabled>Stopp</button></div>
+<input type="file" id="file" accept="video/mp4,video/webm,.mp4,.webm" hidden>
+<p id="source"></p>
+<div class="grid">
+<section>
+<div class="top"><small id="sourceKind">Vorschau</small><b role="status" id="lock">Bereit</b></div>
+<canvas id="preview" width="960" height="540" aria-label="Vorschau mit Zielrahmen und Sichtlinie"></canvas>
+<video id="video" playsinline muted disablepictureinpicture disableremoteplayback></video>
+<div class="bar" id="controls" hidden><button id="play">Pause</button><input id="seek" aria-label="Videoposition" type="range" min="0" max="1" step=".05"><span id="clock"></span></div>
+<p id="notice"></p>
+</section>
+<aside>
+<div><small>Zum Ziel im Bild</small><div id="move">—<br>—</div><p>Anteil der Bildbreite und Bildhöhe ab der Mitte</p></div>
+<div class="line"><small>Schriftvergleich</small><div id="score">—</div><p id="rate">Keine Bildquelle</p></div>
+<div class="line"><label for="offset"><small>Zielversatz nach unten</small></label><div><output id="value" for="offset">1,5</output> × Schrifthöhe</div><input id="offset" type="range" min="0" max="4" value="1.5" step=".25"><p>Den Punkt unter der Schrift am HUD ausrichten.</p></div>
+</aside>
+</div>
+<footer>Experimentell · Die Erkennung folgt der grünen Schrift „HANGAR“. Prüfe die Zuweisung, das Tor und die Landefläche selbst. Keine Bildspeicherung, kein Upload, kein Ton. Stopp beendet die Freigabe.</footer>
+</main>
+<script>
+'use strict';
+// Appearance model for the word HANGAR. Each cell is a signed contrast weight.
+// One filter is based on two user-supplied examples, the other on typeset text.
+const wordWeights=["454464577547756668986336752589855667768a967aa8989a987459a738a898789988aba88bbaa99989957ab969a8998aaaaaabba9baabaaa89a79bbb79bab7789abbbbbbbaa9ba9a9aa8bb9a8a9797668aaa8679a98997789a9897577863665556763245666753345543343323212265334432346764322111111333210000", "b339626c525b53954aca4228b428ccb6b339628b725c83958a698339b528969ab43a6398835ba496a52442498728725bcbbc649593599696a435535969389699c87b65a7a4596996a45bb37a7a38bbb5b33967bab6594aa6a535a49bab5875a5b3396963785938c58a68a4a539787398b3397a425a6936c54aca55a32789726b"].map(s=>{
+ const v=Array.from(s,c=>parseInt(c,16)-7);
+ for(let j=0;j<8;j++){
+  const avg=v.slice(j*32,j*32+32).reduce((a,b)=>a+b)/32;
+  for(let q=0;q<32;q++)v[j*32+q]-=avg;
+ }
+ const length=Math.hypot(...v);
+ return Float32Array.from(v,x=>x/length);
+});
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
+function candidates(image){
+ const {width:w,height:h,data:p}=image;
+ const lines=[],boxes=[];
+ const gap=w<640?5:clamp(Math.round(w/48),14,28);
+ function finish(a){
+  const W=a.r-a.l+1,H=a.b-a.t+1;
+  if(H<5||H>Math.max(28,w/17)||W<5.35*H||W>14.2*H||a.n/(W*H)<.13||a.n/(W*H)>.91||a.tint/a.n<16)return;
+  boxes.push({x:a.l,y:a.t,w:W,h:H,tint:a.tint/a.n});
+ }
+ for(let y=0;y<h;y++){
+  for(let i=lines.length-1;i>=0;i--)if(lines[i].b<y-1){finish(lines[i]);lines.splice(i,1)}
+  let l=-1,r=-1,n=0,tint=0;
+  for(let x=0,i=y*w*4;x<=w;x++,i+=4){
+   if(x<w){
+    const R=p[i],G=p[i+1],B=p[i+2];
+    if(G>=141&&G-R>49&&B-R>34&&G>=B-9&&p[i+3]>160){
+     if(l<0)l=x;
+     n++;r=x;tint+=G-B;continue;
+    }
+    if(x-r<gap)continue;
+   }
+   if(l<0)continue;
+   if(n>=4&&r-l>=9&&r-l<=Math.max(112,w*.34)){
+    let a=null;
+    for(let j=lines.length-1;j>=0;j--){
+     const b=lines[j];
+     if(b.b===y||Math.min(b.r,r)-Math.max(b.l,l)<(r-l)*.4||Math.abs(b.l-l)+Math.abs(b.r-r)>Math.max(9,(r-l)*.69))continue;
+     a=b;break;
+    }
+    if(!a){a={l,r,t:y,n:0,tint:0};lines.push(a)}
+    a.l=Math.min(a.l,l);a.r=Math.max(a.r,r);a.b=y;a.n+=n;a.tint+=tint;
+   }
+   l=-1;n=tint=0;
+  }
+ }
+ lines.forEach(finish);
+ // Candidate scoring is capped even for noisy, adversarial or very complex frames.
+ const hits=[];
+ for(const a of boxes.sort((x,y)=>Math.abs(x.tint-32)-Math.abs(y.tint-32)).slice(0,40)){
+  const {x,y,w:W,h:H}=a;
+  let best=-1;
+
+  for(const frac of [.45,.485,.515,.54,.56,.58,.61,.66,.69,.715,.735]){
+   const tw=frac*W;
+   if(tw<24||tw/H<3.0||tw/H>6.8)continue;
+   for(const dx of [-1,0,1])for(const dy of [-1,0,1]){
+    let sq=0,d0=0,d1=0;
+    for(let j=0,k=0;j<8;j++){
+     let rowSum=0; const row=clamp(Math.floor(y+dy+(j+.5)*H/8),0,h-1)*w;
+     for(let q=0;q<32;q++,k++){
+      const i=(row+clamp(Math.floor(x+W+dx-tw+(q+.5)*tw/32),0,w-1))*4;
+      const val=p[i+1]-.28*p[i];
+      rowSum+=val;sq+=val*val;
+      d0+=wordWeights[0][k]*val;d1+=wordWeights[1][k]*val;
+     }
+     sq-=rowSum*rowSum/32;
+    }
+    const sd=Math.sqrt(Math.max(0,sq));
+    if(sd>=190)best=Math.max(best,Math.max(d0,d1)/sd);
+   }
+  }
+  if(best>=.50)hits.push({x:(x+W*.5)/w,y:(y+H*.5)/h,w:W/w,h:H/h,match:best,tint:a.tint});
+ }
+ return hits.sort((a,b)=>b.match-a.match).slice(0,6);
+}
+class MarkerTracker {
+ constructor(){this.clear()}
+ clear(){this.last=null;this.t=-1;this.count=0;this.lock=false;this.seen=-1;this.vx=this.vy=0;this.state='Suche'}
+ feed(t,hits){
+  if(!Number.isFinite(t)||t<0){this.clear();return null}
+  if(t===this.t)return null;
+  if(t<this.t||t-this.t>.42)this.clear();
+  if(this.last&&t-this.seen>.28)this.clear();
+  this.t=t;
+  const dt=t-this.seen;
+  let selection=hits.filter(a=>a.match>=(this.lock ? .50:.52)&&a.x>=0&&a.x<=1&&a.y>=0&&a.y<=1);
+  const choices=selection;
+  if(this.last){
+   let prev=this.last;
+   selection=selection.filter(a=>Math.abs(a.h-prev.h)<prev.h*.65&&Math.abs(a.w-prev.w)<prev.w*.55&&
+    Math.hypot(a.x-prev.x-this.vx*dt,a.y-prev.y-this.vy*dt)<Math.min(.16,.035+.65*dt));
+  }
+  let hit=selection[0];
+  const uncertain=hit&&choices.some(a=>a!==hit&&hit.match-a.match<.08&&Math.hypot(a.x-hit.x,a.y-hit.y)>.035);
+  if(!hit||uncertain){
+   if(uncertain||!this.lock||dt>.28)this.clear();
+   this.t=t;this.state=uncertain?'Mehrdeutig':this.lock?'Verdeckt':'Suche';
+   return null;
+  }
+  if(this.last&&dt>0){
+   const gain=this.lock ? .78:1;
+   let dx=hit.x-this.last.x,dy=hit.y-this.last.y;
+   this.vx=clamp(.65*this.vx+.35*dx/dt,-.7,.7);this.vy=clamp(.65*this.vy+.35*dy/dt,-.7,.7);
+   hit={...hit,x:this.last.x+gain*dx,y:this.last.y+gain*dy};
+  }
+  this.last=hit;this.seen=t;this.count++;
+  if(this.count>=3)this.lock=true;
+  this.state=this.lock?'Verfolgt':'Prüfe';
+  return this.lock?hit:null;
+ }
+}
+
+const el=id=>document.getElementById(id);
+const video=el('video'),out=el('preview'),pen=out.getContext('2d',{alpha:false});
+const buffer=document.createElement('canvas'),ctx=buffer.getContext('2d',{willReadFrequently:true,alpha:false});
+const tracker=new MarkerTracker(),host=location.origin==='https://hangar.flight-assist.invalid'&&window.chrome?.webview;
+const instruction=host?'„Im Spiel anzeigen“ wählen, Star Citizen freigeben und mit Alt + Tab ins Spiel wechseln. Der Testflug bleibt in der Vorschau.':
+ 'Eigenständige Vorschau ohne Verbindung zum Copiloten. Für das Cockpit diese Funktion direkt in Flight Assist öffnen.';
+el('source').textContent=instruction;
+if(host){
+ el('share').textContent='Im Spiel anzeigen';
+ el('overlay').hidden=false;
+ host.addEventListener?.('message',e=>{
+  if(e.data?.kind!=='overlayStatus')return;
+  el('notice').textContent=e.data.text;
+  if(mode==='overlay'&&e.data.done){mode='';el('stop').disabled=true;el('sourceKind').textContent='Vorschau'}
+ });
+ el('overlay').onclick=()=>{
+  if(mode==='live'||mode==='pending')return;
+  begin('overlay');el('sourceKind').textContent='Overlay-Test · kein Spielziel';
+  el('notice').textContent='Mit Alt + Tab zu Star Citizen wechseln. Der Test beginnt im Spiel.';
+  host.postMessage('overlay-test');
+ };
+}
+let reader=null,lastRead=-1;
+let generation=0,mode='',stream=null,objectUrl='',seq=0,frameId=0,timer=0,lastPaint=-1,previousMedia=-1,rateTime=0,frames=0;
+function send(kind,hit=null,utc=Date.now()){
+ if(!host||mode!=='live')return;
+ host.postMessage({kind,seq:++seq,utc,x:hit?.x??null,y:hit?.targetY??null,
+   aspect:buffer.width/buffer.height,...(hit?{box:[hit.y,hit.w,hit.h,clamp(hit.match,0,1)]}:{})});
+}
+function screen(w,h){
+ if(buffer.width!==w||buffer.height!==h){out.width=buffer.width=w;out.height=buffer.height=h;tracker.clear()}
+}
+function blank(){
+ screen(960,540);
+ pen.fillStyle='#06101b';pen.fillRect(0,0,out.width,out.height);
+ pen.strokeStyle='#1c3446';pen.lineWidth=1;
+ for(let r of [62,123,185]){pen.beginPath();pen.arc(480,237,r,0,Math.PI*2);pen.stroke()}
+ pen.beginPath();pen.moveTo(187,237);pen.lineTo(773,237);pen.moveTo(480,34);pen.lineTo(480,437);pen.stroke();
+ pen.strokeStyle='#68eccd';pen.lineWidth=3;
+ for(let i of [-1,1])for(let j of [-1,1]){pen.beginPath();pen.moveTo(480+34*i,237+36*j);pen.lineTo(480+56*i,237+36*j);pen.lineTo(480+56*i,237+15*j);pen.stroke()}
+ pen.font='22px Segoe UI, sans-serif';pen.textAlign='center';pen.fillStyle='#b9ccdb';pen.fillText('Fenster, Video oder Testflug wählen',480,488);
+}
+function report(state,hit=null){
+ if(el('lock').textContent!==state)el('lock').textContent=state;
+ el('lock').classList.toggle('ok',!!hit);
+ el('score').textContent=hit?'Ähnlichkeit '+Math.round(hit.match*100)+' / 100':'—';
+ function dir(v,a,b){return Math.abs(v-.5)<.008?'Mittig':(100*Math.abs(v-.5)).toFixed(1).replace('.',',')+' % '+(v<.5?a:b)}
+ el('move').innerText=hit?dir(hit.x,'links','rechts')+'\n'+dir(hit.targetY,'oben','unten'):'—\n—';
+}
+function release(s){if(s)for(const tr of s.getTracks())tr.stop()}
+function stop(message='Beendet. Eine Freigabe muss erneut gestartet werden.'){
+ generation++;
+ if(mode==='live')send('stop');
+ if(mode==='overlay'&&host)host.postMessage('overlay-stop');
+ el('overlay').disabled=false;
+ mode='';clearInterval(timer);timer=0;
+ if(frameId)video.cancelVideoFrameCallback(frameId);
+ frameId=0;
+ if(reader){reader.cancel().catch(()=>{});reader=null}
+ release(stream);stream=null;
+ buffer.width=buffer.width;
+ video.onended=video.onerror=video.onseeking=video.onseeked=video.onpause=video.onplay=null;
+ video.pause();video.srcObject=null;video.removeAttribute('src');video.load();
+ if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl='';
+ el('controls').hidden=true;el('stop').disabled=true;el('share').disabled=false;
+ el('badge').textContent='LOKAL';el('badge').classList.remove('live');
+ el('sourceKind').textContent='Vorschau';el('rate').textContent='Keine Bildquelle';
+ tracker.clear();previousMedia=lastPaint=lastRead=-1;frames=0;rateTime=performance.now();
+ blank();report('Bereit');el('notice').textContent=message;
+}
+function drawTarget(hit){
+ const w=out.width,h=out.height,unit=Math.max(1,w/850),x=hit.x*w,y=hit.targetY*h;
+ pen.save();pen.lineWidth=1.6*unit;pen.strokeStyle='#6dffe4';pen.shadowBlur=4;pen.shadowColor='#00263a';
+ const fw=hit.w*w/2+6*unit,fh=hit.h*h/2+5*unit;
+ for(let i of [-1,1])for(let j of [-1,1]){
+  const bx=x+fw*i,by=hit.y*h+fh*j;
+  pen.beginPath();pen.moveTo(bx-i*10*unit,by);pen.lineTo(bx,by);pen.lineTo(bx,by-j*6*unit);pen.stroke();
+ }
+ const size=Math.min(w,h)*.23;
+ for(let k=0;k<6;k++){
+  const scale=1/(1+k*.97),t=(1-scale)/(1-1/5.85),r=size*scale;
+  pen.globalAlpha=.35+.44*t;pen.strokeRect(w*.5+(x-w*.5)*t-r*1.35,h*.5+(y-h*.5)*t-r,2.7*r,2*r);
+ }
+ pen.globalAlpha=1;pen.strokeStyle='#fff4c0';pen.beginPath();pen.arc(x,y,5*unit,0,Math.PI*2);pen.stroke();pen.restore();
+}
+function processFrame(t){
+ const obtained=Date.now();lastRead=performance.now();
+ const w=buffer.width,h=buffer.height;
+ let hit=tracker.feed(t,candidates(ctx.getImageData(0,0,w,h)));
+ pen.drawImage(buffer,0,0);
+ if(hit){
+  hit={...hit,targetY:hit.y+Number(el('offset').value)*hit.h};
+  if(hit.targetY>1){hit=null;tracker.clear();tracker.state='Am Bildrand'}
+ }
+ if(hit)drawTarget(hit);
+ report(tracker.state,hit);send(hit?'lock':'search',hit,obtained);
+ const now=performance.now();lastPaint=now;
+ frames++;
+ if(now-rateTime>750){
+  el('rate').textContent=w+' × '+h+' · '+Math.round(1000*frames/(now-rateTime))+' Bilder/s';
+  frames=0;rateTime=now;
+ }
+}
+function testImage(t){
+ screen(960,540);
+ const bg=ctx.createLinearGradient(0,0,0,540);bg.addColorStop(0,'#071424');bg.addColorStop(1,'#153f51');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,960,540);
+ for(let i=1;i<=88;i++){ctx.fillStyle=i%4?'#6a8a9b':'#b9dbe3';ctx.fillRect(i*617%960,i*i*47%394,i%4?1:2,2)}
+ const x=Math.round(480+268*Math.sin(t*.7)),y=Math.round(265-86*Math.cos(t*.96));
+ ctx.strokeStyle='#457287';ctx.lineWidth=1;
+ for(let i=-6;i<=6;i++){
+  ctx.beginPath();ctx.moveTo(x+i*57,y+56);ctx.lineTo(480+i*205,540);ctx.stroke()
+ }
+ for(let i=0;i<6;i++)ctx.strokeRect(0,y+56+i*i*10,960,1);
+ ctx.fillStyle='#0a1a28';ctx.fillRect(x-104,y-62,208,120);ctx.strokeRect(x-104,y-62,208,120);
+ ctx.fillStyle='#70a9b4';ctx.textAlign='center';ctx.font='14px sans-serif';ctx.fillText('A  ·  07',x,y+39);
+ ctx.font='bold 18px Arial, sans-serif';ctx.fillStyle='#43ffca';
+ ctx.fillText('NAV  012',128,80);ctx.fillText('SPEED  47',815,460);
+ if(t%10<8.5){
+  ctx.fillText('SMALL HANGAR',x,y-12);
+  ctx.strokeStyle='#a1ead9';ctx.beginPath();ctx.arc(x,y+1,4,0,Math.PI*2);ctx.stroke()
+ }
+ processFrame(t);
+}
+function resetSight(label){
+ tracker.clear();report(label);send('search');previousMedia=-1;
+ if(mode==='live'&&label==='Bild fehlt'){
+  ctx.clearRect(0,0,buffer.width,buffer.height);
+  pen.clearRect(0,0,out.width,out.height);
+ }else pen.drawImage(buffer,0,0);
+}
+// Prefer newly produced frames over paint callbacks when the game covers this window.
+// Only one frame can wait in the queue. Do not retain decoded frames or replay a stalled one.
+async function readWindow(id,source){
+ try{
+  while(id===generation){
+   const {done,value:frame}=await source.read();
+   if(done)break;
+   try{
+    const now=performance.now();
+    if(id!==generation||stream?.getVideoTracks()[0]?.muted||(lastRead>=0&&now-lastRead<57)||frame.timestamp===previousMedia)continue;
+    const w=frame.displayWidth,h=frame.displayHeight,factor=Math.min(1,1600/w,1080/h);
+    screen(Math.round(w*factor),Math.round(h*factor));
+    ctx.drawImage(frame,0,0,buffer.width,buffer.height);
+    previousMedia=frame.timestamp;processFrame(now/1000);
+   }finally{frame.close()}
+  }
+ }catch{
+  if(id===generation)stop('Bildstrom unterbrochen. Fenster erneut wählen.');
+ }finally{source.releaseLock();if(id===generation)stop()}
+}
+function watch(id){
+ const onFrame=(now,meta)=>{
+  if(id!==generation)return;
+  frameId=video.requestVideoFrameCallback(onFrame);
+  if(video.seeking||video.paused||video.readyState<2||meta.mediaTime===previousMedia||(lastRead>=0&&now-lastRead<57))return;
+  const w=video.videoWidth,h=video.videoHeight;
+  if(!w||!h||stream?.getVideoTracks()[0]?.muted)return;
+  const factor=Math.min(1,1600/w,1080/h);
+  screen(Math.round(w*factor),Math.round(h*factor));
+  try{
+   ctx.drawImage(video,0,0,buffer.width,buffer.height);
+   previousMedia=meta.mediaTime;
+   processFrame(mode==='live'?performance.now()/1000:previousMedia);
+   if(mode==='file'){
+    el('seek').value=video.currentTime;
+    el('clock').textContent=video.currentTime.toFixed(1)+' s';
+   }
+  }catch{stop('Bildauswertung nicht verfügbar. Bitte eine andere Quelle wählen.')}
+ };
+ if(reader)readWindow(id,reader);
+ else frameId=video.requestVideoFrameCallback(onFrame);
+ timer=setInterval(()=>{
+  if(id!==generation)return;
+  const tr=stream?.getVideoTracks()[0];
+  if(mode==='live'&&(!stream?.active||tr?.readyState!=='live'||tr.getSettings().displaySurface!=='window'))stop();
+  else if(lastPaint>=0&&performance.now()-lastPaint>410&&(reader||!video.paused)){
+   resetSight('Bild fehlt');lastPaint=-1;el('rate').textContent='Keine neuen Bilder';
+  }
+ },110);
+}
+function begin(type){
+ stop('');mode=type;el('stop').disabled=false;
+ el('sourceKind').textContent=type==='live'?'Fenster · lokal':type==='file'?'Video · Vorschau':'Testflug · Vorschau';
+ return generation;
+}
+el('share').onclick=async()=>{
+ if(!navigator.mediaDevices?.getDisplayMedia||!video.requestVideoFrameCallback){
+  stop('Fensterfreigabe hier nicht verfügbar. Aktuelles WebView2 oder einen Desktopbrowser verwenden.');return;
+ }
+ const id=begin('pending');el('share').disabled=true;el('overlay').disabled=true;
+ el('notice').textContent='Im Auswahldialog nur das Spielfenster freigeben.';
+ try{
+  const s=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:'window',frameRate:{ideal:15,max:20}},
+    audio:false,monitorTypeSurfaces:'exclude',selfBrowserSurface:'exclude',surfaceSwitching:'exclude'});
+  if(id!==generation){release(s);return}
+  stream=s;
+  const track=s.getVideoTracks()[0];
+  if(s.getTracks().length!==1||track?.getSettings().displaySurface!=='window'){
+   stop('Nur ein einzelnes Fenster ist möglich. Freigabe beendet.');return;
+  }
+  track.onended=()=>{if(id===generation)stop('Windows hat die Freigabe beendet.')};
+  track.onmute=()=>{if(id===generation)resetSight('Bild fehlt')};
+  mode='live';el('badge').textContent='FENSTER AKTIV';el('badge').classList.add('live');
+  el('sourceKind').textContent='Fenster · lokal';
+  el('notice').textContent=host?'Mit Alt + Tab ins Spiel wechseln. Ohne Telemetrie erscheint nur die Bildrichtung.':'Lokale Fenstervorschau. Für das Overlay die Windows-App verwenden.';
+  send('start');
+  if(typeof window.MediaStreamTrackProcessor==='function'){
+   try{reader=new MediaStreamTrackProcessor({track,maxBufferSize:1}).readable.getReader()}catch{reader=null}
+  }
+  if(!reader){video.srcObject=s;await video.play()}
+  if(id===generation)watch(id);
+ }catch{if(id===generation)stop('Keine Fensterfreigabe. Auswahl abgebrochen oder vom System nicht verfügbar.')}
+};
+el('open').onclick=()=>{if(mode==='live'||mode==='pending')stop();el('file').value='';el('file').click()};
+el('file').onchange=async()=>{
+ const file=el('file').files[0];if(!file)return;
+ const id=begin('file');
+ el('notice').textContent='Datei nur zur Vorschau · Spulen und Pause verwerfen die Peilung.';
+ objectUrl=URL.createObjectURL(file);
+ video.src=objectUrl;el('file').value='';
+ video.onseeking=()=>resetSight('Suche');
+ video.onpause=()=>{el('play').textContent='Weiter';resetSight('Pause')};
+ video.onplay=()=>{el('play').textContent='Pause'};
+ video.onended=()=>{el('play').textContent='Neu starten';resetSight('Ende')};
+ video.onerror=()=>{if(id===generation)stop('Datei nicht lesbar. MP4 oder WebM mit unterstütztem Codec verwenden.')};
+ try{
+  await video.play();if(id!==generation)return;
+  el('controls').hidden=false;el('seek').max=video.duration;watch(id);
+ }catch{if(id===generation)stop('Video kann hier nicht abgespielt werden.')}
+};
+el('play').onclick=()=>{const id=generation;if(video.paused)video.play().catch(()=>{if(id===generation)stop('Video nicht verfügbar.')});else video.pause()};
+el('seek').oninput=()=>{if(mode==='file')video.currentTime=+el('seek').value};
+video.addEventListener('seeked',()=>{
+ if(mode!=='file'||!video.paused||video.readyState<2)return;
+ ctx.drawImage(video,0,0,buffer.width,buffer.height);pen.drawImage(buffer,0,0);
+ el('clock').textContent=video.currentTime.toFixed(1)+' s';
+});
+el('demo').onclick=()=>{
+ const id=begin('test'),start=performance.now();
+ el('notice').textContent='Testflug · Die Schrift verschwindet alle zehn Sekunden kurz. Die Führung pausiert und findet das Ziel wieder.';
+ timer=setInterval(()=>{if(id===generation)testImage((performance.now()-start)/1000)},85);
+};
+el('offset').oninput=()=>{
+ el('value').value=Number(el('offset').value).toLocaleString('de-DE');
+ if(mode&&mode!=='pending')resetSight('Suche');
+};
+el('stop').onclick=()=>stop();
+window.addEventListener('pagehide',()=>stop());
+stop('Drei passende Bilder bestätigen ein Ziel. Bei Verlust oder Mehrdeutigkeit verschwindet der Korridor.');
+</script>
+</body>
+</html>

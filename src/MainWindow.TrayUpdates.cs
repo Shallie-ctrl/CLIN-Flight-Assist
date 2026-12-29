@@ -112,7 +112,7 @@ public partial class MainWindow
            !notices.Due(item,DateTimeOffset.UtcNow,!notices.InGame&&GameFront()))return;
         if(ShowNotice(T("Update verfügbar","Update available"),
             $"{RunningVersion}  →  {item.Version}    ·    {item.Bytes/1048576d:N1} MiB\n"+
-            T("Unsigniertes Setup · CLIN startet neu.","Unsigned setup · CLIN will restart.")+"\n"+item.Notes.Trim(),item))
+            T("Unsigniertes Setup · Flight Assist startet neu.","Unsigned setup · Flight Assist will restart.")+"\n"+item.Notes.Trim(),item))
         {
             notices.Mark(item.Version,DateTimeOffset.UtcNow,false);
             SaveNotices();
@@ -159,8 +159,8 @@ public partial class MainWindow
             var close=ActionButton("×",()=>{if(progress)progressDismissed=true;});
             DockPanel.SetDock(close,Dock.Right);header.Children.Add(close);
             header.Children.Add(new Image{Width=24,Height=24,Margin=new Thickness(0,0,10,0),
-                Source=new System.Windows.Media.Imaging.BitmapImage(new Uri("pack://application:,,,/CLIN_FlightAssist_Ship.ico"))});
-            header.Children.Add(new TextBlock{Text="CLIN   /   FLIGHT ASSIST",FontSize=12,Foreground=Brushes.Wheat,VerticalAlignment=VerticalAlignment.Center});
+                Source=new System.Windows.Media.Imaging.BitmapImage(new Uri("pack://application:,,,/FlightAssist-Tray.ico"))});
+            header.Children.Add(new TextBlock{Text="FLIGHT ASSIST",FontSize=12,Foreground=Brushes.Wheat,VerticalAlignment=VerticalAlignment.Center});
             card.Children.Add(new TextBlock{Text=title,FontSize=19,FontWeight=FontWeights.SemiBold,Foreground=ivory,Margin=new Thickness(0,10,0,4)});
             var line=new TextBlock{Text=text,Foreground=ivory,TextWrapping=TextWrapping.Wrap,TextTrimming=TextTrimming.CharacterEllipsis,
                 FontSize=13,LineHeight=18,MaxHeight=90};

@@ -50,7 +50,7 @@ public partial class MainWindow
     }
     private void FleetSave(object sender,RoutedEventArgs e)=>ChangeFleet(false);
     private void FleetDelete(object sender,RoutedEventArgs e)=>ChangeFleet(true);
-    private bool ConfirmDelete(string key)=>MessageBox.Show(this,key+" · "+T("Wirklich löschen?","Delete?"),"CLIN",MessageBoxButton.YesNo)==MessageBoxResult.Yes;
+    private bool ConfirmDelete(string key)=>MessageBox.Show(this,key+" · "+T("Wirklich löschen?","Delete?"),"Flight Assist",MessageBoxButton.YesNo)==MessageBoxResult.Yes;
     private void ChangeFleet(bool remove)
     {
         string key=FleetKey.Text.Trim();
@@ -100,6 +100,7 @@ public partial class MainWindow
     private int listSerial=-1;
     private void ListStop(object sender,RoutedEventArgs e)
     {
+        if(signalKey=="manual")StopSignal();
         if(listSerial==serial)StopSpeech();
         running=Array.Empty<string>();ProgressLabel.Text="";
     }
@@ -118,6 +119,7 @@ public partial class MainWindow
     {
         if(running.Length==0)return;
         var line=running[stepIndex];ProgressLabel.Text=$"{stepIndex+1} / {running.Length}   ·   {line}";
+        if(signalKey=="manual")StopSignal();
         if(listSerial==serial)StopSpeech();
         if(!busy&&prefs.Enabled){Speak(new("manual",line,line,0),true);listSerial=serial;}
     }

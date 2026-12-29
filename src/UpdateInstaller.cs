@@ -30,7 +30,7 @@ internal static class UpdateInstaller
         if(File.Exists(dll)&&UpdateSession.Release(AssemblyName.GetAssemblyName(dll).Version!)>=UpdateSession.Release(candidate))
             throw new IOException("Im Ziel liegt bereits dieselbe oder eine neuere Version.");
         if(Directory.Exists(path)&&!File.Exists(dll)&&Directory.GetFileSystemEntries(path).Length>0)
-            throw new IOException("Zielordner ist keine CLIN-Installation.");
+            throw new IOException("Zielordner ist keine Flight-Assist-Installation.");
     }
     internal static string Signal(string id)=>@"Local\CLIN.Update."+id;
     internal static int Run(string[] args)
@@ -58,11 +58,11 @@ internal static class UpdateInstaller
             if(!commit.WaitOne(35000)){UpdateSession.Record(folder,"No commit");return 2;}
             approved=true;
             UpdateSession.Record(folder,"Commit received");
-            if(!parent.WaitForExit(60000))throw new IOException("CLIN wurde nicht beendet.");
+            if(!parent.WaitForExit(60000))throw new IOException("Flight Assist wurde nicht beendet.");
             using var mutex=new Mutex(false,App.InstanceName+".Single");
             bool owner;
             try{owner=mutex.WaitOne(0);}catch(AbandonedMutexException){owner=true;}
-            if(!owner)throw new IOException("CLIN wurde erneut gestartet.");
+            if(!owner)throw new IOException("Flight Assist wurde erneut gestartet.");
             try
             {
                 CheckTarget(args[5],version);
@@ -85,7 +85,7 @@ internal static class UpdateInstaller
             finally{mutex.ReleaseMutex();}
             using var app=Process.Start(new ProcessStartInfo(Path.Combine(args[5],Exe)){WorkingDirectory=args[5],UseShellExecute=false})
                 ??throw new IOException("Neustart fehlgeschlagen.");
-            if(app.WaitForExit(3000)&&File.Exists(pending))throw new IOException("CLIN hat sich vorzeitig beendet.");
+            if(app.WaitForExit(3000)&&File.Exists(pending))throw new IOException("Flight Assist hat sich vorzeitig beendet.");
             UpdateSession.Record(folder,"Restart requested");
             return 0;
         }
@@ -96,7 +96,7 @@ internal static class UpdateInstaller
             if(marker&&!installed)try{File.Delete(pending);}catch{}
             string error=(installed?"Installiert, Neustart prüfen.":"Update nicht abgeschlossen.")+"\n"+ex.Message+
                 "\n\nSicherung öffnen? Die bisherige Version liegt unter App\\CLIN.FlightAssist.exe.\n"+folder;
-            if(MessageBox.Show(error,"CLIN Flight Assist",MessageBoxButton.YesNo,MessageBoxImage.Warning)==MessageBoxResult.Yes)
+            if(MessageBox.Show(error,"Flight Assist",MessageBoxButton.YesNo,MessageBoxImage.Warning)==MessageBoxResult.Yes)
                 try{Process.Start(new ProcessStartInfo(folder){UseShellExecute=true});}catch{}
             return 1;
         }

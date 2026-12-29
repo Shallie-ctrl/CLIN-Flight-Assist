@@ -24,12 +24,12 @@ public partial class MainWindow
             if(!File.Exists(PendingVersion))return;
             var expected=Version.Parse(File.ReadAllText(PendingVersion));
             bool ok=RunningVersion>=expected;
-            installedInfo.Text=$"CLIN {RunningVersion} · "+(ok?"Update bestätigt":"Installation von "+expected+" ausstehend");
+            installedInfo.Text=$"Flight Assist {RunningVersion} · "+(ok?"Update bestätigt":"Installation von "+expected+" ausstehend");
             Log(installedInfo.Text);
             if(ok)
             {
                 File.Delete(PendingVersion);
-                if(notices.Success)ShowNotice(T("Update erfolgreich","Update installed"),"CLIN Flight Assist "+RunningVersion);
+                if(notices.Success)ShowNotice(T("Update erfolgreich","Update installed"),"Flight Assist "+RunningVersion);
             }
         }
         catch{Log("Update-Status nicht lesbar");}
@@ -83,7 +83,7 @@ public partial class MainWindow
     {
         if(fetch!=null||closing||dataDir!=regularDir||offer is not {State:ReleaseState.Ready} item||
             !UpdateOffer.Official(UpdateUrl.Text)||item.Version<=RunningVersion)return;
-        if(inspector.Active){UpdateState.Text=T("Zuerst SDK-Aufnahme stoppen.","Stop recording first.");ShowNotice("CLIN Update",UpdateState.Text);return;}
+        if(inspector.Active){UpdateState.Text=T("Zuerst SDK-Aufnahme stoppen.","Stop recording first.");ShowNotice("Flight Assist Update",UpdateState.Text);return;}
         string id=Guid.NewGuid().ToString("N"),url=UpdateOffer.Download(item.Version);
         string folder=Path.Combine(UpdateInstaller.Root,id);
         string path=Path.Combine(folder,UpdateOffer.Filename(item.Version));

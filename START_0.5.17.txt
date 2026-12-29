@@ -1,0 +1,49 @@
+CLIN Flight Assist 0.5.17 · Windows x64 · 29.12.2026
+
+1. Bisherige Version im Tray beenden. Das Windows-Testpaket vollständig
+   in einen eigenen Ordner entpacken und CLIN.FlightAssist.exe starten.
+   Kennzeichnung TEST / 0.5.17 DESKTOP T1. Eigenes Profil unter
+   %LOCALAPPDATA%\CLIN\FlightAssist-Desktop0517T1.
+   Der erste Start übernimmt ausgewählte Einstellungen aus dem regulären
+   Profil, bei fehlenden Dateien auch aus früheren Testprofilen.
+   Passphrase und Finanzbuch bleiben getrennt. Kein Installer erforderlich.
+
+2. Copilot → Voice Studio → Begrüßung und Rückkehr · Pilotensitz öffnen.
+   Für die Hörproben genügen die aktivierte Sprachausgabe und eine
+   verfügbare Stimme. Die Live-Schalter dürfen zum Vorhören aus bleiben.
+   Falls nötig unter Copilot → Stimme ein Modell auswählen und aktivieren.
+   Piper-Modelle selbst sind im Paket nicht enthalten.
+
+3. Erste Begrüßung und kurze Rückkehransage einzeln einschalten.
+   Leichter Hall ist voreingestellt und lässt sich separat abschalten.
+   Ein optionaler Rufname wird nur in der ersten Begrüßung verwendet.
+   Trage z. B. Entrophie ohne das Wort Commander ein und speichere.
+   Piper braucht für den Namen eSpeak NG. Ohne eSpeak NG verwendet
+   Piper die Standardanrede. Der Rufname wird lokal gespeichert.
+
+4. CLIN bereits zu Fuß mit der Live-Telemetrie verbinden. Im Spiel
+   auf den Pilotensitz setzen. Erst nach bestätigter Pilotenrolle in
+   einem Raumschiff folgt die Begrüßung. Ein erster Verbindungsaufbau
+   im Sitzen bleibt still. Geschützturm und Bodenfahrzeug zählen nicht.
+   Einmal pro Schiffsklasse bis zum erkannten Hauptmenü oder CLIN-Neustart.
+   Zwei verschiedene Schiffe derselben Klasse teilen sich den Verlauf.
+
+5. Aufstehen und kurz wieder hinsetzen bleibt still. Nach mindestens
+   1, 3, 5 oder 10 Minuten außerhalb des Sitzes ist „Willkommen zurück.“
+   möglich. Standard ist 1 Minute. Zeit im Schiffsinneren zählt ebenfalls.
+   Die Erkennung läuft auch bei abgeschalteter Ansage weiter. Warnungen
+   haben Vorrang. Im Profil Minimal bleiben die Live-Begrüßungen stumm.
+
+6. Optional beim Betreten zu Fuß selbst Strg + Umschalt + F9 drücken.
+   Die Taste ist nur bei aktivierter Option und mindestens einer
+   aktivierten Ansage global belegt. Sie braucht aktuelle Telemetrie.
+   Die erste manuelle Meldung vor dem ersten Pilotensitz begrüßt dich,
+   danach gilt die Rückkehrschwelle seit dem letzten Aufstehen.
+   Der nächste Pilotensitz löst keine zusätzliche Ansage aus.
+   Zu Fuß lässt sich kein Wechsel des Schiffstyps zuordnen. Wenn du das
+   Schiff wechselst, lass CLIN deshalb automatisch den Sitz erkennen.
+
+Die Rampe selbst und das Ende einer Quest werden hier nicht erkannt.
+Zurückwechseln durch Beenden der Testkopie im Tray und Starten der
+bisherigen Installation. Die neun Aegis-Clips und die männliche
+synthetische ATC-Stimme sind weiterhin separat im Voice Studio wählbar.

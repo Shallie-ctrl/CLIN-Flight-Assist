@@ -23,11 +23,16 @@ public partial class MainWindow
     private void RefreshPrivacy(object sender,RoutedEventArgs e)
     {
         rulePrivacy=PrivateView.IsChecked==true;
+        refreshReview?.Invoke();
         if(rulePrivacy)
         {
+            HideBackup();
             lock(gate){currentValues=new();engineRules.Reset();}
-            backlog.RemoveAll(b=>b.Call.User!=null||b.Call.Balance!=null);
-            if(speakingKey.StartsWith("ops.rule.")||speakingKey is "ops.Kontostand" or "ops.Buchung")StopSpeech();
+            backlog.RemoveAll(b=>VoicePolicy.Private(b.Call));
+            boardingInfo.Text="";displayFeed.Update(null,null,null);
+            if(displayQr.Source!=null)ClearDisplayQr();
+            lastSpoken="";reasons.Clear();if(VoicePolicy.PrivateKey(signalKey)||signalKey==Greeting.First)StopSignal();
+            if(speakingKey==Greeting.First||VoicePolicy.PrivateKey(speakingKey))StopSpeech();
             DrawRules();
         }
         refreshAt=0;
@@ -45,7 +50,7 @@ public partial class MainWindow
     {
         if(satellite!=null){satellite.Close();return;}
         LiveHost.Children.Remove(Deck);
-        var win=new Window{Title="CLIN   /   Telemetrie",Width=1120,Height=690,MinWidth=590,MinHeight=400,
+        var win=new Window{Title="Flight Assist   /   Telemetrie",Width=1120,Height=690,MinWidth=590,MinHeight=400,
             Background=Background,Foreground=Foreground,FontFamily=FontFamily,FontSize=FontSize,Icon=Icon};
         win.Resources.MergedDictionaries.Add(Resources);
         satellite=win;FrameTelemetry(win);DetachBtn.Content=T("Andocken","Dock");

@@ -90,7 +90,7 @@ public partial class MainWindow
         Cmd(row,"Löschen",()=>Run(()=>{
             var key=Key();
             if(workspace.Layouts.Count==1)throw new InvalidDataException("Letztes Profil kann nicht gelöscht werden.");
-            if(MessageBox.Show(this,key+" und seine Zuordnungen löschen?","CLIN",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
+            if(MessageBox.Show(this,key+" und seine Zuordnungen löschen?","Flight Assist",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
             EditWorkspace(w=>{w.Layouts.Remove(key);w.HoverProfiles.Remove(key);w.Active=w.Layouts.Keys.First();
                 foreach(var ship in w.Ships.Where(x=>x.Value==key).Select(x=>x.Key).ToList())w.Ships.Remove(ship);});
             RecallLayout(Key());
@@ -103,7 +103,7 @@ public partial class MainWindow
             Add(workspace.FreeName(data.Name),data.Items,data.Hover);
         }));
         Cmd(row,"Exportieren",()=>Run(()=>{
-            var pick=new Microsoft.Win32.SaveFileDialog{Filter="HUD (*.json)|*.json",FileName="CLIN-HUD.json",OverwritePrompt=true};
+            var pick=new Microsoft.Win32.SaveFileDialog{Filter="HUD (*.json)|*.json",FileName="FlightAssist-HUD.json",OverwritePrompt=true};
             if(pick.ShowDialog(this)==true)Atomic(pick.FileName,JsonSerializer.Serialize(new HudExchange(1,Key(),CaptureHud()){Hover=hover.Profile()}));
         }));
         var templates=HudRules.Layouts.Keys.ToArray();
@@ -111,7 +111,7 @@ public partial class MainWindow
         defaults.ToolTip="Standardprofil zum Zurücksetzen wählen";
         Cmd(row,"Standard wiederherstellen",()=>Run(()=>{
             var key=templates[defaults.SelectedIndex];
-            if(workspace.Layouts.ContainsKey(key)&&MessageBox.Show(this,key+" zurücksetzen? Der bisherige Stand bleibt als Kopie erhalten.","CLIN",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
+            if(workspace.Layouts.ContainsKey(key)&&MessageBox.Show(this,key+" zurücksetzen? Der bisherige Stand bleibt als Kopie erhalten.","Flight Assist",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
             EditWorkspace(w=>{
                 if(w.Layouts.TryGetValue(key,out var old))
                 {
@@ -183,6 +183,6 @@ public partial class MainWindow
         var count=workspace.Timers.Count(x=>x.End>checkedTimers&&x.End<=ms);
         checkedTimers=Math.Max(checkedTimers,ms);
         if(count>0&&!priv&&!hideAll&&workspace.TimerNotice)
-            tray.ShowBalloonTip(5000,"CLIN",count+" Timer abgelaufen",System.Windows.Forms.ToolTipIcon.Info);
+            tray.ShowBalloonTip(5000,"Flight Assist",count+" Timer abgelaufen",System.Windows.Forms.ToolTipIcon.Info);
     }
 }

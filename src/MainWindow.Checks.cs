@@ -113,7 +113,7 @@ public partial class MainWindow
     {
         double[] heights={5,5,5,10,65,180,145,72,29,25,20,15,12,10,8,7,6,6};
         bool landed=n<3||n>=15;
-        return new("CLIN · SIM","DEMO",true,landed,true,heights[n],landed?0:n<=5?4:-2,
+        return new("Flight Assist · SIM","DEMO",true,landed,true,heights[n],landed?0:n<=5?4:-2,
             landed?0:15,n>=5&&n<=8?1:3,n==11?3:n==12?5:1,0,Data:new Systems(Pilot:true,Engines:n>0,
             ShieldPower:true,Hydrogen:.8,Fuel:.6,Health:1,Vtol:3));
     }

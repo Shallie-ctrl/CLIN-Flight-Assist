@@ -42,12 +42,16 @@ public partial class MainWindow
             for(int i=0;i<n;i++)writer.Write((short)(Math.Clamp(samples[i],-1f,1f)*32767));
         }
         if(buffer.Length<440)throw new IOException("Aufnahme ist leer oder zu kurz.");
-        return buffer.ToArray();
+        var result=buffer.ToArray();
+        if(!result.Any(b=>b!=0))throw new IOException("Aufnahme enthält nur Stille.");
+        return result;
     }
     private TabItem CompanionPage()
     {
         var host=new StackPanel();
         ((Panel)VoiceStudioHost.Parent).Children.Remove(VoiceStudioHost);
+        InitFlightVoices(host);
+        InitGreetings(host);
         host.Children.Add(VoiceStudioHost);
         var area=Section(host,"Eigene Aufnahmen");
         var note=LabelOps(""); note.TextWrapping=TextWrapping.Wrap;
@@ -91,81 +95,89 @@ public partial class MainWindow
         });
         Cmd(buttons,"Zuordnung lösen",()=>SafeOps(()=>{companion.Clips.Remove(selected.Key);Save();Refresh();}));
         area.Children.Add(note);
-        var va=Section(host,"Lokale CLIN-Befehle");
-        Option(va,"Lokale CLIN-Befehle zulassen",companion.VoiceAttack,v=>SafeOps(()=>{companion.VoiceAttack=v;Save();}));
-        Text(va,"Optionaler Programmaufruf mit den angezeigten Argumenten. CLIN muss laufen. Nur für lokale Anwendungen aktivieren, denen du vertraust.");
+        var va=Section(host,"Lokale Befehle");
+        Option(va,"Lokale Befehle zulassen",companion.VoiceAttack,v=>SafeOps(()=>{companion.VoiceAttack=v;Save();}));
+        Text(va,"Optionaler Programmaufruf mit den angezeigten Argumenten. Flight Assist muss laufen. Nur für lokale Anwendungen aktivieren, denen du vertraust.");
         void CopyField(string value){va.Children.Add(new TextBox{IsReadOnly=true,Text=value,Margin=new Thickness(3)});}
         CopyField(Environment.ProcessPath??"CLIN.FlightAssist.exe");
         string[] labels={"Cockpit öffnen","Telemetrie öffnen","Widgets öffnen","Hilfe öffnen","Uhr anzeigen","Uhr ausblenden","Widgets anzeigen","Widgets ausblenden"};
-        var arg=new TextBox{IsReadOnly=true,Text="--clin cockpit",Margin=new Thickness(3)};
-        Choices(va,labels,0,i=>arg.Text="--clin "+Companion.Commands[i]);va.Children.Add(arg);
+        var arg=new TextBox{IsReadOnly=true,Text="--flight-assist cockpit",Margin=new Thickness(3)};
+        Choices(va,labels,0,i=>arg.Text="--flight-assist "+Companion.Commands[i]);va.Children.Add(arg);
         Text(va,"Die Uhr braucht ein aktives Layout. „Alle ausblenden“ und „Nur im Spiel“ bleiben wirksam. Kein Import fremder Makros und keine Eingaben ins Spiel.");
         return Page("Voice Studio",host);
     }
+    private Action? showDisplayTour;
     private TabItem HelpPage(TabItem home,TabItem integration)
     {
         var body=new StackPanel();
         var page=Page("Hilfe",body);
-        var tour=Section(body,"Erste Schritte");
+        var links=new WrapPanel{Margin=new Thickness(5)};body.Children.Add(links);
+        var tour=Section(body,"Tutorial");
+        var card=(Border)tour.Parent;
+        var title=LabelOps("");title.Foreground=bronze;tour.Children.Add(title);
         var text=LabelOps("");text.TextWrapping=TextWrapping.Wrap;tour.Children.Add(text);
         var nav=new WrapPanel();tour.Children.Add(nav);
-        string[] steps={
-            "Willkommen bei CLIN. Öffne das Cockpit und verbinde die lokale Telemetrie. Ohne Verbindung zeigen Instrumente fehlende Werte als Strich.",
-            "Unter Bordcomputer kannst du Game.log auswählen. Der Pfad wird gespeichert. Prüfe bei mehreren Installationen den richtigen Spielzweig.",
-            "Unter Copilot kannst du die Stimme vorhören. Unter Voice Studio lassen sich lokale Aufnahmen zuordnen und CLIN-Befehle aktivieren.",
-            "Unter Widgets ein HUD anwenden oder Zusatzanzeigen einzeln aktivieren. Mit „Widget-Positionen bearbeiten“ platzieren und anschließend sperren. Tastenkürzel findest du unter Einstellungen und je Zusatzanzeige."
-        };
+        var steps=HelpCatalog.Intro;
         int index=0;
         var marker=Path.Combine(dataDir,"tutorial-v1.done");
-        void Finish()=>SafeOps(()=>{Atomic(marker,"1");tour.Visibility=Visibility.Collapsed;home.IsSelected=true;});
+        void Finish()
+        {
+            if(steps==HelpCatalog.Intro)SafeOps(()=>Atomic(marker,"1"));
+            card.Visibility=Visibility.Collapsed;
+            if(steps==HelpCatalog.Intro)home.IsSelected=true;else displayTab.IsSelected=true;
+        }
         void Draw()
         {
-            text.Text=$"{index+1} / {steps.Length}    {steps[index]}";
-            nav.Children.Clear();
+            title.Text=(steps==HelpCatalog.Intro?"Erste Schritte":"Displays")+"   ·   "+(index+1)+" / "+steps.Length;
+            text.Text=steps[index];nav.Children.Clear();
             if(index>0)Cmd(nav,"Zurück",()=>{index--;Draw();});
             if(index+1<steps.Length)Cmd(nav,"Weiter",()=>{index++;Draw();});
-            Cmd(nav,index+1==steps.Length?"Zum Cockpit":"Überspringen",Finish);
+            if(steps==HelpCatalog.Tour&&index==0)Cmd(nav,"Direkt zum Editor",()=>{index=3;Draw();});
+            if(steps==HelpCatalog.Tour&&index==0)Cmd(nav,"Zum PC-Designer",()=>{index=4;Draw();});
+            if(steps==HelpCatalog.Intro&&index==steps.Length-1)Cmd(nav,"Displays-Tour",()=>{
+                SafeOps(()=>Atomic(marker,"1"));Start(HelpCatalog.Tour);
+            });
+            Cmd(nav,index+1<steps.Length?"Überspringen":steps==HelpCatalog.Intro?"Zum Cockpit":"Zu Displays",Finish);
         }
+        void Start(string[] list)
+        {
+            steps=list;index=0;card.Visibility=Visibility.Visible;Draw();
+            page.IsSelected=true;((ScrollViewer)page.Content).ScrollToTop();
+        }
+        showDisplayTour=()=>Start(HelpCatalog.Tour);
+        Cmd(links,"Tutorial erneut starten",()=>Start(HelpCatalog.Intro));
+        Cmd(links,"Displays-Tour",showDisplayTour);
+        Cmd(links,"Displays öffnen",()=>displayTab.IsSelected=true);
+        foreach(var label in new[]{"Warntöne","Flugbuch"})Cmd(links,label+" öffnen",()=>{
+            if(Tabs.Items.OfType<TabItem>().FirstOrDefault(t=>t.Header?.ToString()==label) is {} target)target.IsSelected=true;
+        });
+        Cmd(links,"Voice Studio öffnen",()=>integration.IsSelected=true);
         Draw();
-        if(File.Exists(marker))tour.Visibility=Visibility.Collapsed;
+        if(File.Exists(marker))card.Visibility=Visibility.Collapsed;
         else Loaded+=(_,_)=>page.IsSelected=true;
+        Cmd(links,T("Programminfos","About"),()=>MessageBox.Show(this,
+            "Flight Assist "+RunningVersion+"\n\n"+T("Von und für CLIN entwickelt.\nInoffizielle Begleitsoftware für Star Citizen. Lokale Telemetrie und separat freizugebende manuelle SDK-Aktionen.",
+            "Built by and for CLIN.\nUnofficial companion for Star Citizen. Local telemetry and separately enabled manual SDK actions."),
+            T("Programminfos","About"),MessageBoxButton.OK,MessageBoxImage.Information));
         var area=Section(body,"Hilfe durchsuchen");
-        Cmd(area,"Tutorial erneut starten",()=>{index=0;Draw();tour.Visibility=Visibility.Visible;});
-        var search=new TextBox{Margin=new Thickness(4),ToolTip="Suchbegriff eingeben"};
+        var search=new TextBox{Margin=new Thickness(4),ToolTip="Mehrere Suchwörter möglich"};
+        System.Windows.Automation.AutomationProperties.SetName(search,"Hilfe durchsuchen");
         area.Children.Add(search);
+        var chips=new WrapPanel();area.Children.Add(chips);
+        foreach(var key in new[]{"Alle","Warntöne","Warnton-Designer","Flugbuch","Blackbox","Nachflugbericht","Ansagendiagnose","Displays","PC-Designer","Vorlagen","Verlauf","Landeassistent","QR","Automatik","Begrüßung","Stimme","Boost","Widgets"})
+            Cmd(chips,key,()=>{search.Text=key=="Alle"?"":key;search.Focus();search.SelectAll();});
+        var count=LabelOps("");area.Children.Add(count);
         var results=new StackPanel();area.Children.Add(results);
-        string[] topics={
-            "Telemetrie · Verbindung und Passphrase im Cockpit prüfen. Unter Aktiv wechselst du das Instrumentenlayout. Neue Gruppe fügt eine weitere Ansicht hinzu.",
-            "Updates · Einstellungen → Zu den Updates → Version prüfen. Jetzt aktualisieren sichert das Profil, installiert das offizielle Update und startet CLIN neu. Die Prüfung beim Start ist optional.",
-            "Game.log · Unter Bordcomputer die lokale Datei für LIVE, PTU oder EPTU wählen. Für die automatische Suche das Feld leeren und die Überwachung speichern.",
-            "Gruppen · Gleichen Namen bei mehreren Widgets zuordnen. Beim Loslassen bewegen sich sichtbare, entsperrte Gruppenmitglieder mit. Leerer Name löst die Zuordnung.",
-            "Layout · Unter Widgets ein HUD wählen oder duplizieren. Änderungen werden im aktiven HUD gespeichert. Unter Schiffszuordnung optional an das aktuelle Schiff binden. Die Automatik ist zunächst aus.",
-            "Sprachprofil · Im Voice Studio die aktive Stimme in den Entwurf übernehmen. Profilstimme aktivieren lädt Sprache, Modell, Tempo und Lautstärke. Fehlende Modelle zuerst installieren.",
-            "Stimmen · Kerstin Medium, Eva K, Ramona und Cori High kannst du unter Stimme einzeln auswählen. Modelle werden nur auf Wunsch geladen. Lessac wartet auf Lizenzklärung.",
-            "Equalizer · Bass, Höhen, Wärme, Roboter und Funk sind getrennt regelbar. Original und Mit Profil vergleichen.",
-            "HUD · Häkchen schalten einzelne Instrumente. Ein Klick auf den Namen öffnet die Einstellungen. Widgets AUS im Fenster oder Tray hat Vorrang. Ansagen bleiben aktiv.",
-            "Zeit · Stoppuhr, Countdown, Erinnerung und Raffinerie unter Widgets auswählen. Minuten eingeben, hinzufügen und Stil wählen. Mehrere Timer sind möglich. Tray-Hinweise optional unter Meine HUD-Layouts aktivieren. Erinnerung erscheint für 30 Sekunden.",
-            "Eigene Regeln · Bordcomputer → Eigene Regeln. Vorlage Essen oder Trinken wählen, Schwelle und Ansage anpassen, Aktiv anhaken und speichern. Zahlen in geschweiften Klammern übernehmen Messwerte. Fehlende Werte lösen keine Warnung aus.",
-            "Buchungen · Verwaltung → Finanzen → Buchungsansagen. Alternativ unter Bordcomputer → Flugüberwachung und Quantum → Buchungen den Betrag, den Kontostand oder beides wählen und speichern. Erfassung unter Finanzen aktivieren.",
-            "Ertrag · Bestätigte SDK-Änderungen während dieser CLIN-Laufzeit. Der Stundenertrag bezieht sich auf beobachtete Spielzeit. Privatmodus verbirgt Geld, Auftrag und letzte Ansage.",
-            "Widgets · Uhr und Quantum benötigen ein Layout A, B oder C. Zum Verschieben entsperren oder die Positionen bearbeiten. Gesperrte Widgets lassen Klicks durch.",
-            "Stimme · Für individuelles Tempo die globale Übernahme abwählen. Original und Klangprofil mit derselben Ansage vergleichen.",
-            "Voice Studio · Eigene WAV- oder MP3-Dateien zuordnen. Im Klangbereich acht Hörproben vergleichen und eigene Klangprofile speichern.",
-            "Tastenkürzel · Einstellungen öffnen, Belegung anklicken und Kombination drücken. Esc bricht ab. Die Taste für Ansagen schaltet nur CLIN stumm.",
-            "Flugphase · Der Bordcomputer verwendet die Automatik. Manuelle Auswahl und Rückkehr zur Automatik findest du unter Erweiterte Einstellungen.",
-            "Beenden · CLIN im Infobereich der Windows-Taskleiste mit Rechtsklick vollständig beenden, bevor du die Testversion wechselst."
-        };
         void Find()
         {
             results.Children.Clear();
-            foreach(var topic in topics.Where(t=>Companion.Match(t,search.Text)))
+            foreach(var topic in HelpCatalog.Search(search.Text))
             {
                 var t=LabelOps(topic);t.TextWrapping=TextWrapping.Wrap;t.Margin=new Thickness(5,9,5,9);results.Children.Add(t);
             }
-            if(results.Children.Count==0)results.Children.Add(LabelOps("Keine Treffer. Versuche ein kürzeres Suchwort."));
+            count.Text=results.Children.Count==0?"Keine Treffer. Versuche ein kürzeres Suchwort.":results.Children.Count+" Hilfetexte";
         }
         search.TextChanged+=(_,_)=>Find();Find();
-        Cmd(area,"Voice Studio öffnen",()=>integration.IsSelected=true);
         return page;
     }
 }

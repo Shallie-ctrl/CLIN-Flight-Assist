@@ -74,7 +74,7 @@ public partial class MainWindow
                 {
                     if(pick.SelectedItem is not string old)return;
                     if(mode=="load"){load(VoiceStudio.Parse(bank[old]));studioNote.Text="Entwurf geladen · zum Aktivieren speichern";return;}
-                    if(mode=="delete"&&MessageBox.Show(this,old+" löschen?","CLIN",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
+                    if(mode=="delete"&&MessageBox.Show(this,old+" löschen?","Flight Assist",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
                     if(mode!="duplicate")next.Remove(old);
                     if(mode=="rename")next.Add(key,bank[old]);
                     if(mode=="duplicate")next.Add(key,bank[old]);

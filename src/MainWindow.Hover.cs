@@ -38,7 +38,7 @@ public partial class MainWindow
             }
             canvas.Children.Add(new Line{X1=4,X2=296,Y1=53,Y2=53,Stroke=ivory,StrokeThickness=2,StrokeDashArray=new DoubleCollection{5,3}});
             canvas.Children.Add(Bar);
-            Body.Children.Add(new TextBlock{Text="CLIN     /     HOVER ASSIST",Foreground=Brushes.Wheat,FontWeight=FontWeights.SemiBold});
+            Body.Children.Add(new TextBlock{Text="HOVER ASSIST",Foreground=Brushes.Wheat,FontWeight=FontWeights.SemiBold});
             Values.Margin=new Thickness(0,6,0,0);Values.Foreground=ivory;Status.FontWeight=FontWeights.Bold;
             Body.Children.Add(Values);Body.Children.Add(canvas);Body.Children.Add(Status);
         }
@@ -218,7 +218,7 @@ public partial class MainWindow
             hover.Zero.Remove(f.ShipClass);hoverMessage.Text=f.ShipClass+" · Profil";SaveHover();
         });
         Cmd(tools,T("Standard wiederherstellen","Restore defaults"),()=>{
-            if(MessageBox.Show(this,T("Hover Assist im aktuellen HUD zurücksetzen? Kalibrierungen bleiben erhalten.","Reset this HUD’s Hover Assist? Keep calibration."),"CLIN",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
+            if(MessageBox.Show(this,T("Hover Assist im aktuellen HUD zurücksetzen? Kalibrierungen bleiben erhalten.","Reset this HUD’s Hover Assist? Keep calibration."),"Flight Assist",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
             hover=new HoverOptions{Zero=hover.Zero};BindHover();
             hoverPanel.Config.X=hover.X;hoverPanel.Config.Y=hover.Y;
             SaveHover();RecallHover();BuildWidgets();OpenHover();

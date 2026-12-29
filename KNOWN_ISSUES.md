@@ -1,3 +1,158 @@
+# Flight Assist 0.5.31 · 29.12.2026
+
+Keine bestätigten Pip-Einzelschritte oder Live-Pip-Zahlen. Der Filter erkennt nur bestimmte Aktionsnamen. Die vollständige Liste lässt sich am PC kopieren. Der PLAN ist keine Schiffssimulation. Nicht zugeordnete Aktionen, fehlende Freigaben, ungeeignete Pilotendaten, aktive Vorschau oder Spielmenü können Bedienelemente sperren. Pro Browserprofil und Gerät möglichst nur einen Tab verwenden. Die Freigabe gilt für das gekoppelte Profil. Ein Netzwerk-Timeout lässt offen, ob eine Aktion ausgeführt wurde. Im Spiel prüfen.
+
+Joystickzuordnungen verwenden die Windows-Reihenfolge J1–J16 und B1–B32. Bei geänderter Reihenfolge prüfen. Tastatur-Buttonboxen sind kein WinMM-Joystick. Echter SDK-Betrieb, Windows, iOS, Hardware und Installer bleiben offen. Die hellen Hintergründe der Hangarerkennung bleiben eine bekannte Einschränkung.
+
+---
+
+# Flight Assist 0.5.30 · 29.12.2026
+
+- Der sichtbare Overlay-Test aus 0.5.29 bestätigt die Fenstereinblendung. Die automatische Aufnahme über Windows Graphics Capture ist ein neuer Weg. Reale Funktion, Bildrate, GPU-Last, DPI und Ausrichtung sind unter Windows noch zu prüfen.
+- Der Prozess muss StarCitizen heißen und das Spiel im Vordergrund laufen. Windows kann eine farbige Umrandung anzeigen oder den Zugriff ablehnen. Bei Ablehnung wird keine Monitoraufnahme als Ersatz versucht. Bei schwarzem Bild oder unpassenden Fenstermaßen den randlosen Fenstermodus prüfen. Als Alternative bleibt die manuelle Auswahl über „Zielverfolgung öffnen“.
+- Ohne Spieltelemetrie kennt Flight Assist weder Sitz noch Landung sicher. In diesem Betrieb sucht es bei aktivem Spiel nach sichtbarer Hangarschrift. Mit Telemetrie wartet es auf den Flug. Nach Signalverlust wartet die Automatik auf Wiederverbindung. Für reinen Bildbetrieb ausdrücklich fortsetzen.
+- Bei geöffnetem Verfolgungsfenster, einer laufenden Übung, abgeschalteten Widgets, Privatmodus oder gewechseltem Vordergrund pausiert die automatische Aufnahme. Beim Schließen der manuellen Vorschau darf die zuvor gespeicherte Automatik wieder anlaufen. Dauerhaft ausschalten über die gespeicherte Option.
+- Die Schrift kann durch helle Flächen, Zoom, andere HUD-Farben, Kompression oder Überlagerungen unlesbar werden. Es gibt keine Garantie für das zugewiesene Tor. Keine optische Distanz, Torprüfung oder Hinderniserkennung. Vor dem Anflug Zuweisung und Sicht prüfen. Eine ausdrückliche CIG-Bestätigung für die Bildauswertung liegt nicht vor.
+
+---
+
+# Flight Assist 0.5.29 · 29.12.2026
+
+- Das Overlay ist ein externes, transparentes Fenster. Exklusives Vollbild oder andere Vordergrundfenster können es verdecken. Randlosen Fenstermodus, „Cockpit-Overlay“ und die globale Widget-Freigabe prüfen. Bei einem Wechsel auf den Desktop verschwindet es. Eine aktive Fensterfreigabe läuft bis zum Stopp weiter.
+- Der Test beginnt erst bei aktivem Star Citizen. „Testflug“ und „Video öffnen“ sind weiterhin lokale Vorschauen. Der separate Overlay-Test ist während eines laufenden Anflugs oder einer Fensterfreigabe gesperrt.
+- Ohne Flugverbindung betrifft „NUR BILD“ ausschließlich die Bildrichtung. Im verbundenen Spiel ist für die reguläre Führung ein gültiger Flug erforderlich. Nach Verlust einer bestehenden Flugverbindung wird die aktive Freigabe beendet. Für eine neue rein optische Sitzung erneut freigeben.
+- Der Schriftvergleich ist kein Wahrscheinlichkeitswert. Helle Flächen, ähnlich aussehende Schrift, Kamerawechsel, Bildränder und Fensterränder können Treffer verhindern oder die Markierung verschieben. Das Fenster wird vom Nutzer gewählt. Die App kann seine Identität nicht garantieren. Ein CIG-Nachweis für die laufende Auswertung liegt nicht vor.
+- Native Windows-Abnahme, tatsächliche Spielaufnahme und sichtbare Überlagerung im Spiel stehen aus.
+
+---
+
+# Flight Assist 0.5.28 · 29.12.2026
+
+- Die Verfolgung nutzt die sichtbare, grünliche Beschriftung mit der Endung HANGAR. Farbänderungen, Größen, Zusätze hinter dem Wort, Kompression, Überstrahlung und verdeckte Zeichen können die Erkennung unterbrechen. Im Beispielvideo ist die helle Landefläche um Sekunde 22 problematisch. Das Verfahren kann andere Schrift treffen. Bei mehreren Hangars lässt sich die Zuweisung nicht sicher bestimmen.
+- Die Richtung hängt von Blick, passendem horizontalem Sichtfeld und Bildformat ab. Das Ergebnis bezieht sich auf den gewählten Bildpunkt unter der Schrift. Die App kennt weder Toröffnung, Padmitte, Hindernisse noch die Distanz. Die Draufsicht und die 50-Meter-Ansagen erfordern eine manuell gesetzte Entfernung.
+- Ein Einzelfenster wird anhand der vom Browser gemeldeten Freigabeart geprüft. Den Fenstertitel prüft die App nicht. Wähle ausschließlich das Spiel. Ein fremdes Fenster gleichen Formats könnte ebenfalls Text liefern. Das Spiel muss für die Führung im Vordergrund sein. Beim Wechsel in ein anderes Programm wird die Führung unterdrückt. Die freigegebene Quelle bleibt bis zum Stopp lokal aktiv.
+- WebView2, Grafikeinstellungen und Fensterdarstellung können die Freigabe verhindern. Bei schwarzem Bild oder stockender Quelle randloses Fenster und sichtbare Vorschau prüfen. Falls nötig die Freigabe stoppen und manuell peilen. Videocodecs hängen vom System ab. Ein Monitor oder Browser-Tab wird nicht akzeptiert.
+- Die fortlaufende Auswertung ist experimentell. Eine ausdrückliche Bestätigung durch CIG ist nicht belegt. Windows-Start, Systemdialog, Echtbetrieb, Audiogeräte, physische Zusatzanzeigen, Eingabegeräte und Installer sind noch nicht praktisch geprüft. Die Testkopie hat eigene Kopplungen und ein separates Profil.
+
+---
+
+# Flight Assist 0.5.27 · 29.12.2026
+
+- Der vollautomatische, exakt im Raum verankerte Korridor aus dem Referenzvideo bleibt offen. Wie StarCut die Position bestimmt, ist unbestätigt. Eine Freigabe ist keine gemessene Richtung. Das vorhandene Logmuster ist deutsch. Bei abweichendem Wortlaut manuell starten.
+- Die Bildsuche erkennt Farb- und Formmuster in einem gewählten Bild. Sie kann eine Beschriftung übersehen oder andere Anzeigen markieren. Es gibt keine automatische Bestätigung. Bilder mit Beschnitt, Zoom oder frei bewegter Kamera liefern falsche Winkel.
+- Der SDK-Kompass liefert keine Blickneigung und keinen Driftvektor. In Bereichen mit unzuverlässiger Kompassanzeige keine Peilung verwenden. Mit aktiviertem Schätzmodus wird gekoppelter Vorwärtsflug ohne Seitwärtsbewegung angenommen. Die Entfernung ist kein Messwert. Die Orientierung zum Ziel und der berechnete Bremsweg können abweichen. Schräglage, Freilook, Seitenschub, Rückwärtsflug und bewegte Ziele erfordern eine neue Referenz. Bei fehlender Kopplungsinformation wird die Streckenrechnung verworfen.
+- Die Draufsicht ist eine Skizze, keine Kamera. Die Anzeige erkennt weder Türen noch Hindernisse oder die Padmitte. Grün bezieht sich nur auf das eingestellte Tempo. Ziel nicht blind anfliegen.
+- Die Übung steuert ausschließlich die lokale Anzeige. Das Übungsergebnis steht nicht im echten Flugbuch. Das Testprofil verwendet getrennte Schlüssel und Gerätekopplungen. Für frei formulierte Piper-Ansagen muss die lokale Sprachumgebung passen. Windows, Liveflug, Eingabegeräte und Audiowiedergabe sind noch nicht abgenommen.
+
+---
+
+# Flight Assist 0.5.26 · 29.12.2026
+
+- Die automatisierten Tests decken die Auswertung von Messwerten, Testdaten im Browser und lokale Verbindungen ab. Für echte Windows-Audioausgänge, Joystick, WebView2, Überlagerungen, mobile Geräte, Liveflug, Installer und Updates ist ein Praxistest erforderlich.
+- Beim Versionswechsel die Browserseite neu laden. Das getrennte Testprofil übernimmt keine Kopplungen und kein Trainingsarchiv. Der alte Teststand bleibt erhalten.
+- Der Manager bildet Großansichten als vereinfachte Messwertvorschau ab. Beim Kopieren wird die zugrunde liegende Kachelseite übertragen.
+- Eine Messlücke stoppt die betroffene Stufenwiederholung. Nach kurzer Lücke wird dieselbe Stufe nicht sofort erneut angesagt. Der Systemcheck beurteilt die Konfiguration. Die tatsächliche Hörbarkeit am Zielgerät muss separat geprüft werden.
+
+---
+
+# Flight Assist 0.5.25 · 29.12.2026
+
+- Die Geräteübergabe beobachtet Statusmeldungen der Browser. Ein pausierter Hintergrundtab kann wie ein Ausfall wirken. Die Ersatzanzeige benötigt Livewerte und einen Windows-Desktop, der Überlagerungen zulässt. Lokale Monitorfenster sind keine Auslöser.
+- Die Schiffsgrafik ist ein Schema. Die Zielzone bezieht sich nur auf die Vertikalgeschwindigkeit. Es gibt keine Geländevorhersage, keine Hindernisprüfung und keine Steuerbefehle. Sinkziel am Display und Ziele des Flugtrainers sind getrennt.
+- Der Systemcheck prüft Verfügbarkeit und Konfiguration. Hörbarkeit und tatsächliche Lautstärke lassen sich nur am Gerät prüfen. Ähnlich benannte Audioausgänge können in Windows schwer unterscheidbar sein. Unterschiedliche Audiogeräte können leicht versetzt spielen. Der Simulator demonstriert die Prioritätsfolge und bildet keinen vollständigen Liveflug nach.
+- Die Taste wird im Spielvordergrund abgefragt. Für die Marke eine freie Taste verwenden. Die Spielbelegung bleibt erhalten. Bei pausiertem Verlauf zuerst Live wählen. Ein Marker bleibt höchstens im aktuellen Zehn-Minuten-Verlauf.
+- Das optionale Trainingsarchiv enthält maximal 2.000 vollständige Landungen insgesamt. Auswertungen beziehen sich auf das Modell, nicht auf ein bestimmtes Schiffsexemplar. Zur Trendberechnung werden zehn Landungen und ein Ausgangsmittel von mindestens 0,01 m/s benötigt. Deaktivieren lässt das Archiv bestehen. Die getrennte Löschfunktion entfernt Archiv und Sicherung.
+- Echte Windows-Ausgabe, Eingabegeräte, Monitorübergabe, WebView2, Liveflug, mobile Browser, Installer und Updates sind noch praktisch zu prüfen.
+
+---
+
+# Flight Assist 0.5.24 · 29.12.2026
+
+- Nur erreichbare Browser mit der neuen Oberfläche können die Pausenmeldung empfangen. Bereits getrennte oder vom Betriebssystem angehaltene Geräte können weiter Wiederverbindungsversuche durchführen. Nach einem Versionswechsel die Seite neu laden. Bei geänderter Adresse oder neuem Testprofil erneut koppeln.
+- Für die Wiedergabe fehlen in Datenlücken Zwischenwerte. Die letzte vorhandene Probe bleibt bis zum nächsten Zeitpunkt sichtbar. „Unvollständig“ ist keine Qualitätsnote.
+- Profilgrößen sind begrenzt. Bei einer Warnung über die Größe die Zahl der Seiten oder Schiffszuordnungen reduzieren. Der letzte gültige Speicherstand bleibt erhalten.
+- Native Fensterschalter, WebView2, NAudio, reale Geräte, Liveflug und Installer benötigen weiterhin einen Windows-Praxistest. Die früher dokumentierten Grenzen bleiben gültig.
+
+---
+
+# Flight Assist 0.5.23 · 29.12.2026
+
+Die Windows-Oberfläche, WebView2, NAudio, physische Geräte, der Installer, Firewall und Liveflug sind noch nicht praktisch abgenommen. Die letzten Windows-Builds wurden unter Linux kompiliert. Die Hörprobe prüft das erzeugte Signal im Browser. Sie ersetzt die Prüfung des Windows-Mischers und der tatsächlich gewählten Stimme nicht.
+
+- Neue Testprofile starten ohne Zusatzanzeigen. Alte reguläre Displaykonfigurationen bleiben beim Update aktiv, bis der Schalter gelöst wird. Während der Abschaltung melden geöffnete Browser offline und versuchen weiterhin, den PC wieder zu erreichen. Diese Browserseiten bei Bedarf schließen.
+- Die Manageransicht ist eine vereinfachte Vorschau mit lokalen Werten. Browsermaße sind CSS-Pixel. Der Kontostand wird dort ausgeblendet. Die Seitenkopie überträgt Instrumente der sichtbaren Seite, keine Finanzrechte und keine komplette Gerätekonfiguration. Pro Browserprofil einen aktiven Tab verwenden.
+- Bei einer Unterbrechung im Moment der Übernahme den gespeicherten Stand am Gerät prüfen. Beim Wechsel der Testkopie vorher Browserprofil exportieren und Geräte neu koppeln.
+- Gefahrenstufen sind zusätzliche Auslöser. Bereits aktivierte ähnliche Meldungen können parallel ausgelöst werden. Wiederholung bei anhaltender Gefahr ist auf überprüfbare Zustände begrenzt. Eigene Aufnahmen für Warnsignale dauern maximal drei Sekunden. Das JSON-Profil enthält die importierten Signale und kann Namen eigener Regeln enthalten.
+- Aufzeichnung und Speicherung der letzten Zusammenfassung sind standardmäßig aktiv. Rohdaten verbleiben im Arbeitsspeicher. Eine pausierte Ansicht hält den gewählten Ausschnitt bis zum Seitenwechsel oder zur Rückkehr zu Live fest. Das Abschalten der Speicherung entfernt keinen früheren Bericht. Die Löschfunktion entfernt Bericht und Sicherung. Finanzsummen und gesprochene Landebewertung sind standardmäßig aus.
+- Die Bewertung ist eine Orientierung anhand der letzten Messwerte. Fehlende oder alte Werte ergeben keine vollständige Bewertung. Ein Modellvergleich unterscheidet keine einzelnen Exemplare. Der Bericht zählt bestätigte Starts und keine bereits laufenden Sprünge bei Verbindungsbeginn.
+
+---
+
+# Flight Assist 0.5.22 · 29.12.2026
+
+Die native Windows-Anwendung, WebView2, das Audiosystem, die tatsächliche Firewall und ein Flug mit iOS oder Android sind noch nicht praktisch abgenommen. Ein Verbindungsverlust unmittelbar nach dem Schreiben kann die Bestätigung verhindern. In diesem Fall den gespeicherten Stand am Gerät prüfen. Beim Beenden der gesamten Anwendung kann diese Wartezeit entfallen.
+
+Eine Ersetzung beim Koppeln setzt ein gültiges Cookie derselben Adresse im selben Browserprofil voraus. Nach Löschung, Browserwechsel oder IP-Wechsel alte Einträge am PC separat widerrufen. Maximal 16 Geräte. Bei voller Liste zuerst einen Eintrag entfernen. Für die Live-Vorschau nur einen aktiven Tab pro Browserprofil verwenden.
+
+Die Testkopie importiert beim ersten Start ausgewählte Einstellungen mit Vorrang der regulären Installation. Externe persönliche Sprachdateien mit absoluten Pfaden bleiben Verweise. Unlesbare oder fehlende Aufnahmen müssen am PC geprüft werden. Keine automatische Übernahme von Passphrasen, Finanzbuch oder Netzfreigaben.
+
+---
+
+# Flight Assist 0.5.21 · 29.12.2026
+
+Die reale Bedienung mit Windows, WebView2, Touch, Safari und Android-Browsern sowie ein Liveflug sind noch nicht abgenommen. Der PC-Designer setzt die WebView2 Runtime und eine gekoppelte, aktive Browserseite der neuen Version voraus. Bei Problemen die Seite neu laden. Nur einen aktiven Tab pro Browserprofil für den Entwurf verwenden. Der PC-Editor passt sich seinem Fenster an. Das tatsächliche Raster ist am Zielgerät zu sehen. Bei Gerätewechsel oder Drehung den Entwurf für aktualisierte Größenangaben neu öffnen.
+
+Beim Abbruch vor dem Speichern bleibt das vorhandene Profil erhalten. Geht die Antwort beim Speichern verloren, kann die Speicherung bereits erfolgt sein. In diesem Fall Profil am Mobilgerät prüfen. Die Anzeige bleibt ohne gesonderte Freigabe für Finanzwerte gesperrt, soweit diese Werte betroffen sind.
+
+Browser können das Wachhalten ablehnen oder beenden. Im Hintergrund ist keine dauerhafte Aktualisierung garantiert. Die Helligkeit ändert nur die Darstellung. Radarhöhe misst keine Bodenfreiheit der Fahrwerksbeine. Die Landeskalen enden bei 100 m beziehungsweise ±10 m/s. Die Diagnose beschreibt die Verbindung vom Display zum PC und ersetzt keine Prüfung des Spielsignals.
+
+---
+
+# Flight Assist 0.5.20 · 29.12.2026
+
+Der Teststand wurde unter Linux gebaut. Echte WPF-Bedienung, WebView2, unterschiedliche Monitore, iPhone, Tablet, Liveflug, Audiowiedergabe, Installer und Aktualisierung sind nicht abgenommen. Die integrierte Anleitung ist deutsch. Die technische Identität der Desktopinstallation und alte Dateipfade bleiben für Updates und vorhandene Daten erhalten. Alte Zertifikate behalten ihren ursprünglichen Namen bis zur Erneuerung. Wer beim Versionswechsel ein anderes lokales Zertifikat erhält, muss dessen Identität erneut prüfen.
+
+Die Testkopie hat eigene Freigaben. Vor dem Wechsel Displayprofile exportieren. Bei einer defekten lokalen Profilkopie arbeitet die Anzeige mit temporären Vorgaben, bis ein gültiges JSON importiert wurde. Bei einem beschädigten Geräteverzeichnis bleiben lokale Fenster verwendbar. Die Netzwerkfreigabe bleibt gesperrt. Keine automatische Rücksicherung widerrufener Zugänge. Browser können im Hintergrund pausieren. Dies ist kein Schutz gegen die automatische Gerätesperre.
+
+---
+
+# CLIN Flight Assist 0.5.19 · 29.12.2026
+
+- Der Windows-Desktop, reale WebView2-Laufzeit, unterschiedliche DPI-Einstellungen, tatsächliche Firewall und echte iOS- oder Android-Geräte sind hier nicht abgenommen. Die neue Anzeige ist deutschsprachig.
+- Die Heimnetzfunktion setzt eine erreichbare private IPv4-Adresse und freien TCP-Port 2943 voraus. Sie ist zunächst deaktiviert. Gastnetz-Isolation und Firewall-Regeln können Verbindungen verhindern. Der lokal erzeugte HTTPS-Ausweis kann eine Browserwarnung auslösen. Adresse und SHA-256-Fingerabdruck vor dem Koppeln prüfen. Bei unklarer Identität nicht fortfahren. Ohne vertrauenswürdige Verbindung ist nur die lokale Monitoranzeige sinnvoll.
+- Automatische Wiederverbindung gilt für denselben erreichbaren Dienst mit gültigem Gerätezugang. Eine geänderte IP, neue Browserumgebung, ein entfernter Zugang, gelöschte Cookies oder ein abgelaufener Zugang können eine neue Kopplung verlangen. Mobile Browser können Hintergrundseiten pausieren. Die Anzeige verhindert keine Gerätesperre. Browser-Vollbild hängt vom Gerät ab.
+- Die Geräteoberfläche speichert die Anordnung pro Browserprofil und Adresse. Tabs mit demselben Browserprofil sind keine unabhängigen Geräte. Der Server verwaltet bis zu 16 Zugänge. Die Monitorzuordnung richtet sich nach Windows-Anzeigenamen. Beim Umstecken die Auswahl prüfen. Gleiche Schiffsmodelle teilen die Modellzuordnung eines Displays.
+- Die angezeigten Werte folgen der SDK-Verfügbarkeit. Keine erfundenen Salvage-Erträge oder Mining-Prozentwerte. Die Seiten nutzen verfügbare Flug- und Systemdaten. ETA und Entfernung setzen die bisherige Quantum-Auswertung voraus. Die Skalen der Rundinstrumente sind Anzeigebereiche, keine schiffsspezifischen Grenzwerte. Feste Zahlen bleiben auch bei voller Skala ablesbar.
+- Die frühen Teststände zu Stimmen und automatischer Begrüßung behalten ihre dokumentierten Grenzen. Keine neue Windows- oder Ingame-Abnahme durch die Browsertests.
+
+---
+
+# CLIN Flight Assist 0.5.18 · 29.12.2026
+
+Das erkannte Modell kann von einem selbst vergebenen Schiffsnamen abweichen. Bei fehlender eindeutiger Modellangabe oder manueller Meldung zu Fuß entfällt der Modellname. Ohne aktiven Sitz ist die Asgard nur ein Beispiel für die Vorschau. Die Sitzhistorie bleibt je Schiffsklasse getrennt.
+
+Piper hat vorbereitete Lautschrift für den Rufnamen Entrophie und die im lokalen Katalog gelisteten Modelle sowie M80. Für zusätzliche Eigennamen ist eSpeak NG erforderlich. Ohne dieses Programm werden unbekannte Namen bei Piper ausgelassen. Lokale Windows-Stimmen können freie Texte direkt sprechen. Einzelne Abkürzungen oder Namen können je nach Stimme anders klingen. Ein blockierter oder ausgelasteter Audiokanal und Warnungen können eine Begrüßung verdrängen. Keine Live-Abnahme unter Windows.
+
+---
+
+# CLIN Flight Assist 0.5.17 · 29.12.2026
+
+Das Verlassen des Sitzes reicht für die Zeitmessung. Auch fünf Minuten im Frachtraum können daher eine Rückkehransage auslösen. Eine abgeschlossene Quest wird daraus nicht abgeleitet. Unterschiedliche Exemplare derselben Klasse teilen sich den Sitzverlauf. Ein erfasstes Hauptmenü oder ein CLIN-Neustart beendet diesen Verlauf. Bei verpasstem Hauptmenü kann der Verlauf über die Sitzung hinaus erhalten bleiben.
+
+Die manuelle Meldung kennt zu Fuß keine Schiffsklasse. Nach dem ersten bestätigten Pilotensitz kann sie deshalb nur noch eine Rückkehr melden. Die nächste automatische Ansage entfällt. Bei einer belegten Tastenkombination bleibt die Sitzautomatik verfügbar. Während Simulation, bei Datenlücken oder im Minimalprofil ist keine Live-Ansage zu erwarten. Der erste Besuch zählt auch bei deaktivierter Sprache oder unterdrückter Wiedergabe. Die Vorschau verändert den Verlauf nicht.
+
+Der Rufname liegt lokal in greetings-v1.json. Für freie Namen benötigt Piper eSpeak NG. Ohne eSpeak NG bleibt es bei Commander. Bei aktivem Privatsphärenmodus wird die personalisierte Live-Erstansage unterdrückt. Die Testkopie enthält keine Piper-Modelle. Windows- und Ingame-Abnahme offen.
+
+---
+
+# CLIN Flight Assist 0.5.16 · 29.12.2026
+
+Die Aegis-Aufnahmen liegen auf Englisch vor. Sie gelten bei aktivierter Option für alle Hersteller. Aus dem Namen eines Schiffs wird keine Stimme abgeleitet. Vier weitere Clips blieben ohne Zuordnung, weil ein gleichwertiger Auslöser nicht belegt war. Importierte Dateien werden lokal gespeichert. Das normale Quellarchiv enthält keine Aegis-Aufnahmen. Die männlichen Hangarclips wurden mit Piper erzeugt. Eine eindeutig passende Originalaufnahme fehlt.
+
+Die bisherige deutsche Game.log-Signatur bleibt Voraussetzung. Englische Logzeilen und andere Freigaben sind nicht neu validiert. Beim ersten Start brauchen neue Modelle Zeit für die Vorbereitung. Bei fehlendem eSpeak NG ist beliebiger Freitext eingeschränkt. Die Ursache des früher gemeldeten Ausfalls bei 15 Prozent auf dem Nutzer-PC ist nicht endgültig nachgewiesen. Keine Abnahme von Windows-Audio, GUI, Installer oder Liveflug. Die Testkopie ist kein vollständiger Klon aller lokalen Dateien und enthält keine installierten Piper-Modelle.
+
+---
+
 # CLIN Flight Assist 0.5.15 · 21.12.2026
 
 Freitext außerhalb des Aussprachekatalogs benötigt je nach Konfiguration eSpeak NG oder eine zugelassene Windows-Stimme. Die exakte Ursache der stummen 15-%-Ansage am Nutzer-PC ist offen. Der Höhen-Testflug simuliert keinen Boost. ▶ prüft die jeweilige Zeile. Eigene Töne liegen lokal in BoostTones und reisen bei einem reinen Einstellungsexport nicht mit. Fehlende Töne werden durch einen Einzelton ersetzt. Alte bewusst gewählte Werte identisch zum Hover-Standard sind beim ersten Laden nicht unterscheidbar.

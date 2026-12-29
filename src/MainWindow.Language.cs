@@ -7,7 +7,7 @@ public partial class MainWindow
 {
     private string Translate(string value)=>!english?value:value switch
     {
-        "Akustischer Copilot · Alpha 5.0 · v0.5.15"=>"Voice copilot · Alpha 5.0 · v0.5.15",
+        "Akustischer Copilot · Alpha 5.0 · v0.5.31"=>"Voice copilot · Alpha 5.0 · v0.5.31",
         "Nicht verbunden"=>"Disconnected",
         "Telemetrie-Passphrase · 127.0.0.1:2942"=>"Telemetry passphrase · 127.0.0.1:2942",
         "Verbinden"=>"Connect",
@@ -18,7 +18,7 @@ public partial class MainWindow
         "Ansagen aktiv"=>"Voice enabled",
         "Testflug"=>"Test flight",
         "In Tray"=>"To tray",
-        "Inoffizielles CLIN-Projekt · Nur lesender, lokaler Zugriff · Kein Spielsteuerungszugriff"=>"Independent CLIN project · Local read-only telemetry",
+        "Inoffizielles Projekt · Lokale Telemetrie · Manuelle SDK-Aktionen nach Freigabe"=>"Independent project · Local telemetry · Optional manual SDK actions",
         "Übersicht"=>"Overview",
         "Kein Schiff"=>"No ship",
         "Warte auf Telemetrie"=>"Waiting for telemetry",
@@ -78,7 +78,7 @@ public partial class MainWindow
         "Optionale HTTPS-Adresse einer Versionsdatei"=>"Optional HTTPS URL of a version manifest",
         "Höhenansagen beim Start (aufsteigend)"=>"Altitude callouts on takeoff (ascending)",
         "Countdown ab 5 m · 5, 4, 3, 2, 1"=>"Countdown from 5 m · 5, 4, 3, 2, 1",
-        "Beim Start auf CLIN-Updates prüfen (offizielles GitHub-Repository)"=>"Check for CLIN updates on startup (official GitHub repository)",
+        "Beim Start auf Updates prüfen (offizielles GitHub-Repository)"=>"Check for updates on startup (official GitHub repository)",
         "Jetzt aktualisieren"=>"Update now",
         "Finanzen"=>"Finances",
         "SDK-Aufnahmen laden. Ort und aktiver Auftrag sind Kontext, kein Buchungsgrund."=>"Open SDK recordings. Location and tracked contract give context, not a transaction reason.",

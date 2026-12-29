@@ -102,6 +102,8 @@ public partial class MainWindow
     }
     private static string Family(string key)=>key switch
     {
+        "ops.Hangar.brake" or "ops.Hangar.slow"=>"approachSpeed",
+        "ops.Hangar.left" or "ops.Hangar.right"=>"approachYaw",
         "prox" or "proxHigh"=>"proximity",
         "calStart" or "calDone" or "calLost"=>"calibration",
         "geardown" or "gearup"=>"gear",
@@ -122,28 +124,45 @@ public partial class MainWindow
     }
     private void Enqueue(Announcement call,long generation,double at,bool up)
     {
-        if(!demo&&(Suppressed(call)||!custom.Allows(custom.Select(latest),call,prefs)))return;
+        if(!demo&&FilterCall(call))return;
+        if(!demo&&(Suppressed(call)||!custom.Allows(custom.Select(latest),call,prefs))){Reason(call,"Flugzustand oder Schiffsprofil");return;}
+        if(!demo&&(speakingKey is "preflight" or "practice"||signalWave!=null&&signalKey==""))ClearPractice();
+        if(!demo&&RouteFor(call) is {Mode:1} only)
+        {
+            if(generation!=epoch||!prefs.Enabled||!FreshCall(call,up)){Reason(call,"Stumm oder Bedingung entfallen");return;}
+            PlaySignal(signals.Sound(only.Tone),only,call);return;
+        }
         var group=Family(call.Key);
-        if(call.Balance==null)backlog.RemoveAll(b=>Family(b.Call.Key)==group);
+        if(call.Balance==null)backlog.RemoveAll(b=>{
+            if(Family(b.Call.Key)!=group)return false;
+            Reason(b.Call,"Durch neuere Meldung ersetzt");return true;});
         if(call.Key=="touchdown" || VoicePolicy.Rank(call)>=4)backlog.RemoveAll(b=>b.Call.Key=="height");
-        if(call.Balance==null&&busy&&speakingKey==call.Key&&call.Key!="height")return;
+        if(call.Balance==null&&busy&&speakingKey==call.Key&&call.Key!="height"){Reason(call,"Bereits aktiv");return;}
         if(backlog.Count>=24)
         {
             var lowest=backlog.OrderBy(x=>VoicePolicy.Rank(x.Call)).First();
-            if(VoicePolicy.Rank(lowest.Call)>VoicePolicy.Rank(call))return;
+            if(VoicePolicy.Rank(lowest.Call)>VoicePolicy.Rank(call)){Reason(call,"Warteschlange voll");return;}
+            Reason(lowest.Call,"Durch höhere Priorität ersetzt");
             backlog.Remove(lowest);
         }
         backlog.Add((call,generation,at,up));
     }
     private bool FreshCall(Announcement call,bool up)
     {
+        if(HangarCalls.Is(call.Key))return !demo&&hangarOptions.Enabled&&hangarOptions.Announce&&PrivateView.IsChecked!=true&&clock.Elapsed.TotalSeconds-received<1.5&&hangar.Current(call,latest);
         if(demo)return true;
+        if(call.Key.StartsWith("stage.")&&!stages.Current(call.Key))return false;
         if(Suppressed(call)||!Checklist.Current(call,latest,prefs)||!custom.Allows(custom.Select(latest),call,prefs))return false;
-        if(call.User!=null&&(PrivateView.IsChecked==true||clock.Elapsed.TotalSeconds-received>=1.5))return false;
+        if(PrivateView.IsChecked==true&&VoicePolicy.Private(call))return false;
+        if(call.User!=null&&clock.Elapsed.TotalSeconds-received>=1.5)return false;
         if(call.Balance!=null&&(PrivateView.IsChecked==true||!ops.Enabled||!ops.Finanzen||!ops.SaldoAnsagen))return false;
+        if(Greeting.Is(call.Key))return BoardingValid(call.Key);
+        if(call.Key==FlightVoices.AtcKey)return ops.Enabled&&ops.ATC&&ops.ATCAnsagen;
         if(call.Key=="ops.Reisedauer")return ops.Enabled&&ops.Quantum&&ops.QuantumZeitansagen&&ops.DauerAnsagen&&latest?.Data?.Quantum==4;
         if(call.Key=="ops.HoverHeight")return hoverLatch.Held&&hover.Speak&&!hideAll&&!hoverEdit&&!editingWidgets&&HoverLogic.Read(HoverSample(),prefs,hover,hoverManual??hoverAuto)?.Stable==true;
-        if(call.Key=="touchdown")return latest?.Landed==true;
+        if(call.Key=="ops.Trainer")return latest?.Landed==true&&cockpit25.Train&&cockpit25.Coach&&reviewOptions.Record;
+        if(call.Key is "touchdown" or "ops.Landung")return latest?.Landed==true;
+        if(call.Key is "geardown" or "gearup")return latest is {Active:true} fGear&&fGear.Gear==(call.Key=="geardown"?3:1);
         if(call.Key=="missile")return latest?.Missile>=3;
         if(call.Key!="height")return true;
         if(latest is not {Active:true,Landed:false} f || FlightRules.Clearance(f,prefs) is not double h ||
@@ -155,7 +174,9 @@ public partial class MainWindow
     {
         if(backlog.Count==0||closing)return;
         double now=clock.Elapsed.TotalSeconds;
-        lock(gate)backlog.RemoveAll(b=>b.Epoch!=epoch||!prefs.Enabled||now-b.Time>VoicePolicy.Lifetime(b.Call.Key)||!FreshCall(b.Call,b.Up));
+        lock(gate)backlog.RemoveAll(b=>{
+            var why=b.Epoch!=epoch?"Signalwechsel":!prefs.Enabled?"Stumm":now-b.Time>VoicePolicy.Lifetime(b.Call.Key)?"Wartezeit abgelaufen":!FreshCall(b.Call,b.Up)?"Bedingung entfallen":"";
+            if(why=="")return false;Reason(b.Call,why);return true;});
         if(backlog.Count==0)return;
         var next=backlog.OrderByDescending(b=>VoicePolicy.Rank(b.Call)).First();
         if(!VoicePolicy.MayStart(VoicePolicy.Rank(next.Call),busy,activeRank,now,finishedVoice,lastPause))return;

@@ -23,7 +23,7 @@ public partial class App : Application
             return;
         }
         var name=InstanceName;
-        if(e.Args.Length>0&&e.Args[0]=="--clin")
+        if(e.Args.Length>0&&e.Args[0] is ("--clin" or "--flight-assist"))
         {
             int result=1;
             if(Companion.Command(e.Args) is string command)

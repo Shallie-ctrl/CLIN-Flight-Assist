@@ -32,9 +32,11 @@ internal sealed class PiperCache
     }
     public string Problem=>model==""?"ONNX / JSON fehlt":"";
     private static string Name(string phrase)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(phrase)))+".wav";
+    // Only invalidate the corrected German singular. Keep all other cached alerts.
+    private string CacheName(string phrase)=>Name(German&&phrase=="1 Meter"?"v2:1 Meter":phrase);
     public string? Find(string phrase)
     {
-        var path=Path.Combine(cache,Name(phrase));
+        var path=Path.Combine(cache,CacheName(phrase));
         return File.Exists(path)?path:null;
     }
     public IEnumerable<string> Phrases(Preferences p)=>German?
@@ -97,7 +99,7 @@ internal sealed class PiperCache
             if(samples.Length<100||samples.Any(x=>!float.IsFinite(x)))throw new IOException("Ungültiges Sprachsignal");
             float peak=samples.Max(x=>Math.Abs(x));
             if(peak<0.00001f)throw new IOException("Stummes Sprachsignal");
-            string dest=Path.Combine(cache,Name(phrase)),tmp=dest+Guid.NewGuid().ToString("N");
+            string dest=Path.Combine(cache,CacheName(phrase)),tmp=dest+Guid.NewGuid().ToString("N");
             try
             {
                 using(var w=new BinaryWriter(buffer is null?File.Create(tmp):buffer,Encoding.UTF8,buffer!=null))

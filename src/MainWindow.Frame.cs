@@ -31,7 +31,7 @@ public partial class MainWindow
         var bar=new DockPanel{Background=charcoal};
         var buttons=new StackPanel{Orientation=Orientation.Horizontal};
         DockPanel.SetDock(buttons,Dock.Right);bar.Children.Add(buttons);FrameControls(buttons,w);
-        var title=new TextBlock{Text="CLIN   /   "+T("Telemetrie","Telemetry"),Foreground=ivory,
+        var title=new TextBlock{Text="Flight Assist   /   "+T("Telemetrie","Telemetry"),Foreground=ivory,
             Background=charcoal,Padding=new Thickness(10),FontWeight=FontWeights.SemiBold};
         title.MouseLeftButtonDown+=(_,e)=>{
             if(e.ClickCount==2)w.WindowState=w.WindowState==WindowState.Normal?WindowState.Maximized:WindowState.Normal;

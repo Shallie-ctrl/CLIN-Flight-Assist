@@ -139,7 +139,7 @@ public partial class MainWindow
         ButtonFor(top,"Umbenennen",()=>AddProfile(true,false));
         ButtonFor(top,"Profil löschen",()=>{
             if(editing.Profiles.Count==1)throw new IOException("Ein Profil muss erhalten bleiben");
-            if(MessageBox.Show("Profil mit allen Regeln löschen?","CLIN",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
+            if(MessageBox.Show("Profil mit allen Regeln löschen?","Flight Assist",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
             editing.Profiles.Remove(editing.Active);editing.Active=editing.Profiles.Keys.First();selectedRule=0;DrawRules();
         });
         var bar=Row();
@@ -155,11 +155,11 @@ public partial class MainWindow
         ButtonFor(bar,"Speichern und aktivieren",ActivateRules).Background=bronze;
         ButtonFor(bar,"Export",()=>{
             string json=editing.Json();RuleBook.Read(json);
-            var d=new SaveFileDialog{Filter="CLIN Regeln|*.json",FileName="CLIN-Regeln.json"};
+            var d=new SaveFileDialog{Filter="Flight Assist Regeln|*.json",FileName="FlightAssist-Regeln.json"};
             if(d.ShowDialog(this)==true)File.WriteAllText(d.FileName,json);
         });
         ButtonFor(bar,"Import",()=>{
-            var d=new OpenFileDialog{Filter="CLIN Regeln|*.json"};
+            var d=new OpenFileDialog{Filter="Flight Assist Regeln|*.json"};
             if(d.ShowDialog(this)!=true)return;
             if(new FileInfo(d.FileName).Length>16000000)throw new IOException("Datei zu groß");
             var incoming=RuleBook.Read(File.ReadAllText(d.FileName));
@@ -191,7 +191,7 @@ public partial class MainWindow
             var copy=RuleBook.Read(editing.Json()).Profiles[editing.Active][selectedRule];
             copy.Enabled=false;Add(copy);
         });
-        ButtonFor(tools,"Löschen",()=>{if(MessageBox.Show("Regel löschen?","CLIN",MessageBoxButton.YesNo)==MessageBoxResult.Yes){list.Remove(r);DrawRules();}});
+        ButtonFor(tools,"Löschen",()=>{if(MessageBox.Show("Regel löschen?","Flight Assist",MessageBoxButton.YesNo)==MessageBoxResult.Yes){list.Remove(r);DrawRules();}});
         var tags=Row();Input(tags,"Name",r.Name,s=>r.Name=s,210);Option(tags,"Aktiv",r.Enabled,b=>r.Enabled=b);
         Pick(tags,new[]{"UND · alle","ODER · mindestens eine"},r.Any?"ODER · mindestens eine":"UND · alle",s=>r.Any=s.StartsWith("ODER"),210);
         var limits=Row();Input(limits,"Schiff / Klasse",r.Ship,s=>r.Ship=s);Input(limits,"Flugphase",r.Phase,s=>r.Phase=s);

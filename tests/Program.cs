@@ -1,9 +1,14 @@
 using Clin.FlightAssist;
+if(args is ["--native-replay",string w30,string h30,string rate30]){NativeTrackingReplay.Run(int.Parse(w30),int.Parse(h30),int.Parse(rate30));return;}
+if(args is ["--signal-samples",string samples]){Release23Tests.Samples(samples);return;}
+if(args is ["--display-check"]){DisplayTests.Host().GetAwaiter().GetResult();return;}
+if(args is ["--tracking-check"]){TrackingTests.CheckMessages();return;}
 var p=new Preferences { Sink=false,PullUp=false,Gear=false };
 var r=new FlightRules();
 FlightSample S(double h,double vsi=-2,bool landed=false,bool active=true,bool near=true) =>
     new("Test","class",active,landed,near,h,vsi,12,3,0,0);
 void Assert(bool yes,string test){if(!yes)throw new Exception("FAIL: "+test);Console.WriteLine("PASS: "+test);}
+DeckTests.Run(Assert);
 Assert(r.Evaluate(S(120),p,0)==null,"no startup callout");
 Assert(r.Evaluate(S(99),p,1)?.Key=="height","descending crossing");
 Assert(r.Evaluate(S(98),p,2)==null,"no repeats");
@@ -304,4 +309,14 @@ TrayUpdateTests.Run(Assert);
 HoverTests.Run(Assert);
 Hover14Tests.Run(Assert);
 Boost15Tests.Run(Assert);
+FlightVoicesTests.Run(Assert);
+GreetingTests.Run(Assert);
+ModelGreetingTests.Run(Assert);
+DisplayTests.Run(Assert);
+Release23Tests.Run(Assert);
+CockpitTests.Run(Assert);
+HangarTests.Run(Assert);
+TrackingTests.Run(Assert);
+OverlayTests.Run(Assert);
+AutomaticHangarTests.Run(Assert);
 Console.WriteLine("All tests passed.");

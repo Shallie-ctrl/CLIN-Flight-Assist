@@ -1,3 +1,298 @@
+# Flight Assist 0.5.31 · 29.12.2026
+
+**Implementiert, Live-Abnahme offen.** Linux mit .NET SDK 8.0.408 und Chromium.
+
+- 1.201 bestandene Regelprüfungen, davon 16 neue Deck-Prüfungen. Einschließlich gesperrter Fremdaktionen, abgelaufener und wiederholter Tickets, kritischer Bestätigung, Gerätewechsel und synthetischer Pip-Aktion.
+- 162 Browserprüfungen mit 19 Cockpit, 30 Editor, 59 HTTPS und 18 Hangar-Demo und 36 Tracking. Im HTTPS-Test waren zwei getrennte Browser gekoppelt. Eine simulierte SDK-Gegenstelle erlaubte nur dem ersten Gerät das Schalten. Keine Aktion ging an ein Spiel.
+- Vier Designs, elf Grundseiten, 47 Kacheltypen und zwölf Kopien. Überlaufprüfung für acht Bildschirmgrößen von 320×568 bis 1920×1080. Eine Kollision der Energieseite mit dem Kopienzähler wurde korrigiert und erneut getestet.
+- Standalone-Vorschau im Browser geprüft. Planänderung übersteht Neuladen. Spielschalter gesperrt, keine externen Anfragen.
+- Hangarregression mit sechs synthetischen Auflösungen und dem bisherigen Video. 155 von 640 Bildern mit aktiver Peilung, keine Trefferquote.
+- Beide Windows-x64-Pakete und Icons geprüft. Keine Ausführung unter Windows. Keine Aussage zu echter Pip-Verfügbarkeit, iPad, Controller, Spielbetrieb, Installer oder Anti-Cheat-Kompatibilität.
+
+---
+
+# Flight Assist 0.5.30 · 29.12.2026
+
+**Implementiert, Windows-Abnahme offen.** Benni hat den Overlay-Test von 0.5.29 gesehen. Damit ist die neue automatische Fensteraufnahme noch nicht bestätigt.
+
+- Linux mit .NET SDK 8.0.408. Beide eigenständigen Windows-x64-Builds erstellt, Programm- und Tray-Icons sowie WinRT-Abhängigkeiten geprüft. 1.185 bestandene Regelprüfungen, davon 40 neu. Enthalten sind zwei Anflüge, manueller Stopp, Fokuswechsel und Telemetrieverlust in der simulierten Ablaufsteuerung.
+- 158 bestandene Browserprüfungen. Davon 19 Cockpit, 30 Editor, 55 HTTPS mit zwei Browsergeräten, 18 Hangar-Demo und 36 für die bisherige Zielverfolgung mit simulierter Aufnahme.
+- tools/DisplayCheck/native_tracking.py mit synthetischen BGRA-Bildern und dem .NET-Detektor im Replay. SMALL, MEDIUM und LARGE HANGAR nach drei Bildern erkannt, LANDING GEAR verworfen. 960×540, 1280×720, 1920×1080, 2560×1440, 3440×1440 und 3840×2160 bestanden. Der anfängliche Ausfall bei LARGE in 2560×1440 wurde durch angepasste Abtastung behoben.
+- Eingereichtes Video mit 512×910 und zehn Bildern pro Sekunde ausgewertet. 155 von 640 Bildern mit aktiver Peilung. Das ist keine Trefferquote, da die Schrift zeitweise fehlt und Videobilder zur Abstimmung dienten. Beispiele bei 12,5 und 21,1 Sekunden. Auf der hellen Fläche um Sekunde 22 setzt die Peilung aus. Video nicht mitgeliefert.
+- Offen bleiben Start auf Windows, echte Fensteraufnahme inklusive Grafiktreiber und Skalierung, Leistung, Flug mit Telemetrie und ATC, Joysticks und Installer. Nächster Schritt ist der Live-Test nach START_0.5.30.txt. Kein GitHub-Release.
+
+---
+
+# Flight Assist 0.5.29 · 29.12.2026
+
+Basis ist das ausgelieferte Quellpaket 0.5.28. Reguläre und separate Windows-x64-Testausgabe mit .NET SDK 8.0.408 unter Linux gebaut. Beide Protokolle enthalten keine Compilerfehler oder Warnungen. Anwendungs- und Tray-Symbol, Kennung des Testprofils und Einbettung beider HTML-Oberflächen geprüft.
+
+| Prüfung | Bestanden | Umfang |
+|---|---:|---|
+| .NET-Regeln | 1.145 | Darunter 32 neue Prüfungen zu Fokus, Zeitfenster, Abschaltung, Sichtbarkeit, Schriftbereich, Projektion und Hilfe |
+| Browser mit simulierter Fensterquelle | 36 | Gesonderter Teststart und Abbruch, Übermittlung des Schriftbereichs, keine Erfassung beim Overlay-Test, synthetischer Bildstrom und Nachrichtenübergabe an .NET |
+| Lokaler HTTPS-Dienst | 55 | Zwei gekoppelte Browser, aktive Führung, Verlust, Wiedererkennung und Rückkehr |
+| Editor | 30 | Bestehende Layouts und Bearbeitung |
+| Cockpitanzeigen | 19 | Bestehende Ansichten |
+| Hangar-Demo | 18 | Formate, Designs, Steuerung und Ausblenden |
+
+Die 158 Browserprüfungen liefen in Chromium mit Playwright. Die Anzeigeprüfung berechnet die Position für 4:3, 16:9, 21:9 und 32:9 aus den Bildwinkeln zurück. Der zeitgesteuerte Test wartet höchstens 45 Sekunden auf den ersten Spielfokus, endet nach 15 Sekunden und wird durch eine laufende Führung verdrängt. Ohne Telemetrie wird nur eine lokale Sicht erzeugt. Die Zustandslogik wurde mit simuliertem Vordergrund geprüft.
+
+Für die Wiederholung zuerst dotnet run --project tests -c Release und anschließend mit Playwright und Chromium python tools/DisplayCheck/tracking.py ausführen. Für die praktische Prüfung in der Windows-App „Overlay testen · 15 s“ wählen, zum Spiel wechseln, Position und Mausbedienung prüfen und den automatischen Ablauf abwarten. Danach mit einer echten Fensterfreigabe getrennt testen.
+
+Noch offen sind der native Windows-Start, die echte Fensterfreigabe, Darstellung, DPI-Skalierung und Durchklickbarkeit über Star Citizen, Liveflug, Eingabegeräte, Ton, physische Zusatzanzeigen und Installer. Das frühere Hochkantvideo wurde für diese Ausgabe nicht erneut durchlaufen. Keine praktische Abnahme.
+
+---
+
+# Flight Assist 0.5.28 · 29.12.2026
+
+Ausgangsstand ist das Quellarchiv 0.5.27. Beide Windows-x64-Ausgaben mit .NET SDK 8.0.408 unter Linux gebaut. Die erfolgreichen Protokolle enthalten keine Compilerfehler oder Warnungen. Geprüft wurden Programm- und Tray-Icon in acht Größen, Testprofilkennung, ausführbare Datei und die Einbettung beider HTML-Oberflächen.
+
+| Prüfung | Bestanden | Umfang |
+|---|---:|---|
+| .NET-Regeln | 1.113 | Einschließlich 39 neuer Tests zu Bildpositionen, Nachrichtenalter, Fokus, Projektion, Verlust, Ansagen, Displays und Hilfe |
+| Browser mit simulierter Fensterquelle | 33 | Auswahl, Abbruch, Monitor und Tab abweisen, drei Bilder, konkurrierende Ziele, andere Schrift, Ausfall, Wiederaufnahme, Quellenwechsel, Layout und Übergabe an .NET |
+| Lokaler HTTPS-Dienst | 55 | Zwei gekoppelte Browser, Richtung mit Höhenwinkel, Verlust und Wiederkehr, Einzelabschaltung, Verbindung und Designer |
+| Display-Editor | 30 | Bestehende Layouts, zusätzlich Breiten- und Überlaufprüfung |
+| Cockpitanzeigen | 19 | Bestehende Ansichten |
+| Hangar-Demo | 18 | Formate, Designs, Steuerung und Ausblenden |
+
+Die fünf Browsergruppen umfassen 155 Prüfungen mit Chromium 131 und Playwright. Die Fensterwahl wurde dafür im Test ersetzt. Ein künstlicher Videostream durchlief die Verarbeitung mit VideoFrame und den Ersatzweg über ein Videoelement. Die Originalmeldungen der Seite wurden an die .NET-Testanwendung übergeben. Die optische Peilung wanderte von links nach rechts und verschwand bei Verlust. Die Zustandsauswertung lief dabei mit simuliertem Pilotensitz und 16:9-Fenster. Das ist keine Prüfung des WebView2-Systemdialogs.
+
+## Videoprobe
+
+Das bereitgestellte Hochkantvideo mit 512 × 910 Pixeln lief lokal über rund 64 Sekunden bis zum Ende. Die Auswertung verarbeitete im abschließenden Lauf 810 Bilder. In 220 davon meldete sie eine verfolgte Beschriftung. Die übrigen Bilder enthalten auch Szenen ohne sichtbare Schrift. Die Zahlen sind keine Trefferquote. Das Video diente zur Abstimmung, darunter zwei Schriftbeispiele. Es fehlt ein unabhängiger Referenzdatensatz.
+
+- Nahe 12,5 s lag die erkannte Schriftmitte bei Pixel 271 / 440, nahe 21,1 s bei 430 / 468. Das sind Koordinaten der Beschriftung vor dem einstellbaren Zielversatz.
+- Im Bereich der hellen Landefläche ab etwa 22 s ging die Peilung verloren. Ein heller Boden und überlagerte Texte bleiben problematisch. Später wurde die Beschriftung in weiteren Anflugsequenzen wieder erfasst.
+- Ein separater Durchlauf mit simulierter App-Verbindung bestätigte Erkennung, Pause, Spulen, erneute Erfassung und die Trennung von Videodatei und Live-Kanal. Keine Bilddaten oder Videoausschnitte im Paket.
+- Bei einer früheren Gegenprobe wurde eine Peilung durch die Anzeige LANDING GEAR fälschlich gehalten. Die strengere Folgeprüfung und die Rücksetzung bei Mehrdeutigkeit bestehen den Wiederholungstest. Ein Videolauf während eines gleichzeitigen Builds brach im Chromium-Testprozess ab. Der abschließende eigenständige Lauf erreichte das Videoende. Die Ursache des Abbruchs ist ungeklärt.
+
+## Noch offen
+
+Natives Windows 11, Auswahl des echten Spielfensters, Verhalten bei verdeckter oder minimierter Vorschau, CPU- und GPU-Last im Spiel, Abgleich mit realer Kamera, Audio, Joysticks, echte externe Geräte, Installation und praktische Abnahme. Keine Live-Spielergebnisse. Den Quelltest mit dotnet run --project tests -c Release starten. Die Browserprüfung tools/DisplayCheck/tracking.py benötigt das erzeugte Release-Testprogramm, Playwright und Chromium. Private Langzeit- und Boarding-Replays sind nicht Bestandteil dieses Durchlaufs.
+
+---
+
+# Flight Assist 0.5.27 · 29.12.2026
+
+Basis war das unveränderte Quellpaket 0.5.26. Linux mit .NET SDK 8.0.408, Windows x64 als regulärer Build und Testprofil mit FlightAssistTrial=true veröffentlicht in lokale Buildordner. Beide Buildprotokolle ohne Compilerfehler und ohne Warnmeldungen. Programm- und Tray-Icon mit acht Größen, eingebettetes Panel, Anwendungsname und Testprofilkennung in beiden Ausgaben geprüft.
+
+| Prüfung | Ergebnis |
+|---|---|
+| Regeltests vorher | 1.008 bestanden |
+| Regeltests jetzt | 1.074 bestanden, davon 66 für den Hangar Assist |
+| HTTPS und Browser | 52 bestanden. Zwei gekoppelte Browser am lokalen Dienst, Hangarwechsel, Managerstatus, getrenntes Ausblenden, Rückkehr, Designer, Reconnect und Widerruf |
+| Editor | 30 bestanden. Zusätzlich acht Breiten für die vorhandenen Grundseiten und Designs ohne gemeldeten Textüberlauf |
+| Bisherige Flugansichten | 19 bestanden |
+| Hangar-Demo | 18 bestanden. Pause, Rahmenwechsel, Nachtmodus, Fortsetzung, acht Formate mit je vier Designs, Unterdrückung im Editor und Offlinebetrieb, keine externen Anfragen |
+
+Die Browserläufe mit Chromium 131 und Playwright verwenden Beispieldaten. Die vier Gruppen umfassen 119 bestandene Prüfungen. Die erwartete kurze Verbindungsablehnung beim Neustart im HTTPS-Test endet mit erfolgreicher Wiederverbindung. Der Anflugtest schreibt eine künstliche deutsche Freigabe in eine lokale temporäre Logdatei und überprüft einmaligen Start und ersten Zeitschritt. Geprüft sind auch Schiffswechsel, Kompassüberlauf, Koppelnavigation, ungültige Daten, Ausfall, Ende, Warnstufen, Protokoll und Übung.
+
+Die Farbsuche wurde auf neun Standbilder aus dem bereitgestellten Hochkantvideo angewendet. Bei 12,5, 19,5, 21,1 und 21,76 Sekunden lag der erste Vorschlag auf der sichtbaren Hangarbeschriftung. Bei 22,43 Sekunden wurde die helle Beschriftung vor dem Boden verfehlt. Bei 25 Sekunden wurden andere HUD-Bereiche markiert. Die Beispiele dienten auch der Abstimmung der Suche und sind keine unabhängige Trefferstatistik. Aus beschnittenem Video wurden keine Flugwinkel übernommen. Die Bilddateien sind nicht im Paket enthalten.
+
+Offen sind der native Windows-Start, Darstellung im Spiel, Tasten und Joysticks, echte Audioausgabe, echte Geräte, Liveflug, Installer und eine praktische Abnahme. Private Langzeit- und Boarding-Replays wurden für 0.5.27 nicht ausgeführt. Keine Veröffentlichung.
+
+---
+
+# Flight Assist 0.5.26 · 29.12.2026
+
+Basis ist das ausgelieferte Quellarchiv 0.5.25. Die Dateien wurden vor Beginn mit dem Arbeitsstand verglichen. Windows x64 regulär und Testprofil mit FlightAssistTrial=true unter Linux mit .NET SDK 8.0.408 erstellt. Die abschließenden Buildprotokolle enthalten keine Compilerwarnungen oder Fehler. Programm- und Tray-Symbol, Anwendungsname und eingebettete Anzeige wurden in beiden Ausgaben geprüft.
+
+| Prüfung | Ergebnis | Umfang |
+|---|---|---|
+| .NET ohne private Aufzeichnungen | 1008 bestanden | Einschließlich Bereitschaft, Marker ohne Messwerte, erster Buchung, Stufenwechsel, unbekannter Schildaufteilung, PCM-Kanaltrennung, Marker, Vorlauf, Trainerarchiv, Trend, Übergaberegeln und konkurrierender Töne, Schildgrenzen, Radar ohne Höhe NN, Zeitlücken, Steigflug vor Bodenkontakt, Werkstönen, PCM, Profilprüfung, Wiederholungen, Schwellwerten, Filtern, Flugbuch und Gerätedaten |
+| .NET mit Aufzeichnungen | 1029 bestanden | Alternativer Lauf mit CLIN_LONG_REPLAY und CLIN_BOARDING_REPLAYS. Die Läufe überschneiden sich. |
+| Flugbuch im Langzeitmitschnitt | 19.252 Datensätze | Acht kontinuierliche Übergänge zum Bodenkontakt, fünf durchgehend beobachtete Quantum-Starts und Zehn-Minuten-Limit überprüft. Die bestehende Zeitprüfung umfasst sechs Sprungabschnitte. Ein schon laufender oder unterbrochener Sprung gilt nicht automatisch als beobachteter Start. |
+| Browser und HTTPS | 48 bestanden | Echter Dienst auf Loopback. Zwei getrennte Browserprofile, Managerdaten, unterschiedliche Zielseiten, bestätigte Kopie, Freigabe, PC-Designer, Abbruch, Speicherfehler, Reconnect, Kopplung, Widerruf, Finanzrechte, tatsächliche Ansicht im Manager, Großansichten und Live-Änderung des Sinkziels, manuelle Seitenwahl, Pause ohne Anfragen für 5,3 Sekunden und Wiederaufnahme |
+| Editor | 30 bestanden | Drehung, unabhängige Anordnung, Größenanpassung und Wiederherstellung, fehlender Pilotensitz und Schutz des letzten Speicherstands bei Übergröße |
+| Grundseiten | 288 Layoutkombinationen | 8 Fenstergrößen × 9 Grundseiten × 4 Designs. Bei 120 Prozent Zifferngröße kein gemessener horizontaler Überlauf der geprüften Texte. |
+| Neue Flugansichten | 19 bestanden | Vier Schildlayouts einschließlich fehlender Daten, Bodenkontakt, ungültige Werte, gesperrtes Sinkziel, Statusverlust, Zielbereich, gespeicherte Favoritenzeile, ungültige Einstellungen und fünf Bildschirmbreiten |
+| Display-Demos | 4 Abläufe bestanden | Lokale Anzeige, Verwerfen, Übernehmen, Kurve und Wechsel auf Tablet mit Abbruch |
+| Hörprobe | 2 Prüfungen bestanden | Alle 40 generierten WAV-Dateien in Chromium dekodiert. Mobile Breite und Start der Wiedergabe geprüft. |
+
+Der Browsertest verwendet simulierte Spielwerte und ein lokales Testzertifikat. Die WebView2-Nachrichten des PC-Designers wurden simuliert. Die absichtlich beendete Serververbindung erzeugt erwartungsgemäß eine abgelehnte Verbindung. Der Test bestätigt die Wiederverbindung. Die vier Demoabläufe bestanden bei 1120 × 740 Pixeln. Keine private Flugaufzeichnung ist im Paket enthalten. Der Test auf echten Geräten, das native Abschalten per Kontrollkästchen, Windows-Sprachausgabe, NAudio-Mischung, die praktische Bewertung der Töne, Liveflug, Firewall und Installer stehen noch aus.
+
+Für die Wiederholung im Quellordner „dotnet run --project tests -c Release“ ausführen. Für optionale Browsertests werden Python, Playwright, Pillow, zxing-cpp und Chromium gebraucht. Mit CLIN_TEST_CHROMIUM lässt sich der lokale Browser angeben. Anschließend „python tools/DisplayCheck/editor.py“, „python tools/DisplayCheck/cockpit.py“ und „python tools/DisplayCheck/network.py“ aufrufen. Die Symbolprüfung verwendet „python tools/DisplayCheck/icons.py Testausgabe“. Die Steuerung per Standardeingabe und der Export der Tonmuster sind nur im Testprogramm enthalten.
+
+---
+
+# Flight Assist 0.5.25 · 29.12.2026
+
+Basis ist das ausgelieferte Quellarchiv 0.5.24. Die Dateien wurden vor Beginn mit dem Arbeitsstand verglichen. Windows x64 regulär und Testprofil mit FlightAssistTrial=true unter Linux mit .NET SDK 8.0.408 erstellt. Die abschließenden Buildprotokolle enthalten keine Compilerwarnungen oder Fehler. Programm- und Tray-Symbol, Anwendungsname und eingebettete Anzeige wurden in beiden Ausgaben geprüft.
+
+| Prüfung | Ergebnis | Umfang |
+|---|---|---|
+| .NET ohne private Aufzeichnungen | 985 bestanden | Einschließlich PCM-Kanaltrennung, Marker, Vorlauf, Trainerarchiv, Trend, Übergaberegeln und konkurrierender Töne, Schildgrenzen, Radar ohne Höhe NN, Zeitlücken, Steigflug vor Bodenkontakt, Werkstönen, PCM, Profilprüfung, Wiederholungen, Schwellwerten, Filtern, Flugbuch und Gerätedaten |
+| .NET mit Aufzeichnungen | 1006 bestanden | Alternativer Lauf mit CLIN_LONG_REPLAY und CLIN_BOARDING_REPLAYS. Die Läufe überschneiden sich. |
+| Flugbuch im Langzeitmitschnitt | 19.252 Datensätze | Acht kontinuierliche Übergänge zum Bodenkontakt, fünf durchgehend beobachtete Quantum-Starts und Zehn-Minuten-Limit überprüft. Die bestehende Zeitprüfung umfasst sechs Sprungabschnitte. Ein schon laufender oder unterbrochener Sprung gilt nicht automatisch als beobachteter Start. |
+| Browser und HTTPS | 47 bestanden | Echter Dienst auf Loopback. Zwei getrennte Browserprofile, Managerdaten, unterschiedliche Zielseiten, bestätigte Kopie, Freigabe, PC-Designer, Abbruch, Speicherfehler, Reconnect, Kopplung, Widerruf, Finanzrechte, Großansichten und Live-Änderung des Sinkziels, manuelle Seitenwahl, Pause ohne Anfragen für 5,3 Sekunden und Wiederaufnahme |
+| Editor | 30 bestanden | Drehung, unabhängige Anordnung, Größenanpassung und Wiederherstellung, fehlender Pilotensitz und Schutz des letzten Speicherstands bei Übergröße |
+| Grundseiten | 288 Layoutkombinationen | 8 Fenstergrößen × 9 Grundseiten × 4 Designs. Bei 120 Prozent Zifferngröße kein gemessener horizontaler Überlauf der geprüften Texte. |
+| Neue Flugansichten | 16 bestanden | Vier Schildlayouts einschließlich fehlender Daten, Statusverlust, Zielbereich, gespeicherte Favoritenzeile, ungültige Einstellungen und fünf Bildschirmbreiten |
+| Display-Demos | 4 Abläufe bestanden | Lokale Anzeige, Verwerfen, Übernehmen, Kurve und Wechsel auf Tablet mit Abbruch |
+| Hörprobe | 2 Prüfungen bestanden | Alle 40 generierten WAV-Dateien in Chromium dekodiert. Mobile Breite und Start der Wiedergabe geprüft. |
+
+Der Browsertest verwendet simulierte Spielwerte und ein lokales Testzertifikat. Die WebView2-Nachrichten des PC-Designers wurden simuliert. Die absichtlich beendete Serververbindung erzeugt erwartungsgemäß eine abgelehnte Verbindung. Der Test bestätigt die Wiederverbindung. Beim ersten Demo-Durchlauf brach Chromium ab. Die vier Demoabläufe bestanden im erneuten Lauf bei 1120 × 740 Pixeln. Keine private Flugaufzeichnung ist im Paket enthalten. Der Test auf echten Geräten, das native Abschalten per Kontrollkästchen, Windows-Sprachausgabe, NAudio-Mischung, die praktische Bewertung der Töne, Liveflug, Firewall und Installer stehen noch aus.
+
+Für die Wiederholung im Quellordner „dotnet run --project tests -c Release“ ausführen. Für optionale Browsertests werden Python, Playwright, Pillow, zxing-cpp und Chromium gebraucht. Mit CLIN_TEST_CHROMIUM lässt sich der lokale Browser angeben. Anschließend „python tools/DisplayCheck/editor.py“ und „python tools/DisplayCheck/network.py“ aufrufen. Die Symbolprüfung verwendet „python tools/DisplayCheck/icons.py Testausgabe“. Die Steuerung per Standardeingabe und der Export der Tonmuster sind nur im Testprogramm enthalten.
+
+---
+
+# Flight Assist 0.5.24 · 29.12.2026
+
+Basis ist das ausgelieferte Quellarchiv 0.5.23. Die Dateien wurden vor Beginn mit dem Arbeitsstand verglichen. Windows x64 regulär und Testprofil mit FlightAssistTrial=true unter Linux mit .NET SDK 8.0.408 erstellt. Die abschließenden Buildprotokolle enthalten keine Compilerwarnungen oder Fehler. Programm- und Tray-Symbol, Anwendungsname und eingebettete Anzeige wurden in beiden Ausgaben geprüft.
+
+| Prüfung | Ergebnis | Umfang |
+|---|---|---|
+| .NET ohne private Aufzeichnungen | 945 bestanden | Einschließlich konkurrierender Töne, Schildgrenzen, Radar ohne Höhe NN, Zeitlücken, Steigflug vor Bodenkontakt, Werkstönen, PCM, Profilprüfung, Wiederholungen, Schwellwerten, Filtern, Flugbuch und Gerätedaten |
+| .NET mit Aufzeichnungen | 966 bestanden | Alternativer Lauf mit CLIN_LONG_REPLAY und CLIN_BOARDING_REPLAYS. Die Läufe überschneiden sich. |
+| Flugbuch im Langzeitmitschnitt | 19.252 Datensätze | Acht kontinuierliche Übergänge zum Bodenkontakt, fünf durchgehend beobachtete Quantum-Starts und Zehn-Minuten-Limit überprüft. Die bestehende Zeitprüfung umfasst sechs Sprungabschnitte. Ein schon laufender oder unterbrochener Sprung gilt nicht automatisch als beobachteter Start. |
+| Browser und HTTPS | 45 bestanden | Echter Dienst auf Loopback. Zwei getrennte Browserprofile, Managerdaten, unterschiedliche Zielseiten, bestätigte Kopie, Freigabe, PC-Designer, Abbruch, Speicherfehler, Reconnect, Kopplung, Widerruf, Finanzrechte, manuelle Seitenwahl, Pause ohne Anfragen für 5,3 Sekunden und Wiederaufnahme |
+| Editor | 30 bestanden | Drehung, unabhängige Anordnung, Größenanpassung und Wiederherstellung, fehlender Pilotensitz und Schutz des letzten Speicherstands bei Übergröße |
+| Grundseiten | 288 Layoutkombinationen | 8 Fenstergrößen × 9 Grundseiten × 4 Designs. Bei 120 Prozent Zifferngröße kein gemessener horizontaler Überlauf der geprüften Texte. |
+| Display-Demos | 4 Abläufe bestanden | Lokale Anzeige, Verwerfen, Übernehmen, Kurve und Wechsel auf Tablet mit Abbruch |
+| Hörprobe | 2 Prüfungen bestanden | Alle 40 generierten WAV-Dateien in Chromium dekodiert. Mobile Breite und Start der Wiedergabe geprüft. |
+
+Der Browsertest verwendet simulierte Spielwerte und ein lokales Testzertifikat. Die WebView2-Nachrichten des PC-Designers wurden simuliert. Die absichtlich beendete Serververbindung erzeugt erwartungsgemäß eine abgelehnte Verbindung. Der Test bestätigt die Wiederverbindung. Keine private Flugaufzeichnung ist im Paket enthalten. Der Test auf echten Geräten, das native Abschalten per Kontrollkästchen, Windows-Sprachausgabe, NAudio-Mischung, die praktische Bewertung der Töne, Liveflug, Firewall und Installer stehen noch aus.
+
+Für die Wiederholung im Quellordner „dotnet run --project tests -c Release“ ausführen. Für optionale Browsertests werden Python, Playwright, Pillow, zxing-cpp und Chromium gebraucht. Mit CLIN_TEST_CHROMIUM lässt sich der lokale Browser angeben. Anschließend „python tools/DisplayCheck/editor.py“ und „python tools/DisplayCheck/network.py“ aufrufen. Die Symbolprüfung verwendet „python tools/DisplayCheck/icons.py Testausgabe“. Die Steuerung per Standardeingabe und der Export der Tonmuster sind nur im Testprogramm enthalten.
+
+---
+
+# Flight Assist 0.5.23 · 29.12.2026
+
+Basis ist das ausgelieferte Quellarchiv 0.5.22. Die Dateien wurden vor Beginn mit dem Arbeitsstand verglichen. Windows x64 regulär und Testprofil mit FlightAssistTrial=true unter Linux mit .NET SDK 8.0.408 erstellt. Die abschließenden Buildprotokolle enthalten keine Compilerwarnungen oder Fehler. Programm- und Tray-Symbol, Anwendungsname und eingebettete Anzeige wurden in beiden Ausgaben geprüft.
+
+| Prüfung | Ergebnis | Umfang |
+|---|---|---|
+| .NET ohne private Aufzeichnungen | 934 bestanden | Einschließlich Werkstönen, PCM, Profilprüfung, Wiederholungen, Schwellwerten, Filtern, Flugbuch und Gerätedaten |
+| .NET mit Aufzeichnungen | 955 bestanden | Alternativer Lauf mit CLIN_LONG_REPLAY und CLIN_BOARDING_REPLAYS. Die Läufe überschneiden sich. |
+| Flugbuch im Langzeitmitschnitt | 19.252 Datensätze | Acht kontinuierliche Übergänge zum Bodenkontakt, fünf durchgehend beobachtete Quantum-Starts und Zehn-Minuten-Limit überprüft. Die bestehende Zeitprüfung umfasst sechs Sprungabschnitte. Ein schon laufender oder unterbrochener Sprung gilt nicht automatisch als beobachteter Start. |
+| Browser und HTTPS | 42 bestanden | Echter Dienst auf Loopback. Zwei getrennte Browserprofile, Managerdaten, unterschiedliche Zielseiten, bestätigte Kopie, Freigabe, PC-Designer, Abbruch, Speicherfehler, Reconnect, Kopplung, Widerruf, Finanzrechte |
+| Editor | 29 bestanden | Drehung, unabhängige Anordnung, Größenanpassung und Wiederherstellung, fehlender Pilotensitz und bisherige Funktionen |
+| Grundseiten | 288 Layoutkombinationen | 8 Fenstergrößen × 9 Grundseiten × 4 Designs. Bei 120 Prozent Zifferngröße kein gemessener horizontaler Überlauf der geprüften Texte. |
+| Display-Demos | 4 Abläufe bestanden | Lokale Anzeige, Verwerfen, Übernehmen, Kurve und Wechsel auf Tablet mit Abbruch |
+| Hörprobe | 2 Prüfungen bestanden | Alle 40 generierten WAV-Dateien in Chromium dekodiert. Mobile Breite und Start der Wiedergabe geprüft. |
+
+Der Browsertest verwendet simulierte Spielwerte und ein lokales Testzertifikat. Die WebView2-Nachrichten des PC-Designers wurden simuliert. Die absichtlich beendete Serververbindung erzeugt erwartungsgemäß eine abgelehnte Verbindung. Der Test bestätigt die Wiederverbindung. Keine private Flugaufzeichnung ist im Paket enthalten. Der Test auf echten Geräten, das native Abschalten per Kontrollkästchen, Windows-Sprachausgabe, NAudio-Mischung, die praktische Bewertung der Töne, Liveflug, Firewall und Installer stehen noch aus.
+
+Für die Wiederholung im Quellordner „dotnet run --project tests -c Release“ ausführen. Für optionale Browsertests werden Python, Playwright, Pillow, zxing-cpp und Chromium gebraucht. Mit CLIN_TEST_CHROMIUM lässt sich der lokale Browser angeben. Anschließend „python tools/DisplayCheck/editor.py“ und „python tools/DisplayCheck/network.py“ aufrufen. Die Symbolprüfung verwendet „python tools/DisplayCheck/icons.py Testausgabe“. Die Steuerung per Standardeingabe und der Export der Tonmuster sind nur im Testprogramm enthalten.
+
+---
+
+# Flight Assist 0.5.22 · 29.12.2026
+
+Ausgangsstand 0.5.21 mit ausgeliefertem Quellarchiv abgeglichen. Die reguläre Windows-x64-Ausgabe und der getrennte Testbuild mit FlightAssistTrial=true wurden unter Linux mit .NET SDK 8.0.408 erstellt. Beide Ausgaben enthalten die geprüften Programmsymbole und die aktuelle Displayoberfläche. Keine Veröffentlichung.
+
+| Prüfung | Ergebnis | Umfang |
+|---|---|---|
+| .NET ohne private Replays | 842 bestanden | 23 zusätzliche Prüfungen gegenüber 0.5.21, darunter Sperrregeln für Ansagen, Rückkehr, Audiokopie, Sauerstoff, alte Zusatzwerte und erneute Kopplung |
+| .NET mit Aufzeichnungen | 860 bestanden | Alternativer Lauf mit CLIN_LONG_REPLAY und CLIN_BOARDING_REPLAYS. Der lange Mitschnitt umfasst 19.252 Datensätze. Vier Aufzeichnungen zur Begrüßung stimmen mit den erwarteten Folgen überein. Die zwei Läufe überschneiden sich. |
+| HTTPS und Browser | 38 bestanden | Echter Dienst auf Loopback. Zwei getrennte Browserprofile, gezielter Entwurf, Loslassen der Maus außerhalb der Kacheln, Gerätesperre, Verwerfen, Abbruch, Übernahme mit Rückmeldung, simulierter voller Gerätespeicher mit Rückkehr zum alten Profil, Wiederverbindung, QR-Erneuerung, Rechte und Ping |
+| Editor | 26 bestanden | Einschließlich fortbestehender Quittierung nach Menüwechsel, Verbindungsabbruch und Erholung, Vorlagen, Zeitkurven, Landeskalen, ältere Profile und simulierte Wake-Lock-API |
+| Grundseiten | 288 Layoutkombinationen | 8 Fenstergrößen × 9 Grundseiten × 4 Designs. Bei 120 Prozent Zifferngröße kein gemessener horizontaler Überlauf der geprüften Texte. |
+| Offline-Demos | 4 Abläufe bestanden | Einzelansicht, Verwerfen und Übernehmen im Designer sowie Kurve mit Wechsel auf Tablet und Abbruch. Keine HTTP-Anfragen der Demos. |
+
+Die PC-Oberfläche des Designers wurde über simulierte WebView2-Nachrichten an den Testdienst angebunden. Im Netzwerktest kamen Beispieldaten zum Einsatz. Die abgelehnte Verbindung während des absichtlichen Serverabbruchs war erwartet. Windows-WPF, reale WebView2- und Browserberechtigungen, Audioausgabe, physische Mobilgeräte, Liveflug, Firewall und Installer sind nicht abgenommen.
+
+Zur Wiederholung unter .NET 8 „dotnet run --project tests -c Release“ ausführen. Für die optionalen Browsertests werden Python, Playwright, Pillow, zxing-cpp und Chromium benötigt. Mit CLIN_TEST_CHROMIUM kann eine lokale Chromium-Installation angegeben werden. Danach „python tools/DisplayCheck/editor.py“ und „python tools/DisplayCheck/network.py“ ausführen. Die PC-Teststeuerung über die Standardeingabe existiert nur im Testprogramm. Die Symbolprüfung verwendet „python tools/DisplayCheck/icons.py Testausgabe“.
+
+---
+
+# Flight Assist 0.5.21 · 29.12.2026
+
+Ausgangsstand 0.5.20 mit lokalem Quellarchiv abgeglichen. Die reguläre Windows-x64-Ausgabe und der getrennte Testbuild mit FlightAssistTrial=true wurden unter Linux mit .NET SDK 8.0.408 erstellt. Beide Ausgaben enthalten die geprüften Programmsymbole und die aktuelle Displayoberfläche. Keine Veröffentlichung.
+
+| Prüfung | Ergebnis | Umfang |
+|---|---|---|
+| .NET ohne private Replays | 819 bestanden | 27 zusätzliche Prüfungen gegenüber 0.5.20, darunter Hilfe, Designer-Zustände und ungültige Radarwerte |
+| .NET mit Aufzeichnungen | 837 bestanden | Alternativer Lauf mit CLIN_LONG_REPLAY und CLIN_BOARDING_REPLAYS. Keine Addition der beiden Läufe. |
+| HTTPS und Browser | 35 bestanden | Echter Dienst auf Loopback. Zwei getrennte Browserprofile, gezielter Entwurf, Gerätesperre, Kachelgröße, Live-Vorschau, Verwerfen, Abbruch am Gerät, Übernahme mit Rückmeldung, erneutes Laden, Serverneustart, Rechte und Ping |
+| Editor | 24 bestanden | Unter anderem alle acht Vorlagen, Zeitkurven, Abbruch bei Signalverlust, Helligkeitsverlauf, Warnansicht, Landeskalen, Diagnose, alte Profile und simulierte Wake-Lock-API einschließlich Ablehnung |
+| Grundseiten | 288 Layoutkombinationen | 8 Fenstergrößen × 9 Grundseiten × 4 Designs. Bei 120 Prozent Zifferngröße kein gemessener horizontaler Überlauf der geprüften Texte. |
+| Offline-Demos | 4 Abläufe bestanden | Einzelansicht, Verwerfen und Übernehmen im Designer sowie Kurve mit Wechsel auf Tablet und Abbruch. Keine HTTP-Anfragen der Demos. |
+
+Die PC-Oberfläche des Designers wurde über simulierte WebView2-Nachrichten an den Testdienst angebunden. Der Browser hat das echte Displayprofil über den Sitzungsweg geladen und gespeichert. Künstliche Flugdaten und ein kurzlebiges Testzertifikat wurden für die Netzwerktests genutzt. Der Test des absichtlichen Serverabbruchs kann eine abgelehnte Verbindung protokollieren. Die Vorschau wurde wie erwartet verworfen. Windows-WPF, reale WebView2- und Browserberechtigungen, physische Mobilgeräte, Liveflug, Firewall und Installer sind nicht abgenommen.
+
+Zur Wiederholung unter .NET 8 `dotnet run --project tests -c Release` ausführen. Für die optionalen Browsertests werden Python, Playwright, Pillow, zxing-cpp und Chromium benötigt. Mit CLIN_TEST_CHROMIUM kann eine lokale Chromium-Installation angegeben werden. Danach `python tools/DisplayCheck/editor.py` und `python tools/DisplayCheck/network.py` ausführen. Die PC-Teststeuerung über die Standardeingabe existiert nur im Testprogramm. Die Symbolprüfung verwendet `python tools/DisplayCheck/icons.py Testausgabe`.
+
+---
+
+# Flight Assist 0.5.20 · 29.12.2026
+
+Geprüft mit .NET SDK 8.0.408 unter Linux. Nach Speicherabbrüchen wurden die Builds einzeln mit begrenzter Parallelität ausgeführt. Die Testausgabe mit FlightAssistTrial=true und die reguläre Windows-x64-Ausgabe ließen sich erfolgreich als eigenständige Pakete bauen. Kein Upload zu GitHub. Kein ausgeführter Windows-Installer.
+
+| Prüfung | Ergebnis | Umfang |
+|---|---|---|
+| .NET ohne private Aufzeichnungen | 792 bestanden | Bestehende Tests und 35 zusätzliche Prüfungen gegenüber 0.5.19 |
+| .NET mit den bisherigen Aufzeichnungen | 810 bestanden | Alternativer Lauf mit CLIN_LONG_REPLAY und CLIN_BOARDING_REPLAYS. Die Zahlen werden nicht addiert. |
+| Editor in Chromium | 16 bestanden | Darunter Kurzhilfe bei 320 Pixel Breite, alle 33 Kacheln, 9 umbenannte Vorlagen und 12 Kopien, beschädigte Profile, Import, Simulation und simulierte WebView-Nachrichten |
+| Browser und HTTPS-Dienst | 26 bestanden | Test auf Loopback mit generierten Daten, QR, Zugriffsschutz, Entzug, Neustart und simulierter stillstehender Verbindung. Verspätete Fehler der alten Verbindung schließen die neue nicht. |
+| Layout | 288 Kombinationen | Vier Designs, neun Grundseiten und acht Bildschirmgrößen bei 120 Prozent. Kein gemessener horizontaler Überlauf der geprüften Anzeigen und Titel. |
+| Symbole | Beide Windows-Ausgaben geprüft | Je acht Größen von 16 bis 256 Pixeln. Programm-ICO und Tray V2 im Ressourcenpaket, Programm-Bilddaten in der EXE, Tray-Motiv im eingebetteten HTML. |
+
+Die Hilfetests prüfen die Suchergebnisse zu Displayfunktionen, Sprachoptionen und bestehenden Themen. Sie prüfen keine visuellen WPF-Klickwege. Die zusätzlichen Datenprüfungen decken das geöffnete Spielmenü und negative Quantum-Restwerte ab. Ein echter Windows-Start, reale Monitore, Audioausgabe, Installation, Liveflug und physische Mobilgeräte stehen aus.
+
+Zum Wiederholen die bisherigen .NET- und Browserbefehle aus dem folgenden Abschnitt verwenden. Zusätzlich prüft `python tools/DisplayCheck/icons.py Testausgabe` einen frisch veröffentlichten Testordner und akzeptiert auch den regulären Windows-Ausgabeordner.
+
+---
+
+# CLIN Flight Assist 0.5.19 · 29.12.2026
+
+Linux, .NET SDK 8.0.408. Ausgangsstand 0.5.18 mit den vorhandenen Replays 726 bestandene Prüfungen. Stand 0.5.19 ohne private Replays 757 bestandene Prüfungen und mit CLIN_LONG_REPLAY und CLIN_BOARDING_REPLAYS 775. Das sind alternative Läufe. Der neue .NET-Testblock umfasst 49 zusätzliche Prüfungen, darunter Rollen- und Phasenwechsel, fehlende Messwerte, Datenauswahl, Finanzberechtigung, QR-Ablauf, gleichzeitige Einlösung, Widerruf und zulässige Adressen. Die historischen Replays prüfen die vorhandene Projektlogik. Der Displayserver wurde mit gezielt erzeugten Beispieldaten getestet.
+
+- 25 Prüfungen im Netzwerk-Browsertest. Echte HTTPS-Verbindung zu Kestrel auf Loopback. QR als PNG erzeugt und maschinell dekodiert. Zwei getrennte Chromium-Profile, Einmalnutzung, Cookies, vier Designs, getrennte Einstellungen, Phasen, Modellwechsel, Finanzfreigabe, Datenpause, Serverneustart und Widerruf eines Geräts. Das kurzlebige Testzertifikat wurde im isolierten Browserkontext akzeptiert. Kein Nachweis der Vertrauenskette im Heimnetz.
+- 11 Prüfungen im Editor-Browsertest. Ziehen, Tausch, Größen und Stile, Entfernen, Rückgängig, Seitentitel, Sperre, Nachtmodus, Export, valider und ungültiger Import, Aufwecken, Nur-Instrumente-Modus und simulierte WebView-Nachrichten einschließlich F11 und Esc. Keine echte WPF-Ausführung.
+- Layoutmessung in 1920 × 1080, 1280 × 720, 1024 × 768, 768 × 1024, 390 × 844, 375 × 667, 844 × 390 und 320 × 568. Vier Designs und neun Grundseiten bei 120 Prozent Zifferngröße. Nach der Korrektur keine gemessenen horizontalen Überläufe der geprüften Zahlen und Überschriften.
+- Reguläres Windows-x64-Publish und getrenntes Publish mit CLIN_DESKTOP_TRIAL erfolgreich. Keine Veröffentlichung. Ein echter Windows-Start, Liveflug, physische Mobilgeräte, QR-Kamerascan, Netzwerk-/Firewall- und Installer-Abnahme stehen aus.
+
+Zur Wiederholung dotnet run --project tests -c Release ausführen. Für die optionalen Browsertests zusätzlich Python mit playwright, Pillow, zxing-cpp und Chromium verwenden. Nach dem Release-Build der Tests python tools/DisplayCheck/editor.py und python tools/DisplayCheck/network.py aufrufen. CLIN_TEST_CHROMIUM kann auf eine lokale Chromium-Installation zeigen. Das Argument --display-check startet nur im separaten Testprojekt den flüchtigen Loopback-Testdienst. Keine privaten Daten im Archiv.
+
+---
+
+# CLIN Flight Assist 0.5.18 · 29.12.2026
+
+Linux und .NET SDK 8.0.408. 708 bestandene automatische Prüfungen ohne private Aufzeichnungen, 726 mit CLIN_LONG_REPLAY und CLIN_BOARDING_REPLAYS. Zum Vergleich waren es in 0.5.17 mit den gleichen vier Aufzeichnungen 686. Die drei Erstbegrüßungen im langen Replay nennen in dieser Reihenfolge Asgard, M80, Asgard. Die fünf Rückkehransagen bleiben unverändert. Die kürzere Aufzeichnung 183240 liefert Asgard. Die beiden schon im Pilotensitz beginnenden Aufzeichnungen ergeben keine neue Erstbegrüßung.
+
+Automatisch geprüft wurden der deutsche und englische Wortlaut, Herstellerpräfixe, unbekannte technische IDs, Profilübernahme, Abschalten des Modellnamens, Rückkehr, Wechsel zu Fuß und fehlende Daten. Das gesamte lokale Verzeichnis mit 232 Einträgen wurde auf Erhalt der Varianten und Verfügbarkeit der Lautschrift geprüft. Dieser Test umfasst kein akustisches Abhören aller Modelle.
+
+Die Beispielbegrüßung wurde über SpeechRoute, PiperCache und Greeting.LightRoom mit sieben lokalen Piper-Modellen gerendert. Die Hörprobe nutzt Thorsten High. Automatische Transkriptionen von Aussprachevarianten waren bei Eigennamen uneinheitlich. Eine menschliche Hörabnahme steht aus.
+
+Erfolgreiche eigenständige Windows-x64-Publishes für die normale Version und CLIN_DESKTOP_TRIAL. Der neue Testprofilpfad ist nur in der Test-DLL enthalten. Start, Installer und Liveflug auf Windows stehen aus. Keine privaten Rohaufzeichnungen in den Archiven.
+
+---
+
+# CLIN Flight Assist 0.5.17 · 29.12.2026
+
+Linux, .NET SDK 8.0.408. Ausgangsstand 0.5.16 mit Langzeitaufzeichnung 640 bestandene Prüfungen. Stand 0.5.17 mit dotnet run --project tests -c Release ohne externe Replays 672, mit CLIN_LONG_REPLAY 682 und zusätzlich mit CLIN_BOARDING_REPLAYS 686 bestandene Prüfungen. Die Zahlen sind alternative Läufe. Der neue Testblock in tests/GreetingTests.cs prüft unter anderem Rollenwechsel, Sitzverzögerung, Datenlücken, Wiederverbindung, Rückkehrgrenzen, manuelle Doppelansagen, Einstellungen, Audio-Priorität und Hall.
+
+| Aufzeichnung | Erste Begrüßungen | Rückkehransagen |
+|---|---:|---:|
+| 19.12. · 18:32:40 | 1 | 0 |
+| 19.12. · 18:43:36 | 0 | 0 |
+| 19.12. · 19:25:11 | 0 | 0 |
+| 20.12. · 15:38:37 | 3 | 5 |
+
+Die vier Aufzeichnungen prüfen die Ereignislogik mit einer Minute Mindestdauer und beiden Ansagetypen. Die Reihenfolge im langen Replay war Erstbesuch, Rückkehr, Erstbesuch, Rückkehr, Erstbesuch und dreimal Rückkehr. Die Rohdateien und beide geprüften Game.logs sind privat und nicht im Paket enthalten. CLIN_BOARDING_REPLAYS verweist optional auf das Verzeichnis der vier JSONL-Dateien.
+
+Beide Standardtexte mit PiperCache, SpeechRoute und Greeting.LightRoom in sieben Stimmen gerendert. 14 WAV-Dateien mit 16 oder 22,05 kHz, Länge 1,07 bis 2,51 Sekunden, kein gesättigter PCM-Wert. Die MP3-Hörprobe enthält Thorsten High und Kristin Medium. Keine menschliche Hörabnahme.
+
+Beide eigenständigen Windows-x64-Publishes wurden erfolgreich erstellt. Die Test-DLL enthält Desktop0517T1, die reguläre DLL nicht. Nicht auf Windows ausgeführt. Live-Audio, Hotkey, Rufname, Installer und reales Spielverhalten sind noch nicht abgenommen.
+
+---
+
+# CLIN Flight Assist 0.5.16 · 29.12.2026
+
+Prüfumgebung Linux, .NET SDK 8.0.408. Das Ausgangsarchiv wurde vor der Änderung mit main 3adc685 verglichen. 596 Prüfungen im unveränderten Stand. In 0.5.16 bestanden 630 Prüfungen mit dotnet run --project tests -c Release. 34 neue Prüfungen in FlightVoicesTests.cs. Keine neuen Langzeit-Replays vorhanden. Historische Replay-Ergebnisse sind keine Ergebnisse dieser Version.
+
+- Neue Fälle umfassen Opt-in, alte JSON-Einstellungen, alle neun Aegis-Ziele, alternative Schildschreibweise, doppelte Dateien, gesperrte dynamische und kritische Ansagen, eigene IPA, alternative Geschwindigkeit, ATC, HFC, veraltete Schaltzustände, Meter und Countdown sowie 96 kHz nach Tonhöhenänderung.
+- Das separate Werkzeug tools/VoiceCheck hat mit der produktiven PiperCache-Klasse und ONNX Runtime 1.20.1 aus sieben heruntergeladenen Modellpaaren je elf Audiodateien erzeugt. 77 WAVs mit plausibler Länge, Abtastrate und Audiodaten. Die Stichproben sind acht Vergleichssätze, 100 Meter, Boost 15 Prozent und Hochziehen. Separater Aufruf mit dotnet run --project tools/VoiceCheck -c Release -- MODELLORDNER NEUER_AUSGABEORDNER. Nur vertrauenswürdige lokale Modelle verwenden.
+- 13 Aegis-Quelldateien dekodiert und maschinell transkribiert. Neun passende Clips wurden an den Rändern gekürzt und im Pegel angepasst. Die deutsche und englische ATC-Datei wurde synthetisch erzeugt. Varianten der deutschen Aussprache wurden automatisch verglichen. Das ist keine menschliche Hörabnahme.
+- Reguläres Windows-x64-Publish und zusätzliches Publish mit CLIN_DESKTOP_TRIAL, beide eigenständig und mit EnableWindowsTargeting=true, erfolgreich. Test-DLL enthält den separaten Profilpfad Desktop0516T1. Kein Windows-Start, kein Hörtest am PC, keine Inno-Installation, keine neue Prüfung der Spielverbindung, keine GitHub-Aktion ausgelöst.
+
+---
+
 # CLIN Flight Assist 0.5.15 · 21.12.2026
 
 Linux mit .NET 8.0.408. 596 Prüfungen ohne Replay, 606 mit Replay bestanden. Der Boost-Monitor erzeugte aus 4359 Reservewerten der Asgard-Aufzeichnung 4, 3 und 2 Ereignisse bei 30, 20 und 15 Prozent. Separate simulierte SystemRules-Tests, Aussprachezuordnung, PCM, Speicherung und Hover-Migration bestanden. Release-Build ohne Fehler oder Warnungen und eigenständiger win-x64-Publish erfolgreich. Keine Hörprobe, Windows-GUI, Inno-Installation, Liveflug oder Veröffentlichung getestet.
