@@ -1,3 +1,9 @@
+# Flight Assist 0.5.32 · 30.12.2026
+
+Der native Detektor arbeitet lokal mit der vorhandenen Windows-Fensteraufnahme. Die zweite Zeile wird nur auf helle Bildpunkte geprüft. Es findet keine Namenserkennung statt. Bestehende Bestätigung über drei Bilder, Bewegungsprüfung und Abbruch bei Mehrdeutigkeit bleiben aktiv. Es wird kein SDK-Ziel und keine Torentfernung abgeleitet. Keine zusätzlichen Aktionen. Die vom Nutzer bereitgestellte Liste mit 191 Aktionen deckt alle 17 Control-Deck-Schalter ab, aber keine bestätigten Pip-Schritte.
+
+---
+
 # Flight Assist 0.5.31 · 29.12.2026
 
 Das eingebundene Schema sc.game.telemetry.v1 bleibt unverändert. ListTriggerableActions liefert bei Verbindungsaufbau und auf Anforderung die Aktionsnamen. TriggerGameAction wird nur mit einem einzeln ausgelösten, am PC autorisierten und vom SDK gemeldeten Namen ohne Haltezeit angefragt. Die Passphrase bleibt am PC. Kein Wiederholungsversuch. Die optionale HTTPS-Route /deck prüft Kopplung, Origin, Format und Größe. Namen aus dem Netz können keinen freien SDK-Aufruf auslösen.

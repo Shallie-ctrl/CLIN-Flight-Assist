@@ -10,14 +10,14 @@ internal sealed class AutoHangarFinder
     // The two normalized HANGAR templates match those used by Displays/Tracker.html.
     static readonly double[] Word=Filter("454464577547756668986336752589855667768a967aa8989a987459a738a898789988aba88bbaa99989957ab969a8998aaaaaabba9baabaaa89a79bbb79bab7789abbbbbbbaa9ba9a9aa8bb9a8a9797668aaa8679a98997789a9897577863665556763245666753345543343323212265334432346764322111111333210000"),Printed=Filter("b339626c525b53954aca4228b428ccb6b339628b725c83958a698339b528969ab43a6398835ba496a52442498728725bcbbc649593599696a435535969389699c87b65a7a4596996a45bb37a7a38bbb5b33967bab6594aa6a535a49bab5875a5b3396963785938c58a68a4a539787398b3397a425a6936c54aca55a32789726b");
     static readonly double[] Fractions={.45,.485,.515,.54,.56,.58,.61,.66,.69,.715,.735};
-    static double[] Filter(string text)
+    static double[] Filter(string text,int columns=32)
     {
         var v=text.Select(c=>(double)Convert.ToInt32(c.ToString(),16)).ToArray();
-        for(int j=0;j<256;j+=32)
+        for(int j=0;j<v.Length;j+=columns)
         {
             double mean=0;
-            for(int i=j;i<j+32;i++)mean+=v[i]/32;
-            for(int i=j;i<j+32;i++)v[i]-=mean;
+            for(int i=j;i<j+columns;i++)mean+=v[i]/columns;
+            for(int i=j;i<j+columns;i++)v[i]-=mean;
         }
         double norm=Math.Sqrt(v.Sum(x=>x*x));
         return v.Select(x=>x/norm).ToArray();
@@ -70,6 +70,85 @@ internal sealed class AutoHangarFinder
         if(!hit.Valid){Reset();return null;}
         prior=hit;seen=t;count=Math.Min(3,count+1);
         return count==3?hit:null;
+    }
+
+    // Four rows of quantized brightness for "HANGAR VON" only. No player name.
+    const string German="b35528628648599634923a9833653859883a393b5753bb39a6975343996492a32594864392c793b79569a5a89875793c7a3b98233875632929ab3b36588989498675b5989483a3338a3575a385c3";
+    static readonly double[] GermanMask=Filter(German,39),GermanPrint=Filter("801508409306286800a30a67302504376745707a56626807807800103570914600808260095638912687a271878127597b0a5a0005462700951888016700770471868360258044000b007674511c",39);
+    static double MatchGerman(byte[] p,int stride,int x,int y,int width,int height)
+    {
+        double energy=0,dot=0,print=0;
+        for(int j=0,k=0;j<4;j++){
+            int i=((y+(2*j+1)*height/8)*stride+x)*4+1;
+            double sum=0;
+            for(int q=0;q<39;q++,k++){
+                int v=p[i+4*((2*q+1)*width/78)];
+                sum+=v;energy+=v*v;dot+=GermanMask[k]*v;print+=GermanPrint[k]*v;
+            }
+            energy-=sum*sum/39;
+        }
+        return energy<80000?0:Math.Max(dot,print)/Math.Sqrt(energy);
+    }
+    void GermanLines(byte[] p,int stride,int left,int top,int width,int height,double offset)
+    {
+        // Use the original pixels even on ultrawide displays. A glyph can be only four rows tall.
+        int gap=Math.Clamp(height/42,22,56),budget=900;
+        for(int y=1;y<height-9;y++){
+            int start=-1,end=-1,count=0;
+            for(int x=0,i=((top+y)*stride+left)*4;x<=width;x++,i+=4){
+                if(x<width){
+                    int g=p[i+1];
+                    if(g>=109&&p[i]>=g-9&&g>=p[i+2]-2){
+                        if(start<0)start=x;
+                        end=x;count++;continue;
+                    }
+                    if(x-end<gap)continue;
+                }
+                if(start<0)continue;
+                int span=end-start+1;
+                if(span>=36&&span<=Math.Min(360,Math.Max(200,height/7))&&count>=span*.285&&count<=span*.86){
+                    int unit=Math.Max(4,(int)Math.Round(span/11.0));
+                    int above=0;
+                    for(int n=start;n<=end;n++)if(p[((top+y-1)*stride+left+n)*4+1]>=112)above++;
+                    if(above<span*.285&&y+unit*4<height){
+                        if(--budget<0)return;
+                        int cx=(start+end)/2;
+                        // Require contrast where the second line should be. Do not compare its text.
+                        int lower=0;
+                        for(int j=unit*2;j<=unit*2+unit/2;j++){
+                            int bright=0;
+                            for(int n=cx-unit*3;n<cx+unit*3;n++)
+                                if(p[((top+y+j)*stride+left+n)*4+1]>=110)bright++;
+                            lower=Math.Max(lower,bright);
+                        }
+                        if(lower>=unit*2){
+                            if((budget-=unit)<0)return;
+                            int nominal=(int)Math.Round(span*39d/45);
+                            double score=0;
+                            int bx=0,by=0,bw=0,bh=0;
+                            int delta=Math.Clamp(unit/3,2,5);
+                            for(int tw=Math.Min(nominal-delta,(int)(span*.795));tw<=nominal+delta;tw++)
+                            for(int right=end-1;right<=Math.Min(end+2,width-1);right++){
+                                int l=right-tw+1;
+                                if(l<0)continue;
+                                for(int th=Math.Max(4,unit-2);th<=unit+Math.Max(1,unit/5);th++)
+                                for(int t=y-1;t<=y+1;t++){
+                                    double s=MatchGerman(p,stride,left+l,top+t,tw,th);
+                                    if(s>score){score=s;bx=l;by=t;bw=tw;bh=th;}
+                                }
+                            }
+                            if(score>=.56){
+                                double cy=by+bh*.5+bw*3.5/39;
+                                double center=bx+bw*.43;
+                                hits.Add(new(center/width,(cy+bw*3.5/39+offset*bh)/height,cy/height,
+                                    bw*1.16/width,(bh+bw*7d/39)/height,Math.Min(1,score)));
+                            }
+                        }
+                    }
+                }
+                start=-1;count=0;
+            }
+        }
     }
 
     public HudLabel? Scan(byte[] p,int stride,int left,int top,int width,int height,double stamp,double offset)
@@ -155,6 +234,7 @@ internal sealed class AutoHangarFinder
             double cy=(a.T+bh*.5)/h;
             hits.Add(new((a.L+bw*.5)/w,cy+offset*bh/h,cy,(double)bw/w,(double)bh/h,Math.Min(1,best)));
         }
+        GermanLines(p,stride,left,top,width,height,offset);
         return Track(stamp,hits);
     }
 }

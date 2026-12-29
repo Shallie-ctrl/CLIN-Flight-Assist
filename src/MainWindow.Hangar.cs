@@ -235,6 +235,14 @@ public partial class MainWindow
                 if(prefs.Enabled)foreach(var a in hangar.Calls)Enqueue(a,epoch,now,false);
             }
             var view=hangar.View;
+            if(view is {Yaw:null}&&!tracking.Sharing){
+                if(!hangarOptions.AutoTrack||autoGate.Paused)
+                    view=view with{Mode=autoGate.Paused?"AUTOMATIK PAUSIERT":"AUTOMATIK AUS",Cue="Manuell anvisieren"};
+                else if(autoCapture==null)
+                    view=view with{Mode="AUTOMATIK",Cue=captureProblem==""?"Warte auf Spielfenster":"Aufnahme prüfen · Hangar Assist"};
+                else
+                    view=view with{Mode="AUTOMATIK",Cue=autoCapture.Latest==null?"Verbinde Spielfenster":"Suche Hangarschrift"};
+            }
             if(view!=null&&now<showRangeUntil)view=view with{Mode="VORWAHL",Cue=(quickIndex==0?"Nur Peilung":quickDistances[quickIndex]+" m")+" · Markiertaste drücken",Meters=null};
             if(now>=showRangeUntil)quickIndex=0;
             double? radar=sample!=null&&FlightValidity.Radar(sample.Radar,sample.Data?.Quantum??0)?sample.Radar:null;
@@ -313,7 +321,7 @@ public partial class MainWindow
         widgetMenu.CheckedChanged+=(_,_)=>enableWidgets.Visibility=hideAll?Visibility.Visible:Visibility.Collapsed;
         main.Children.Add(autoInfo);
         main.Children.Add(trackingState);
-        Info23(main,"Einmal „Hangar automatisch verfolgen“ aktivieren und speichern. Die App wertet danach das aktive Star-Citizen-Fenster lokal aus, auch nach einem Neustart. Keine Bilder werden gespeichert. Beim Fensterwechsel pausiert sie. „Zielverfolgung öffnen“ ist nur für Vorschau und manuelle Auswahl nötig.");
+        Info23(main,"Einmal „Hangar automatisch verfolgen“ aktivieren und speichern. Die Automatik sucht auch nach zweizeiligen deutschen Markern wie „L-HANGAR VON …“. Die App wertet danach das aktive Star-Citizen-Fenster lokal aus, auch nach einem Neustart. Keine Bilder werden gespeichert. Beim Fensterwechsel pausiert sie. „Zielverfolgung öffnen“ ist nur für Vorschau und manuelle Auswahl nötig.");
         main.Children.Add(hangarNote);main.Children.Add(hangarStatus);
         approachBoard.Height=288;approachBoard.Margin=new Thickness(5);main.Children.Add(approachBoard);Drill27(main);
         Info23(main,"ATC meldet die Freigabe. Wähle die optische oder die manuelle Peilung. Der Korridor zeigt die geschätzte Sichtlinie. Hindernisse und Toröffnung immer selbst prüfen.");

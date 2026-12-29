@@ -1,3 +1,15 @@
+# Flight Assist 0.5.32 · 30.12.2026
+
+| Bereich | Status | Prüfung |
+|---|---|---|
+| Zweizeiliger deutscher HUD-Marker | Implementiert | Originalaufnahme als Standbild und abgeleitete Testfolgen |
+| Statuszeile bei aktivem Anflug ohne Ziel | Implementiert | Windows-Build, Liveprüfung offen |
+| Bestehende englische Erkennung | Implementiert | Videovergleich und sechs synthetische Bildgrößen |
+| Tatsächliche Pip-Verteilung | Blockiert | Keine passenden Einzelschritte unter 191 gemeldeten Aktionen |
+| Zusätzliche Deck-Seiten | Vorgeschlagen | Separat von diesem Fehlerbericht |
+
+---
+
 # Flight Assist 0.5.31 · 29.12.2026
 
 | Bereich | Status | Nachweis oder Grenze |

@@ -1,3 +1,9 @@
+# Flight Assist 0.5.32 · 30.12.2026
+
+Die neue deutsche Erkennung ist auf optische Muster abgestimmt. Sie bestätigt keinen Besitzer und keine ATC-Zuweisung. Bei wechselnden Farben, sehr kleinen Buchstaben, nahen Fremdtexten, Überbelichtung oder verdeckten Zeilen sind Aussetzer oder Fehlzuordnungen möglich. Die getestete Referenz diente auch der Abstimmung. Automatische Fensteraufnahme, Bildrate, Live-HUD und Versatz müssen unter Windows geprüft werden. Der manuelle Browser-Tracker hat weiterhin den älteren Filter.
+
+---
+
 # Flight Assist 0.5.31 · 29.12.2026
 
 Keine bestätigten Pip-Einzelschritte oder Live-Pip-Zahlen. Der Filter erkennt nur bestimmte Aktionsnamen. Die vollständige Liste lässt sich am PC kopieren. Der PLAN ist keine Schiffssimulation. Nicht zugeordnete Aktionen, fehlende Freigaben, ungeeignete Pilotendaten, aktive Vorschau oder Spielmenü können Bedienelemente sperren. Pro Browserprofil und Gerät möglichst nur einen Tab verwenden. Die Freigabe gilt für das gekoppelte Profil. Ein Netzwerk-Timeout lässt offen, ob eine Aktion ausgeführt wurde. Im Spiel prüfen.

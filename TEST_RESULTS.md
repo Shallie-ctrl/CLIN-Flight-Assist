@@ -1,3 +1,15 @@
+# Flight Assist 0.5.32 · 30.12.2026
+
+Status implementiert, Windows-Abnahme offen. Linux, .NET SDK 8.0.408 und Chromium.
+
+- Das Referenzbild 1568 × 650 wurde viermal in Folge mit 10 Hz eingelesen. 0.5.31 lieferte keinen Treffer, 0.5.32 lieferte ab dem dritten Bild zwei Treffer am Marker. Das ist ein abgestimmter Standbildtest, kein echter Flug.
+- tools/DisplayCheck/german_tracking.py prüft mit Pillow und Liberation Sans drei deutsche Größenpräfixe und drei Fremdtexte in sechs Schriftgrößen. Alle 36 Kombinationen bestanden. Mit dem optionalen Referenzbild zusätzlich acht Skalen, Zielverlust, Bewegung und konkurrierende Ziele geprüft. Im kleinen Zusatzversuch mit vierfach vergrößertem Ausschnitt auf nur 510 Pixel Höhe blieb die Erkennung aus. Bei 1200 Pixel Höhe bestanden alle acht Skalen.
+- Native Erkennung in sechs bisherigen Bildschirmgrößen bis 4K bestanden. Die Peilungen des vorherigen Videos waren bei 640 Bildern und 155 aktiven Peilungen bytegleich zu 0.5.31.
+- 1.201 Regelprüfungen erfolgreich. Bei paralleler Ausführung brachen zwei Browserläufe ab. Einzeln wiederholt bestanden alle 18 Prüfungen der Hangar-Demo und 36 Prüfungen des manuellen Trackers.
+- Beide Windows-x64-Builds samt Icons erstellt und geprüft. Echte Fensteraufnahme, Windows-Overlay, tatsächliche Leistung im Spiel, Gerätesteuerung und Installation wurden hier nicht ausgeführt.
+
+---
+
 # Flight Assist 0.5.31 · 29.12.2026
 
 **Implementiert, Live-Abnahme offen.** Linux mit .NET SDK 8.0.408 und Chromium.

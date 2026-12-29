@@ -1,3 +1,9 @@
+# Flight Assist 0.5.32 · 30.12.2026
+
+Nächster Schritt ist der echte Anflug auf den deutschen Hangarmarker mit aktiviertem Overlay. Prüfen, ob Suche, Zielrahmen, Korridor und Verlust korrekt wechseln. Weitere unabhängige Aufnahmen mit unterschiedlichen HUD-Farben und Helligkeiten sind für die Abnahme sinnvoll. Die automatische Bildquelle hat Vorrang. Die alternative manuelle Vorschau verwendet weiter den bisherigen Schriftvergleich.
+
+---
+
 # Flight Assist 0.5.31 · 29.12.2026
 
 1. Auf dem Spiel-PC Game Telemetry Actions aktivieren und die kopierbare SDK-Liste mit der Diagnose vergleichen. Neue Aktionsnamen nur nach Prüfung zuordnen.

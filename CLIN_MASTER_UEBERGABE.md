@@ -1,3 +1,13 @@
+# Flight Assist 0.5.32 · 30.12.2026
+
+Auf Basis des geprüften Quellarchivs 0.5.31 wurde der Fehler aus dem deutschen Cockpitbild unter 0.5.32 korrigiert. Das Overlay war sichtbar, der Anflug hatte jedoch kein Ziel. Der Zustand der automatischen Aufnahme war im Bild nicht erkennbar. Der bisherige Farb- und Wortfilter konnte diese Beschriftung im Replay nicht erfassen.
+
+OperationsAutoHangar.cs ergänzt die native Erkennung um die helle zweizeilige Variante mit HANGAR VON. Keine Auswertung des Namens. MainWindow.Hangar.cs unterscheidet im laufenden Anflug die automatische Suche von der manuellen Zielwahl. Die manuelle WebView-Vorschau behält ihren bisherigen Filter. Der neue Test tools/DisplayCheck/german_tracking.py nimmt das Referenzbild optional entgegen. Es ist nicht im Paket.
+
+Status implementiert und offline geprüft. Windows-Liveabnahme offen. 0.5.32 ist ein gezieltes Hangar-Update. Die vorgeschlagenen zusätzlichen Control-Deck-Seiten sind nicht Teil dieses Stands. Die vom Nutzer kopierten 191 SDK-Aktionen enthalten keine bestätigten Energie-Einzelschritte. Build, Installer, Deployment und Hauptzweig bleiben erhalten. Keine Veröffentlichung.
+
+---
+
 # Flight Assist 0.5.31 · 29.12.2026
 
 Basis ist der geprüfte Stand 0.5.30. Benni hat das optionale Control Deck, die Gerätefreigaben und die segmentierte Energieansicht angenommen. Dieses Update ergänzt nach ausdrücklicher Freigabe am PC einzelne manuelle SDK-Befehle. Die bisherige Beschränkung auf reine Anzeige bleibt der Standard. Makros, automatische Aktionsketten, Tastatursimulation und Spielzugriffe außerhalb des SDK für diese Befehle bleiben ausgeschlossen. Die Hangarautomatik löst keine Spielaktion aus.

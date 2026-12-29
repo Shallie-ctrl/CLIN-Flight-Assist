@@ -1,3 +1,9 @@
+# Flight Assist 0.5.32 · 30.12.2026
+
+Die automatische Fensteraufnahme berücksichtigt helle deutsche Beschriftungen mit zweiter Zeile. Die bestehende Erkennung für grüne Schrift bleibt erhalten. Neuer Hinweis im aktiven Overlay bei fehlender Peilung, aktualisierte Hilfe, Einführung und Offline-Regressionstest. Keine Änderung der Spielsteuerung.
+
+---
+
 # Flight Assist 0.5.31 · 29.12.2026
 
 - Neue Seiten Control Deck und Energie mit 14 zusätzlichen Kacheltypen. PC-Designer, Gruppenprofile und Seiten je Schiff bleiben verwendbar.

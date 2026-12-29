@@ -1,3 +1,15 @@
+# Flight Assist 0.5.32 · 30.12.2026
+
+## Hangar Assist · Deutsche Hangarmarker
+
+Die vorige Version im Tray beenden. Das komplette Win64-Archiv in einen neuen Ordner entpacken und FlightAssist.exe starten. Für den eigenständigen Teststand gilt Desktop0532T1. Ausgewählte Einstellungen und Monitorlayouts werden beim ersten Start aus dem Vorgängerprofil übernommen. Die alte Installation bleibt erhalten. Spielverbindung und Geräte bei Bedarf neu einrichten.
+
+Unter Hangar Assist „Hangar Assist aktiv“, „Cockpit-Overlay“ und „Hangar automatisch verfolgen“ einschalten und speichern. Widgets aktivieren. „Zielverfolgung öffnen“ geschlossen lassen und ins Spiel wechseln. Im Pilotensitz fliegen. Bei aktiver Anflughilfe zeigt die obere Zeile ohne Ziel den Suchzustand. Bei „Automatik pausiert“ im Tray „Hangar-Automatik fortsetzen“ wählen.
+
+Die Automatik prüft grüne Beschriftungen sowie die helle zweizeilige Variante „L-HANGAR VON …“. Nach drei passenden Bildern sollte ein Rahmen mit Anflugkorridor erscheinen. Wenn die Schrift fehlt oder zwei ähnlich gute Kandidaten weit auseinanderliegen, entfällt die Peilung. Der Bereich unter der Schrift ist eine Schätzung. „Auto · Versatz in % der Schrifthöhe“ verändert den Zielpunkt. Besitzer, Tor, Freigabe und Hindernisse selbst prüfen. Die Kameraansicht liefert keine Entfernung.
+
+---
+
 # Flight Assist 0.5.31 · 29.12.2026
 
 ## Control Deck einrichten
