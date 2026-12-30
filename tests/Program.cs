@@ -1,4 +1,5 @@
 using Clin.FlightAssist;
+if(args is ["--ship-channel-replay",string gameLog]){Boarding40Tests.Replay(gameLog);return;}
 if(args is ["--pip-replay",string w34,string h34]){PipVisionTests.Replay(int.Parse(w34),int.Parse(h34));return;}
 if(args is ["--native-replay",string w30,string h30,string rate30]){NativeTrackingReplay.Run(int.Parse(w30),int.Parse(h30),int.Parse(rate30));return;}
 if(args is ["--signal-samples",string samples]){Release23Tests.Samples(samples);return;}
@@ -9,9 +10,12 @@ var r=new FlightRules();
 FlightSample S(double h,double vsi=-2,bool landed=false,bool active=true,bool near=true) =>
     new("Test","class",active,landed,near,h,vsi,12,3,0,0);
 void Assert(bool yes,string test){if(!yes)throw new Exception("FAIL: "+test);Console.WriteLine("PASS: "+test);}
+CrewLinkTests.Run(Assert).GetAwaiter().GetResult();
+if(args is ["--crew-only"])return;
 DeckTests.Run(Assert);
 PipPadTests.Run(Assert);
 PipVisionTests.Run(Assert);
+DisplayMemoryTests.Run(Assert);
 DisplayIdentityTests.Run(Assert).GetAwaiter().GetResult();
 Assert(r.Evaluate(S(120),p,0)==null,"no startup callout");
 Assert(r.Evaluate(S(99),p,1)?.Key=="height","descending crossing");
@@ -316,6 +320,7 @@ Boost15Tests.Run(Assert);
 FlightVoicesTests.Run(Assert);
 GreetingTests.Run(Assert);
 ModelGreetingTests.Run(Assert);
+Boarding40Tests.Run(Assert);
 DisplayTests.Run(Assert);
 Release23Tests.Run(Assert);
 CockpitTests.Run(Assert);

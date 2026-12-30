@@ -1,3 +1,82 @@
+# Flight Assist 0.5.44 · 30.12.2026
+
+## Lokale Prüfung · Ship Commander
+
+- .NET 8 Release unter Linux. 1.924 Prüfungen erfolgreich. Darunter zwei echte TLS-Teilnehmer mit synthetischen Spielwerten, Netzwerknachrichten, Berechtigungen, veraltete Revisionen, ungültige Stationen, Doppelbelegung, Status, Profil, Evakuierung, Ansagetext, Kanalhinweis und Privatmodus. Zwei bestehende Log-Wiedergaben liefen durch.
+- 13 Chromium-Prüfgruppen mit 316 PASS-Zeilen. Dazu gehören die bisherigen Ansichten, Designer, Crew, Kopplung und Wiederanmeldung, Netz, Pips, Hangar und Tracking sowie Atlas und Ship Commander. Echte lokale HTTPS-Verbindung mit zwei isolierten Testbrowsern. Ein zweites gekoppeltes Gerät sah die Zuweisung und konnte sie ohne Freigabe nicht ändern. Station auf der Galaxy, Rückmeldung, Modulwahl, Gefechtsprofil, Brand, Entwarnung, Sammelpunkt, Freigabeentzug, Schiffwechsel und einmaliges Öffnen geprüft.
+- Alle 88 Varianten und 190 Decks in der Offline-Übung durchgeschaltet. Alle 3.878 Einträge und 513 Deckverbindungen auf gültige Indizes geprüft. 444 exemplarisch gefundene Wege auf einzelne Schritte und blockierte Ziele kontrolliert. Galaxy vom Piloten zum Hangar über Aufzug. Breiten 320, 390, 844, 1.024 und 1.280 ohne horizontales Überlaufen der Gesamtseite. Eingeklappte oder scrollbare Bereiche bleiben bedienbar.
+- Unabhängige Prüfung der Zusammenhangskomponenten mit tools/DisplayCheck/connectivity.py. 114.589 von 149.869 ungeordneten Paaren mit verschiedenen Zielzellen sind im statischen Raster verbunden. Alle 88 Pläne besitzen erreichbare Paare. Das bestätigt keine Geometrie im laufenden Spiel.
+- Selbständige Serverprogramme für Linux x64, Linux ARM64 und Windows x64 gebaut. Linux x64 über IPv4 und IPv6 auf Loopback ausgeführt. TLS-Identität, Leitung, neue Einladung, gespeichertes Profil nach Neustart und leerer aktiver Einsatz geprüft.
+- Windows x64 regulär und Testfassung veröffentlicht im lokalen Build-Verzeichnis. Beide Icon-Dateien samt Größenstufen geprüft. Kein öffentlicher Release. Windows, Installer, ARM64-Laufzeit, T80, echte Spielwerte und Crew über zwei Internetanschlüsse sind offen. Keine Benutzerabnahme.
+
+---
+
+# Flight Assist 0.5.43 · 30.12.2026
+
+**Implementiert und lokal geprüft. Die Abnahme mit Windows, T80 und Star Citizen steht aus.**
+
+- 1.882 erfolgreiche .NET-Prüfungen im Release-Modus unter Linux. Darunter alle 253 eingebetteten Modellpakete, bekannte und unbekannte Kennungen, neue SDK-Einzelaktionen, Erhalt der Missionsdetails innerhalb einer Revision, Rücknahme, Privatmodus und Auftragswechsel.
+- 301 erfolgreiche Prüfungen mit Chromium. Flight Deck 31, neue Rubriken 24, Netzwerk 68, gespeicherte Freigaben 10, Pips 20, Crew 13, Crew Link 32, Cockpit 19, Editor 30, Hangar 18 und Tracking 36. Das verwendete Fenster für den Tracking-Test hat synthetische Bilddaten. Eine Testabfrage prüft nun exakt die zuerst erkannte Zielmeldung, damit ein späteres Suchsignal die Prüfung bei hoher Auslastung nicht verfälscht.
+- Zwei gekoppelte Browser am lokalen HTTPS-Testserver mit nachgebildetem Spiel. Modellabruf, Ablehnung nicht gekoppelter Nutzer und ungültiger Indizes, isolierte Missions- und Standortfreigabe, Rücknahme und getrennte Bedienrechte geprüft. Nach einem zeitweise ausbleibenden Tastendruck wurde die Sperre während einer offenen Abfrage ergänzt. Der Wiederholungstest verlief vollständig erfolgreich.
+- Alle 254 Katalogeinträge aufgelöst. Mit dem Browserdecoder unter Node wurden 253 Geometrien mit zusammen 11.498.052 Dreiecken auf gültige Indizes und Dateiprüfsummen geprüft und im Softwarepfad tatsächlich gerendert. Keine leere Ansicht. Die zehn Geometrien der HTML-Demo wurden auch in Chromium dekodiert.
+- Browsernavigation, Modellwechsel, Abstände in Nyx, Wechsel des Systems, Bedarf in Stück und SCU, Frachtdifferenz, manuelle Aufgaben und lokale Stationsplanung geprüft. Werkzeuge bei 1280 × 720, 920 × 526, 390 × 844 und 320 × 568 auf Überbreite geprüft. Weitere Sichtprüfung bei 1024 × 600.
+- Lokale Game.log-Wiedergabe wie in 0.5.42. Asgard mit einer ersten Begrüßung und drei Rückkehrereignissen. Galaxy mit einer ersten Begrüßung.
+- Win64-Ausgaben mit normalem Profil und eigenem Testprofil gebaut. Programm- und Schiffs-Tray-Symbole jeweils in acht Größen geprüft. Die Paketprüfung vergleicht den vollständig angewandten Binärpatch mit dem Quellordner und kontrolliert die eingebetteten Modellpakete und HTML-Dateien beider Ausgaben.
+- Der Test umfasst keine Ausführung der Windows-Oberfläche, keine Messung der T80-Bildrate, keine echte Spielaktion und keine Prüfung des externen Mietservers. Kein Installerlauf und keine Veröffentlichung.
+
+---
+
+# Flight Assist 0.5.42 · 30.12.2026
+
+**Implementiert und lokal geprüft. Die Abnahme auf den Zielgeräten ist noch offen.**
+
+- 1.586 Prüfungen der .NET-Suite im Release-Modus unter Linux bestanden. 73 tragen die neue Kennzeichnung fd42. Sie umfassen alle 36 Einzelzuordnungen, erforderliche Bestätigungen, einen reduzierten Aktionskatalog, Feldgrenzen, fehlende Werte, Pilotensitz und getrennte Freigaben.
+- 273 Browserprüfungen in Chromium bestanden. Davon 30 für Flight Deck, 65 für Netzwerk, 30 für Editor, 19 für Cockpit, 32 für Crew Link, 13 für Crew, 10 für gespeicherte Freigaben, 20 für Pips, 18 für Hangar und 36 für Tracking.
+- Lokaler HTTPS-Test mit zwei getrennt gekoppelten Browsersitzungen und simulierter Spielseite. Nur ein Gerät durfte die Testaktion bestätigen. Standortfreigabe und Widerruf wirkten nur dort. Der Manager erkannte die neue Ansicht. Zur Prüfung der Wiederverbindung wurde der Testserver absichtlich gestoppt.
+- Vier Designs bei 1920 × 1080, 1280 × 720, 1024 × 600, 920 × 526, 844 × 390, 768 × 1024, 390 × 844 und 320 × 568. Auf sehr schmalen Anzeigen reichte zunächst ein Schildwert über den Rand. Nach der Korrektur bestand der Test. Der Editor-Test berücksichtigt die zwölfte Grundseite und prüft weiterhin zwölf Kopien und 47 Instrumente.
+- In der Offline-Demo wurden 3D-Drehung, Modellwechsel, eigener OBJ-Import, ungültige Indizes, Schildflächen, Ausfall der Telemetrie, Zustandswechsel und Navigation zu Energie und Crew geprüft. Keine externen Browseranfragen der Flight-Deck-Demo.
+- Zwei deutsche Game.log-Dateien lokal nachgespielt. Vier Beitritte und drei Austritte für die Asgard ergaben eine Erstbegrüßung und drei Rückkehrereignisse. Ein Beitritt zur Galaxy ergab eine Erstbegrüßung.
+- Win64-Ausgaben für das reguläre Profil und das separate Testprofil gebaut. Programm- und Schiffs-Tray-Symbole in je acht Größen geprüft. Beim Paketbau wird der Patch auf das unveränderte Quellarchiv 0.5.41 angewendet. Der Dateivergleich und die Prüfung der eingebetteten HTML-Dateien sind Voraussetzung für die Paketausgabe.
+- Keine Laufzeitabnahme in Windows oder Star Citizen, auf dem T80 oder am Mietserver. Installer, GitHub Actions und Veröffentlichung wurden nicht ausgeführt.
+
+---
+
+# Flight Assist 0.5.41 · 30.12.2026
+
+**Implementiert und lokal geprüft. Die Abnahme auf den Zielgeräten steht aus.**
+
+- 1.507 erfolgreiche .NET-Prüfungen im Release-Modus unter Linux, darunter 55 mit Kennzeichnung crew. TLS-Beitritt mit geprüftem Host, Ablehnung unpassender Zertifikate, Ablauf von Einladungen und Anfragen, Berechtigungen, Sperren, Datenschutz, Rollen, Bereitschaft, Notrufe, Aufgaben und Kanalzuordnung.
+- Im Ausfalltest lief zuerst nur der Hauptserver. Nach dessen Abschaltung startete der vorbereitete PC-Ersatz mit gespeicherter Identität, sieben Plätzen und Leitung. Ein abweichender Fingerabdruck wurde vor dem Lauschen abgewiesen. Lokaler Test mit echtem TCP und TLS. Keine Aussage über die Erreichbarkeit aus anderen Haushalten.
+- Zwei deutsche Game.log-Dateien lokal nachgespielt. Vier Beitritte und drei Austritte für die Asgard ergaben eine Erstbegrüßung und drei Rückkehrereignisse. Ein Beitritt zur Galaxy ergab eine Erstbegrüßung. Die Protokolle liegen den Paketen nicht bei.
+- 238 bestandene Browserprüfungen in Chromium. Crew Link 32, bisherige Crew 13, Geräte und Speicherung 10, Netzwerk 60, Energie 20, Cockpit 19, Editor 30, Hangar 18 und Verfolgung 36. Im Editor trat zunächst eine Zeitüberschreitung bei einer kurz sichtbaren Meldung auf. Der unveränderte Test bestand beim erneuten Lauf.
+- Sieben neue Crew-Ereignisse jeweils mit den lokalen Piper-Stimmen Deutsch und Englisch erzeugt. 14 erfolgreiche Synthesen. Keine Hörabnahme in Windows.
+- Reguläre und separate Win64-Testausgabe eigenständig erstellt. Programm- und Schiffs-Tray-Symbole geprüft. Server für Linux x64, Linux ARM64 und Windows x64 gebaut. Ubuntu-ZIP entpackt und auf Linux x64 mit installieren.sh --check geprüft. Native Serververbindung über IPv4, neue Leitungseinladung per SIGHUP, Neustart mit gespeichertem Zugang über IPv6 erfolgreich. Server-Skripte syntaktisch und Abbruch im Linux-Dialog geprüft. systemd-analyze verify in einer vorbereiteten Verzeichnisstruktur erfolgreich.
+- Offen bleiben Windows-Oberfläche, der Windows-SSH-Assistent im echten Einsatz, Linux ARM64 zur Laufzeit, systemd-Installation beim Anbieter, WAN, Router und NAT-PMP, Android T80 und Livebetrieb in Star Citizen. Keine Änderung an Mietserver, Firewall, GitHub oder bestehenden Installationen.
+
+---
+
+# Flight Assist 0.5.40 · 30.12.2026
+
+- 1.451 .NET-Prüfungen im Release-Modus unter Linux bestanden. Neue Fälle umfassen personalisierte Hörproben, Privatmodus, unbekannte Rufnamen, Sitzwechsel über Zwischenzustände, verspätete Modellkennung, Vermeidung doppelter Ansagen, Rückkehrgrenze, verworfene Logmeldungen und fehlende Vitalwerte.
+- Zwei echte deutsche Game.log-Dateien mit fünf Minuten Rückkehrzeit lokal nachgespielt. Vier Beitritte und drei Austritte für die Asgard ergaben eine Erstbegrüßung und drei Rückkehrereignisse. Ein Beitritt zur Galaxy ergab eine Erstbegrüßung. Die Nachprüfung wertet Ereignisse mit ihren ursprünglichen Zeitstempeln aus. Sie prüft keine Lautsprecherwiedergabe. Die Protokolle liegen den Paketen nicht bei.
+- Piper mit de_DE-thorsten-medium und en_US-hfc_female-medium. Je elf reguläre WAV-Dateien und vier Asgard-Begrüßungen (anonym, Entrophie, Benni und Ax-42) erzeugt und die Unterschiede der Audiodaten kontrolliert. Für die separate deutsche Hörprobe wurde die Hallfunktion aus der Anwendung verwendet. Sprachmodelle sind separat erhältlich.
+- 206 Browserprüfungen in Chromium bestanden. Davon 13 für Crew, 10 für gespeicherte Freigaben, 60 für Netzwerk, 20 für Pips, 19 für Cockpit, 30 für den Designer, 18 für Hangar und 36 für Tracking. Crew mit simulierten Werten in sechs Fenstergrößen und vier Ansichtsmodi sowie bei fehlenden Werten und Verbindungsabbruch geprüft.
+- Reguläre und portable Windows-x64-Ausgabe unter Linux erstellt. Programm- und Tray-Icon in je acht Größen, eingebettete HTML-Dateien und getrennte Datenpfade geprüft. Patch auf den unveränderten Quellstand 0.5.39 angewendet und die Dateien mit dem neuen Quellstand byteweise verglichen.
+- Offen bleiben der praktische Test unter Windows mit WPF, der gewählten Stimme, dem echten Spiel und dem Android-T80, der Installer sowie die GitHub-Ausführung. Kein Upload zu GitHub und keine Freigabe als Release.
+
+---
+
+# Flight Assist 0.5.39 · 30.12.2026
+
+- 1.396 .NET-Prüfungen im Release-Modus unter Linux bestanden. Einschließlich Datenübernahme aus 0.5.38, Start bei später IP, getrennte Steuerrechte, Schreibfehler, globaler Sperre, erneuter Kopplung und Widerruf. Beide lokalen TLS-Verbindungen mit Zertifikatsprüfung erfolgreich.
+- Begrüßung mit Asgard und Entrophie im genauen deutschen Wortlaut, Rückkehrlogik, Hallverarbeitung, Hilfe und Sitzrollen geprüft. Die Audioausgabe wurde nicht mit einem realen Windows-Ausgabegerät abgehört.
+- 193 bestandene Browserprüfungen in Chromium. Davon 10 in memory.py, 60 in network.py, 20 in pips.py, 19 in cockpit.py, 30 in editor.py, 18 in hangar.py und 36 in tracking.py. Der Testserver verwendet Loopback, ein temporäres Zertifikat und simulierte Telemetrie. Die mobile Emulation prüft Tablet und Handy mit zwei getrennten Browserprofilen.
+- memory.py prüft die gespeicherte Kopplung nach Neuerstellung des Servers aus den JSON-Daten, eine neue Browsersitzung in Hochformat, Energie → Spiel, eine bewusste Pause, manuelle Verbindung, Widerruf und das Ausbleiben wiederholter Befehle. Die echten Windows-Tasten und SDK-Aktionen werden dabei nicht ausgelöst.
+- Reguläre und separate portable Windows-x64-Ausgabe unter Linux gebaut und Programm- und Tray-Symbol in jeweils acht Größen geprüft. Eingebettete Anzeigen, neue Bedienhinweise und Profiltrennung geprüft. 12 lokale PowerShell-Szenarien der Deploymentprüfung sowie Versionsabgleich des Workflows und Installer-Quellprüfung bestanden.
+- Ausstehend sind der echte Windows-Lauf einschließlich WPF und Inno Setup, ein Neustart des PCs, der Android-T80 mit echtem WLAN und die Freigabe im laufenden Spiel. Keine GitHub-Ausführung oder Veröffentlichung durch diesen Entwicklungsblock.
+
+---
+
 # Flight Assist 0.5.38 · 30.12.2026
 
 - 1.349 .NET-Prüfungen im Release-Modus unter Linux bestanden. Darunter der erneute PFX-Import, Ablehnung einer reinen öffentlichen Zertifikatsdatei, unabhängige Schlüsselverwendung, zwei lokale HTTPS-Starts und der Zugriff ohne Kopplung. Beide Verbindungen verwendeten in diesem Test TLS 1.3.

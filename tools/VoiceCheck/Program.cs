@@ -33,5 +33,23 @@ foreach(var file in files)
         var audio=await cache.Transient(phrase,CancellationToken.None);
         File.WriteAllBytes(Path.Combine(output,de?"ATC-Thorsten.wav":"ATC-John.wav"),audio);
     }
+    // Exercise the same personalized transient route as preview and live audio.
+    foreach(var name in new[]{"","Entrophie","Benni","Ax-42"})
+    {
+        var call=Greeting.Call(Greeting.First,name,"Asgard",true);
+        var phrase=SpeechRoute.Resolve(call,de?call.German:call.English,de,new(),new(),model);
+        var clip=await cache.Transient(phrase,CancellationToken.None);
+        if(clip.Length<10000||!clip.Skip(44).Any(x=>x!=0)||cache.Find(phrase)!=null)
+            throw new InvalidDataException("Personal greeting audio or cache");
+        File.WriteAllBytes(Path.Combine(output,$"{model}-greeting-{name}.wav"),clip);
+    }
+    foreach(string id in CrewMessages.Events)
+    {
+        var call=CrewMessages.Call(id);
+        var phrase=SpeechRoute.Resolve(call,de?call.German:call.English,de,new(),new(),model);
+        var clip=await cache.Transient(phrase,CancellationToken.None);
+        if(clip.Length<10000||!clip.Skip(44).Any(x=>x!=0))throw new InvalidDataException(id);
+        Console.WriteLine($"PASS {model} Crew {id}");
+    }
     Console.WriteLine($"PASS {model} {phrases.Length} WAV");
 }

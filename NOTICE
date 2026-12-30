@@ -20,3 +20,22 @@ including:
 
 THIRD_PARTY_LICENSES.md lists every bundled dependency and its license.
 THIRD_PARTY_NOTICES.txt contains their full license and notice texts.
+
+Flight Assist 0.5.43 · Lokaler Katalog
+Modell- und Datenquelle ist der vorhandene Projektbestand THE HUB Alpha 167.
+Außenmodelle und Katalogangaben von FleetYards (https://fleetyards.net/).
+Star Citizen und zugehörige Schiffsdesigns gehören den jeweiligen Rechteinhabern.
+Die vereinfachten Projektgeometrien wurden für die Anzeige umgepackt. Die
+Licht- und Glaswerte stammen aus dem Projektbestand. Keine Originaltexturen.
+Baupläne aus dem lokalen Star Citizen Wiki-Datenbestand (https://star-citizen.wiki/).
+Orte aus assets/live_atlas.json, Stand 5.0.0-LIVE.13486822 vom 27.12.2026.
+Die Datenquellen sind unabhängig vom Programmcode. Die Softwarelizenz
+enthält keine zusätzliche Freigabe zur Weiterverteilung fremder Inhalte.
+
+Flight Assist 0.5.44 · Ship Commander
+Derived static navigation measurements and landmarks
+Citizen Starter Guide · https://citizen-starter-guide.com/star-citizen-ship-interiors/
+SC Loadout Builder · https://sc-loadout-builder.pages.dev/deck-maps/
+Index checked 2026-12-30. Flight Assist renders its own diagrams from a compact grid.
+No affiliation or endorsement. Star Citizen and ship designs belong to their owners.
+Third-party rights remain with their holders. No additional redistribution grant is implied.

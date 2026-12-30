@@ -96,11 +96,14 @@ public partial class MainWindow
     {
         if(s?.Data?.Quantum!=4)jumpVoice=null;
         if(liveAudio&&speakingKey=="ops.Reisedauer"&&(s?.Data?.Quantum!=4||!ops.Enabled||!ops.QuantumZeitansagen||!ops.DauerAnsagen||!ops.Quantum))StopSpeech();
+        if(!ops.Enabled||!ops.LogLesen||demo||PrivateView.IsChecked==true)displayFeed.ClearHint();
         if(!ops.Enabled){OpsSummary.Text=opLive.Text="";opStatus.Text="Deaktiviert";return;}
         if(now>=pollAt&&ops.LogLesen&&!demo)
         {
             pollAt=now+1;
-            foreach(var stamp in logTail.Read(ops.GameLog).Distinct())
+            List<ShipChannelNotice> notices=new();
+            var approvals=logTail.Read(ops.GameLog,displaysOn||crewChannels||greetings.ShipChannel&&(greetings.First||greetings.Return)?notices.Add:null);
+            foreach(var stamp in approvals.Distinct())
             {
                 if(!ops.ATC||stamp<=lastApproval||stamp>DateTimeOffset.UtcNow.AddMinutes(1))continue;
                 lastApproval=stamp;
@@ -110,6 +113,8 @@ public partial class MainWindow
                 if(ops.Verlauf)Record(new(stamp,"ATC","Hangaranfrage genehmigt","","Game.log"));
                 if(ops.ATCAnsagen&&(DateTimeOffset.UtcNow-stamp).Duration().TotalSeconds<15)OpsSay("ATC","");
             }
+            foreach(var notice in notices){if(displaysOn)displayFeed.Boarding(notice,DateTimeOffset.UtcNow);OnShipChannel(notice);if(crewChannels)crewSource.Notice(notice,DateTimeOffset.UtcNow);}
+            if(welcomeSection?.IsExpanded==true)refreshGreetingStatus?.Invoke();
         }
         if(s?.Data==null||source is not {} f)
         {
@@ -147,10 +152,12 @@ public partial class MainWindow
         var text=OpsConfig.Write(draft);
         var copy=OpsConfig.Parse(text);
         Atomic(OpsFile,text);liveRules.Intent="";
+        bool resetChannel=ops.GameLog!=copy.GameLog||ops.LogLesen!=copy.LogLesen||ops.Enabled!=copy.Enabled;
         lock(gate){if(ops.Finanzen!=copy.Finanzen||ops.Enabled!=copy.Enabled)cashTracker.Break();ops=copy;liveRules.Config=ops;}
         AutoFinance.IsChecked=ops.Finanzen;StoreCash.IsChecked=ops.GeldSpeichern;
         backlog.RemoveAll(b=>b.Call.Key.StartsWith("ops."));
         if(speakingKey.StartsWith("ops."))StopSpeech();
+        if(resetChannel){crewSource.Reset();lock(gate)boarding.ResetChannel();}
         BuildOperations();ResetMonitor();logTail=new();atc="";RefreshRows();
         opNote.Text="Gespeichert · Änderungen aktiv";
     }
@@ -163,6 +170,21 @@ public partial class MainWindow
     {
         var b=new Button{Content=title,Margin=new Thickness(0,3,7,3),Padding=new Thickness(10,6,10,6)};
         b.Click+=(_,_)=>SafeOps(action);parent.Children.Add(b);return b;
+    }
+    private void ChooseGameLog()
+    {
+        var dlg=new OpenFileDialog{Filter="Game.log|*.log"};
+        if(dlg.ShowDialog(this)!=true)return;
+        if(!LogReader.Local(dlg.FileName,".log"))throw new IOException("Lokale Logdatei auswählen");
+        var next=OpsConfig.Parse(OpsConfig.Write(ops));
+        next.LogLesen=true;
+        next.GameLog=dlg.FileName;
+        Atomic(OpsFile,OpsConfig.Write(next));
+        lock(gate){ops=next;liveRules.Config=next;}
+        draft.LogLesen=true;draft.GameLog=next.GameLog;
+        lock(gate)boarding.ResetChannel();
+        crewSource.Reset();logTail=new();pollAt=0;
+        BuildOperations();opNote.Text="Game.log gespeichert · "+next.GameLog+(ops.Enabled?"":" · Erweiterungen deaktiviert");
     }
     private void BuildOperations()
     {
@@ -197,19 +219,7 @@ public partial class MainWindow
         JournalPage(JournalHost);
         var settings=OpsHost;
         settings.Children.Add(LabelOps("Geschwindigkeiten in m/s, Höhen in Metern. Schwellen mit Komma trennen. WiederholenSek = 0 meldet einmal. Buchführung direkt unter Finanzen aktivieren."));
-        Btn(settings,"Game.log wählen",()=>{
-            var dlg=new OpenFileDialog{Filter="Game.log|*.log"};
-            if(dlg.ShowDialog(this)!=true)return;
-            if(!LogReader.Local(dlg.FileName,".log"))throw new IOException("Lokale Logdatei auswählen");
-            var next=OpsConfig.Parse(OpsConfig.Write(ops));
-            next.LogLesen=true;
-            next.GameLog=dlg.FileName;
-            Atomic(OpsFile,OpsConfig.Write(next));
-            lock(gate){ops=next;liveRules.Config=next;}
-            draft.LogLesen=true;draft.GameLog=next.GameLog;
-            logTail=new();pollAt=0;
-            BuildOperations();opNote.Text="Game.log gespeichert · "+next.GameLog+(ops.Enabled?"":" · Erweiterungen deaktiviert");
-        });
+        Btn(settings,"Game.log wählen",ChooseGameLog);
         BookingControls.Children.Clear();FormOps(settings,draft);Btn(settings,"Überwachung speichern",SaveOps);
         var speechPage=PhraseHost;SaveHere(speechPage);
         speechPage.Children.Add(LabelOps("{0} übernimmt den Messwert. Für Quantum-Zeiten auch {duration}. Sprachabhängige Standardtexte im Reiter Stimme. Leerer Text schaltet die Ansage aus."));

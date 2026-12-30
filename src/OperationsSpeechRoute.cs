@@ -14,6 +14,7 @@ public static class SpeechRoute
         if(a.Key==FlightVoices.AtcKey&&phrase==(german?FlightVoices.Atc.German:FlightVoices.Atc.English))
             sound=german?"ipa:ˌiːrə ˈanfrˌɑːɡə fyːɾ deːn hˈaŋɡaːɐ vˌʊɐdə ɡənˈeːmɪçt.":"ipa:jʊɹ hˈæŋɡɚ ɹɪkwˈɛst hæz bɪn ɐpɹˈuːvd.";
         if(Greeting.Is(a.Key))sound=Greeting.Sound(a,phrase,german);
+        sound=CrewMessages.Sound(a,phrase,german,sound);
         sound=studio.Sound(a,phrase,german,sound);
         if(!german)sound=HfcDefaults.Sound(model,phrase,sound);
         if(a.User is {} user)

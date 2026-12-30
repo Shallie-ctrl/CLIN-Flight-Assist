@@ -1,6 +1,7 @@
 namespace Clin.FlightAssist;
 public sealed record Audition(string En,string De,string EnglishPhones,string GermanPhones)
 {
+    public bool IsWelcome=>ReferenceEquals(this,Set[6]);
     public static readonly Audition[] Set={
         new("Flight System On.","Flugsystem aktiv.","flˈaɪt sˈɪstəm ˈɑːn.","flˈuːkzʏstˌeːm aktˈiːf."),
         new("Landing gear deployed.","Fahrwerk ausgefahren.","lˈændɪŋ ɡˈɪɹ dɪplˈɔɪd.","fˈaːɐvɛʁk ˈaʊsɡəfˌaːʁən."),

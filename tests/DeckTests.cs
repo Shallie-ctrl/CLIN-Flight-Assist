@@ -24,6 +24,23 @@ static class DeckTests
         token=Token();d.Accept("A",new("power+",token),8000,out x);check(x==null,"stale button");
         token=Token();d.Configure("new ship",ids,new());d.Accept("A",new("power+",token),8100,out x);check(x==null,"ship changed");
         token=Token();d.Revoke("A");d.Accept("A",new("power+",token),8200,out x);check(x==null,"device revoked");
+        var extended=new Deck();
+        var catalog=Deck.Known.Values.ToArray();
+        check(catalog.Distinct().Count()==48&&catalog.Contains("v_flightready")&&catalog.Contains("v_scanning_trigger_scan"),"fd43 individual sdk slot count");
+        extended.Configure("fd42",catalog,new());
+        long clock=10000;
+        foreach(var pair in Deck.Known){
+            clock+=1000;
+            var t=extended.Accept("fd",new(),clock,out _);
+            var view=extended.Accept("fd",new(pair.Key,t.Ticket),clock,out var command);
+            if(Deck.Critical(pair.Key)){
+                check(command==null&&view.Ask,"fd42 confirm "+pair.Key);
+                extended.Accept("fd",new(pair.Key,view.Ticket,true),clock+450,out command);
+            }
+            check(command==pair.Value,"fd42 single action "+pair.Key);
+        }
+        extended.Configure("new",new[]{"v_invoke_ping"},new());
+        check(extended.Accept("fd",new(),clock+2000,out _).Slots.SequenceEqual(new[]{"ping+"}),"fd42 sdk catalog limits");
         d.Clear();check(d.Accept("A",new(),8500,out _).Slots.Length==0,"reset clears commands");
     }
 }

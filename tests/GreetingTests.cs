@@ -100,7 +100,7 @@ internal static class GreetingTests
         foreach(var key in new[]{Greeting.First,Greeting.Return})
         {
             var a=Greeting.Call(key);
-            check(VoicePolicy.Rank(a)==0&&VoicePolicy.MayStart(4,true,VoicePolicy.Rank(a),0,0)&&VoicePolicy.Lifetime(key)==5,"warnings preempt "+key);
+            check(VoicePolicy.Rank(a)==0&&VoicePolicy.MayStart(4,true,VoicePolicy.Rank(a),0,0)&&VoicePolicy.Lifetime(key)==10,"warnings preempt "+key);
             foreach(bool de in new[]{true,false})
                 check(SpeechRoute.Resolve(a,de?a.German:a.English,de,new(),new(),"").StartsWith("ipa:"),"no eSpeak required "+key+" "+de);
         }

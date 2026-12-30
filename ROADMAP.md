@@ -1,3 +1,62 @@
+# Flight Assist 0.5.44 · 30.12.2026
+
+## Nächste Prüfungen
+
+- **Implementiert** · Ship Commander, Crew-Einsatzplan, Stationsprofile, Markierungen, Alarm und persönliche Wegführung. Übung und gemeinsame Testverbindung lokal geprüft.
+- **Angenommen** · Realtest auf dem T80 mit Galaxy, Asgard, MOTH und Reclaimer. Modellwahl über Kanal und Sitz getrennt ausprobieren. Alle Empfehlungen am Schiff überprüfen.
+- **Angenommen** · Auf zwei Windows-Rechnern Gastrechte, Ausfallhost, Rückkehr zum Mietserver, Sprachausgabe und Widerruf prüfen. Auf dem Mietserver ist noch keine Änderung erfolgt.
+- **Blockiert** · Nicht vorliegende Innenräume, getrennte Modulgrundrisse und fehlende Verbindungen nur mit verifizierten Daten ergänzen. Keine künstlichen Übergänge.
+- **Nicht unterstützt** · Kontinuierliche Spielerposition im Schiff und raumgenaue automatische Schadensereignisse im verwendeten SDK.
+
+---
+
+# Flight Assist 0.5.43 · 30.12.2026
+
+1. Das Flight Deck mit dem T80 im Querformat prüfen. Im Finder Hermes suchen, das Modell drehen und zur aktuellen Schiffsansicht zurückkehren. Die automatische Auswahl mit dem eigenen Schiff vergleichen.
+2. Im Pilotensitz die Freigabe von Missionsdetails und die Rücknahme auf einem zweiten Gerät prüfen. Standort, Kontostand und Steuerung müssen unabhängig bleiben. Erst danach verfügbare manuelle Aktionen im sicheren Spielzustand einzeln testen.
+3. Bei neuen Quelldaten unbekannte Fahrzeugvarianten nach Kennung prüfen. Texturen und Innenansichten sind im aktuellen Bestand nicht verfügbar. Vor einer öffentlichen Weitergabe die Berechtigungen für den konkreten Modell- und Datenbestand klären.
+4. Den Crew-Link-Mietserver und den lokalen Ausfallschutz wie bisher für einen eigenen Einrichtungsblock vorgesehen lassen.
+
+---
+
+# Flight Assist 0.5.42 · 30.12.2026
+
+1. Flight Deck ist implementiert. Die Testkopie zuerst am PC starten und auf dem T80 im Querformat prüfen. Dabei lesbare Werte, Fingerbedienung und Bildrate mit laufender Drehung beurteilen.
+2. Im Pilotensitz die Schildrichtungen, die G-Anzeige und die Rückmeldung eines einzelnen Lichtbefehls mit dem Cockpit vergleichen. Beim Verlassen des Sitzes Sperren prüfen. Keine Ausführung beim Wiederverbinden.
+3. Die freiwilligen Freigaben auf zwei Displays ändern und nach einem Neustart kontrollieren. Altes Cockpitprofil und bisherige Hangarführung ebenfalls aufrufen.
+4. Erst danach die Einrichtung des Crew-Link-Hauptservers und den Ausfalltest mit dem vorbereiteten PC fortsetzen. Der bisherige Serverstand bleibt gültig.
+
+Möglicher späterer Ausbau nach gesonderter Entscheidung sind passende, nutzbare Schiffsmodelle für weitere Varianten.
+
+---
+
+# Flight Assist 0.5.41 · 30.12.2026
+
+Als Erstes den Mietserver mit MIETSERVER.cmd prüfen. Anschließend den normalen Beitritt und einen geplanten Ausfall außerhalb einer Spielrunde gemeinsam testen.
+
+Die acht geforderten Crew- und Flottenfunktionen sind im Teststand enthalten. Vor einer öffentlichen Freigabe folgen die praktische Windows-Abnahme, zwei reale Internetanschlüsse, ein Test mit zwei Schiffen und deutschem Log, eine Geräteabnahme am Android-T80, Überprüfung der Firewall und kontrollierter systemd-Betrieb auf dem vorgesehenen Server. Bei einem Wechsel auf einen anderen Host bleibt dieser eine eigene Sitzung. Keine automatische Cloud- oder VPN-Ausweichlösung.
+
+---
+
+# Flight Assist 0.5.40 · 30.12.2026
+
+1. Auf dem PC die aktuelle Game.log wählen und die Hörprobe in der tatsächlich verwendeten Piper-Stimme prüfen. Kanalbeitritt und Hinsetzen müssen zusammen genau eine Begrüßung ergeben.
+2. Einen kurzen Ausstieg und eine Rückkehr nach fünf Minuten prüfen. Den Versuch bei ausgeschaltetem Schiffskanal mit dem Pilotensitz wiederholen.
+3. Crew im Hoch- und Querformat auf dem T80 mit echten Vitalwerten prüfen. Menü, Verbindungsabbruch und Wechsel der Sitzrolle einbeziehen.
+4. Andere Logsprachen nach Eingang belegter Beispiele ergänzen. Für fremde Vitalwerte wäre eine eigene freiwillige Datenfreigabe der anderen Teilnehmer oder eine verifizierte Schnittstelle nötig. Eine solche Übertragung ist nicht aktiviert.
+
+---
+
+# Flight Assist 0.5.39 · 30.12.2026
+
+1. Auf Windows das reguläre Update von 0.5.38 testen. Bestehende Displays, Einstellungen, Zertifikat, Startmenü und Installationspfad prüfen.
+2. Am Android-T80 die Anzeige einmal aktualisieren. PC mit ausgeschaltetem WLAN starten, gespeicherte IP wieder bereitstellen, Tablet sperren und nach fünf Minuten entsperren. Lesezeichen nach Browserneustart prüfen.
+3. Mit zwei Geräten getrennte Freigaben für SDK und Pip-Tasten prüfen. „Alle sperren“ und „Zugriff entziehen“ jeweils mit anschließendem Neustart testen. Kontrollieren, dass kein Befehl ohne Tipp erfolgt.
+4. Im Spiel die erste Begrüßung mit Rufnamen und Rückkehr nach fünf Minuten anhören. Auf dem Zusatzdisplay Crew bei Pilotensitz, Geschütz und Verlassen des Sitzes prüfen.
+5. Die Besatzungsliste erneut bewerten, sobald eine verifizierte Schnittstelle dafür vorliegt.
+
+---
+
 # Flight Assist 0.5.38 · 30.12.2026
 
 Beim nächsten main-Lauf in Run tests den Serverstart und den zweiten HTTPS-Verbindungsaufbau kontrollieren. Danach Installerbau, Release, Ordnerwahl sowie Update aus 0.5.32 auf dem PC prüfen. Bei einem erneuten TLS-Fehler den Kestrel-Abschnitt direkt vor der Ausnahme auswerten.

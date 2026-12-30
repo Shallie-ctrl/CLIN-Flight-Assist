@@ -1,3 +1,67 @@
+# Flight Assist 0.5.44 · 30.12.2026
+
+## Ship Commander
+
+- Neue Lagepläne, Wegsuche mit Deckwechsel, Startpunktwahl, Zoom, Drehung und optionale automatische Anzeige beim Einstieg.
+- Gemeinsamer Plan im Crew Link mit Sitzungsrechten pro Gerät, Statusmeldungen, Stationsaufträgen, Profilen, Gefecht, Schadensmarkierungen, Medic und Evakuierung. Persönliche Ansagen bleiben über die vorhandenen Einstellungen steuerbar.
+- Neuer Host 0.5.44 für den integrierten PC-Host und den separaten Server. Das bestehende Einladungsformat bleibt erhalten.
+- Suchbare Hilfe, Einstiegstour, Displays-Tour und eigenständige Übung erweitert. Testkopie berücksichtigt 0.5.43 bei der Übernahme von Layouts und ausgewählten Einstellungen.
+
+---
+
+# Flight Assist 0.5.43 · 30.12.2026
+
+- Neue Flight-Deck-Navigation mit Missionen, Karte, Finder, Industrie, Kamera und Crew Planner. Bisherige Seiten über Mehr.
+- Alle 254 verfügbaren FleetYards-Einträge aus dem Projektbestand übernommen, mit Lichtdaten und automatischer Zuordnung. WebGL und Softwaredarstellung, maximal vier Katalogmodelle im Anzeigecache.
+- 707 Atlasorte und 1.721 Baupläne lokal eingebettet. Bedarfsrechnung und Ladevolumenvergleich mit Katalogwerten.
+- Auftragsanzeige mit eigener, standardmäßig deaktivierter Freigabe und Zwischenspeicherung je SDK-Revision. Standortfreigabe umfasst auch das gemeldete Quantum-Ziel.
+- Zwölf zusätzliche bestätigungspflichtige SDK-Einzelaktionen. Während einer laufenden Anfrage sind die betroffenen Bedienelemente vorübergehend gesperrt. Es erfolgt kein verspäteter oder automatischer Wiederholungsversuch.
+- Einführung, Displays-Tour, Hilfe und Offline-Vorschau erweitert. Modellverzeichnis und Werkzeug zur Prüfung des Bibliotheksbestands hinzugefügt.
+
+---
+
+# Flight Assist 0.5.42 · 30.12.2026
+
+- Neue Seite **Flight Deck** neben Cockpit, mit Tempo, G-Last, 30-Sekunden-Kurven, Boost, SCM und NAV, Standort, Leistungswerten und lokaler Ereignisliste.
+- Drehbare 3D-Schemata, freiwilliger OBJ-Import, Schildring sowie Werte für Zustand, Schilde, Wasserstoff und Quantum-Treibstoff.
+- 24 Bedienfelder, Direktzugriff auf Energie, Crew, Medic und Flotte sowie 19 zusätzliche Zuordnungen für manuelle SDK-Einzelbefehle. Bestätigung für kritische Aktionen erweitert.
+- Neue getrennte Freigabe für Standort und CrimeStat. Erweiterung des Display-Managers, der Displays-Tour, der Hilfe und der Offline-Demos.
+- Platz am Rand für Schildbeschriftungen auf schmalen Geräten korrigiert. Profile mit zwölf umbenannten Grundseiten und zwölf Kopien geprüft.
+
+---
+
+# Flight Assist 0.5.41 · 30.12.2026
+
+- Mietserver als Hauptserver und getrennt gekoppelter PC als Reserve. Nach zwei Netzwerkfehlern startet der zuvor ausgewählte lokale Host mit gespeicherter Identität, Platzanzahl und Port. Gemeinsame manuelle Rückkehr. Windows-Assistent MIETSERVER.cmd im Ubuntu-Paket.
+- Crew Link als eigenständige PC-Seite ergänzt. Direkte TLS-Verbindungen, befristete Einladungen, Bestätigung, Gerätevertrauen, Sperren und gespeicherte Server.
+- PC-Host mit optionaler NAT-PMP-Freigabe, Ubuntu-Dienst mit architekturabhängigem Start und eigener Anleitung. Es wird keine Firewallregel automatisch angelegt.
+- Getrennte Freigaben für Spielwerte, Pilot, Schiffskanal und Zusatzanzeigen. Flotte, Schiffsstatus, Medic, Notruf, Rollen, Startabfrage, Checkliste und Kanalzuordnung.
+- Verbindungsstatus, Ersatzhost, freiwillige Anmeldung bei Programmstart und verschiebbares PC-Overlay.
+- Sieben Ansageereignisse im Voice Studio und unter Warntöne. Namen nur bei eindeutiger Zuordnung und unterstützter Lautschrift.
+- Crew-Ansichten für gekoppelte Displays, interaktive Offline-Demo, erweitertes Tutorial, Displays-Tour und Hilfe.
+
+---
+
+# Flight Assist 0.5.40 · 30.12.2026
+
+- Rufnamen bei fehlendem eSpeak NG beibehalten. Für unbekannte lateinische Rufnamen verwendet Piper eine lokale Buchstabierhilfe. Der Zusatz Commander wird bei doppelter Eingabe bereinigt.
+- Die Hörprobe übernimmt die aktuelle Namenseingabe. Auch die siebte Probe der Stimmenauswahl verwendet die persönliche Begrüßung. Begrüßung und Rückkehr lassen sich im Voice Studio einzeln anpassen. Die lokale letzte Ansage zeigt die personalisierte Fassung. Der Privatmodus blendet Namen aus.
+- Schiffskanal als früheren optionalen Auslöser ergänzt. Frischeprüfung, Wiederholschutz, Sitzbestätigung bei Übergangsframes und Rückkehrzeit berücksichtigt. Eine wartende Begrüßung bleibt bis zu zehn Sekunden hinter höher priorisierten Ansagen eingereiht.
+- Crew bleibt auch bei fest gewählter Großansicht erreichbar. Puls, Körpertemperatur und Verbindungszustand ergänzt. Vitalität im Standardlayout hervorgehoben.
+- Tutorial, Displays-Tour, Hilfe im Browser und Testwerkzeuge erweitert.
+
+---
+
+# Flight Assist 0.5.39 · 30.12.2026
+
+- Automatischer Heimnetzstart wartet bei fehlender Verbindung auf die gespeicherte private PC-IP.
+- Fünf Geräteschalter für Vertrauen, Wiederverbindung, Control Deck, Pip-Tasten und letzte Ansicht ergänzt. Bestehende Kopplungen behalten ihre bisherigen Einstellungen.
+- „Alle sperren“ löscht auch gespeicherte Steuerrechte. Widerruf und manuelle Pause unterbrechen automatische Verbindungsversuche.
+- Direkte Schaltflächen für die Begrüßung in Copilot und Hilfe. Crew zeigt bei bekanntem Sitz die eigene Funktion im Kopf der Anzeige.
+- Tutorial auf 27 Schritte, Displays-Tour auf 46 Schritte erweitert. Suchhilfe, Browserhilfe und Startanleitung aktualisiert.
+
+---
+
 # Flight Assist 0.5.38 · 30.12.2026
 
 - Den von Windows zurückgewiesenen erneuten Schlüsselexport entfernt.

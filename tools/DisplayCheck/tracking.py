@@ -73,12 +73,14 @@ with sync_playwright() as pw:
     check(js("!sent.length"),"cancel before selection returns")
     js("display='window'")
     p.click('#share')
-    until("sent.some(p=>p.kind==='lock')")
+    # Inspect the lock that satisfied the wait. Under CPU load a later
+    # watchdog notification can already have replaced the last message.
+    until("!!(window.firstLock=sent.find(p=>p.kind==='lock'))")
     check(js("!options.audio && options.monitorTypeSurfaces==='exclude' && options.video.displaySurface==='window'"),"window picker preferences")
     check(js("sent[0].kind==='start' && sent[1].kind==='search' && sent[2].kind==='search'"),"three new frames before lock")
     check(js("sent.every(m=>Object.keys(m).sort().join(',')===(m.kind==='lock'?'aspect,box,kind,seq,utc,x,y':'aspect,kind,seq,utc,x,y'))"),"no pixels or source identity in messages")
-    check(js("Math.abs(sent.at(-1).x-.35)<.005 && Math.abs(sent.at(-1).y-.358)<.01"),"image coordinates")
-    check(js("el('overlay').disabled && sent.at(-1).box.length===4 && sent.at(-1).box[0]<sent.at(-1).y && sent.at(-1).box[3]>=.5"),"live overlay label bounds and match")
+    check(js("Math.abs(firstLock.x-.35)<.005 && Math.abs(firstLock.y-.358)<.01"),"image coordinates")
+    check(js("el('overlay').disabled && firstLock.box.length===4 && firstLock.box[0]<firstLock.y && firstLock.box[3]>=.5"),"live overlay label bounds and match")
     print("Live reader",js("reader?'VideoFrame':'paint'"))
     js("both=true")
     until("el('lock').innerText==='Mehrdeutig'")

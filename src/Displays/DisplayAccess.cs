@@ -10,7 +10,13 @@ using System.Collections.Generic;
 
 namespace Clin.FlightAssist;
 
-public sealed record PairedDisplay(string Id,string Name,string Hash,bool Money=false);
+public sealed record PairedDisplay(string Id,string Name,string Hash,bool Money=false,
+    bool Trusted=false,bool Reconnect=true,bool RestoreView=true,bool RememberDeck=false,bool RememberPips=false,bool Navigation=false,bool Missions=false)
+{
+    internal PairedDisplay Checked()=>Trusted?this:this with{RememberDeck=false,RememberPips=false};
+    // Never serialize the credentials or saved control permissions to the browser.
+    internal string BrowserOptions()=>JsonSerializer.Serialize(new{id=Id,trusted=Trusted,reconnect=Reconnect,restore=RestoreView});
+}
 public sealed class DisplayAccess
 {
     private readonly object sync=new();
@@ -25,6 +31,9 @@ public sealed class DisplayAccess
         devices=JsonSerializer.Deserialize<PairedDisplay[]>(json)??throw new InvalidDataException();
         if(devices.Length>16||devices.Any(x=>x==null||!Guid.TryParseExact(x.Id,"N",out _)||
             x.Hash?.Length!=64||x.Name is not {Length:>0 and <=32}||x.Name.Any(char.IsControl)))throw new InvalidDataException();
+        if(devices.Select(x=>x.Id).Distinct().Count()!=devices.Length||
+           devices.Select(x=>x.Hash).Distinct().Count()!=devices.Length)throw new InvalidDataException("Doppelte Gerätekennung.");
+        devices=devices.Select(x=>x.Checked()).ToArray();
     }
     public PairedDisplay[] Devices{get{lock(sync)return devices.ToArray();}}
     public bool Online(string id){lock(sync)return DateTimeOffset.UtcNow-seen.GetValueOrDefault(id)<TimeSpan.FromSeconds(4);}
@@ -78,6 +87,35 @@ public sealed class DisplayAccess
             return d;
         }
     }
+    internal PairedDisplay Configure(string id,Func<PairedDisplay,PairedDisplay> change)
+    {
+        lock(sync)
+        {
+            var device=devices.SingleOrDefault(x=>x.Id==id)??throw new InvalidOperationException("Gerät ist nicht mehr gekoppelt.");
+            var next=change(device).Checked();
+            if(device.Id!=next.Id||device.Hash!=next.Hash||device.Name!=next.Name||device.Money!=next.Money||device.Navigation!=next.Navigation||device.Missions!=next.Missions)
+                throw new InvalidOperationException("Ungültige Änderung der Kopplung.");
+            if(device!=next)Commit(devices.Select(x=>x.Id==id?next:x).ToArray());
+            return next;
+        }
+    }
+    // A grant only enables future manual requests. Never restore a ticket or a pending action.
+    internal void RestoreControls(ISet<string> allowedDecks,PipPad pad)
+    {
+        foreach(var d in Devices.Where(x=>x.Trusted))
+        {
+            if(d.RememberDeck)allowedDecks.Add(d.Id);
+            if(d.RememberPips)pad.Permit(d.Id,true);
+        }
+    }
+    internal void ForgetControls()
+    {
+        lock(sync)
+            if(devices.Any(d=>d.RememberDeck||d.RememberPips))
+                Commit(devices.Select(d=>d with{RememberDeck=false,RememberPips=false}).ToArray());
+    }
+    public void AllowMissions(string id,bool value){lock(sync)Commit(devices.Select(x=>x.Id==id?x with{Missions=value}:x).ToArray());}
+    public void AllowNavigation(string id,bool value){lock(sync)Commit(devices.Select(x=>x.Id==id?x with{Navigation=value}:x).ToArray());}
     public void AllowMoney(string id,bool value){lock(sync)Commit(devices.Select(x=>x.Id==id?x with{Money=value}:x).ToArray());}
     public void Revoke(string id){lock(sync){Commit(devices.Where(x=>x.Id!=id).ToArray());seen.Remove(id);}}
     public static byte[] Qr(string url)

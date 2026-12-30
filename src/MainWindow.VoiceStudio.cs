@@ -77,6 +77,8 @@ public partial class MainWindow
         lang.SelectedIndex=prefs.German?1:0;
         var calls=new List<Announcement>{VoiceStudio.TimeCall("Reisedauer",137),Cue.ById["jump"].Call(),
             VoiceStudio.TimeCall("Restzeit",65),VoiceStudio.TimeCall("Flugzeit",121),new("online",PiperCache.Greeting,PiperCache.Greeting,0)};
+        calls.Add(Greeting.Call(Greeting.First));calls.Add(Greeting.Call(Greeting.Return));
+        calls.AddRange(CrewMessages.Lines.Keys.Select(CrewMessages.Call));
         calls.Add(FlightVoices.Atc);calls.AddRange(HangarCalls.All);
         calls.AddRange(Cue.All.Select(c=>c.Call()));calls.AddRange(Personal.Landing);
         calls.AddRange(prefs.BoostSteps.Select(x=>x.Call()));
@@ -169,6 +171,7 @@ public partial class MainWindow
                 return;
             }
             var a=calls[picker.SelectedIndex];
+            if(Greeting.Is(a.Key))a=PreviewGreeting(a.Key);
             long val=0;
             if(example.IsEnabled&&!long.TryParse(example.Text,out val))throw new InvalidDataException("Ganze Zahl eingeben");
             if(a.Key=="ops.Kontostand")a=BalanceSpeech.Call(val,ops.Texte.GetValueOrDefault("Kontostand"));

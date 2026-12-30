@@ -1,3 +1,70 @@
+# Flight Assist 0.5.44 · 30.12.2026
+
+## Ship Commander
+
+- Der Atlas deckt alle 88 Kennungen des geprüften Betrachters ab. Weitere Schiffe im Spiel und im Außenmodellkatalog haben keinen bestätigten Innenplan. Die Außenmodellbibliothek bleibt bestehen.
+- Bei Asgard, MOTH, Hull C, Constellation Mk IV Andromeda und Constellation Phoenix Emerald sind mehrere Decks ohne bestätigten Übergang erfasst. Auch andere Bereiche können voneinander getrennt sein. 62 einzelne Markierungen haben keinen Anschluss an das Wegenetz. Die Karte kann je nach Spielversion abweichen. Einige Bezeichnungen bleiben englisch.
+- Galaxy-Module sind manuell gesetzte Zugangspunkte auf dem Basisplan. Die 3D-Ansicht ist eine gestaffelte Kartenprojektion. Keine echten Innenmodelle. Es fehlen Live-Ortung, Laufzeiten, Türzustände je Raum und automatische Schadensmeldungen.
+- Ein aktiver Plan pro Crew-Raum. Bei Ausfallhost, Neustart oder Wechsel des Schiffs bleibt die alte aktive Lage nicht erhalten. Profile gehören zum jeweiligen Host und zur gewählten Konfiguration. Für dauerhaftes Wiederverwenden müssen Mitglieder dauerhaft identifizierbar sein. Bei älterem Host nur lokale Karte.
+- Game.log-Hinweis nur bei unterstützter deutscher Meldung. Einstiegsautomatik und Ansagen im Spiel noch nicht abgenommen. Keine Ausführung des Windows-Installers, kein Test am echten T80 und kein Zugriff auf den Mietserver.
+- Eine ausdrückliche Weiterverteilungsfreigabe für abgeleitete Kartendaten ist nicht belegt. Vor öffentlicher Veröffentlichung klären.
+
+---
+
+# Flight Assist 0.5.43 · 30.12.2026
+
+- Der Bestand umfasst alle 254 Einträge aus dem verfügbaren FleetYards-Paket, darunter 216 Schiffe und 38 als Bodenfahrzeug markierte Einträge. Kraken und Kraken Privateer teilen sich eine Geometrie. Die 253 Außenformen sind für die Anzeige vereinfacht und enthalten Licht- und Glasdaten. Originaltexturen, Innenräume und eine vollständige Abdeckung aller im Spiel existierenden Varianten sind nicht enthalten. Bei einer unbekannten Zuordnung bleibt das bisherige Schema sichtbar. Das Modellverzeichnis liegt als MODELLKATALOG.csv bei.
+
+- Die separate HTML-Demo hält die Dateigröße durch zehn eingebettete Modellgeometrien klein. Alle Katalogeinträge sind durchsuchbar. Die Windows-Ausgabe enthält sämtliche Geometrien. Die eigene OBJ-Auswahl bleibt an den Browser-Tab gebunden.
+- Geometrie, technische Daten, Orte und Rezepte sind ein lokaler Datenstand. Neue Spielversionen können abweichen. Die Kartendarstellung ist eine Projektion. Abstände sind direkte räumliche Entfernungen ohne Kollisions- oder Sprungwegprüfung.
+- Die Missionsanzeige kennt den aktuell verfolgten Auftrag. Wenn eine neue SDK-Revision erst später Details liefert, bleibt die Anzeige zwischenzeitlich leer. Eigene Aufgaben werden bei Neuladen verworfen. Lokale Stationsvorschläge sind nur in der geöffneten Ansicht sichtbar.
+- Die Kamera-Seite zeigt 3D-Modelle. Die Spielaktionen werden nur bei verfügbarer Freigabe und passendem SDK-Katalog angeboten. Das Spiel entscheidet über ihre Ausführung. Ein Blick aus einem Spielturm wird nicht gestreamt.
+- Offene Praxistests betreffen unter anderem die Grafikleistung auf dem T80, WebView2, echte SDK-Aktionen, die Installation unter Windows, GitHub Actions und den Betrieb des Crew-Servers über verschiedene Internetanschlüsse.
+
+---
+
+# Flight Assist 0.5.42 · 30.12.2026
+
+- Die Darstellung orientiert sich am Referenzbild. Die Navigation führt zu vorhandenen Flight-Assist-Seiten. Keine zusätzlichen Module für eine Sternenkarte, einen Finder oder externe Kameraansichten. Die Unterleiste lässt sich auf schmalen Geräten seitlich bewegen.
+- Die vier 3D-Formen stehen für Schiffsklassen. Eigene OBJ-Dateien bis 3 MiB, 18.000 Eckpunkten und 10.000 Flächen bleiben lokal und ohne Texturen. Beim Neuladen gehen die Importe verloren. Bis zu vier Modelle gleichzeitig im Arbeitsspeicher.
+- Ohne aktuelle SDK-Rückmeldung bleibt der Wert unbekannt. Die Hülle zeigt einen Gesamtwert. Die Anordnung der Schildsektoren ist im Spiel zu prüfen. Ports und Docking bieten Einzelanforderungen ohne behaupteten Dauerzustand.
+- Die eigenständige Testversion benötigt eine eigene Kopplung. Der Browser muss im Vordergrund bleiben. Die Offline-HTML-Datei enthält nur Beispieldaten.
+- Windows-Oberfläche, WebView2, Touch und Bildrate auf dem echten Android T80, echte Spielaktionen, Installer und Serverbetrieb beim Anbieter sind offen.
+
+---
+
+# Flight Assist 0.5.41 · 30.12.2026
+
+- Ein Netzproblem bei der Leitung kann auch bei laufendem Mietserver die lokale Reserve starten. Der PC muss laufen und für Gäste erreichbar sein. Keine automatische Rückkehr. Bei Bedarf gemeinsam neu verbinden und die lokale Reserve stoppen. Der SSH-Assistent setzt den OpenSSH-Client von Windows, SSH-Zugang per IPv4 oder DNS, Ubuntu mit systemd sowie sudo oder entsprechende Rechte voraus. Die manuelle Anleitung gilt auch für IPv6.
+- Crew Link benötigt einen erreichbaren PC-Host oder Server. Kein Vermittler und keine garantierte Verbindung bei CGNAT, fehlender IPv6-Gegenstelle oder gefiltertem Port. Netz prüfen ist eine lokale Diagnose. Automatische IPv4-Freigabe erfordert einen kompatiblen NAT-PMP-Router. Eine Freigabe kann bis zum Ende ihrer Laufzeit bestehen bleiben. Bei veränderter Adresse Einladung erneuern.
+- Eigentümer des Hosts und zugelassene Teilnehmer sehen die freigegebenen Werte. Verschlüsselung besteht bis zum Host. Kein anonymes oder Ende-zu-Ende-verschlüsseltes System zwischen einzelnen Mitgliedern. Die Identität gilt für das gekoppelte Profil. Rufnamen sind keine verifizierten Spielkonten. Nur bekannte Personen zulassen und Zugänge bei Verlust entfernen.
+- Die eigene Anmeldung und ein Ersatzhost erfordern vorherige Freigabe und Speicherung an beiden Enden. Sitzungsdaten werden nicht repliziert. Bei Neustart oder Wechsel neue Abfrage beginnen. Die eigenständige Windows-Testausgabe hat einen separaten Gerätebestand. Die private Leitungseinladung darf nie an Gäste gehen.
+- Der deutsche Schiffskanal liefert ein Indiz. Ein Beitritt vor Start des Loglesers fehlt. Fehlende Austrittsmeldungen können eine Zuordnung verlängern. Bei mehreren passenden Piloten bleibt die Zuordnung offen. Spielwerte und Namen anderer Teilnehmer sind freiwillige Meldungen. Bei SDK-Feldern ohne Präsenzkennzeichen kann ein Nullwert ein Standardwert sein.
+- Bei fehlender Verbindung sind die Zusatzanzeigen auf das lokale Profil beschränkt. Keine Fernbedienung der Crew-Funktionen am Tablet. Freigabe erfasst alle eigenen gekoppelten Displays. Einige Rufnamen werden buchstabiert. Kritische Flugwarnungen und aktive Profile können Ansagen zurückstellen.
+- Dies ist ein lokal getesteter Entwicklungsstand. Vor öffentlichem Betrieb auf dem Mietserver Laufzeit und Sicherheitsupdates prüfen, den Dienst auf bekannte Teilnehmer beschränken und die Betriebsumgebung prüfen. Keine unabhängige Sicherheitsabnahme, kein Live-WAN-Test und kein Installerlauf.
+
+---
+
+# Flight Assist 0.5.40 · 30.12.2026
+
+- Der Beitritt zu einem Schiffskanal ist ein indirekter Hinweis. Er belegt keinen exakten Schritt über die Rampe. Der Parser erkennt die geprüften deutschen HUD-Formate bei passendem Katalogmodell und Hersteller. Andere Sprachen oder Formate verwenden die Sitzautomatik. Die vollständige Identität eines Schiffs ist nicht immer erkennbar. Mehrere Exemplare desselben Modells können als ein Besuch zählen.
+- Die Game.log-Überwachung muss laufen, bevor die Meldung geschrieben wird. Für reine Kanalnutzung ohne Telemetrie fehlt das Hauptmenüsignal für eine neue Spielsitzung. Der Verlauf wird nur im Speicher gehalten.
+- Das Feld für den Rufnamen aktiviert die Begrüßung nicht selbst. Eigene Aufnahme, Lautschrift, Textänderung, Stummschaltung, Privatmodus und Profile prüfen. Unbekannte Namen können ohne eSpeak NG buchstabiert werden. Für andere Schriftsysteme können weitere Sprachwerkzeuge erforderlich sein.
+- Die Anzeige zeigt nur eigene Vitalwerte. Ohne Telemetrie, im Menü oder nach Ablauf der Daten stehen keine aktuellen Werte bereit. Der eingestellte Standby kann später den Bildschirm abdunkeln. Eine Party-Markierung im Log belegt weder Namen noch Anwesenheit im Schiff.
+- Endabnahme auf Windows mit echter Spieltelemetrie, dem gewählten Ausgabegerät und T80 steht aus.
+
+---
+
+# Flight Assist 0.5.39 · 30.12.2026
+
+- Ein geschlossener Browser öffnet sich nicht selbst. Bei schlafendem Tablet kann Android den Tab anhalten. Nach dem Aufwecken wieder anzeigen oder das Lesezeichen im selben Browserprofil öffnen. Ein bereits geöffneter Tab der Vorgängerversion benötigt einmaliges Neuladen.
+- Das Browsercookie gilt regulär 180 Tage. Bei aktivem Vertrauen wird es bei der Verbindung auf 365 Tage erneuert. Browser können Daten früher entfernen. Bei gelöschten Cookies, anderer PC-IP oder Profilwechsel die Adresse und das Zertifikat prüfen und gegebenenfalls neu koppeln. Die portable Version besitzt ein separates Profil.
+- Bei geändertem Netz wählt der Start keine Ersatz-IP. Der automatische Start gilt für den Start von Flight Assist. Ein belegter Port oder ein Zertifikatsfehler erfordert eine Korrektur am PC. Bei einem gemeldeten Speicherfehler das Heimnetz ausgeschaltet lassen und die Sperre bzw. den Widerruf vor einem Neustart erneut speichern.
+- Die eigene Sitzrolle ersetzt keine Besatzungsliste. Das Betreten einer Rampe ist kein verlässliches SDK-Ereignis. Die automatische Begrüßung setzt den Wechsel zum Pilotensitz voraus.
+- Lokale Prüfungen unter Linux und in Chromium sind abgeschlossen. Windows-Oberfläche, Installer, T80-Energiesparen und reale Spieleingaben erfordern die Geräteabnahme.
+
+---
+
 # Flight Assist 0.5.38 · 30.12.2026
 
 Die konkrete Exportoperation aus 0.5.37 ist entfernt. Der frühere TLS-Abbruch aus 0.5.36 bleibt bis zum echten Windows-Lauf offen. Die lokale Prüfung verwendet Linux und PowerShell 7. Der Windows-Schlüsselspeicher, cmd.exe, das interaktive Setup und eine echte Veröffentlichung konnten hier nicht ausgeführt werden. Die Warteprüfung benötigt Zugriff über gh auf GitHub Actions. Bei fehlendem Zugriff bleibt der bereits übertragene main-Commit erhalten.

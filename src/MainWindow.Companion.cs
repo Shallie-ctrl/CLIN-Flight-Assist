@@ -137,9 +137,10 @@ public partial class MainWindow
                     int target=HelpCatalog.TourStep(topic);
                     if(target>=0)Cmd(nav,title,()=>{index=target;Draw();});
                 }
+                Shortcut("Heimnetz merken","Heimnetz");
                 Shortcut("Android-Zertifikat","Android");
                 Shortcut("Direkt zum Editor","Editor");
-                Shortcut("Zum PC-Designer","PC-Designer");
+                Shortcut("Zum PC-Designer","PC-Designer");Shortcut("Crew Link","Crew Link");Shortcut("Flight Deck","Flight Deck");Shortcut("Ship Commander","Ship Commander");
             }
             if(steps==HelpCatalog.Intro&&index==steps.Length-1)Cmd(nav,"Displays-Tour",()=>{
                 SafeOps(()=>Atomic(marker,"1"));Start(HelpCatalog.Tour);
@@ -159,6 +160,7 @@ public partial class MainWindow
             if(Tabs.Items.OfType<TabItem>().FirstOrDefault(t=>t.Header?.ToString()==label) is {} target)target.IsSelected=true;
         });
         Cmd(links,"Voice Studio öffnen",()=>integration.IsSelected=true);
+        Cmd(links,"Begrüßung öffnen",()=>OpenGreetings(integration));
         Draw();
         if(File.Exists(marker))card.Visibility=Visibility.Collapsed;
         else Loaded+=(_,_)=>page.IsSelected=true;
@@ -171,7 +173,7 @@ public partial class MainWindow
         System.Windows.Automation.AutomationProperties.SetName(search,"Hilfe durchsuchen");
         area.Children.Add(search);
         var chips=new WrapPanel();area.Children.Add(chips);
-        foreach(var key in new[]{"Alle","Warntöne","Warnton-Designer","Flugbuch","Blackbox","Nachflugbericht","Ansagendiagnose","Displays","PC-Designer","Vorlagen","Verlauf","Landeassistent","QR","Automatik","Begrüßung","Stimme","Boost","Widgets"})
+        foreach(var key in new[]{"Alle","Flight Deck","Ship Commander","Crew Link","Warntöne","Warnton-Designer","Flugbuch","Blackbox","Nachflugbericht","Ansagendiagnose","Displays","PC-Designer","Vorlagen","Verlauf","Landeassistent","QR","Automatik","Begrüßung","Stimme","Boost","Widgets"})
             Cmd(chips,key,()=>{search.Text=key=="Alle"?"":key;search.Focus();search.SelectAll();});
         var count=LabelOps("");area.Children.Add(count);
         var results=new StackPanel();area.Children.Add(results);

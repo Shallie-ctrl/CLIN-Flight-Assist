@@ -5,6 +5,10 @@ src=Path(__file__).resolve().parents[2]
 dest=Path(sys.argv[1])
 prefix="FlightAssist-"+json.loads((src/'version.json').read_text())['version']+'-'
 panel=(src/'src/Displays/Panel.html').read_text()
+panel=panel.replace("/*Commander44*/[]",(src/'src/CrewLink/Atlas44.json').read_text().strip())
+assets=src/'src/Displays/Fleet'
+for k in ['Ships','Places','Recipes']:
+    panel=panel.replace('/*'+k+'43*/[]',(assets/(k+'.json')).read_text().strip())
 panel=panel[:panel.index(' let source,retry;')]+"""}\n"""
 panel=panel.replace("native=!!window.chrome?.webview && location.protocol==='about:',demo=location.protocol==='file:'","native=false,demo=true")
 panel=panel.replace("storageKey='clin.display.19'","storageKey='flightassist.simulator.21'")
@@ -104,3 +108,46 @@ $('restart').onclick=mount;
 mount();
 </script></body></html>"""
 (dest/(prefix+'Designer.html')).write_text(wrapper.replace('DATA21',encoded))
+
+# Standalone opt-in simulation using the production Crew Link dashboard.
+def crew_member(i,name,role,group,health,o2,pulse,temp,ready,ship=None,sos=False):
+    pilot=dict(model=ship,shield=87 if i==1 else 62,hull=94,hydrogen=68,quantum=92,speed=180,phase='Flug') if ship else None
+    return dict(id=str(i),name=name,role=role,group=str(group),sos=sos,online=True,ready=ready,
+                data=dict(medic=dict(health=health,oxygen=o2,food=81,drink=69,pulse=pulse,temp=temp,gravity=1,pressure=1,intoxication=0),pilot=pilot))
+members=[crew_member(1,'Entrophie','Pilot',1,99,98,78,36.8,True,'Asgard'),
+         crew_member(2,'Piepey','Copilot',1,96,98,84,37.1,True),
+         crew_member(3,'Raven','Pilot',3,92,99,79,36.9,True,'Galaxy'),
+         crew_member(4,'Shadow','Engineer',3,18,24,142,38.2,False,sos=True)]
+team=dict(room='Crew Link',members=members,round=1,tasks=[dict(title=t,by=b) for t,b in [
+    ('Besatzung an Bord','Piepey'),('Stationen besetzt','Raven'),('Systeme geprüft',''),('Startfreigabe erhalten','')]])
+cl=panel.replace('flightassist.simulator.21','flightassist.crewlink.41').replace("testPhase='flight'","testPhase='crew'").replace(
+        "const sample={state:'live',phase:testPhase","const sample={crewLink:"+json.dumps(team)+",state:'live',phase:testPhase")
+(dest/(prefix+'Crew-Link.html')).write_text(cl+"""remote();
+testPhase='crew';cfg.page='crew';cfg.auto=false;simulation();draw();
+setInterval(()=>{follow();theme()},500);
+</script></body></html>""")
+
+# Standalone offline cockpit with the same simulated crew, without the active SOS banner.
+fd=(dest/(prefix+'Demo.html')).read_text().replace('flightassist.simulator.21','flightassist.fd.43')
+for m in team['members']:m['sos']=False
+fd=fd.replace("const sample={state:'live',phase:testPhase","const sample={crewLink:"+json.dumps(team)+",state:'live',phase:testPhase")
+fd=fd.replace('remote();\nsetInterval','remote();\ncfg.auto=false;go("flightdeck");\nsetInterval')
+# Self-contained quick tour. The Windows application delivers the entire library on demand.
+import struct
+bundle={}
+for i in [13,29,68,73,142,156,194,214,215,221]:
+    with (assets/f'Hulls{i//32}.pack').open('rb') as f:
+        f.seek(4*(i%32))
+        a,b=struct.unpack('<II',f.read(8));f.seek(a)
+        bundle[str(i)]=base64.b64encode(f.read(b-a)).decode()
+fd=fd.replace('/*Bundle43*/{}',json.dumps(bundle,separators=(',',':')))
+(dest/(prefix+'Flight-Deck.html')).write_text(fd)
+
+# Dedicated Ship Commander exercise. It contains no production network client.
+ex=(dest/(prefix+'Demo.html')).read_text().replace('flightassist.simulator.21','flightassist.training.44')
+ex=ex.replace("const sample={state:'live',phase:testPhase","const sample={crewLink:exercise,commandEnabled:true,state:'live',phase:testPhase")
+ex=ex.replace('data.commandEnabled&&pub()&&!desk&&!preview&&!demo','data.commandEnabled&&pub()&&!desk&&!preview&&demo')
+ex=ex.replace('An Crew Link übergeben · Serverstand abwarten','Übung · nur dieser Browser').replace('SIMULATION · LOKAL','ÜBUNG · OHNE SERVER')
+ex=ex.replace('remote();\nsetInterval',(Path(__file__).parent/'commander-demo.js').read_text()+'\nsetInterval')
+assert 'fetch(' not in ex and 'EventSource' not in ex
+(dest/(prefix+'Ship-Commander.html')).write_text(ex)

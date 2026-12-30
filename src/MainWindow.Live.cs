@@ -23,6 +23,7 @@ public partial class MainWindow
     private void RefreshPrivacy(object sender,RoutedEventArgs e)
     {
         rulePrivacy=PrivateView.IsChecked==true;
+        displayFeed.PrivateView=rulePrivacy;
         refreshReview?.Invoke();
         if(rulePrivacy)
         {

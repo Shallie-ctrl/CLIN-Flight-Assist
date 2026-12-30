@@ -119,7 +119,7 @@ public partial class MainWindow
     {
         if(dataDir!=regularDir)
         {
-            var badge=new TextBlock{Text="TEST   /   0.5.38 DESKTOP T1",Foreground=ivory,Background=bronze,Padding=new Thickness(10,4,10,4)};
+            var badge=new TextBlock{Text="TEST   /   0.5.44 DESKTOP T1",Foreground=ivory,Background=bronze,Padding=new Thickness(10,4,10,4)};
             DockPanel.SetDock(badge,Dock.Top);
             ShellPanel.Children.Insert(ShellPanel.Children.IndexOf(Tabs),badge);
         }
@@ -142,6 +142,7 @@ public partial class MainWindow
         Tabs.Items.Add(DisplaysPage());
         var hangarPage=HangarPage();Tabs.Items.Add(hangarPage);
         var integration=CompanionPage();
+        var linkPage=CrewPage();Tabs.Items.Add(linkPage);
         var help=HelpPage(old[0],integration);
         var rulePage=RulePage();Tabs.Items.Add(rulePage);Tabs.Items.Add(integration);Tabs.Items.Add(help);
         var tones=AlertPage();var review=ReviewPage();Tabs.Items.Add(tones);Tabs.Items.Add(review);
@@ -169,7 +170,7 @@ public partial class MainWindow
                 menu.Add((b,name,pages));
             }
             Entry("Cockpit",old[0]);Entry("Telemetrie",instrumentsTab,old[1]);Entry("Bordcomputer",old[3],rulePage,old[4]);
-            Entry("Hangar Assist",hangarPage);Entry("Copilot",old[2],old[5],integration);Entry("Schiffsprofile",old[6]);Entry("Widgets",widgetsTab);Entry("Displays",displayTab);
+            Entry("Hangar Assist",hangarPage);Entry("Copilot",old[2],old[5],integration);Entry("Schiffsprofile",old[6]);Entry("Widgets",widgetsTab);Entry("Displays",displayTab);Entry("Crew Link",linkPage);
             Entry("Warntöne",tones);Entry("Flugbuch",review);Entry("Verwaltung",old[8],old[10]);Entry("Diagnose",old[9],old[11]);Entry("Einstellungen",old[7]);Entry("Hilfe",help);
             void Select()
             {
@@ -185,6 +186,7 @@ public partial class MainWindow
                     {
                         var b=Cmd(sub,t.Header.ToString()??"",()=>t.IsSelected=true);
                         b.Background=t.IsSelected?bronze:charcoal;
+                        if(t==integration)Cmd(sub,T("Begrüßung","Welcome"),()=>OpenGreetings(integration));
                     }
                 }
             }

@@ -18,7 +18,7 @@ public partial class MainWindow : Window
 {
     private static readonly string regularDir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"CLIN","FlightAssist");
 #if CLIN_DESKTOP_TRIAL
-    private readonly string dataDir=regularDir+"-Desktop0538T1";
+    private readonly string dataDir=regularDir+"-Desktop0544T1";
 #else
     private readonly string dataDir=regularDir;
 #endif
@@ -40,7 +40,7 @@ public partial class MainWindow : Window
             {liveRules.Reset();extras.Reset();epoch++;}
             latest=frame;sequence=seq;received=at;
             ObserveBoarding(at);
-            if(connection.Current is {} packet){operationPacket=packet;if(displaysOn)displayFeed.Put(frame,packet);inspector.Accept(packet,at);CaptureFinance(packet,at);}
+            if(connection.Current is {} packet){operationPacket=packet;if(crewSampling)crewSource.Put(frame,packet,at);if(displaysOn)displayFeed.Put(frame,packet);inspector.Accept(packet,at);CaptureFinance(packet,at);}
             var chosen=custom.Select(frame);
             var measured=session.Feed(frame,at,custom.Learn);
             if(measured is double value)
@@ -116,7 +116,13 @@ public partial class MainWindow : Window
             {
                 Directory.CreateDirectory(dataDir);
                 // Import just the previous trial's monitor layouts. Never copy LAN credentials or permissions.
-                var previous=Path.Combine(regularDir+"-Desktop0537T1","Displays");
+                var previous=Path.Combine(regularDir+"-Desktop0543T1","Displays");
+                if(!Directory.Exists(previous))previous=Path.Combine(regularDir+"-Desktop0542T1","Displays");
+                if(!Directory.Exists(previous))previous=Path.Combine(regularDir+"-Desktop0541T1","Displays");
+                if(!Directory.Exists(previous))previous=Path.Combine(regularDir+"-Desktop0540T1","Displays");
+                if(!Directory.Exists(previous))previous=Path.Combine(regularDir+"-Desktop0539T1","Displays");
+                if(!Directory.Exists(previous))previous=Path.Combine(regularDir+"-Desktop0538T1","Displays");
+                if(!Directory.Exists(previous))previous=Path.Combine(regularDir+"-Desktop0537T1","Displays");
                 if(!Directory.Exists(previous))previous=Path.Combine(regularDir+"-Desktop0536T1","Displays");
                 if(!Directory.Exists(previous))previous=Path.Combine(regularDir+"-Desktop0535T1","Displays");
                 if(!Directory.Exists(previous))previous=Path.Combine(regularDir+"-Desktop0534T1","Displays");
@@ -148,6 +154,12 @@ public partial class MainWindow : Window
                 foreach(var file in new[]{"settings.json","voice-studio-v1.json","procedures-v1.json","flight-panels-v1.json","companion-v1.json","flight-voices-v1.json","greetings-v1.json","tutorial-v1.done","sound-presets.json","widgets-v2.json","telemetry-window.json","custom-hud.json","hud-library.json","alerts-v1.json","cockpit-v25.json","flight-review-options.json","user-rules-v1.json","hangar-v1.json"})
                 {
                     var path=Path.Combine(regularDir,file);
+                    if(!File.Exists(path))path=Path.Combine(regularDir+"-Desktop0543T1",file);
+                    if(!File.Exists(path))path=Path.Combine(regularDir+"-Desktop0542T1",file);
+                    if(!File.Exists(path))path=Path.Combine(regularDir+"-Desktop0541T1",file);
+                    if(!File.Exists(path))path=Path.Combine(regularDir+"-Desktop0540T1",file);
+                    if(!File.Exists(path))path=Path.Combine(regularDir+"-Desktop0539T1",file);
+                    if(!File.Exists(path))path=Path.Combine(regularDir+"-Desktop0538T1",file);
                     if(!File.Exists(path))path=Path.Combine(regularDir+"-Desktop0537T1",file);
                     if(!File.Exists(path))path=Path.Combine(regularDir+"-Desktop0536T1",file);
                     if(!File.Exists(path))path=Path.Combine(regularDir+"-Desktop0535T1",file);
@@ -179,7 +191,7 @@ public partial class MainWindow : Window
                     if(file=="flight-voices-v1.json"&&!File.Exists(path))
                     {
                         // A folder import alone does not write the voice switch file.
-                        voiceOrigin=new[]{regularDir,regularDir+"-Desktop0537T1",regularDir+"-Desktop0536T1",regularDir+"-Desktop0535T1",regularDir+"-Desktop0534T1",regularDir+"-Desktop0533T1",regularDir+"-Desktop0532T1",regularDir+"-Desktop0531T1",regularDir+"-Desktop0530T1",regularDir+"-Desktop0529T1",regularDir+"-Desktop0528T1",regularDir+"-Desktop0527T1",regularDir+"-Desktop0526T1",regularDir+"-Desktop0525T1",regularDir+"-Desktop0524T1",regularDir+"-Desktop0523T1",regularDir+"-Desktop0522T1",regularDir+"-Desktop0521T1",regularDir+"-Desktop0520T1",regularDir+"-Desktop0519T1",
+                        voiceOrigin=new[]{regularDir,regularDir+"-Desktop0543T1",regularDir+"-Desktop0542T1",regularDir+"-Desktop0541T1",regularDir+"-Desktop0540T1",regularDir+"-Desktop0539T1",regularDir+"-Desktop0538T1",regularDir+"-Desktop0537T1",regularDir+"-Desktop0536T1",regularDir+"-Desktop0535T1",regularDir+"-Desktop0534T1",regularDir+"-Desktop0533T1",regularDir+"-Desktop0532T1",regularDir+"-Desktop0531T1",regularDir+"-Desktop0530T1",regularDir+"-Desktop0529T1",regularDir+"-Desktop0528T1",regularDir+"-Desktop0527T1",regularDir+"-Desktop0526T1",regularDir+"-Desktop0525T1",regularDir+"-Desktop0524T1",regularDir+"-Desktop0523T1",regularDir+"-Desktop0522T1",regularDir+"-Desktop0521T1",regularDir+"-Desktop0520T1",regularDir+"-Desktop0519T1",
                             regularDir+"-Desktop0518T1",regularDir+"-Desktop0517T1",regularDir+"-Desktop0516T1"}
                             .FirstOrDefault(dir=>Directory.Exists(Path.Combine(dir,"VoicePacks","Aegis")));
                     }
@@ -210,7 +222,7 @@ public partial class MainWindow : Window
         SourceInitialized+=(_,_)=>InstallKey();
         InitOperations();InitFinance();InitStudio();InitKeys();LoadCockpit();InitDesktop();
         connection.Sample+=Receive;
-        connection.Status+=s=>{ lock(gate){status=s;if(s!="Verbunden"){displayFeed.Reset();review.Gap();boarding.Gap();inspector.Gap();cashTracker.Break();latest=null;operationPacket=null;received=-100;liveRules.Reset();extras.Reset();epoch++;}} };
+        connection.Status+=s=>{ lock(gate){status=s;if(s!="Verbunden"){crewSource.Reset();displayFeed.Reset();review.Gap();boarding.Gap();inspector.Gap();cashTracker.Break();latest=null;operationPacket=null;received=-100;liveRules.Reset();extras.Reset();epoch++;}} };
         using(var resource=System.Windows.Application.GetResourceStream(new Uri("FlightAssist-Tray.ico",UriKind.Relative))!.Stream)
         using(var icon=new System.Drawing.Icon(resource,16,16))clinIcon=(System.Drawing.Icon)icon.Clone();
         tray.Icon=clinIcon; tray.Text="Flight Assist";
@@ -342,7 +354,7 @@ public partial class MainWindow : Window
     }
     private void ResetSession()
     {
-        pendingSecret=null;backlog.Clear();connection.Stop();displayFeed.Reset();inspector.Gap();lock(gate){session.Break();boarding.Gap();}demo=false;checkDemo=false;ResetRules();StopSpeech();processed=null;wasActive=false;shipClass="";ProfileText.Text=Translate("Kein Schiff erkannt");OffsetBox.Text="0";
+        pendingSecret=null;backlog.Clear();connection.Stop();crewSource.Reset();displayFeed.Reset();inspector.Gap();lock(gate){session.Break();boarding.Gap();}demo=false;checkDemo=false;ResetRules();StopSpeech();processed=null;wasActive=false;shipClass="";ProfileText.Text=Translate("Kein Schiff erkannt");OffsetBox.Text="0";
         lock(gate){latest=null;operationPacket=null;received=-100;status="Nicht verbunden";}
     }
     private void Disconnect_Click(object sender,RoutedEventArgs e){ResetSession();Log(Translate("Verbindung getrennt."));}
@@ -410,9 +422,9 @@ public partial class MainWindow : Window
         StatusText.Foreground=fresh && !demo?System.Windows.Media.Brushes.MediumAquamarine:System.Windows.Media.Brushes.Khaki;
         if(s is null || !fresh)
         {
-            backlog.RemoveAll(b=>!b.Call.Key.StartsWith("ops."));
+            backlog.RemoveAll(b=>!b.Call.Key.StartsWith("ops.")&&!ChannelGreeting(b.Call.Key));
             // Clear stale flight state before starting pending independent Game.log audio.
-            if(liveAudio&&!speakingKey.StartsWith("ops."))StopSpeech();
+            if(liveAudio&&!speakingKey.StartsWith("ops.")&&!ChannelGreeting(speakingKey))StopSpeech();
             if(wasActive||processed.HasValue){rules.Reset();processed=null;wasActive=false;}
             Drain();
             if(priorMode!=StatusText.Text){priorMode=StatusText.Text;Log(priorMode);}
@@ -462,7 +474,7 @@ public partial class MainWindow : Window
     internal void ShowWindow(){Show();if(WindowState==WindowState.Minimized)WindowState=WindowState.Normal;Activate();}
     private void OnClosing(object? sender,CancelEventArgs e)
     {
-        closing=true;
+        closing=true;StopCrew();
         noticeTimer.Stop();HideNotice();
         Debrief? final;lock(gate){final=review.End()??pendingReport;pendingReport=null;}if(final!=null)SaveReport(final,false);
         CloseHangar();StopSignal();StopDisplays();StopPanels();satellite?.Close();RemoveKey();audioLife.Cancel();timer.Stop();connection.Dispose();inspector.Stop();StopSpeech();speech?.Dispose();tray.Visible=false;tray.ContextMenuStrip?.Dispose();tray.Dispose();clinIcon?.Dispose();

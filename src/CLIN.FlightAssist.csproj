@@ -11,7 +11,7 @@
     <AssemblyName Condition="'$(FlightAssistTrial)' == 'true'">FlightAssist</AssemblyName>
     <DefineConstants Condition="'$(FlightAssistTrial)' == 'true'">$(DefineConstants);CLIN_DESKTOP_TRIAL</DefineConstants>
     <RootNamespace>Clin.FlightAssist</RootNamespace>
-    <Version>0.5.38</Version>
+    <Version>0.5.44</Version>
   <ApplicationIcon>FlightAssist.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
@@ -37,4 +37,8 @@
     <EmbeddedResource Include="Displays/Tracker.html" LogicalName="FlightAssist.Tracker.html" />
     <EmbeddedResource Include="Displays/Panel.html" LogicalName="CLIN.Panel.html" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Displays/Fleet/*.pack;Displays/Fleet/Ships.json;Displays/Fleet/Places.json;Displays/Fleet/Recipes.json" LogicalName="Flight.Fleet.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup><EmbeddedResource Include="CrewLink/Atlas44.json" LogicalName="Flight.Commander.Atlas44.json" /></ItemGroup>
 </Project>

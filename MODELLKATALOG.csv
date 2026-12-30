@@ -1,0 +1,255 @@
+﻿Modell;Hersteller;Kennung;Kategorie;Rolle;SCU;Besatzung;Dreiecke;3D in Kurzvorschau
+100i;Origin Jumpworks;orig_100i;Schiff;Pathfinder · Starter;2,0;1;49146;Windows
+125a;Origin Jumpworks;orig_125a;Schiff;Light Fighter · Starter;2,0;1;48693;Windows
+135c;Origin Jumpworks;orig_135c;Schiff;Freight · Starter;6,0;1;48702;Windows
+300i;Origin Jumpworks;orig_300i;Schiff;Touring;8,0;1;47903;Windows
+315p;Origin Jumpworks;orig_315p;Schiff;Pathfinder;12,0;1;48505;Windows
+325a;Origin Jumpworks;orig_325a;Schiff;Light Fighter · Interdiction;4,0;1;48195;Windows
+350r;Origin Jumpworks;orig_350r;Schiff;Racing;4,0;1;48201;Windows
+400i;Origin Jumpworks;orig_400i;Schiff;Expedition;42,0;3;46066;Windows
+600i Executive-Edition;Origin Jumpworks;orig_600i_executive_edition;Schiff;Expedition;44,0;5;42057;Windows
+600i Explorer;Origin Jumpworks;orig_600i;Schiff;Expedition;44,0;5;42057;Windows
+600i Touring;Origin Jumpworks;orig_600i_touring;Schiff;Touring;20,0;5;42650;Windows
+85X;Origin Jumpworks;orig_85x;Schiff;Touring;0,0;2;49354;Windows
+890 Jump;Origin Jumpworks;orig_890jump;Schiff;Touring;388,0;8;44266;Windows
+A1 Spirit;Crusader Industries;crus_spirit_a1;Schiff;Bomber;0,0;2;37572;Windows
+A2 Hercules;Crusader Industries;crus_starlifter_a2;Schiff;Bomber;216,0;8;44098;Windows
+Apollo Medivac;Roberts Space Industries;rsi_apollo_medivac;Schiff;Medical;32,0;2;36932;Windows
+Apollo Triage;Roberts Space Industries;rsi_apollo_triage;Schiff;Medical;32,0;2;36863;Windows
+Ares Inferno;Crusader Industries;crus_starfighter_inferno;Schiff;Heavy Fighter;0,0;1;47310;Windows
+Ares Ion;Crusader Industries;crus_starfighter_ion;Schiff;Heavy Fighter;0,0;1;47154;Windows
+Arrastra;Roberts Space Industries;rsi_arrastra;Schiff;Mining · Refining;576,0;5;50962;Windows
+Arrow;Anvil Aerospace;anvl_arrow;Schiff;Light Fighter;0,0;1;49440;Windows
+Asgard;Anvil Aerospace;anvl_asgard;Schiff;Dropship;180,0;2;44346;ja
+ATLS;Argo Astronautics;argo_atls;Boden;Freight;0,0;1;49472;Windows
+ATLS GEO;Argo Astronautics;argo_atls_geo;Boden;Mining;0,0;1;48840;Windows
+ATLS IKTI Akuma;Argo Astronautics;argo_atls_geo_ikti_ntls;Boden;Assault;0,0;1;48907;Windows
+Aurora Mk I CL;Roberts Space Industries;rsi_aurora_gs_cl;Schiff;Freight;6,0;1;47645;Windows
+Aurora Mk I ES;Roberts Space Industries;rsi_aurora_gs_es;Schiff;Pathfinder · Starter;3,0;1;48409;Windows
+Aurora Mk I LN;Roberts Space Industries;rsi_aurora_gs_ln;Schiff;Light Fighter;3,0;1;47741;Windows
+Aurora Mk I LX;Roberts Space Industries;rsi_aurora_gs_lx;Schiff;Pathfinder;3,0;1;48041;Windows
+Aurora Mk I MR;Roberts Space Industries;rsi_aurora_gs_mr;Schiff;Light Fighter;3,0;1;47895;Windows
+Aurora Mk I SE;Roberts Space Industries;rsi_aurora_gs_se;Schiff;Light Fighter;6,0;1;47722;Windows
+Aurora Mk II;Roberts Space Industries;rsi_aurora_mk2;Schiff;Light Fighter · Starter;2,0;1;36576;Windows
+Avenger Stalker;Aegis Dynamics;aegs_avenger_stalker;Schiff;Light Fighter;0,0;1;49043;Windows
+Avenger Titan;Aegis Dynamics;aegs_avenger_titan;Schiff;Freight;8,0;1;49010;Windows
+Avenger Titan Renegade;Aegis Dynamics;aegs_avenger_titan_renegade;Schiff;Freight;8,0;1;49519;Windows
+Avenger Warlock;Aegis Dynamics;aegs_avenger_warlock;Schiff;Light Fighter · Interdiction;0,0;1;48055;Windows
+Basher;Grey's Market;glsn_basher;Schiff;Light Fighter;0,0;1;43390;Windows
+Bengal;Roberts Space Industries;rsi_bengal_pu_ai_uee;Schiff;Carrier;0,0;1;48023;Windows
+Blade;Esperia;vncl_blade;Schiff;Light Fighter;0,0;1;46366;Windows
+Buccaneer;Drake Interplanetary;drak_buccaneer;Schiff;Light Fighter;0,0;1;48022;Windows
+C1 Spirit;Crusader Industries;crus_spirit_c1;Schiff;Freight;64,0;2;38499;Windows
+C2 Hercules;Crusader Industries;crus_starlifter_c2;Schiff;Freight;696,0;2;44136;Windows
+C8 Pisces;Anvil Aerospace;anvl_c8_pisces;Schiff;Pathfinder;4,0;1;49996;Windows
+C8R Pisces;Anvil Aerospace;anvl_c8r_pisces;Schiff;Medical;0,0;1;49654;Windows
+C8X Pisces Expedition;Anvil Aerospace;anvl_c8x_pisces_expedition;Schiff;Pathfinder;4,0;1;49708;Windows
+Carrack;Anvil Aerospace;anvl_carrack;Schiff;Expedition;456,0;6;45685;Windows
+Caterpillar;Drake Interplanetary;drak_caterpillar;Schiff;Freight;576,0;4;41621;Windows
+Clipper;Drake Interplanetary;drak_clipper;Schiff;Generalist;12,0;1;44408;Windows
+Constellation Mk IV Andromeda;Roberts Space Industries;rsi_constellation_andromeda_gs;Schiff;Gunship · Freight;96,0;4;42627;Windows
+Constellation Mk IV Aquila;Roberts Space Industries;rsi_constellation_aquila_gs;Schiff;Expedition;96,0;4;42226;Windows
+Constellation Mk IV Phoenix;Roberts Space Industries;rsi_constellation_phoenix_gs;Schiff;Touring;80,0;4;41546;Windows
+Constellation Mk IV Taurus;Roberts Space Industries;rsi_constellation_taurus_gs;Schiff;Freight;174,0;4;43027;Windows
+Constellation Mk V Centaurus;Roberts Space Industries;rsi_constellation_mk5_centaurus;Schiff;Gunship · Freight;240,0;4;36563;Windows
+Corsair;Drake Interplanetary;drak_corsair;Schiff;Expedition;72,0;4;40307;Windows
+Crucible;Anvil Aerospace;anvl_crucible;Schiff;Repair;240,0;8;44667;Windows
+CSV-SM;Argo Astronautics;argo_csv_cargo;Boden;Freight;4,0;1;49101;Windows
+Cutlass Black;Drake Interplanetary;drak_cutlass_black;Schiff;Medium Fighter · Freight;46,0;3;45835;Windows
+Cutlass Blue;Drake Interplanetary;drak_cutlass_blue;Schiff;Medium Fighter · Interdiction;12,0;3;47193;Windows
+Cutlass Red;Drake Interplanetary;drak_cutlass_red;Schiff;Medical;12,0;2;46680;Windows
+Cutlass Steel;Drake Interplanetary;drak_cutlass_steel;Schiff;Dropship;0,0;3;45274;Windows
+Cutter;Drake Interplanetary;drak_cutter;Schiff;Pathfinder · Starter;4,0;1;43000;Windows
+Cutter Rambler;Drake Interplanetary;drak_cutter_rambler;Schiff;Expedition · Starter;2,0;1;41892;Windows
+Cutter Scout;Drake Interplanetary;drak_cutter_scout;Schiff;Pathfinder;2,0;1;41674;Windows
+Cyclone;Tumbril;tmbl_cyclone;Boden;Expedition;0,0;1;48689;Windows
+Cyclone AA;Tumbril;tmbl_cyclone_aa;Boden;Anti-Air;0,0;1;48303;Windows
+Cyclone MT;Tumbril;tmbl_cyclone_mt;Boden;Anti-Air · Assault;0,0;1;47026;Windows
+Cyclone RC;Tumbril;tmbl_cyclone_rc;Boden;Racing;0,0;1;48775;Windows
+Cyclone RN;Tumbril;tmbl_cyclone_rn;Boden;Pathfinder;0,0;1;46215;Windows
+Cyclone TR;Tumbril;tmbl_cyclone_tr;Boden;Tank · Assault;0,0;1;47490;Windows
+Defender;Banu;banu_defender;Schiff;Light Fighter;0,0;2;46266;Windows
+Dragonfly Black;Drake Interplanetary;drak_dragonfly;Schiff;Racing;0,0;1;49782;Windows
+Dragonfly Starkitten Edition;Drake Interplanetary;drak_dragonfly_pink;Schiff;Racing;0,0;1;49746;Windows
+Dragonfly Yellowjacket;Drake Interplanetary;drak_dragonfly_yellow;Schiff;Racing;0,0;1;49782;Windows
+E1 Spirit;Crusader Industries;crus_e1_spirit;Schiff;Passenger;64,0;2;47660;Windows
+Eclipse;Aegis Dynamics;aegs_eclipse;Schiff;Bomber;0,0;1;49039;Windows
+Endeavor;MISC;misc_endeavor;Schiff;Science;500,0;5;48052;Windows
+Expanse;MISC;misc_expanse;Schiff;Refining;64,0;1;48060;Windows
+F7A Hornet Mk I;Anvil Aerospace;anvl_hornet_f7a_mk1;Schiff;Medium Fighter;0,0;1;46606;Windows
+F7A Hornet Mk II;Anvil Aerospace;anvl_hornet_f7a_mk2;Schiff;Medium Fighter;0,0;1;47794;Windows
+F7C Hornet Mk I;Anvil Aerospace;anvl_hornet_f7c;Schiff;Medium Fighter;0,0;1;49564;Windows
+F7C Hornet Mk II;Anvil Aerospace;anvl_hornet_f7c_mk2;Schiff;Medium Fighter;0,0;1;48349;Windows
+F7C Hornet Wildfire Mk I;Anvil Aerospace;anvl_hornet_f7c_wildfire;Schiff;Medium Fighter;0,0;1;49646;Windows
+F7C-M Super Hornet Heartseeker Mk I;Anvil Aerospace;anvl_hornet_f7cm_heartseeker;Schiff;Medium Fighter;0,0;2;48882;Windows
+F7C-M Super Hornet Mk I;Anvil Aerospace;anvl_hornet_f7cm;Schiff;Medium Fighter;0,0;2;48896;Windows
+F7C-M Super Hornet Mk II;Anvil Aerospace;anvl_hornet_f7cm_mk2;Schiff;Medium Fighter;0,0;2;47464;Windows
+F7C-R Hornet Tracker Mk I;Anvil Aerospace;anvl_hornet_f7cr;Schiff;Pathfinder;0,0;1;49618;Windows
+F7C-R Hornet Tracker Mk II;Anvil Aerospace;anvl_hornet_f7cr_mk2;Schiff;Pathfinder;0,0;1;48161;Windows
+F7C-S Hornet Ghost Mk I;Anvil Aerospace;anvl_hornet_f7cs;Schiff;Medium Fighter;0,0;1;49569;Windows
+F7C-S Hornet Ghost Mk II;Anvil Aerospace;anvl_hornet_f7cs_mk2;Schiff;Medium Fighter;0,0;1;48029;Windows
+F8C Lightning;Anvil Aerospace;anvl_lightning_f8c;Schiff;Heavy Fighter;0,0;1;48306;Windows
+F8C Lightning Executive Edition;Anvil Aerospace;anvl_lightning_f8c_exec;Schiff;Heavy Fighter;0,0;1;48306;Windows
+Fortune;MISC;misc_fortune;Schiff;Salvage;16,0;1;42983;ja
+Freelancer;MISC;misc_freelancer;Schiff;Freight;66,0;4;45510;Windows
+Freelancer DUR;MISC;misc_freelancer_dur;Schiff;Expedition;36,0;4;45495;Windows
+Freelancer MAX;MISC;misc_freelancer_max;Schiff;Freight;120,0;4;46512;Windows
+Freelancer MIS;MISC;misc_freelancer_mis;Schiff;Gunship;36,0;4;46041;Windows
+Fury;Mirai;misc_fury;Schiff;Snub Fighter;0,0;1;42136;Windows
+Fury LX;Mirai;misc_fury_lx;Schiff;Racing;0,0;1;40719;Windows
+Fury MX;Mirai;misc_fury_miru;Schiff;Snub Fighter;0,0;1;42304;Windows
+G12;Origin Jumpworks;orig_g12;Boden;Touring;2,0;;46912;Windows
+G12a;Origin Jumpworks;orig_g12a;Boden;Assault;0,0;;47633;Windows
+G12r;Origin Jumpworks;orig_g12r;Boden;Racing;0,0;;47068;Windows
+Galaxy;Roberts Space Industries;rsi_galaxy;Schiff;Modular;64,0;6;34298;ja
+Genesis;Crusader Industries;crus_genesis;Schiff;Passenger;0,0;8;33222;Windows
+Gladiator;Anvil Aerospace;anvl_gladiator;Schiff;Bomber;0,0;2;47229;Windows
+Gladius;Aegis Dynamics;aegs_gladius;Schiff;Light Fighter;0,0;1;46924;Windows
+Gladius Pirate Edition;Aegis Dynamics;aegs_gladius_pir;Schiff;Light Fighter;0,0;1;47574;Windows
+Gladius Valiant;Aegis Dynamics;aegs_gladius_valiant;Schiff;Light Fighter;0,0;1;47447;Windows
+Glaive;Esperia;vncl_glaive;Schiff;Medium Fighter;0,0;1;48749;Windows
+Golem;Drake Interplanetary;drak_golem;Schiff;Mining · Starter;0,0;1;45762;Windows
+Golem OX;Drake Interplanetary;drak_golem_ox;Schiff;Freight;64,0;1;45903;Windows
+Guardian;Mirai;mrai_guardian;Schiff;Heavy Fighter;0,0;1;38035;Windows
+Guardian MX;Mirai;mrai_guardian_mx;Schiff;Heavy Fighter;0,0;1;36299;Windows
+Guardian QI;Mirai;mrai_guardian_qi;Schiff;Heavy Fighter · Interdiction;0,0;1;38130;Windows
+Hammerhead;Aegis Dynamics;aegs_hammerhead_gs;Schiff;Gunship;64,0;8;43551;Windows
+Hawk;Anvil Aerospace;anvl_hawk;Schiff;Light Fighter;0,0;1;47760;Windows
+Herald;Drake Interplanetary;drak_herald;Schiff;Data Running;0,0;1;47581;Windows
+Hermes;Roberts Space Industries;rsi_hermes;Schiff;Freight;288,0;2;35350;ja
+HM6 Auxilia;Anvil Aerospace;anvl_auxilia;Boden;Generalist;2,0;1;47032;Windows
+HM6 Ballista;Anvil Aerospace;anvl_ballista;Boden;Anti-Air · Assault;0,0;2;49078;Windows
+HM6 Centurion;Anvil Aerospace;anvl_centurion;Boden;Anti-Air · Assault;0,0;2;46988;Windows
+HM6 Spartan;Anvil Aerospace;anvl_spartan;Boden;Passenger;0,0;1;48497;Windows
+HoverQuad;Consolidated Outland;cnou_hoverquad;Schiff;Racing;0,0;1;49777;Windows
+Hull A;MISC;misc_hull_a;Schiff;Freight;64,0;1;45683;Windows
+Hull B;MISC;misc_hull_b;Schiff;Freight;512,0;2;42393;Windows
+Hull C;MISC;misc_hull_c;Schiff;Freight;4608,0;4;45390;Windows
+Hull D;MISC;misc_hull_d;Schiff;Freight;6912,0;5;40475;Windows
+Hull E;MISC;misc_hull_e;Schiff;Freight;12288,0;5;40020;Windows
+Hurricane;Anvil Aerospace;anvl_hurricane;Schiff;Heavy Fighter;0,0;2;47745;Windows
+Hyūn;Gatac Manufacture;gama_hyun;Schiff;Generalist;32,0;1;42920;Windows
+Idris-M;Aegis Dynamics;aegs_idris_m_pu;Schiff;Frigate;1326,0;28;43198;Windows
+Idris-P;Aegis Dynamics;aegs_idris_p;Schiff;Frigate;1374,0;28;45016;Windows
+Intrepid;Crusader Industries;crus_intrepid;Schiff;Freight · Starter;8,0;1;35753;Windows
+Ironclad;Drake Interplanetary;drak_ironclad;Schiff;Freight;2200,0;7;35689;Windows
+Ironclad Assault;Drake Interplanetary;drak_ironclad_assault;Schiff;Dropship;1440,0;7;35193;Windows
+Javelin;Aegis Dynamics;aegs_javelin;Schiff;Destroyer;5400,0;65;40037;Windows
+Khartu-al;Aopoa;xian_scout;Schiff;Light Fighter;0,0;1;48551;Windows
+Kraken;Drake Interplanetary;drak_kraken;Schiff;Freight · Carrier;3792,0;10;47139;Windows
+Kraken Privateer;Drake Interplanetary;drak_kraken_privateer;Schiff;Carrier · Merchant;768,0;10;47139;Windows
+L-21 Wolf;Kruger Intergalactic;krig_l21_wolf;Schiff;Light Fighter;0,0;1;45022;Windows
+L-22 Alpha Wolf;Kruger Intergalactic;krig_l22_alphawolf;Schiff;Light Fighter;0,0;1;44721;Windows
+Legionnaire;Anvil Aerospace;anvl_legionnaire;Schiff;Dropship;0,0;2;49146;Windows
+Liberator;Anvil Aerospace;anvl_liberator;Schiff;Carrier;400,0;2;37317;Windows
+Lynx;Roberts Space Industries;rsi_lynx;Boden;Touring · Expedition;0,0;2;47404;Windows
+M2 Hercules;Crusader Industries;crus_starlifter_m2;Schiff;Freight;522,0;3;43913;Windows
+M50;Origin Jumpworks;orig_m50;Schiff;Racing;0,0;1;48681;Windows
+M60;Origin Jumpworks;orig_m60;Schiff;Light Fighter;0,0;1;42045;Windows
+M80;Origin Jumpworks;orig_m80;Schiff;Heavy Fighter;2,0;1;43139;ja
+Mantis;Roberts Space Industries;rsi_mantis;Schiff;Light Fighter · Interdiction;0,0;1;48279;Windows
+Marauder;Drake Interplanetary;drak_marauder;Schiff;Medium Fighter;0,0;1;44805;Windows
+Mauler Destroyer;Vanduul;vncl_mauler;Schiff;Destroyer;0,0;19;36146;Windows
+MDC;Greycat Industrial;grin_mdc;Boden;Anti-Air;0,0;1;48565;Windows
+Merchantman;Banu;banu_merchantman;Schiff;Freight · Merchant;2880,0;8;50345;ja
+Mercury Star Runner;Crusader Industries;crus_star_runner;Schiff;Freight · Data Running;114,0;3;46291;Windows
+Meteor;Roberts Space Industries;rsi_meteor;Schiff;Medium Fighter;0,0;1;43159;Windows
+MFC;Greycat Industrial;grin_mfc;Boden;Fabrication;2,0;1;48591;Windows
+MOLE;Argo Astronautics;argo_mole;Schiff;Mining;32,0;4;42198;Windows
+MOTH;Argo Astronautics;argo_moth;Schiff;Salvage;224,0;4;44667;ja
+MPUV;Argo Astronautics;argo_mpuv_1t;Schiff;Freight;0,0;1;48218;Windows
+MTC;Greycat Industrial;grin_mtc;Boden;Assault · Passenger;0,0;1;47961;Windows
+Mule;Drake Interplanetary;drak_mule;Boden;Freight;1,0;1;47303;Windows
+Mustang Alpha;Consolidated Outland;cnou_mustang_alpha;Schiff;Freight · Starter;4,0;1;49120;Windows
+Mustang Beta;Consolidated Outland;cnou_mustang_beta;Schiff;Pathfinder;0,0;1;49135;Windows
+Mustang Delta;Consolidated Outland;cnou_mustang_delta;Schiff;Light Fighter;0,0;1;48872;Windows
+Mustang Gamma;Consolidated Outland;cnou_mustang_gamma;Schiff;Racing;0,0;1;49153;Windows
+Mustang Omega;Consolidated Outland;cnou_mustang_omega;Schiff;Racing;0,0;1;49153;Windows
+Nautilus;Aegis Dynamics;aegs_nautilus;Schiff;Minelayer;64,0;8;49048;Windows
+Nomad;Consolidated Outland;cnou_nomad;Schiff;Freight · Starter;24,0;1;47624;Windows
+Nova;Tumbril;tmbl_nova;Boden;Tank · Assault;0,0;1;46350;Windows
+Nox;Aopoa;xian_nox;Schiff;Racing;0,0;1;49271;Windows
+Nox Kue;Aopoa;xian_nox_kue;Schiff;Racing;0,0;1;50252;Windows
+Odin;Anvil Aerospace;anvl_odin;Schiff;Battlecruiser;6000,0;65;48374;Windows
+Odyssey;MISC;misc_odyssey;Schiff;Expedition;252,0;6;46959;Windows
+Orion;Roberts Space Industries;rsi_orion;Schiff;Mining;384,0;7;44139;Windows
+P-52 Merlin;Kruger Intergalactic;krig_p52_merlin;Schiff;Snub Fighter;0,0;1;47550;Windows
+P-72 Archimedes;Kruger Intergalactic;krig_p72_archimedes;Schiff;Racing;0,0;1;47732;Windows
+Paladin;Anvil Aerospace;anvl_paladin;Schiff;Gunship;4,0;4;37394;Windows
+PELICAN;MISC;misc_raptor_cargo;Boden;Freight;0,0;1;47886;Windows
+Perseus;Roberts Space Industries;rsi_perseus;Schiff;Gunship;96,0;6;33254;Windows
+Pioneer;Consolidated Outland;cnou_pioneer;Schiff;Construction;1000,0;8;45455;Windows
+Pitbull;Drake Interplanetary;drak_pitbull;Schiff;Snub Fighter;0,0;1;44884;Windows
+Polaris;Roberts Space Industries;rsi_polaris;Schiff;Corvette;576,0;12;32359;ja
+Prospector;MISC;misc_prospector;Schiff;Mining;0,0;1;44067;ja
+Prowler;Esperia;espr_prowler;Schiff;Dropship;0,0;2;45252;Windows
+Prowler Utility;Esperia;espr_prowler_utility;Schiff;Freight;32,0;2;43039;Windows
+PTV;Greycat Industrial;grin_ptv;Boden;Passenger;0,0;1;41119;Windows
+Pulse;Mirai;mrai_pulse;Schiff;Assault · Pathfinder;0,0;1;47277;Windows
+Pulse LX;Mirai;mrai_pulse_lx;Schiff;Racing;0,0;1;46952;Windows
+RAFT;Argo Astronautics;argo_raft;Schiff;Freight;192,0;2;43613;Windows
+Railen;Gatac Manufacture;gama_railen;Schiff;Freight;640,0;4;42069;Windows
+Ranger CV;Tumbril;tmbl_ranger_cv;Boden;Touring;0,0;1;48813;Windows
+Ranger RC;Tumbril;tmbl_ranger_rc;Boden;Racing;0,0;1;48821;Windows
+Ranger TR;Tumbril;tmbl_ranger_tr;Boden;Assault;0,0;1;48325;Windows
+RAPTOR;MISC;misc_raptor;Boden;Cleaning;0,0;1;47718;Windows
+Razor;Mirai;misc_razor;Schiff;Racing;0,0;1;48570;Windows
+Razor EX;Mirai;misc_razor_ex;Schiff;Light Fighter · Racing;0,0;1;48619;Windows
+Razor LX;Mirai;misc_razor_lx;Schiff;Racing;0,0;1;48570;Windows
+Reclaimer;Aegis Dynamics;aegs_reclaimer;Schiff;Salvage;420,0;5;45207;ja
+Redeemer;Aegis Dynamics;aegs_redeemer;Schiff;Gunship;2,0;4;43234;Windows
+Reliant Kore;MISC;misc_reliant;Schiff;Freight · Starter;6,0;2;46667;Windows
+Reliant Mako;MISC;misc_reliant_mako;Schiff;Data Running;0,0;2;47021;Windows
+Reliant Sen;MISC;misc_reliant_sen;Schiff;Science;0,0;2;47170;Windows
+Reliant Tana;MISC;misc_reliant_tana;Schiff;Light Fighter;1,0;2;48220;Windows
+Retaliator;Aegis Dynamics;aegs_retaliator;Schiff;Gunship · Modular;0,0;7;43987;Windows
+ROC;Greycat Industrial;grin_roc;Boden;Mining;0,0;1;48674;Windows
+ROC-DS;Greycat Industrial;grin_roc_ds;Boden;Mining;0,0;2;48681;Windows
+S-65 Stingray;Kruger Intergalactic;krig_s65_stingray;Schiff;Medium Fighter;0,0;1;44559;Windows
+Sabre;Aegis Dynamics;aegs_sabre;Schiff;Medium Fighter;0,0;1;48759;Windows
+Sabre Comet;Aegis Dynamics;aegs_sabre_comet;Schiff;Medium Fighter;0,0;1;48690;Windows
+Sabre Firebird;Aegis Dynamics;aegs_sabre_firebird;Schiff;Medium Fighter;0,0;1;46731;Windows
+Sabre Peregrine;Aegis Dynamics;aegs_sabre_peregrine;Schiff;Racing;0,0;1;48190;Windows
+Sabre Raven;Aegis Dynamics;aegs_sabre_raven;Schiff;Medium Fighter · Interdiction;0,0;1;47833;Windows
+Sabre Raven EX;Aegis Dynamics;aegs_sabre_raven_ex;Schiff;Medium Fighter;0,0;1;47858;Windows
+Salvation;Roberts Space Industries;rsi_salvation;Schiff;Salvage · Starter;6,0;1;45687;Windows
+San'tok.yāi;Aopoa;xnaa_santokyai;Schiff;Medium Fighter;0,0;1;40618;Windows
+Scorpius;Roberts Space Industries;rsi_scorpius;Schiff;Heavy Fighter;0,0;2;43688;Windows
+Scorpius Antares;Roberts Space Industries;rsi_scorpius_antares;Schiff;Heavy Fighter;0,0;2;42810;Windows
+Scythe;Vanduul;vncl_scythe;Schiff;Medium Fighter;0,0;1;49236;Windows
+Shiv;Grey's Market;glsn_shiv;Schiff;Heavy Fighter;32,0;2;43569;Windows
+Skylark;Roberts Space Industries;rsi_skylark;Schiff;Snub Fighter;0,0;1;46365;Windows
+SRV;Argo Astronautics;argo_srv;Schiff;Recovery;12,0;1;39865;Windows
+Starfarer;MISC;misc_starfarer;Schiff;Refuelling;291,0;8;44694;Windows
+Starfarer Gemini;MISC;misc_starfarer_gemini;Schiff;Refuelling;291,0;2;42822;Windows
+Starlancer MAX;MISC;misc_starlancer_max;Schiff;Freight;224,0;4;41005;Windows
+Starlancer TAC;MISC;misc_starlancer_tac;Schiff;Gunship;96,0;8;40371;Windows
+Starlite;MISC;misc_starlite;Schiff;Refuelling;0,0;1;43314;Windows
+Stinger;Esperia;vncl_stinger;Schiff;Heavy Fighter;0,0;1;42205;Windows
+Storm;Tumbril;tmbl_storm;Boden;Tank · Assault;0,0;1;42595;Windows
+Storm AA;Tumbril;tmbl_storm_aa;Boden;Tank · Assault;0,0;1;41739;Windows
+STV;Greycat Industrial;grin_stv;Boden;Passenger;0,0;2;49352;Windows
+Syulen;Gatac Manufacture;gama_syulen;Schiff;Pathfinder · Starter;6,0;1;43748;Windows
+Talon;Esperia;espr_talon;Schiff;Light Fighter;0,0;1;47219;Windows
+Talon Shrike;Esperia;espr_talon_shrike;Schiff;Light Fighter;0,0;1;46307;Windows
+Terrapin;Anvil Aerospace;anvl_terrapin;Schiff;Pathfinder;0,0;1;47301;Windows
+Terrapin Medic;Anvil Aerospace;anvl_terrapin_medic;Schiff;Medical;0,0;1;47073;Windows
+Tiburon;Aegis Dynamics;aegs_tiburon;Schiff;Gunship;64,0;7;42364;Windows
+Tyilui;Gatac Manufacture;gama_tyilui;Schiff;Carrier;96,0;4;40897;Windows
+Ursa;Roberts Space Industries;rsi_ursa_rover;Boden;Pathfinder;0,0;2;49371;Windows
+Ursa Fortuna;Roberts Space Industries;rsi_ursa_rover_emerald;Boden;Pathfinder;0,0;2;49180;Windows
+Ursa Medivac;Roberts Space Industries;rsi_ursa_medivac;Boden;Medical;0,0;2;49324;Windows
+UTV;Greycat Industrial;grin_utv;Boden;Passenger;1,0;2;49131;Windows
+Valkyrie;Anvil Aerospace;anvl_valkyrie;Schiff;Dropship;90,0;5;44984;Windows
+Vanguard Harbinger;Aegis Dynamics;aegs_vanguard_harbinger;Schiff;Heavy Fighter · Bomber;0,0;2;47075;Windows
+Vanguard Hoplite;Aegis Dynamics;aegs_vanguard_hoplite;Schiff;Dropship;0,0;2;47145;Windows
+Vanguard Sentinel;Aegis Dynamics;aegs_vanguard_sentinel;Schiff;Heavy Fighter · Interdiction;0,0;2;47072;Windows
+Vanguard Warden;Aegis Dynamics;aegs_vanguard;Schiff;Heavy Fighter;0,0;2;47112;Windows
+Vulcan;Aegis Dynamics;aegs_vulcan;Schiff;Refuelling · Repair;12,0;3;50626;Windows
+Vulture;Drake Interplanetary;drak_vulture;Schiff;Salvage;12,0;1;42192;Windows
+X1;Origin Jumpworks;orig_x1;Schiff;Passenger;0,0;1;47112;Windows
+X1 Force;Origin Jumpworks;orig_x1_force;Schiff;Assault · Passenger;0,0;1;45163;Windows
+X1 Velocity;Origin Jumpworks;orig_x1_velocity;Schiff;Racing;0,0;1;46769;Windows
+Zeus Mk II CL;Roberts Space Industries;rsi_zeus_cl;Schiff;Freight;128,0;3;41204;Windows
+Zeus Mk II ES;Roberts Space Industries;rsi_zeus_es;Schiff;Expedition;32,0;3;41426;Windows
+Zeus Mk II MR;Roberts Space Industries;rsi_zeus_mk_ii_mr;Schiff;Interdiction;16,0;3;15894;Windows

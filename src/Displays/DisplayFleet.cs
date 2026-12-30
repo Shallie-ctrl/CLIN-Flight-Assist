@@ -14,13 +14,13 @@ public sealed class DisplayFleet
     public sealed record Overview(int width,int height,string quality,string page,string theme,Tile[] tiles,string visual="tiles");
     public sealed record Command(string seq,string page,string? copy=null,Tile[]? tiles=null);
     static readonly string[] Ids="speed radar vertical heading altitude shield hull boost h2 fuel gear vtol master power engines weapons coupled doors eta arrival km clock calibration oxygen health food drink balance front back port starboard mode ctlGear ctlVtol ctlDoors ctlPower ctlShields ctlWeapons ctlEngines ctlAtc ctlLights pipWeapons pipShields pipEngines pipCoolers pipRadar".Split();
-    public static readonly string[] Pages={"","flight","landing","combat","quantum","salvage","mining","eva","crew","systems","deck","pips"};
+    public static readonly string[] Pages={"","flight","landing","combat","quantum","salvage","mining","eva","crew","systems","deck","pips","flightdeck"};
     readonly object gate=new();
     readonly Dictionary<string,(long Tick,Overview Data)> previews=new();
     readonly Dictionary<string,(long Tick,Command Value)> commands=new();
     public bool Report(string id,Overview? p)
     {
-        if(p==null||p.visual is not ("tiles" or "ship" or "final" or "hangar")||p.width is <50 or >20000||p.height is <50 or >20000||p.tiles is not {Length:>0 and <=47}||
+        if(p==null||p.visual is not ("tiles" or "ship" or "final" or "hangar" or "flightdeck")||p.width is <50 or >20000||p.height is <50 or >20000||p.tiles is not {Length:>0 and <=47}||
            p.quality is not ("Stabil" or "Unterbrochen" or "Verzögert" or "Schwankend")||p.theme is not ("classic" or "tactical" or "glass" or "minimal")||
            string.IsNullOrEmpty(p.page)||(!Pages.Contains(p.page)&&!(p.page.Length is >1 and <=15&&p.page[0]=='p'&&p.page[1..].All(char.IsAsciiDigit)))||
            p.tiles.Any(t=>t==null||!Ids.Contains(t.id)||t.type is not ("g" or "d" or "b" or "t")||t.size is <0 or >2||
@@ -30,7 +30,8 @@ public sealed class DisplayFleet
     public static Tile[] Preview(Overview p)
     {
         if(p.visual=="tiles")return p.tiles;
-        string[] fields=p.visual=="ship"?new[]{"hull","shield","power","engines","weapons"}:
+        string[] fields=p.visual=="flightdeck"?new[]{"speed","boost","hull","shield","h2","fuel"}:
+            p.visual=="ship"?new[]{"hull","shield","power","engines","weapons"}:
             new[]{"radar","vertical","gear","speed"};
         return fields.Select((key,i)=>new Tile(key,"d",0,i%2,i/2,1,1)).ToArray();
     }

@@ -1,0 +1,89 @@
+﻿Modell;Kennung;Decks;Ziele inkl. Übergänge;Deckverbindungen;Verbundene Zielpaare;Zielpaare gesamt;ID
+400i;orig_400i;2;25;1;231;300;400i
+600i Executive-Edition;orig_600i_executive_edition;3;46;14;444;1035;600i_executive_edition
+600i Explorer;orig_600i;3;46;13;601;1035;600i
+600i Touring;orig_600i_touring;3;48;7;454;1126;600i_touring
+890 Jump;orig_890jump;7;110;23;5146;5989;890_jump
+A1 Spirit;crus_spirit_a1;1;24;0;272;272;a1_spirit
+A2 Hercules;crus_starlifter_a2;3;68;31;1395;2277;a2_hercules_starlifter
+Anvil Valkyrie Liberator;;2;31;1;299;462;anvil_valkyrie_liberator
+Apollo Medivac;rsi_apollo_medivac;1;34;0;458;553;apollo_medivac
+Apollo Triage;rsi_apollo_triage;1;34;0;458;553;apollo_triage
+Asgard;anvl_asgard;2;20;0;70;190;asgard
+Avenger Stalker;aegs_avenger_stalker;1;12;0;64;64;avenger_stalker
+Avenger Titan;aegs_avenger_titan;1;14;0;90;90;avenger_titan
+Avenger Titan Renegade;aegs_avenger_titan_renegade;1;14;0;90;90;avenger_titan_renegade
+Avenger Warlock;aegs_avenger_warlock;1;13;0;65;77;avenger_warlock
+C1 Spirit;crus_spirit_c1;1;26;0;323;323;c1_spirit
+C2 Hercules;crus_starlifter_c2;3;56;27;870;1540;c2_hercules_starlifter
+Carrack;anvl_carrack;5;133;27;7511;8777;carrack
+Carrack Expedition;;5;138;30;6958;9450;carrack_expedition
+Caterpillar;drak_caterpillar;2;51;1;989;1273;caterpillar
+Caterpillar Pirate;;2;51;1;989;1273;caterpillar_pirate
+Clipper;drak_clipper;3;30;3;430;430;clipper
+Command Module;;2;24;1;273;273;command_module
+Constellation Mk IV Andromeda;rsi_constellation_andromeda_gs;2;27;0;299;349;rsi_constellation_mk_iv_andromeda
+Constellation Mk IV Aquila;rsi_constellation_aquila_gs;1;26;0;323;323;rsi_constellation_mk_iv_aquila
+Constellation Mk IV Phoenix;rsi_constellation_phoenix_gs;2;30;1;206;433;rsi_constellation_mk_iv_phoenix
+Constellation Mk IV Taurus;rsi_constellation_taurus_gs;1;26;0;321;321;rsi_constellation_mk_iv_taurus
+Constellation Mk V Centaurus;rsi_constellation_mk5_centaurus;3;61;8;1226;1826;rsi_constellation_mk_v_centaurus
+Constellation Phoenix Emerald;;2;15;0;16;103;constellation_phoenix_emerald
+Corsair;drak_corsair;1;35;0;594;594;corsair
+Cutlass Black;drak_cutlass_black;1;24;0;272;272;cutlass_black
+Cutlass Blue;drak_cutlass_blue;1;27;0;319;345;cutlass_blue
+Cutlass Red;drak_cutlass_red;1;28;0;344;371;cutlass_red
+Cutlass Steel;drak_cutlass_steel;1;41;0;816;816;cutlass_steel
+Cutter;drak_cutter;1;16;0;113;113;cutter
+Cutter Rambler;drak_cutter_rambler;1;13;0;74;74;cutter_rambler
+Cutter Scout;drak_cutter_scout;1;10;0;44;44;cutter_scout
+Defender;banu_defender;1;12;0;66;66;defender
+Fortune;misc_fortune;1;16;0;117;117;fortune
+Freelancer;misc_freelancer;1;23;0;188;248;freelancer
+Freelancer DUR;misc_freelancer_dur;1;24;0;210;273;freelancer_dur
+Freelancer MAX;misc_freelancer_max;1;22;0;228;228;freelancer_max
+Freelancer MIS;misc_freelancer_mis;1;24;0;273;273;misc_freelancer_mis
+Galaxy;rsi_galaxy;2;59;6;1539;1709;rsi_galaxy
+Hammerhead;aegs_hammerhead_gs;3;86;10;1892;3653;hammerhead
+Hermes;rsi_hermes;1;26;0;321;321;hermes
+Hull A;misc_hull_a;1;14;0;91;91;hull_a
+Hull B;misc_hull_b;1;29;0;403;403;hull_b
+Hull C;misc_hull_c;3;28;0;137;378;hull_c
+Idris-M;aegs_idris_m_pu;9;218;33;20102;23652;idris_m
+Idris-P;aegs_idris_p;9;221;32;20912;24309;idris_p
+Intrepid;crus_intrepid;1;19;0;148;166;intrepid
+Ironclad;drak_ironclad;4;96;17;3486;4558;ironclad
+Ironclad Assault;drak_ironclad_assault;5;102;28;4187;5151;ironclad_assault
+M2 Hercules;crus_starlifter_m2;3;62;29;1286;1891;m2_hercules_starlifter
+Mercury Star Runner;crus_star_runner;2;49;5;1173;1173;mercury_star_runner
+MOLE;argo_mole;2;34;1;486;551;mole
+MOTH;argo_moth;2;34;0;366;543;moth
+Nomad;cnou_nomad;1;17;0;105;135;nomad
+Origin 600i 2951 BIS;;3;49;17;569;1176;origin_600i_2951_bis
+Paladin;anvl_paladin;2;36;1;560;629;paladin
+Perseus;rsi_perseus;3;72;11;1900;2553;perseus
+Polaris;rsi_polaris;4;111;21;4951;6104;polaris
+Prowler;espr_prowler;2;27;1;298;348;prowler
+Prowler Utility;espr_prowler_utility;2;25;1;130;296;prowler_utility
+RAFT;argo_raft;2;30;6;403;432;raft
+Railen;gama_railen;3;61;9;1651;1828;railen
+Reclaimer;aegs_reclaimer;4;84;16;729;3478;reclaimer
+Redeemer;aegs_redeemer;2;30;2;324;433;redeemer
+Retaliator;aegs_retaliator;1;39;0;737;737;retaliator
+Shiv;glsn_shiv;1;20;0;190;190;shiv
+SRV;argo_srv;1;12;0;61;61;srv
+Starfarer;misc_starfarer;4;82;9;1506;3319;starfarer
+Starfarer Gemini;misc_starfarer_gemini;4;100;12;2778;4939;starfarer_gemini
+Starlancer MAX;misc_starlancer_max;3;66;24;2079;2144;starlancer_max
+Starlancer TAC;misc_starlancer_tac;2;62;14;948;1886;starlancer_tac
+Starlite;misc_starlite;1;18;0;149;149;starlite
+Syulen;gama_syulen;1;13;0;33;77;syulen
+Tiburon;aegs_tiburon;3;61;9;735;1828;tiburon
+Tyilui;gama_tyilui;3;63;8;1154;1951;tyilui
+Valkyrie;anvl_valkyrie;2;31;1;299;462;valkyrie
+Vanguard Harbinger;aegs_vanguard_harbinger;1;16;0;119;119;vanguard_harbinger
+Vanguard Hoplite;aegs_vanguard_hoplite;1;16;0;119;119;vanguard_hoplite
+Vanguard Sentinel;aegs_vanguard_sentinel;1;17;0;135;135;vanguard_sentinel
+Vanguard Warden;aegs_vanguard;1;16;0;119;119;vanguard_warden
+Vulture;drak_vulture;2;19;1;148;166;vulture
+Zeus Mk II CL;rsi_zeus_cl;1;30;0;301;433;zeus_mk_ii_cl
+Zeus Mk II ES;rsi_zeus_es;1;30;0;301;433;zeus_mk_ii_es

@@ -1,3 +1,119 @@
+# Flight Assist 0.5.44 · 30.12.2026
+
+## Ship Commander
+
+Aufbau auf 0.5.43. Implementiert als zusätzlicher Bereich der bestehenden Anzeige. Die verfügbaren Messdaten des geprüften Betrachters sind als unabhängiges begehbares Raster für 88 Varianten auf 190 Decks eingebettet. Alle bisherigen Außenmodelle, Ansichten, lokalen Stationsvorschläge, SDK-Sperren, Kopplungspfade und die Trennung von Mietserver und Ausfallhost bleiben erhalten. Siehe COMMANDER.md für Bedienung, Quellen, Datenumfang und Grenzen.
+
+Die Crew ruft einen gemeinsamen Einsatz pro Raum über den vorhandenen Host ab. Der PC gibt Eingaben pro Sitzung frei. Der Host überprüft Sitzung, Revision, Rolle und Ziel. Nur manuell gespeicherte Besatzungsprofile überleben den Hostneustart. Die Geräte können keine Spielaktionen über diesen Kanal senden. Die Windows-Testfassung nutzt Desktop0544T1 mit Layoutübernahme aus 0.5.43. Die veröffentlichte Fassung arbeitet weiter im bisherigen Profil. Kein Push oder Servereingriff.
+
+Status **Implementiert**, lokal automatisiert geprüft. Echte Bordinnenräume, die T80-Hardware, Windows-Laufzeit und mehrteilige Internet-Sitzung stehen zur Abnahme aus. Vor öffentlicher Verteilung die Bedingungen für die abgeleiteten Community-Daten klären. Arbeitsstand, Grenzen, Folgeaufgaben und Testergebnisse stehen in PROJECT_STATUS.md, KNOWN_ISSUES.md, ROADMAP.md und TEST_RESULTS.md.
+
+---
+
+# Flight Assist 0.5.43 · 30.12.2026
+
+## Modellbibliothek und sechs zusätzliche Rubriken
+
+Auf Basis von 0.5.42 wurden alle vorliegenden FleetYards-Außenmodelle mit den zugehörigen Lichtdaten in Flight Assist eingebettet. Die App bleibt eigenständig. Es werden nur statische Projektinhalte aus THE HUB Alpha 167 wiederverwendet. Quellhinweise stehen in NOTICE. Die lokalen Daten und Freigaben früherer Installationen bleiben im normalen Profil. Die Testkopie Desktop0543T1 hat eigene Zugänge. Monitorlayouts und ausgewählte Einstellungen können aus vorigen Profilen übernommen werden.
+
+Die acht Einträge der unteren Leiste sind Flight, Missionen, Karte, Finder, Industrie, Kamera, Crew Planner und Mehr. Der bisherige Einstieg über Displays und die Seitensteuerung auf dem PC bleiben erhalten. Die Anzeigen nutzen die bestehende Kopplung. Der PC liefert ein einzelnes Modell nach Index. Die eingebetteten Kataloge enthalten keine verbundenen Spieler. Missionsdetails werden nur nach eigener Freigabe weitergegeben. Der Spielzustand und das betrachtete Galeriemodell bleiben getrennt.
+
+Status **Implementiert**, lokal automatisiert geprüft. Eine Abnahme auf dem echten T80 und in Star Citizen steht aus. Die vier alten Modellformen bleiben Rückfalloption. Es gibt keine Übertragung einer Spielkamera. Alle neuen SDK-Anforderungen verlangen eine zweite Bestätigung. Keine Aktionsketten. Build, Installer, regulärer Profilpfad und Tray-Symbol bleiben erhalten. Der Crew-Link-Hauptserver ist weiterhin nicht installiert. Kein GitHub-Push, Tag oder Release.
+
+---
+
+# Flight Assist 0.5.42 · 30.12.2026
+
+## Flight Deck vor der Servereinrichtung
+
+Ausgangspunkt ist das unveränderte Quellpaket 0.5.41. Flight Deck ist eine zusätzliche Seite für Tablet, Handy und Monitor. Die bisherigen Kachelseiten, Profile, die vier Designs, das Tray-Symbol und der normale Profilpfad bleiben bestehen. Die getrennte Windows-Testkopie verwendet Desktop0542T1. Sie kann vorhandene Monitorlayouts aus älteren Profilen übernehmen. Gerätezugänge und Steuerrechte müssen im Testprofil neu vergeben werden.
+
+Die Telemetrie wird in DisplayFeed gefiltert, Berechtigungen liegen in DisplayAccess und die manuelle Befehlsauswahl in Deck. Das eingebettete Panel enthält die neuen Instrumente und lokalen 3D-Modelle. DisplayFleet und der PC-Manager kennen flightdeck als Ziel. Die vorhandenen Pfade für Crew, Pips, Hangar und die Serverreserve bleiben erhalten. Keine direkte Verbindung zwischen Tablet und Mietserver.
+
+Status **Implementiert**. Die automatisierten Prüfungen stehen in TEST_RESULTS.md. Die Abnahme am T80 und im Spiel ist noch offen. Das Vorbild dient als Gestaltungsvorlage. Originalmodelle und Spielwerte für einzelne geschädigte Bauteile sind nicht enthalten. Keine automatischen SDK-Aktionsketten. Kein Push, Tag, Release oder Servereingriff.
+
+---
+
+# Flight Assist 0.5.41 · 30.12.2026
+
+Der Quellstand basiert auf dem unveränderten Paket 0.5.40. Keine Veröffentlichung und kein Eingriff am Mietserver. Abgenommenes Programmsymbol, Schiffs-Tray, reguläre Profilpfade, Installer und Deployment bleiben bestehen. Die Internetfunktion ist ein separater freiwilliger Datenweg. Kein externer Dienst, kein Drittanbieter-Konto, keine neue SDK-Aktion. Für den Ubuntu-Mietserver ist das Paket FlightAssist-0.5.41-CrewServer-Ubuntu.zip vorgesehen. CLARA und ihre Dateien bleiben unberührt.
+
+## Crew Link einrichten
+
+1. Im Hauptmenü **Crew Link** öffnen. Der Bereich ist freiwillig. Ohne Verbindung werden keine Crew-Werte übertragen. Die eigenständige Windows-Testversion hat ein eigenes Profil und übernimmt keine Gerätezugänge aus der Installation.
+2. Mietserver als Hauptserver. FlightAssist-0.5.41-CrewServer-Ubuntu.zip vollständig entpacken. MIETSERVER.cmd unter Windows prüft über SSH zuerst nur Ubuntu, systemd und TCP 38441. Upload und Installation einzeln bestätigen. ANLEITUNG.md erklärt den manuellen Weg, den Port und die Wiederherstellung. Am PC den Rufnamen eintragen und „Zugang auf diesem PC merken“ wählen. Persönliche Leitungseinladung aus Leitung.txt einfügen, „Beitreten“ und Host-ID prüfen. Diesen Code nie an Mitspieler schicken. Für Gäste am verbundenen Hauptserver unter „Crew erstellen und Gäste einladen“ je eine Einladung erzeugen.
+3. PC für Ausfälle vorbereiten. In einer eigenen Einrichtungsrunde am vorgesehenen PC „Crew erstellen und Gäste einladen“ öffnen. Einen eindeutigen Crewnamen, 2 bis 32 Plätze und TCP-Port wählen. „Host starten“ und alle Geräte einmal zusätzlich koppeln. Nach dem Speichern auf „Host stoppen“ klicken. Ein gespeicherter PC-Ersatzhost startet erst nach zwei Verbindungsfehlern des Hauptservers, wenn die Kombination wie in Schritt 6 gewählt wurde. Flight Assist muss auf dem PC laufen. Eine von außen erreichbare Adresse und ein erreichbarer Port sind erforderlich. Der automatische Ersatzstart fordert keine Routerfreigabe an.
+4. **Einladen**. Am PC-Host unter „Netz prüfen“ die verfügbaren lokalen Adressen prüfen. Im LAN die erreichbare LAN-Adresse, über Internet die von außen erreichbare Adresse oder den DNS-Namen ohne URL und Port eintragen. IPv6 ohne Klammern angeben. Der Host muss erreichbar sein. Der Haken für NAT-PMP erlaubt am kompatiblen lokalen IPv4-Router eine befristete Freigabe. Unter Ubuntu mit öffentlicher IP nur den Crew-Port gezielt freigeben. „Einladung erstellen“ wählen und den Code privat an genau einen Gast geben. Zehn Minuten gültig. Ein Hostwechsel erfordert eine getrennte Kopplung.
+5. **Beitreten**. Rufnamen eintragen, bei Bedarf Zugang merken, Code einfügen, Ziel und Host-ID prüfen und den Beitritt bestätigen. Gäste warten bis zu zwei Minuten auf die Leitung. Die Leitung bestätigt die Anfrage im Bereich Mitglieder. „Einmal zulassen“ gilt für die laufende Hostsitzung. „Dauerhaft vertrauen“ gilt auch nach dem Neustart. Die Gegenseite muss zum Wiederverwenden ihren Zugang ebenfalls merken. Ein Zugang gehört zum jeweiligen Profil. Bei einem neuen Profil zuerst den alten Zugang unter Mitglieder entfernen oder einen anderen Rufnamen verwenden.
+6. Ausfallschutz. Auf jedem PC „Neu laden“, links unter Hauptserver den Mietserver wählen. Rechts unter Ausfallschutz wählt die Leitung „Dieser PC“, alle Gäste wählen den vorher gekoppelten Ersatz-PC. „Automatisch wiederverbinden“ einschalten und mit „Verbinden“ übernehmen. Sperre oder Zertifikatsfehler führen zu keinem Wechsel. Der Ersatz ist ein eigener Raum. Rechte, Notrufe, Antworten und Checklisten werden nicht zwischen Hosts übertragen. Die Teilnehmer können bei Netzproblemen vorübergehend in getrennten Räumen sein. Gemeinsam über „Verbinden“ zum Mietserver zurückkehren, danach auf dem PC der Leitung „Host stoppen“ wählen.
+7. **Bei Programmstart**. Für einen gespeicherten externen Server „Beim Start anmelden“ ausdrücklich bestätigen. „Autostart aus“ beendet die automatische Anmeldung. Jede neue Programmsitzung beginnt mit ausgeschalteter Freigabe von Vitalwerten, Pilotendaten, Kanal und Zusatzanzeigen. „Lokal vergessen“ löscht den Zugang am PC. Die Leitung kann Geräte entfernen oder sperren. „Entfernen“ hebt auch eine Sperre auf. Bei verlorenen Zugangsdaten immer am Host widerrufen.
+8. **Werte teilen**. Die Crew sieht Rufname, Rolle und gemeinsame Aktionen. Weitere Daten einzeln freigeben. Medic zeigt vorhandene Spielwerte. Für Flotte geben die Piloten ihre Schiffsdaten frei. Für automatische Zuordnung in der deutschen Spielversion müssen Pilot und Besatzung „Schiffskanal abgleichen“ wählen, den Bordcomputer aktivieren und vor Betreten des Schiffs die laufende Game.log auswählen. Nur ein eindeutig passender Pilot mit gleichem Kanal wird zugeordnet. Ein Kontakt im Spiel ohne Crew Link ist nicht sichtbar.
+9. **Start und Hilfe**. Die Leitung vergibt Rollen, startet eine Bereitschaftsabfrage und ergänzt Aufgaben. Alle können antworten, Aufgaben abhaken und ihren Notruf senden oder aufheben. Unter „Warntöne“ nach ops.crew suchen. Crew-Meldungen verwenden die vorhandene Stimme und den Warnton-Designer. Automatische Hinweise sind Spielhinweise. Ein Crew-Notruf löst keine Spielaktion aus. Bei weniger als vollständigen Daten bleibt ein Strich.
+10. **T80 und zweiter Monitor**. Auf dem PC „Crew auf eigenen Zusatzanzeigen“ aktivieren. Damit erhalten alle eigenen verbundenen Zusatzanzeigen die Crew-Ansicht. Bestehende Browser einmal neu laden, unten zu Crew wechseln. Die Unterseiten Übersicht, Medic, Flotte und Checkliste sind schreibgeschützt. „Eigene Werte“ bringt das ursprüngliche Layout zurück. Das kleine PC-Overlay mit der linken Maustaste bewegen, rechts schließen.
+11. **Zuerst testen**. FlightAssist-0.5.41-Crew-Link.html im Browser öffnen. Diese Vorschau ist eine Simulation mit vier Mitgliedern, zwei Schiffen und einem Notruf. Für die Verbindung zwischen verschiedenen Internetanschlüssen einen echten Gast einladen. Keine Ports des Tablet-Servers, der Spieltelemetrie oder des Control Decks ins Internet öffnen.
+
+## Technische Übergabe
+
+Transport, Raum, Zugänge, Server und NAT-PMP liegen in src/CrewLink. src/OperationsCrew.cs enthält Telemetrie, Freigaben, Ansagen und die reduzierte Anzeige. Die Oberfläche sitzt in src/MainWindow.Crew.cs und src/Displays/Panel.html. Der eigenständige Dienst verwendet dasselbe Protokoll und denselben Host. Anleitung unter CrewServer/ANLEITUNG.md. Tests unter tests/CrewLinkTests.cs, CrewServer/Smoke.py und tools/DisplayCheck/crewlink.py. Der normale Build bleibt unverändert. Die Serverausgabe wird separat gebaut. Lokale Nachweise, Grenzen und ausstehende Praxisabnahme sind in TEST_RESULTS.md und KNOWN_ISSUES.md dokumentiert.
+
+---
+
+# Flight Assist 0.5.40 · 30.12.2026
+
+## Begrüßung und Rückkehr einrichten
+
+1. Oben „Ansagen aktiv“ einschalten. **Copilot → Begrüßung** öffnen, „Erste Begrüßung“ aktivieren, nur den Rufnamen eintragen und speichern. Für „Willkommen an Bord der Asgard, Commander Entrophie.“ die deutsche Sprache einstellen, Schiffsmodell aktivieren und Entrophie eintragen. Im Privatmodus entfallen beide Namen.
+2. „Begrüßung vorhören“ nutzt ohne erkannten Sitz die Asgard. Die Hörprobe ändert den Besuchsverlauf nicht. Auch die siebte der acht Hörproben übernimmt den Rufnamen. Im Voice Studio sind welcome.first und welcome.return einzeln auswählbar. Bei einer Abweichung die eigene Lautschrift und die Textvorlage im Voice Studio prüfen. Ohne eSpeak NG buchstabiert Piper unbekannte lateinische Rufnamen.
+3. Für eine frühe Ansage „Schon beim Beitritt zum Schiffskanal begrüßen“ aktivieren. Direkt daneben „Game.log wählen“ anklicken und die laufende Datei der aktiven Star-Citizen-Installation wählen. Der Bordcomputer muss aktiviert bleiben. Der Leser beginnt am Dateiende. Ein bereits vor dem Start erfolgter Beitritt löst keine nachträgliche Ansage aus.
+4. Eine neue deutsche HUD-Meldung zum Beitritt in einen erkannten Schiffskanal kann die Begrüßung bereits vor dem Pilotensitz auslösen. Ohne passenden Kanal genügt weiterhin der Wechsel von zu Fuß oder EVA zum bestätigten Pilotensitz. Die Automatik wiederholt den Gruß beim anschließenden Hinsetzen nicht.
+5. „Kurze Rückkehransage“ optional aktivieren und z. B. fünf Minuten wählen. Für den Kanal gilt die Zeit zwischen Verlassen und erneutem Beitritt. Bei der Sitzautomatik zählt die Zeit außerhalb des Sitzes. Bei kürzerer Pause bleibt es still. Ein späterer Besuch desselben Modells erhält höchstens „Willkommen zurück.“
+6. Bleibt es still, Status unter der Begrüßung prüfen. Zusätzlich unter Warntöne die Ausgabe für Begrüßung und Rückkehr, den adaptiven Copiloten und das aktive Profil kontrollieren. Wichtige Warnungen haben Vorrang.
+
+## Crew am Tablet
+
+Unten zu **Crew** wischen. Die Anzeige zeigt deine eigenen Werte. Die Sitzrolle, der Puls und die Körpertemperatur stehen bei verfügbarem Signal oben. Gesundheit, Sauerstoff, Wasser und Nahrung erscheinen im Standardlayout. Selbst erstellte Layouts bleiben erhalten. Striche bedeuten fehlende oder unplausible Werte. Wenn noch der alte Tab geöffnet ist, lade ihn einmal neu. Das mitgelieferte SDK liefert keine Liste der Party-Mitglieder und keine Vitalwerte anderer Spieler.
+
+## Übergabe
+
+Status implementiert und lokal geprüft. Das Windows-Spiel mit dem tatsächlichen Gerät ist noch abzunehmen. Die bestehende Infrastruktur für Deployment, HTTPS, Kopplung und Ordnerwahl bleibt erhalten. Der neue Testprofilname lautet FlightAssist-Desktop0540T1.
+
+OperationsShipChannel.cs verarbeitet ausschließlich neue deutsche HUD-Meldungen aus der lokalen Game.log. OperationsGreetings.cs vereinigt die Auslöser. Aus der Kanalbezeichnung wird nur ein Katalogmodell übernommen. Der Besitzer ist weder ein Rufname noch ein Nachweis einer Besatzung. Die Ansage verwendet die konfigurierte Stimme. Personenbezogene TTS-Ausgabe bleibt temporär. Das lokale Feld „Letzte Ansage“ kann den Rufnamen anzeigen. Beim Aktivieren des Privatmodus wird er ausgeblendet. Im Audio-Protokoll bleibt die Standardfassung anonym.
+
+Der Browser erhält ausschließlich freigegebene Einzelwerte. Die eigene Rolle und die eigenen Vitalwerte sind keine Party-Schnittstelle. Nächste Schritte und offene Prüfungen stehen in ROADMAP.md und TEST_RESULTS.md.
+
+---
+
+# Flight Assist 0.5.39 · 30.12.2026
+
+## Nach einer Pause ohne QR-Code zurück ins Cockpit
+
+Unter **Displays → Tablet und Handy** die bisherige private PC-Adresse wählen. Das Heimnetz starten und bei einem Update die geöffnete Seite am Tablet einmal neu laden. Die reguläre Installation nutzt weiterhin das vorhandene Profil. Bei gültiger Kopplung genügt die normale HTTPS-Adresse als Lesezeichen. Einen QR-Code brauchst du nur zum Koppeln.
+
+| Einstellung | Wirkung |
+| --- | --- |
+| Heimnetz bei Programmstart automatisch starten | Gilt für den PC. Flight Assist wartet auf die ausgewählte private IP, auch wenn WLAN erst später bereit ist. |
+| Vertrauenswürdiges Gerät merken | Auf eigenen Geräten aktivieren. Der Browser erneuert die bestehende Kopplung bei Nutzung. |
+| Automatisch wiederverbinden | Ein offener Tab verbindet sich nach einem Ausfall wieder. Mit gemerktem Gerät auch nach einem bewussten Heimnetz-Stopp. |
+| Control Deck merken | Erlaubt nach dem Start wieder manuelle SDK-Eingaben auf diesem Gerät. |
+| Pips dauerhaft erlauben | Erlaubt getrennt davon manuelle Pip-Tasten unter Energie → Spiel. |
+| Letzte Ansicht wiederherstellen | Öffnet die eigene Seite und bei gemerkten Geräten auch die zuletzt gewählte Spielansicht. Automatik und PC-Zuweisungen haben Vorrang. |
+
+Beide Steuerrechte sind anfangs aus. Für temporäre Freigaben genügen „Steuerung“ und „Pips im Spiel“. Ein abgewähltes Recht erlischt sofort. „Alle sperren“ entfernt auch gespeicherte Steuerrechte. „Zugriff entziehen“ entfernt die Kopplung dieses Geräts. Neue Kopplungen übernehmen keine Steuerrechte. Wer das Tablet in die Hand bekommt, kann die dort freigegebenen Funktionen nutzen.
+
+**Schnelltest** · Auf dem Tablet manuell eine Seite wählen. Flight Assist beenden, neu starten und den Tab auf dem Tablet wieder in den Vordergrund holen. Die Verbindung soll ohne erneutes Scannen zurückkehren. Bei geschlossenem Browser das Lesezeichen öffnen. Für eine eigene Schrittfolge unter Hilfe die Displays-Tour öffnen und „Heimnetz merken“ wählen.
+
+**Begrüßung und Crew** · Copilot → Begrüßung öffnet direkt die Einstellungen im Voice Studio. „Entrophie“ als Rufnamen eintragen und die Ansage vorhören. Auf dem Zusatzdisplay unten seitlich zur Seite Crew wischen. Dort stehen deine eigenen Vitalwerte und bei bekannter Sitzrolle oben Pilot, Schütze oder Crew.
+
+## Stand und Übergabe
+
+Alle sechs Funktionen sind implementiert und lokal geprüft. Die Abnahme mit Windows, Spiel und T80 steht aus. Die Schalter pro Gerät liegen bei der bestehenden Kopplung in Displays/devices.json. Der Autostart bleibt in Displays/settings.json. Keine Steuerrechte aus dem Browser oder aus Displayprofilen einlesen. Nur die beiden explizit gespeicherten Freigaben eines vertrauenswürdigen Geräts beim Start wieder anwenden. Keine Bestätigung, Taste oder Befehlsfolge wiederholen.
+
+DisplayStartup wartet im Abstand von fünf Sekunden auf dieselbe private IP. MainWindow.DisplayMemory verbindet den Start mit den Geräteschaltern. DisplayAccess speichert Änderungen vor dem Aktivieren. DisplayServer sendet Einstellungen über den vorhandenen Ereignisstrom. Panel.html trennt Wiederverbindung, Pause und Widerruf. Die portable Ausgabe nutzt FlightAssist-Desktop0539T1. Reguläres Windows-Profil, Installationsort, HTTPS-Identität und Deploymentprüfung bleiben erhalten.
+
+Die Tests stehen in TEST_RESULTS.md. Als Nächstes auf Windows das Update mit bestehender Kopplung und einem zunächst getrennten Netz prüfen. Es wurde kein GitHub-Release erstellt.
+
+---
+
 # Flight Assist 0.5.38 · 30.12.2026
 
 Im Windows-Lauf für v0.5.37 brach die Prüfung beim erneuten Export des RSA-Schlüssels in DisplayIdentity.cs ab. Der direkte PKCS#8-Export in ServerIdentity wurde entfernt. Die Prüfung des vorhandenen PFX-Pakets ermittelt die öffentliche Stamm- und Serveridentität. Nach dem Schließen des Prüfvorgangs lädt der Displayserver das ursprüngliche Paket unter Windows mit UserKeySet. Der Server darf nur mit dem zuvor geprüften Zertifikat und vorhandenem privatem Schlüssel starten. Keine Änderung des Speicherformats oder der Tablet-Dateien. Die Überprüfung von IP, Vertrauenskette und Kopplung bleibt aktiv.

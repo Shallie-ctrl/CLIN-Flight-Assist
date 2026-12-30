@@ -45,7 +45,7 @@ public partial class MainWindow
         var group=Choices(controls,CopilotPhase.Labels,Math.Max(0,Array.IndexOf(CopilotPhase.Phases,groups.Active)),_=>updateFleetPick?.Invoke());
         string Name()=>CopilotPhase.Phases[group.SelectedIndex];
         Info23(controls,"Ziel");controls.Children.Add(fleetTarget);
-        var page=Choices(controls,new[]{"Eigene Automatik"}.Concat(CopilotPhase.Labels).Append("Systeme").Append("Control Deck").Append("Energie").ToArray(),0,_=>{});
+        var page=Choices(controls,new[]{"Eigene Automatik"}.Concat(CopilotPhase.Labels).Append("Systeme").Append("Control Deck").Append("Energie").Append("Flight Deck").ToArray(),0,_=>{});
         string? Selected(ComboBox c)=>(c.SelectedItem as ComboBoxItem)?.Tag as string;
         updateFleetPick=()=>{if(Selected(fleetTarget) is string id)page.SelectedIndex=Math.Max(0,Array.IndexOf(DisplayFleet.Pages,groups.Page(Name(),id)));};
         fleetTarget.SelectionChanged+=(_,_)=>updateFleetPick();
@@ -106,7 +106,7 @@ public partial class MainWindow
             var card=new StackPanel{Width=278,Margin=new Thickness(5)};thumbnails.Children.Add(card);
             var view=fleetControl.Latest(id);
             if(view==null){Info23(card,name+" · warte auf Gerät");continue;}
-            var title=view.visual switch{"ship"=>"Schiffsübersicht","final"=>"Endanflug","hangar"=>"Hangar Assist",_=>view.page};
+            var title=view.visual switch{"flightdeck"=>"Flight Deck","ship"=>"Schiffsübersicht","final"=>"Endanflug","hangar"=>"Hangar Assist",_=>view.page};
             Info23(card,name+"   "+view.width+" × "+view.height+"\n"+view.quality+" · "+title+" · "+view.theme);
             var cells=DisplayFleet.Preview(view);
             var canvas=new Canvas{Width=264,Height=148,Background=Brushes.Black,ClipToBounds=true};card.Children.Add(canvas);

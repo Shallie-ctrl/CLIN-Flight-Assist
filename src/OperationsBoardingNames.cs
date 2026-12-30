@@ -41,10 +41,11 @@ public static class BoardingModel
 
 public sealed record BoardingNames(string Model,string Callsign)
 {
-    internal static bool KnownCallsign(string name)=>name==""||name.Equals("Entrophie",StringComparison.OrdinalIgnoreCase);
+    public bool SpellUnknown {get;init;}
     public string? Phones(bool de)
     {
-        if(!KnownCallsign(Callsign))return null;
+        var name=CallsignVoice.Phones(Callsign,de,SpellUnknown);
+        if(name==null)return null;
         string aboard=de?"vɪlkˈɔmən an bˈɔʁt":"wˈɛlkəm ɐbˈɔːɹd";
         if(Model!="")
         {
@@ -55,7 +56,7 @@ public sealed record BoardingNames(string Model,string Callsign)
             aboard+=article+model;
         }
         aboard+=de?", kəmˈændɜ":", kəmˈændɚ";
-        if(Callsign!="")aboard+=de?" ɛntroːfˈiː":" ɛntɹoʊfˈiː";
+        if(name!="")aboard+=" "+name;
         return aboard+".";
     }
 }

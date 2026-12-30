@@ -39,7 +39,7 @@ internal static class ModelGreetingTests
         }
         check(Greeting.Call(Greeting.Return,"Entrophie","Asgard")==Greeting.Call(Greeting.Return),"return unchanged");
         check(Greeting.Call(Greeting.First,"Entrophie","").German=="Willkommen an Bord, Commander Entrophie.","no model manual");
-        check(Greeting.Call(Greeting.First,"Pilot","M80",true).German=="Willkommen an Bord der M80, Commander.","unavailable callsign preserves model");
+        check(Greeting.Call(Greeting.First,"Pilot","M80",true).German=="Willkommen an Bord der M80, Commander Pilot.","offline callsign preserves model");
         check(Greeting.Call(Greeting.First,"Entrophie","Unknown Model",true).German=="Willkommen an Bord, Commander Entrophie.","unavailable ship preserves callsign");
         var custom=Greeting.Call(Greeting.First,"Pilot","Twilight");
         check(Greeting.Sound(custom,custom.German,true)=="free:"+custom.German,"free names when eSpeak is enabled");

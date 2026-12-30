@@ -105,7 +105,7 @@ public partial class MainWindow
     private WaveOutEvent? output;
     private RawSourceWaveStream? source;
     private int serial;
-    private bool busy;
+    private bool busy,lastWasGreeting;
     private double finishedVoice=-100,lastPause=.2;
     private (long Epoch,string Route)? jumpVoice;
     private int activeRank;
@@ -169,10 +169,13 @@ public partial class MainWindow
         StopSpeech();
         lastPause=edit.Pause/1000d;
         int id=serial;busy=true;activeRank=preview?0:VoicePolicy.Rank(a);speakingKey=a.Key;
-        flightAudio=!preview && a.Key!="online" && !a.Key.StartsWith("ops.") && !Cue.ById.ContainsKey(a.Key);
+        flightAudio=!preview && !Greeting.Is(a.Key) && a.Key!="online" && !a.Key.StartsWith("ops.") && !Cue.ById.ContainsKey(a.Key);
         liveAudio=!preview && !demo && a.Key!="online";
         string display=a.Key=="ops.Hangar.start"?"Hangar Assist":a.Key=="ops.Trainer"?"Flugtrainer":Greeting.Is(a.Key)?(german?Greeting.Call(a.Key).German:Greeting.Call(a.Key).English):phrase;
-        LastText.Text=display;
+        // Keep the log anonymous. The local user can verify the exact spoken phrase.
+        if(a.CrewPerson!=null)display="Crew Link · "+a.Key[9..];
+        lastWasGreeting=Greeting.Is(a.Key)||a.CrewPerson!=null;
+        LastText.Text=lastWasGreeting&&PrivateView.IsChecked!=true?phrase:display;
         var logPhrase=(preview?"TEST: ":demo?"SIM: ":"")+display;
         try
         {
@@ -288,9 +291,10 @@ public partial class MainWindow
             if(pinned!=null&&route!=pinned)throw new IOException("Quantum · Stimme gewechselt, Dauer verworfen");
             if(liveAudio&&(HangarCalls.Is(a.Key)||Greeting.Is(a.Key)||BoostStep.IsBoost(a.Key)||FlightVoices.AegisNames.ContainsKey(a.Key)||a.Key==FlightVoices.AtcKey)&&
                 queuedAt is double sentAt&&(clock.Elapsed.TotalSeconds-sentAt>VoicePolicy.Lifetime(a.Key)||
-                a.Key!=FlightVoices.AtcKey&&clock.Elapsed.TotalSeconds-received>=1.5||!FreshCall(a,up)))
+                a.Key!=FlightVoices.AtcKey&&!ChannelGreeting(a.Key)&&clock.Elapsed.TotalSeconds-received>=1.5||!FreshCall(a,up)))
             {StopSpeech();return;}
             if(!preview&&(a.Key is "ops.HoverHeight" or "ops.Trainer")&&!FreshCall(a,up)){StopSpeech();return;}
+            if(!preview&&a.Key.StartsWith("ops.crew.")&&!FreshCall(a,up)){StopSpeech();return;}
             if(duration&&(!FreshCall(a,up)||queuedAt is double time&&clock.Elapsed.TotalSeconds-time>VoicePolicy.Lifetime(a.Key)))
             {StopSpeech();return;}
             if(liveAudio && (Suppressed(a)||a.Key=="height" && queuedAt is double at &&
@@ -365,6 +369,7 @@ public partial class MainWindow
                 tray.ShowBalloonTip(2500,"Flight Assist · "+phrase,e.Message,System.Windows.Forms.ToolTipIcon.Warning);
             }
             if(preview&&BoostStep.IsBoost(a.Key))MessageBox.Show(this,e.Message+"\n"+T("Voice Studio · Windows-Ersatzstimme prüfen.","Voice Studio · check Windows fallback."));
+            if(Greeting.Is(a.Key))boardingInfo.Text="Begrüßung · "+e.Message;
             VoiceRoute.Text=e.Message;if(trial!=null)studioNote.Text=e.Message;Log(T("Audiofehler · ","Audio error · ")+e.Message);}}
     }
     private void ReleaseOutput()

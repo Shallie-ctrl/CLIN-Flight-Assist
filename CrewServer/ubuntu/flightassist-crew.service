@@ -1,0 +1,33 @@
+[Unit]
+Description=Flight Assist Crew Link
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=flightassist-crew
+Group=flightassist-crew
+WorkingDirectory=/var/lib/flightassist-crew
+StateDirectory=flightassist-crew
+StateDirectoryMode=0700
+EnvironmentFile=/etc/flightassist-crew.env
+Environment=DOTNET_BUNDLE_EXTRACT_BASE_DIR=/var/lib/flightassist-crew/.net
+ExecStart=/opt/flightassist-crew/FlightAssist-CrewServer --service --dir /var/lib/flightassist-crew --name ${CREW_NAME} --port ${CREW_PORT} --max ${CREW_LIMIT} --address ${CREW_ADDRESS}
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+ProtectKernelModules=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target

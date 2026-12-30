@@ -24,3 +24,12 @@ Recordings/
 
 !src/VoiceSamples/ATC-Thorsten.wav
 !src/VoiceSamples/ATC-John.wav
+
+# Crew Link credentials and runtime data
+Leitung.txt
+crew.lock
+members.bin
+server.bin
+startup.dat
+CrewLink/peers/
+CrewLink/host/

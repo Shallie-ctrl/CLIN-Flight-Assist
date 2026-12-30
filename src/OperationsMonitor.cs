@@ -31,7 +31,7 @@ public class LogReader
         if(selected!="")return selected;
         return paths.Where(File.Exists).OrderByDescending(File.GetLastWriteTimeUtc).FirstOrDefault()??"";
     }
-    public List<DateTimeOffset> Read(string file)
+    public List<DateTimeOffset> Read(string file,Action<ShipChannelNotice>? channel=null)
     {
         var result=new List<DateTimeOffset>();
         try
@@ -64,7 +64,10 @@ public class LogReader
             var lines=(partial+Encoding.Latin1.GetString(data)).Split('\n');
             partial=lines[^1].Length<32768?lines[^1]:"";
             foreach(var line in lines.SkipLast(1))
+            {
+                if(channel!=null&&ShipChannelNotice.TryParse(line,out var notice))channel(notice);
                 if(Granted(line)&&line.StartsWith('<')&&line.IndexOf('>') is >1 and <50&&DateTimeOffset.TryParse(line[1..line.IndexOf('>')],CultureInfo.InvariantCulture,DateTimeStyles.AssumeUniversal,out var stamp))result.Add(stamp);
+            }
             State="Aktiv · "+file;
         }
         catch(Exception e){State="Log · "+e.Message;}

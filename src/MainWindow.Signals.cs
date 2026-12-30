@@ -28,6 +28,7 @@ public partial class MainWindow
     ulong? stageSequence;
     void Reason(Announcement a,string why)
     {
+        if(Greeting.Is(a.Key))boardingInfo.Text=(a.Key==Greeting.First?"Begrüßung":"Rückkehr")+" · "+why;
         if(PrivateView.IsChecked==true&&VoicePolicy.Private(a))return;
         if(reasons.Count>=120)reasons.Dequeue();
         reasons.Enqueue($"{DateTime.Now:HH:mm:ss}   {a.Key}   ·   {why}");
@@ -166,6 +167,7 @@ public partial class MainWindow
         yield return new("manual","Checklist","Manuelle Checkliste",0);
         yield return new("online","Online","Startansage",0);
         yield return Greeting.Call(Greeting.First);yield return Greeting.Call(Greeting.Return);
+        foreach(var id in CrewMessages.Lines.Keys)yield return CrewMessages.Call(id);
         foreach(var u in activeRuleBook.Profiles[activeRuleBook.Active])yield return new Announcement("ops.rule.","",u.Name,u.Priority){User=u};
         for(int i=0;i<SignalStages.Sensors.Length;i++)foreach(int l in SignalStages.Levels)yield return SignalStages.Call(i,l);
     }

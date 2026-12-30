@@ -187,10 +187,327 @@ body.night .powerRow,body.minimal .powerRow{--tone:var(--active)!important}
  .powerRow .readout output{font-size:21px}
  .powerRow .readout .bars{grid-column:span 2;width:100%}
 }
+#crewNav{display:flex;align-items:center;gap:6px;overflow-x:auto;flex-shrink:0;scrollbar-width:thin}
+#crewNav b{margin-right:auto;white-space:nowrap;color:var(--active);padding:0 10px}
+#crewNav button{white-space:nowrap;min-height:36px;font-size:14px}
+#clBoard{flex:1;overflow:auto;min-height:0;touch-action:pan-y}
+#app.clView #stage,#app.clView #crewInfo{display:none!important}
+#clSummary{display:flex;justify-content:space-between;font-size:clamp(12px,1.52vw,18px);color:var(--sub);padding:3px 1px 10px;gap:8px;flex-wrap:wrap}
+#clSummary b{color:var(--ink)}
+#clCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:var(--gap)}
+.clPanel{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--active);padding:clamp(10px,1.3vw,19px);border-radius:var(--r);overflow-wrap:anywhere}
+.clHead,.clGauge{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.clHead strong{color:var(--ink);font-size:clamp(17px,2vw,24px)}
+.clPanel small{color:var(--sub);font-size:clamp(12px,1.3vw,15px)}
+.clHead b{letter-spacing:.06em;font-size:12px;color:var(--active);white-space:nowrap}
+.clAlert{border-left-color:#ff817a;background:linear-gradient(110deg,#3b242d,#1b1b25)}
+.clAlert .clHead b,.clWarning{color:#ff968e}
+.clGauge{font-size:14px;padding-top:10px;font-variant-numeric:tabular-nums}
+.clGauge label{width:72px;color:var(--sub)}
+.clGauge strong{min-width:52px;text-align:right}
+.clGauge span{background:#ffffff19;flex:1;border-radius:4px;overflow:hidden;height:6px}
+.clGauge i{background:var(--active);display:block;height:100%}
+.clFoot{display:flex;flex-wrap:wrap;gap:6px 15px;margin-top:12px;font-size:14px;color:var(--ink)}
+.clFoot b{font-weight:550;color:var(--sub)}
+.clOffline{border-left-color:var(--sub);opacity:.7}
+@media(max-width:620px){#crewNav b{display:none}#crewNav button{padding:5px 8px}#clCards{grid-template-columns:1fr}}
+#crewInfo{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;
+ background:var(--panel);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;flex-shrink:0}
+#crewInfo strong{font-size:clamp(14px,1.55vw,21px);color:var(--accent)}
+#crewInfo small{display:block;color:var(--sub);font-size:clamp(11px,1vw,14px);line-height:1.35}
+#crewInfo .metric{white-space:nowrap;min-width:72px;font-variant-numeric:tabular-nums}
+#crewInfo .metric b{font-size:clamp(16px,2.1vw,30px)}
+#crewInfo svg{height:25px;width:34px;color:var(--accent)}
+@media(max-width:540px),(max-height:440px){#crewInfo{padding:5px 8px;gap:6px}#crewInfo svg{display:none}#crewInfo .metric{min-width:48px}}
+/* Flight Deck • separate page, styles scoped to the integrated display */
+#app.fdActive{padding:max(4px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));gap:0;background:#030a13}
+#app.fdActive>header,#app.fdActive>footer,#app.fdActive>#bridge,#app.fdActive>#pinned,#app.fdActive>#alert,#app.fdActive>#diag{display:none}
+#fd42{--fdHi:#a6ddff;--fdBg:#050c15;--fdLine:#23394b;--fdMute:#92aec6;--fdOk:#65e8c1;--fdWarn:#ff806d;--fdSoft:#0e202e;--fdText:#e9f4fd;
+ flex:1;min-height:0;display:grid;grid-template-rows:clamp(58px,10.6vh,96px) minmax(0,1fr) clamp(30px,5.5vh,48px) clamp(41px,7.3vh,76px);
+ background:var(--fdBg);color:var(--fdText);font-size:clamp(11px,min(1.34vw,2.25vh),20px);
+ font-variant-numeric:tabular-nums;line-height:1.2;border:1px solid #47728c;border-radius:10px;overflow:hidden;user-select:none;box-shadow:inset 0 0 23px #3974ac11}
+.glass #fd42{--fdHi:#96efff;--fdLine:#34526a;--fdBg:#081428;--fdSoft:#162944}
+.tactical #fd42{--fdHi:#ceff94;--fdLine:#354c38;--fdMute:#a9c5ad;--fdBg:#08160f;--fdSoft:#182e1f;--fdOk:#76f59b}
+.minimal #fd42{--fdHi:#eee;--fdText:#fff;--fdLine:#333;--fdMute:#bbb;--fdBg:#000;--fdSoft:#101010;--fdOk:#eee}
+.night #fd42{--fdHi:#ffb369;--fdText:#ffdbae;--fdLine:#663f2c;--fdMute:#df9d69;--fdBg:#190e08;--fdSoft:#2b1d13;--fdOk:#ffc67b}
+#fd42 small,#fd42 .fdPerf{font-size:.76em;text-transform:uppercase;letter-spacing:.105em;font-weight:650;color:var(--fdMute)}
+#fd42 button{min-width:0;min-height:0;padding:0;background:transparent;border:1px solid var(--fdLine);border-radius:.48em;color:inherit;transition:background .12s}
+#fd42 button:hover:not(:disabled),#fd42 button:focus-visible{border-color:var(--fdHi);background-color:var(--fdSoft)}
+#fd42 button:disabled{opacity:1;cursor:default}
+#fd42 button:active:not(:disabled){background:var(--fdLine)}
+#fd42 [data-fd-icon]{display:inline-grid;place-items:center;vertical-align:middle}
+#fd42 [data-fd-icon] svg{width:1.25em;height:1.25em}
+.fdHead{display:flex;align-items:center;border-bottom:1px solid var(--fdLine);padding:0 1.1%;background:linear-gradient(180deg,var(--fdSoft),transparent 80%)}
+.fdHead>div{padding:0 1.65%;display:flex;flex-direction:column;justify-content:center;gap:3px;white-space:nowrap;min-width:0;border-left:1px solid var(--fdLine);height:73%}
+.fdHead>div>*{text-overflow:ellipsis;overflow:hidden}
+.fdHead .fdName{border:0;padding-left:.5%;flex:1.5}
+.fdName b{font-size:1.48em;font-weight:700;letter-spacing:.015em;text-transform:uppercase}
+.fdName small{letter-spacing:.13em!important}
+.fdHead .fdFlight{flex:.97}.fdFlight strong{font-size:1.15em;letter-spacing:.06em}
+.fdHead span{font-size:.86em;color:var(--fdMute)}
+.fdHead .fdAccount{flex:1.1}
+.fdAccount b{font-size:1.04em}
+.fdHead .fdState{flex:1;align-items:center}
+.fdState b{font-size:.77em;color:var(--fdOk);letter-spacing:.095em}
+.fdState b:before{content:'';display:inline-block;width:.58em;height:.58em;margin-right:.55em;border-radius:50%;background:currentColor;vertical-align:.12em;box-shadow:0 0 9px currentColor}
+.fdHead .fdFps{flex:1.42;gap:0}.fdFps strong{color:var(--fdHi);font-size:.92em;line-height:1.1}
+.fdFps b{font-size:2em}.fdFps span{font-size:.79em}
+.fdHead .fdPerf{flex:1.34;font-size:.68em!important;gap:0;line-height:1.28;letter-spacing:.045em!important}
+.fdPerf div{display:flex;justify-content:space-between;gap:4px}.fdPerf b{color:var(--fdText)}
+.fdHead .fdOptions{flex-direction:row;align-items:center;gap:.45em;padding:0 0 0 1.1%}
+#fd42 .fdOptions button,#fdNorth{width:2.55em;height:2.55em;color:var(--fdHi)}
+.fdBody{display:grid;grid-template-columns:22.3% 42.2% 35.5%;min-height:0;overflow:auto;scrollbar-width:thin}
+.fdBody>div{min-width:0;min-height:0}
+.fdTelemetry{display:grid;grid-template-rows:38% 14% 13% 11% 10% 14%;border-right:1px solid var(--fdLine);padding:.8em 7% .3em}
+.fdTelemetry>div{min-height:0;min-width:0;position:relative}
+.fdV svg{width:100%;height:100%;position:absolute}
+.fdV div{position:absolute;inset:10% 0 0;display:grid;text-align:center;align-content:center;gap:.32em}
+.fdV b{font-size:min(5.1vw,8.5vh);letter-spacing:-.046em;line-height:1.04;font-weight:640}
+.fdV span,.fdG canvas{color:var(--fdHi)}
+.fdTimeline canvas,.fdG canvas{width:100%;height:100%;display:block}
+.fdTimeline small{position:absolute;bottom:.4em;left:2px;opacity:.8}
+.fdTimeline,.fdG{border-bottom:1px solid var(--fdLine)}
+.fdG{display:grid;grid-template-columns:45% 55%;align-items:center;gap:0}
+.fdG b{display:block;font-size:1.35em;margin-top:.17em;font-weight:550;white-space:nowrap}
+.fdBoost,.fdLocation{display:flex;flex-direction:column;justify-content:center;gap:.58em}
+.fdBoost div,.fdLocation div{display:flex;justify-content:space-between;align-items:center}
+.fdBoost b,#fdQt{color:var(--fdOk);font-size:.88em}
+.fdTrack{background:var(--fdLine);height:.54em;position:relative;overflow:hidden}
+.fdTrack:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(4% - 1.7px),var(--fdBg) calc(4% - 1.7px) 4%)}
+.fdTrack i{display:block;background:var(--fdHi);height:100%;width:0}
+.fdModes{display:flex;align-items:center;justify-content:center;gap:.34em}
+#fd42 .fdModes button{width:46%;height:min(2.5em,96%);font-weight:680;letter-spacing:.06em;color:var(--fdMute)}
+#fd42 .fdModes button.active{background:var(--fdSoft);color:var(--fdHi);border-color:var(--fdHi)}
+.fdLocation{gap:.35em}.fdLocation b{font-size:.87em;line-height:1.28;font-weight:520;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.fdCentre{display:grid;grid-template-rows:minmax(0,1fr) 15%;background:radial-gradient(ellipse at 50% 43%,var(--fdSoft),transparent 69%);border-right:1px solid var(--fdLine)}
+.fdScope{position:relative;min-height:0;display:grid;place-items:center;container-type:size;isolation:isolate}
+.fdScope:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--fdLine) 1px,transparent 1px),linear-gradient(var(--fdLine) 1px,transparent 1px);background-size:2.3em 2.3em;background-position:center;opacity:.25;mask-image:radial-gradient(#000 10%,transparent 78%)}
+.fdOrbit{position:relative;height:min(97cqh,98cqw);aspect-ratio:1/1}
+.fdOrbit canvas{position:absolute;inset:0;width:100%;height:100%}
+#fdCraft{inset:10%;width:80%;height:80%;cursor:grab;touch-action:none}
+#fdCraft:active{cursor:grabbing}
+.fdOrbit b{position:absolute;transform:translate(-50%,-50%);color:var(--fdOk);background:var(--fdBg);border:1px solid var(--fdLine);border-radius:.4em;padding:.22em .55em;font-size:.94em;line-height:1.15}
+.fdOrbit b:empty{display:none}
+#fdFront{top:5%;left:50%}#fdBack{top:95%;left:50%}#fdLeft{top:50%;left:6.5%}#fdRight{top:50%;left:93.5%}
+#fd42 .fdScope button{position:absolute;top:.7em;z-index:1;display:flex;align-items:center;justify-content:center;gap:.44em;background:var(--fdBg);color:var(--fdMute);font-size:.85em}
+#fd42 #fdNorth{right:.8em}#fd42 #fdModel{left:.8em;height:2.55em;padding:0 .65em;letter-spacing:.04em}
+#fdLevels{display:grid;grid-template-columns:repeat(4,1fr);gap:3.4%;padding:0 4%;align-items:center}
+#fdLevels>div{text-align:center;min-width:0}#fdLevels small{font-size:.72em;letter-spacing:.06em}
+#fdLevels b{display:block;margin:.22em 0 .45em;font-size:1.12em;color:var(--fdOk)}
+.fdSystems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(8,1fr);gap:clamp(3px,.43vw,9px);padding:.65em}
+#fd42 .fdSwitch{display:flex;justify-content:center;flex-direction:column;gap:.3em;padding:0 .63em;text-align:left;background:linear-gradient(145deg,var(--fdSoft),transparent 80%);font-size:.96em;overflow:hidden}
+.fdSwitch b,.fdSwitch div{display:flex;align-items:center;gap:.41em;min-width:0;width:100%;line-height:1.12}
+.fdSwitch b{font-weight:610;font-size:.97em}
+.fdSwitch b i{color:var(--fdMute);flex-shrink:0}
+.fdSwitch div{justify-content:space-between;font-size:.8em;color:var(--fdMute);font-weight:540}
+.fdSwitch em{border-radius:1em;width:2.62em;height:1.21em;display:flex;align-items:center;padding:2px;background:#233244;border:1px solid #506373;flex:none}
+.fdSwitch em:before{content:'';width:.83em;height:.83em;border-radius:50%;background:#a4b8c5}
+.fdSwitch.active em{justify-content:flex-end;background:#166457bb;border-color:#328c7e}
+.fdSwitch.active em:before{background:var(--fdOk);box-shadow:0 0 6px var(--fdOk)}
+.fdSwitch.active b i,.fdSwitch.active div,#fd42 .fdSwitch.special{color:var(--fdOk)}
+#fd42 .fdSwitch.single{flex-direction:row;align-items:center}
+.fdSwitch.single b{justify-content:center}
+#fd42 .fdSwitch.danger{color:var(--fdWarn);background:#35161b72;border-color:#73353c}
+#fd42 .fdSwitch.energy{color:#ffca88;border-color:#775335;background:#321f1380}
+#fd42 .fdSwitch:disabled:not(.fdPolling){background:transparent;color:var(--fdMute);border-style:dashed}
+#fd42 .fdSwitch:disabled:not(.fdPolling) em{opacity:.55}
+#fd42 button.confirming{color:#ffd698;box-shadow:inset 0 0 0 1px #ffb84f;background:#502f18}
+#fd42 #fdEvent{border:0;border-top:1px solid var(--fdLine);border-radius:0;text-align:left;display:flex;align-items:center;gap:1.3em;padding:0 1.5%;font-size:.91em}
+#fdTime{color:var(--fdHi);letter-spacing:.03em}
+#fdLatest{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#fdCount{font-size:.87em;color:var(--fdMute);font-weight:500}
+#fdNav{display:flex;border-top:1px solid var(--fdLine);overflow:auto;scrollbar-width:none;background:linear-gradient(0deg,var(--fdSoft),transparent)}
+#fd42 #fdNav button{flex:1;display:flex;justify-content:center;align-items:center;gap:.63em;letter-spacing:.08em;text-transform:uppercase;font-size:.81em;font-weight:650;min-width:8.8em;white-space:nowrap;border:none;border-radius:0;color:var(--fdMute)}
+#fd42 #fdNav button[aria-current=page]{color:var(--fdHi);background:linear-gradient(0deg,transparent,#4587ba40);box-shadow:inset 0 2px var(--fdHi)}
+#fd42 #fdNav button.sos{color:var(--fdWarn)}
+#fdContent{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#fdContent p,#fdContent h4,#fdContent input{grid-column:1/-1;margin:4px 0;line-height:1.4}
+#fdContent p{font-size:14px;color:#c0d3de}
+#fdContent button{font-size:14px}
+@media(min-width:761px) and (max-height:501px){
+ #fd42{grid-template-rows:48px minmax(0,1fr) 27px 36px;font-size:clamp(10px,1.3vw,12px)}
+ .fdHead .fdPerf{font-size:.65em!important}.fdBody>div{min-height:320px}.fdSystems{gap:3px;padding:.3em}
+ .fdG b{font-size:1.2em}.fdTelemetry{padding-top:.3em}.fdLocation{gap:.2em}
+}
+@media(max-width:760px),(max-aspect-ratio:11/10){
+ #fd42{grid-template-rows:auto minmax(0,1fr) 32px 44px;font-size:clamp(12px,1.9vw,16px)}
+ .fdBody{grid-template-columns:38% 62%;grid-template-rows:clamp(298px,48vh,560px) minmax(430px,51vh)}
+ .fdSystems{grid-column:1/-1;border-top:1px solid var(--fdLine)}
+ .fdHead{display:grid;grid-template-columns:1.5fr 1.15fr 1.1fr auto;grid-template-rows:48px 45px;padding:0 2%}
+ .fdHead>div{padding:0 5%}.fdHead .fdFps{grid-column:1/3;grid-row:2}.fdHead .fdPerf{grid-column:3/5;grid-row:2;display:grid;grid-template-columns:1fr 1fr;height:auto;gap:.3em 1.5em;padding:0 2%;font-size:.73em!important}
+ .fdHead .fdFlight{display:none}.fdHead .fdAccount,.fdHead .fdState{font-size:.84em}.fdHead .fdName{font-size:.84em}
+ .fdHead .fdOptions{gap:0;padding:0}.fdHead .fdOptions button{font-size:.8em}
+ .fdV b{font-size:clamp(31px,8vw,64px)}.fdOrbit b{font-size:.8em}
+ .fdTelemetry{padding:5px 6%}.fdG b{font-size:1.1em}
+ .fdCentre{grid-template-rows:minmax(0,1fr) auto}
+ #fdLevels{grid-template-columns:1fr 1fr;gap:7px 8%;padding-bottom:10px}
+ #fdLevels b{margin:.06em 0 .17em}
+ #fd42 .fdScope button{top:.4em}
+}
+@media(max-width:490px){
+ .fdHead{grid-template-columns:1.4fr 1.28fr 1.22fr auto}
+ #fd42 .fdHead .fdOptions button{width:2.2em}
+ .fdHead .fdName b{font-size:1.17em}
+ .fdG{grid-template-columns:55% 45%}
+ #fd42 .fdBoost small,.fdHead .fdAccount span{letter-spacing:0;font-size:.71em}
+ .fdLocation b{font-size:.78em}.fdLocation div{flex-wrap:wrap}.fdLocation div small{display:none}
+ .fdLocation{gap:2px}.fdBoost{gap:.3em}.fdBoost b{font-size:.8em}
+ .fdState b{font-size:.7em;letter-spacing:0}.fdHead .fdState span{font-size:.72em}
+ .fdSystems{gap:5px;padding:7px}.fdSystems .fdSwitch{font-size:12px}
+ #fd42 .fdScope button{font-size:10px}
+}
+.fdOrbit b{white-space:nowrap}
+.fdHead .fdFps strong{overflow:visible}
+.fdHead .fdPerf b{text-transform:none;letter-spacing:0}
+.fdSwitch b span{min-width:0;hyphens:auto}
+#fd42 .fdSwitch{padding-inline:.5em}
+#fd42 .fdSwitch b{gap:.32em;font-size:.95em}
+#fd42 #fdButtonatc b{font-size:.92em}
+#fd42 #fdButtonatc b i{display:none}
+#fd42 #fdButtontransform b{font-size:.9em}
+#fd42 #fdButtonlimit b{white-space:nowrap;font-size:.89em}
+#fd42 .fdSwitch b svg{width:1.13em;height:1.13em}
+.fdV b{line-height:1.19}
+.fdG canvas{max-height:100%}
+#fd42 .fdHead .fdState b{overflow:visible}
+#fd42 .fdHead .fdPerf b{font-size:.98em}
+#fd42 .fdHead .fdPerf div{line-height:1.38}
+@media(min-width:761px) and (max-width:900px){
+ #fd42 .fdSwitch b{font-size:.89em}
+ #fd42 #fdButtontransform b i,#fd42 #fdButtonengines b i,#fd42 #fdButtoncargo b i{display:none}
+ #fd42 .fdSwitch em{width:2em}
+ #fd42 .fdHead .fdPerf div{font-size:.95em}
+}
+@media(max-width:490px){
+ #fd42 .fdHead .fdPerf{gap:.3em .72em;font-size:.68em!important}
+ .fdOrbit{height:min(97cqh,98cqw - 1.65em)}
+ #fdLeft{left:max(6.5%,2.3em)}#fdRight{left:min(93.5%,100% - 2.3em)}
+ #fd42 .fdHead .fdState b{font-size:.72em;letter-spacing:0}
+ #fd42 .fdHead .fdAccount b{font-size:.95em}
+ #fd42 .fdHead .fdName{padding:0}
+ #fd42 .fdHead .fdPerf div{letter-spacing:0}
+}
+@media(max-width:360px){
+ #fd42 .fdHead .fdPerf{font-size:.64em!important}
+ #fd42 .fdHead .fdState b:before{display:none}
+ #fd42 .fdHead .fdPerf div{gap:1px}
+ #fd42 .fdSwitch b{font-size:.81em}
+ #fd42 #fdButtontransform b i,#fd42 #fdButtonlimit b i{display:none}
+ #fd42 .fdV small{font-size:8px}
+}
+/* New work areas share Flight Deck colours. Keep the two persistent status rows. */
+#fd42 #fdNav button{min-width:0;flex:auto;padding-inline:.38em;gap:.45em;font-size:clamp(10px,1.04vw,17px)}
+#fd42 #fdNav button[aria-current=page]{color:var(--fdHi);background:linear-gradient(0deg,transparent,#4587ba40);box-shadow:inset 0 2px var(--fdHi)}
+#fd43{min-height:0;min-width:0;overflow:auto;display:grid;grid-template-columns:30% minmax(0,1fr);grid-template-rows:100%;font-size:clamp(13px,1.3vw,20px)}
+#fd43>*{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--fdLine) transparent;scrollbar-width:thin}
+#fd43 .rail{display:flex;flex-direction:column;gap:.64em;padding:1.04em;border-right:1px solid var(--fdLine);background:linear-gradient(115deg,var(--fdSoft),transparent)}
+#fd43 .work{padding:1em 1.35em}
+#fd43 .pan{display:flex;flex-wrap:wrap;align-items:center;gap:.47em;margin:.45em 0}
+#fd43 .pan>*{min-width:0;max-width:100%}
+#fd43 h2,#fd43 h3,#fd43 p{margin:0;overflow-wrap:anywhere;letter-spacing:0;text-transform:none;text-align:left}
+#fd43 h2{font-size:1.44em;font-weight:625}#fd43 h3{font-size:1.11em;font-weight:620;line-height:1.35}#fd43 small{font-size:.77em;letter-spacing:.085em}
+#fd43 p{color:var(--fdMute);font-size:.94em;line-height:1.45;margin:.32em 0}
+#fd43 .good{color:var(--fdOk)}#fd43 .hot{color:var(--fdWarn)}
+#fd43 .big{font-size:1.75em;font-weight:580;letter-spacing:-.03em;color:var(--fdHi);margin:.2em 0}
+#fd43 .pair{display:flex;gap:.8em;justify-content:space-between;padding:.64em .12em;border-bottom:1px solid var(--fdLine);overflow-wrap:anywhere}
+#fd43 .pair span{color:var(--fdMute)}#fd43 .pair b{text-align:right;font-weight:560}
+#fd43 button,#fd43 input,#fd43 select{font:inherit;line-height:1.25;color:var(--fdText);min-height:2.7em;padding:.48em .77em;border-radius:.42em;border:1px solid var(--fdLine);background-color:var(--fdSoft);overflow-wrap:anywhere;max-width:100%}
+#fd43 select,#fd43 input{width:100%;background:var(--fdBg);min-width:0;user-select:text}
+#fd43 button:disabled:not(.fdPolling){opacity:.55;border-style:dashed}
+.switches button.fdPolling:disabled{opacity:1}
+#fd43 button.chosen,#fd43 button:hover:not(:disabled){color:var(--fdHi);border-color:var(--fdHi);background-color:var(--fdSoft)}
+#fd43 button.confirming{color:var(--fdWarn);border-color:var(--fdWarn)}
+#fd43 .results{flex:1;min-height:6em;overflow:auto;scrollbar-width:thin}
+#fd43 .results button{display:block;width:100%;text-align:left;background:transparent;padding:.65em .5em;border:1px solid transparent;border-bottom-color:var(--fdLine);border-radius:.24em}
+#fd43 .results button.chosen{border-color:var(--fdHi);background:var(--fdSoft)}
+#fd43 .results span{display:block;color:var(--fdMute);font-size:.84em;margin-top:.17em}
+#fd43 .results button b{font-weight:550}
+#fd43 .pod{border:1px solid var(--fdLine);border-radius:.65em;background:linear-gradient(125deg,var(--fdSoft),transparent);padding:.9em;margin:0 0 .78em}
+#fd43 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:.75em}
+#fd43 .cards .pod{margin:0}
+#fd43 .frame43{position:relative;min-height:14em;height:clamp(16em,44vh,46em);border-radius:.55em;overflow:hidden;border:1px solid var(--fdLine);background:radial-gradient(ellipse at 50% 45%,var(--fdSoft),var(--fdBg))}
+#fd43 .frame43 canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#fd43 .frame43 canvas:active{cursor:grabbing}
+#fd43 .caption{position:absolute;top:.8em;left:.88em;pointer-events:none;color:var(--fdHi);font-size:.84em;letter-spacing:.075em}
+#fd43 .rail>button,#fd43 .rail>select,#fd43 .rail>input{flex-shrink:0}
+#fd43 .route{background:var(--fdLine);height:6px;border-radius:4px;overflow:hidden;margin:.6em 0}
+#fd43 .route div{height:100%;background:var(--fdOk)}
+#fd43 .pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:.72em}
+#fd43 label{display:block;font-size:.95em;color:var(--fdMute)}
+#fd43 label input{margin-top:.4em}
+#fd43 .results button:focus-visible,#fd43 input:focus-visible{outline:2px solid var(--fdHi);outline-offset:-2px}
+@media(max-width:900px){#fd42 #fdNav button{font-size:10px;letter-spacing:.02em;gap:.28em}}
+@media(max-width:760px){
+ #fd42 #fdNav button{min-width:7.8em;padding:0 .7em}
+ #fd43{grid-template-columns:100%;grid-template-rows:auto auto;align-content:start}
+ #fd43 .rail{border-right:none;border-bottom:1px solid var(--fdLine);padding:.75em;gap:.45em}
+ #fd43 .rail .results{max-height:10em;flex:auto}
+ #fd43 .rail .pan{margin:0}
+ #fd43 .work{padding:.75em;overflow:visible}
+ #fd43 .frame43{height:clamp(16em,38vh,34em)}
+ #fd43 input,#fd43 select{font-size:16px}
+}
+@media(max-height:495px) and (min-width:761px){#fd43 .frame43{height:64vh}}
+@media(min-width:761px) and (max-width:1000px){#fd43{grid-template-columns:32% minmax(0,1fr)}}
+
+
+#sc44{--cyan:#78e8f4;--green:#73e5bb;--grey:#93aec5;--stroke:#284258;position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;overflow:hidden;background:#050e19;color:#e3edf8;font:14px/1.35 'Segoe UI',system-ui,sans-serif;letter-spacing:normal;border:none;border-radius:0;text-align:left;box-shadow:none}
+#sc44[open]{display:flex;flex-direction:column}#sc44 [hidden]{display:none!important}
+#sc44 :is(select,input,button){border:1px solid var(--stroke);border-radius:7px;min-height:37px;min-width:0;background:#112235;color:#d4e6f4;font:inherit;line-height:1.18;padding:7px 10px;letter-spacing:normal;text-transform:none;touch-action:manipulation;white-space:normal;box-shadow:none;margin:0}
+#sc44 button{font-weight:550;cursor:pointer}#sc44 button:disabled{opacity:.46;cursor:default}
+#sc44 button:is(.active,:focus-visible,:hover:not(:disabled)){color:var(--cyan);background:#123243;border-color:#318999}
+#sc44 button.sc-main{background:#7de3df;color:#071622}#sc44 button.sc-danger{background:#4b2229;color:#ffb5ab;border-color:#a44d54}
+#sc44 h3{margin:12px 0 7px;font-size:15px}#sc44 small{display:block;color:var(--grey);font-size:12px;line-height:1.4}
+#sc44 label{display:flex;align-items:center;gap:7px;color:var(--grey);font-size:13px}#sc44 input[type=checkbox]{width:18px;height:18px;min-height:18px;accent-color:var(--cyan)}
+.sc-top,.sc-foot,.sc-chips,.sc-brand,.sc-wrap{display:flex;gap:7px;align-items:center}
+.sc-top,.sc-foot{padding:10px 15px;border-bottom:1px solid var(--stroke);background:#0b1928}
+.sc-top .sc-brand{font-weight:720;letter-spacing:1.4px;color:var(--cyan);font-size:15px;flex-shrink:0;margin-right:auto}
+#sc44 .sc-brand small{color:var(--grey);font-weight:500;letter-spacing:.6px;font-size:10px}
+#sc44 #scShip{width:min(28vw,370px);font-size:16px;font-weight:650}#sc44 .sc-top button{width:39px}
+.sc-body{display:flex;flex:1;min-height:0}
+.sc-left,.sc-side{display:flex;flex-direction:column;min-width:0;min-height:0}
+.sc-left{flex:1;position:relative}
+.sc-chips{padding:8px;overflow:auto;scrollbar-width:thin;flex-shrink:0}
+#sc44 .sc-chips button{flex-shrink:0;white-space:nowrap;font-size:13px;min-height:35px}
+#scDecks{padding-left:14px}#scDecks button:first-letter{font-weight:700}
+.sc-grid{position:relative;flex:1;min-height:0;overflow:hidden;background:radial-gradient(ellipse at center,#0d2435b0,#050f1bd9),linear-gradient(#1b3847 1px,transparent 1px),linear-gradient(90deg,#1b3847 1px,transparent 1px);background-size:auto,32px 32px,32px 32px}
+#scMap{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#scCompass,#scLegend{position:absolute;pointer-events:none;color:var(--grey);font-size:11px;letter-spacing:1px;font-weight:600;left:15px;top:10px}
+#scLegend{top:auto;bottom:7px;letter-spacing:0;display:flex;flex-wrap:wrap;gap:12px;text-shadow:0 1px 3px #010811}
+#scLegend :nth-child(1){color:#75eddf}#scLegend :nth-child(2){color:#9fe889}#scLegend :nth-child(3){color:#ffc474}#scLegend :nth-child(4){color:#fc8f80}
+.sc-tools{display:flex;flex-direction:column;gap:4px;position:absolute;right:9px;top:8px}
+#sc44 .sc-tools button{width:40px;height:38px;padding:2px;background:#0a1a2ce6;font-size:18px}#sc44 .sc-tools button:first-child{font-size:14px;color:var(--cyan)}
+.sc-route,.sc-foot,#scBottom{border-top:1px solid var(--stroke);padding:11px 15px;background:#0b1928}
+.sc-route{max-height:21%;overflow:auto}.sc-route b,#scBottom b{display:block;color:var(--cyan);margin-bottom:4px}
+.sc-side{width:clamp(298px,32vw,470px);border-left:1px solid var(--stroke);background:#091522}
+#scTabs{gap:4px}#sc44 #scTabs button{flex:1;padding:6px}
+#scPanel{overflow:auto;overscroll-behavior:contain;flex:1;padding:0 12px 12px;scrollbar-width:thin;scrollbar-color:#32546a transparent}
+#scPanel :is(input,select){width:100%}#scPanel label{display:block}
+#sc44 #scTypes{padding:7px 0;gap:5px}#sc44 #scTypes button{font-size:12px;min-height:32px}
+#sc44 #scPanel button.sc-row{width:100%;display:flex;justify-content:space-between;align-items:center;gap:7px;text-align:left;padding:9px 10px;min-height:43px;background:#0e2031;border:1px solid #1b3345;margin-bottom:4px;font-size:13px}
+#sc44 #scPanel button.sc-row.active{color:var(--cyan);border-color:#3e9fab;background:#103343}
+#sc44 #scPanel .sc-row span{min-width:0}#sc44 .sc-row em{color:var(--grey);font-style:normal;white-space:nowrap;font-size:12px}#sc44 .sc-row strong{color:#ff9b80}
+#sc44 .sc-row small{font-weight:400;margin-top:3px}
+#scHint{color:#f9c586;font-size:12px;margin:3px 0 9px}#scHint:empty{display:none}
+.sc-wrap{flex-wrap:wrap}#sc44 .sc-wrap button{flex:1 0 auto;font-size:13px;padding:7px}
+#scOrders>* ,#scCaptain button,#scModule button,#scMy>*{margin-top:7px!important;width:100%}
+.sc-foot{gap:9px;padding:7px 13px;color:var(--grey);font-size:13px;min-height:47px}.sc-foot span{flex:1}
+#sc44 .sc-foot button{color:var(--cyan);min-height:32px}#sc44.evac .sc-foot{background:#451b24;color:#ffcdc1}
+#scFlash,#scConfirm{position:absolute;z-index:3;inset:0;display:grid;place-items:center;background:#020811ad}
+#scFlash{pointer-events:none;font-size:14px;inset:auto 10% 12%;margin:auto;width:fit-content;background:#d2f6fc;color:#102031;box-shadow:0 8px 25px #000b;border-radius:10px;padding:12px 18px;font-weight:600}
+#scConfirm div{background:#14263a;padding:20px;max-width:min(90vw,410px);border-radius:12px;border:1px solid var(--stroke)}#scConfirm h3{margin:0 0 18px}#scConfirm button{margin-right:8px}
+@media(max-width:780px){#sc44 .sc-brand svg{display:none}.sc-top{padding:6px 9px}#sc44 .sc-brand{font-size:12px}.sc-side{width:278px}#sc44 .sc-wrap button{font-size:12px;padding:5px}#scLegend{font-size:10px;gap:6px}}
+@media(max-width:660px) and (orientation:portrait){
+.sc-top{flex-wrap:wrap;gap:5px}#sc44 #scShip{order:6;width:100%;font-size:14px;min-height:32px}.sc-body{flex-direction:column}.sc-left{flex:1.23}.sc-side{width:100%;flex:1;border:0;border-top:1px solid var(--stroke)}
+#scLegend{display:none}#sc44 .sc-chips{padding:4px 7px}#sc44 .sc-chips button{min-height:31px}
+.sc-route,#scBottom,.sc-foot{padding:5px 9px;font-size:12px}#sc44 #scBottom b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sc44 .sc-top button{min-height:32px;width:32px;padding:4px}#sc44 .sc-tools button{min-height:30px;width:34px;height:31px}#sc44 label{font-size:11px}.sc-tools{gap:2px}
+#sc44 .sc-brand{font-size:11px;letter-spacing:.6px}.sc-foot{max-height:66px;overflow:auto}.sc-foot span{max-height:49px;overflow:auto}}
+@media(max-height:500px){#sc44 .sc-tools{flex-direction:row;right:6px;top:3px}#sc44 .sc-tools button{height:30px;min-height:30px;width:32px}#scLegend{display:none}#sc44 .sc-chips{padding:3px 6px}.sc-route,#scBottom,.sc-foot,.sc-top{padding:4px 9px;font-size:12px}.sc-foot{min-height:37px}}
 </style></head>
 <body>
 <div id="pair" hidden><section><div class="logo">FLIGHT ASSIST</div><h2>Gerät koppeln</h2><p>Anzeige im Heimnetz. Steuerung separat am PC freigeben. Gib diesem Bildschirm einen Namen für die Geräteverwaltung am PC.</p><input id="device" maxlength="32" placeholder="z. B. iPad Cockpit"><button id="join" class="primary">Verbinden</button><p id="pairmsg"></p></section></div>
-<div id="paused" hidden><section><div class="logo">FLIGHT ASSIST</div><h2>Anzeige pausiert</h2><p>Das Heimnetz wurde am PC ausgeschaltet. Starte es dort wieder und verbinde dich danach erneut. Die Kopplung bleibt erhalten.</p><button id="resumeDisplay">Erneut verbinden</button></section></div>
+<div id="paused" hidden><section><div class="logo">FLIGHT ASSIST</div><h2>Anzeige pausiert</h2><p>Prüfe, ob das Heimnetz am PC läuft. Verbinde dich dann erneut. Die Kopplung bleibt erhalten.</p><button id="resumeDisplay">Erneut verbinden</button></section></div>
 <div id="lost" hidden><section><div class="logo">FLIGHT ASSIST</div><h2>Gerät nicht gekoppelt</h2><p>Am PC unter „Displays“ einen neuen QR-Code anzeigen und mit diesem Gerät scannen.</p></section></div>
 <div id="desk" hidden><span id="deskInfo"></span><button id="discardDraft">Verwerfen</button><button id="applyDraft" class="primary" disabled>Übernehmen</button></div>
 <div id="remoteDraft" hidden><span id="remoteLabel">PC · Vorschau</span><button id="cancelDraft">Abbrechen</button></div>
@@ -242,13 +559,153 @@ body.night .powerRow,body.minimal .powerRow{--tone:var(--active)!important}
 <div id="pipChoice"><button id="gamePips">Spiel</button><button id="planPips">Plan</button></div>
 <button id="deckPips" hidden>Pips im Spiel</button><span id="pipHint" role="status"></span></div>
 <div id="pipRows" hidden></div>
+<div id="crewNav" hidden><b id="clRoom"></b><button>Übersicht</button><button>Medic</button><button>Flotte</button><button>Checkliste</button><button>Eigene Werte</button></div>
+<section id="clBoard" hidden><div id="clSummary"></div><div id="clCards"></div></section>
+<section id="crewInfo" aria-label="Eigene Vitalwerte" hidden>
+<svg aria-hidden="true" viewBox="0 0 36 26"><path d="M1 14h8l5-11 7 20 4-9h10" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg>
+<div style="flex:1"><strong id="crewTitle">Deine Vitalwerte</strong><small id="crewWait"></small><small>Party-Mitglieder werden im SDK nicht gemeldet.</small></div>
+<div class="metric"><small>Puls · bpm</small><b id="crewPulse">—</b></div>
+<div class="metric"><small>Körper · °C</small><b id="crewTemp">—</b></div>
+</section>
+<section id="fd42" hidden aria-label="Flight Deck">
+ <div class="fdHead">
+  <div class="fdName"><small id="fdMaker"></small><b id="fdShip"></b></div>
+  <div class="fdFlight"><strong><i data-fd-icon="flight"></i> FLIGHT</strong><span id="fdPhase"></span></div>
+  <div class="fdAccount"><b id="fdMoney"></b><span id="fdLaw"></span></div>
+  <div class="fdState"><b id="fdLive"></b><span id="fdLink"></span></div>
+  <div class="fdFps"><strong><b id="fdFPS"></b> FPS</strong><span id="fdNet"></span></div>
+  <div class="fdPerf"><div>VRAM <b id="fdRam"></b></div><div>MAIN <b id="fdMain"></b></div><div>RENDER <b id="fdRender"></b></div><div>GPU <b id="fdGPU"></b></div></div>
+  <div class="fdOptions"><button id="fdMax" aria-label="Vollbild" data-fd-icon="full"></button><button id="fdMenu" aria-label="Einstellungen" data-fd-icon="settings"></button></div>
+ </div>
+ <div class="fdBody">
+  <div class="fdTelemetry">
+   <div class="fdV">
+    <svg viewBox="0 0 220 181" aria-hidden="true"><path id="fdDial" d="M37 169 A94 94 0 1 1 183 169" fill="none" stroke="var(--fdLine)" stroke-width="9"/>
+     <path d="M37 169 A94 94 0 1 1 183 169" fill="none" stroke-width="9" stroke="var(--fdHi)" id="fdArc" pathLength="100"/>
+     <path d="M37 169 A94 94 0 1 1 183 169" stroke="var(--fdBg)" stroke-width="11" fill="none" stroke-dasharray=".46 1.54" pathLength="100"/>
+     <path d="M47 161 A81 81 0 1 1 173 161" stroke="var(--fdMute)" stroke-width="2.5" fill="none" stroke-dasharray=".32 9.68" pathLength="100"/>
+    </svg>
+    <div><small>Tempo</small><b id="fdSpeed"></b><span>m/s</span></div>
+   </div>
+   <div class="fdTimeline"><canvas id="fdSpeedPlot" aria-label="Geschwindigkeitsverlauf"></canvas><small>30 s</small></div>
+   <div class="fdG"><div><small>G-Last</small><b id="fdForce"></b></div><canvas id="fdGPlot" aria-label="Verlauf der G-Kraft"></canvas></div>
+   <div class="fdBoost"><div><small>Boost-Reserve</small><b id="fdBoostVal"></b></div><div class="fdTrack"><i id="fdBoostBar"></i></div></div>
+   <div class="fdModes"><button id="fdSCM">SCM</button><button id="fdNAV">NAV</button></div>
+   <div class="fdLocation"><div><small>Standort</small><span id="fdQt"></span></div><b id="fdWhere"></b></div>
+  </div>
+  <div class="fdCentre">
+   <div class="fdScope">
+    <button id="fdModel" aria-label="Schiffsmodell und Ansicht" title="Modell und Ansicht"><i data-fd-icon="cube"></i><span id="fdKind">3D</span></button>
+    <button id="fdNorth" aria-label="Draufsicht" title="Draufsicht" data-fd-icon="target"></button>
+    <div class="fdOrbit">
+     <canvas id="fdRings" aria-label="Schildsektoren"></canvas>
+     <canvas id="fdCraft" tabindex="0" role="img" aria-label="Schiff mit Finger oder Pfeiltasten drehen"></canvas>
+     <b id="fdFront"></b><b id="fdBack"></b><b id="fdLeft"></b><b id="fdRight"></b>
+    </div>
+   </div>
+   <div id="fdLevels"></div>
+  </div>
+  <div class="fdSystems" id="fdSystems"></div>
+ </div>
+ <div id="fd43" hidden></div>
+ <button id="fdEvent"><time id="fdTime"></time><span id="fdLatest"></span><b id="fdCount"></b><i data-fd-icon="down"></i></button>
+ <nav id="fdNav" aria-label="Flight Deck Navigation"></nav>
+</section>
+<dialog id="fdPopup"><div class="row"><h2 id="fdTitle"></h2><button id="fdClose">Schließen</button></div><div id="fdContent"></div></dialog>
 <main id="stage"></main>
 <div id="editbar" hidden><strong id="selection"></strong><button id="prev" title="Nach vorn">←</button><button id="next" title="Nach hinten">→</button><select id="style" aria-label="Darstellung"></select><select id="size" aria-label="Größe"></select><button id="remove">Entfernen</button><select id="add" aria-label="Instrument hinzufügen"></select><button id="reset">Vorlage</button><button id="undo">Zurück</button></div>
 <footer><div id="nav" style="display:none"><button id="left">‹</button></div><div id="tabs"></div><button id="right" hidden>›</button>
 <button id="auto">Auto</button><button id="edit">Bearbeiten</button></footer>
 <div id="sleep" hidden><b></b><span></span></div><div id="note" hidden></div>
+<dialog id="sc44" aria-label="Ship Commander">
+ <div class="sc-top">
+  <div class="sc-brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 11 16 3 30 11 16 19ZM2 16 16 24 30 16M2 21 16 29 30 21M16 8v6m-3-3h6"/></svg><div>SHIP COMMANDER<small id="scSignal"></small></div></div>
+  <select id="scShip" aria-label="Schiff"></select>
+  <label title="Bei eindeutiger Erkennung automatisch öffnen"><input type="checkbox" id="scAuto"> Beim Einstieg</label>
+  <button id="scHelp" aria-label="Hilfe">?</button><button id="scClose" aria-label="Schließen">✕</button>
+ </div>
+ <div class="sc-body">
+  <div class="sc-left">
+   <div id="scDecks" class="sc-chips"></div>
+   <div class="sc-grid">
+    <canvas id="scMap" aria-label="Drehbarer Lageplan. Alle Ziele auch rechts auswählbar."></canvas>
+    <div id="scCompass">↑ BUG</div>
+    <div class="sc-tools"><button id="scDim">3D</button><button id="scRotate" aria-label="Drehen">↻</button><button id="scPlus" aria-label="Vergrößern">+</button><button id="scMinus" aria-label="Verkleinern">−</button><button id="scFit" aria-label="Einpassen">⤢</button></div>
+    <div id="scLegend"><span>● Station</span><span>◆ Ausstieg</span><span>■ Technik</span><span>▲ Meldung</span></div>
+   </div>
+   <div class="sc-route"><b id="scItinerary"></b><small id="scSteps"></small></div>
+  </div>
+  <div class="sc-side">
+   <div id="scTabs" class="sc-chips"><button>Ziele</button><button>Crew</button><button>Lage</button><button>Profile</button></div>
+   <div id="scPanel">
+    <div id="scHint"></div>
+    <div id="scFind">
+     <input id="scSearch" type="search" placeholder="Raum oder Station suchen" aria-label="Zielsuche" maxlength="60">
+     <div id="scTypes" class="sc-chips"></div>
+     <div id="scPlaces"></div>
+    </div>
+    <div id="scTeam" hidden>
+     <div id="scMembers"></div>
+     <div id="scOrders">
+      <label>Crewmitglied<select id="scPerson"></select></label>
+      <label>Rolle für diesen Einsatz<select id="scRole"></select></label>
+      <input id="scJob" placeholder="Auftrag, z. B. Sicherung ersetzen" maxlength="60">
+      <button id="scAssign" class="sc-main">Station zuweisen</button><button id="scRelease">Zuweisung lösen</button>
+     </div>
+     <div id="scMy"></div>
+    </div>
+    <div id="scOps" hidden>
+     <div id="scMarks"></div>
+     <div id="scAlert"><h3>Vor Ort gemeldet</h3><div id="scMarkButtons" class="sc-wrap"></div></div>
+     <div id="scCaptain">
+      <h3>Einsatzleitung</h3>
+      <button id="scClear">Meldungen am Ziel löschen</button>
+      <button id="scBattle">Gefechtsstationen</button>
+      <button id="scEvac" class="sc-danger">Evakuieren · Ziel als Sammelpunkt</button>
+      <button id="scNormal">Entwarnung · Flug</button>
+     </div>
+     <h3>Ausstiege und Rettungskapseln</h3><div id="scExits"></div>
+    </div>
+    <div id="scProfile" hidden>
+     <div id="scModule">
+      <h3>Galaxy · Modulzugang am gewählten Ziel</h3>
+      <select id="scMod" aria-label="Galaxy-Modul"><option value="">Ohne Markierung</option><option>Raffinerie</option><option>Fracht</option><option>Medizin</option></select>
+      <button id="scPin">Modulzugang markieren</button><small>Die Crew legt den Zugang manuell fest. Der Plan zeigt den Grundriss des Basisschiffs.</small>
+     </div>
+     <h3>Besatzung speichern</h3><div id="scProfiles"></div>
+     <small>Pro Schiff und Modulzugang. Enthält Stationen, Rollen und Aufträge. Rückmeldungen werden beim Laden zurückgesetzt.</small>
+    </div>
+    <div id="scDocs" hidden>
+     <h3>Vom Einstieg zur Station</h3>
+     <p>1. Schiff wählen oder „Beim Einstieg“ aktivieren. Wenn das SDK oder ein neuer deutscher Schiffskanal das Modell eindeutig meldet, öffnet sich der Plan einmal. Der Schalter gilt nur hier.</p>
+     <p>2. Bekannten Ort antippen und als Start setzen. Ziel auf der Karte oder in der Liste auswählen. Die Linie ist ein Wegvorschlag. Decks oben wechseln. Drehen und Zoomen per Taste oder mit zwei Fingern.</p>
+     <p>3. Am PC unter Crew Link die Crew auf Zusatzanzeigen einblenden. Unter Displays das eigene Gerät für Ship Commander freigeben. Die Leitung teilt das Schiff und weist unter Crew Stationen zu.</p>
+     <p>4. Eigene Station aufrufen und Status melden. Unter Lage Probleme markieren, Ausgänge prüfen oder als Leitung den Sammelpunkt vorgeben. Gefahren werden am gemeldeten Punkt berücksichtigt. Prüfe Türen und Wege im Spiel.</p>
+     <p>5. Unter Profile Besatzung für Flug, Gefecht, Industrie oder Rettung sichern. Bei der Galaxy zuerst den passenden Modulzugang markieren.</p>
+     <small>Statischer Community-Plan · SC Loadout Builder / Citizen Starter Guide. Punkte mit ≈ liegen am nächsten messbaren Zugangsbereich. ◇ bezeichnet einen Ort ohne Wegeanschluss. Keine Live-Ortung oder Raumschadenssensoren.</small>
+    </div>
+   </div>
+   <div id="scBottom">
+    <b id="scTarget"></b>
+    <div class="sc-wrap"><button id="scStart">Als Start</button><button id="scReset">Weg löschen</button><button id="scToTeam">Zuweisen</button></div>
+   </div>
+  </div>
+ </div>
+ <div class="sc-foot"><span id="scState"></span><button id="scShare"></button><button id="scMine">Mein Ziel</button></div>
+ <div id="scFlash" role="status" hidden></div>
+ <div id="scConfirm" hidden><div><h3 id="scAsk"></h3><button id="scYes">Bestätigen</button><button id="scNo">Abbrechen</button></div></div>
+</dialog>
 <dialog id="prefs"><div class="row"><h2>Display einrichten</h2><button id="done">Fertig</button></div>
+<button id="openCommander" class="wide">Ship Commander · Lagepläne und Crew</button>
 <details id="help"><summary>Kurzhilfe zum Display</summary>
+<p><b>Flight Deck</b><br>Unten neben Cockpit auswählen. Das feste Layout vereint Instrumente, die 3D-Schiffsansicht und das Control Deck. Steuerung pro Gerät am PC erlauben. Die Werte kommen aus der Telemetrie. Gestrichelte Tasten sind gesperrt. Beim zweiten Tipp auf „Bestätigen“ wird ein kritischer Befehl ausgeführt. „Alles aus“ sendet nur den Befehl für die Hauptenergie.</p>
+<p><b>Flugseiten</b><br>Missionen zeigt nach Freigabe den verfolgten Auftrag. Eigene Aufgaben bleiben in diesem Tab. Im Finder nach Orten, Schiffen, Bauplänen oder Materialien suchen. Die Karte enthält Stanton, Pyro und Nyx. Einen Ort als Start festlegen und ein zweites Ziel für die direkte Distanz auswählen.</p>
+<p><b>Industrie und Kamera</b><br>Stückzahl für den Materialbedarf eingeben oder Ertrag mit eigenen Preisen berechnen. Kamera zeigt 254 Einträge aus dem FleetYards-Bestand. Ein Modell wählen, drehen und zoomen. In der Demo sind zehn Geometrien enthalten. Die Kamera im Spiel lässt sich nur über verfügbare SDK-Befehle bedienen. Es wird kein Videobild übertragen.</p>
+<p><b>Ship Commander</b><br>Im Crew Planner oder unter Mehr öffnen. Schiff wählen, bekannten Start antippen und „Als Start“ drücken. Danach ein Ziel suchen oder markieren. Wechsel oben zwischen den Decks. Für die Mannschaft „Crew auf eigenen Zusatzanzeigen“ und pro Gerät „Ship Commander“ am PC freigeben. Die Leitung teilt den Plan, erteilt Aufträge und setzt bei Evakuierung den Sammelpunkt. Unter „?“ steht die vollständige Anleitung.</p>
+<p><b>Crew Planner</b><br>Bereitschaft und gemeinsame Aufgaben über Crew Link anzeigen. Die Stationsplanung bleibt lokal. Im Planner erreichst du auch Medic und Flotte. Unter Mehr findest du die bisherigen Seiten.</p>
+<p><b>Schiffsansicht</b><br>Mit dem Finger am Schiff drehen. Das Fadenkreuz stellt die Draufsicht wieder her. Unter „3D“ oder „Schema“ ein eigenes OBJ-Modell für diese Sitzung wählen. Die Schildsegmente bleiben in Schiffsrichtung angeordnet. Fehlende Messwerte erscheinen als Strich.</p>
+<p><b>Freigaben</b><br>Standort und CrimeStat sowie Kontostand am PC getrennt erlauben. Für Medic und Flotte Crew Link am PC für die eigenen Zusatzanzeigen freigeben. Die Ereigniszeile öffnet die letzten 30 Änderungen im aktuellen Flug. „Mehr“ führt zur Seitenauswahl und zur Automatik.</p>
+<p><b>Crew Link</b><br>Im PC-Menü Crew Link verbinden und die Anzeige auf eigenen Zusatzanzeigen erlauben. Unten Crew wählen. Übersicht, Medic, Flotte und Checkliste sind schreibgeschützt. „Eigene Werte“ zeigt deine bisherigen Kacheln. Notruf und Bereitschaft am PC bedienen. Ein Strich bedeutet fehlende Messwerte.</p>
 <p>Control Deck · Steuerung am PC pro Gerät freigeben und im Spiel Game Telemetry Actions aktivieren. Ausgegraute Schalter benötigen eine Freigabe und eine verfügbare SDK-Aktion. Befehle mit „Bestätigen“ innerhalb von vier Sekunden erneut antippen. Der Status kommt vom Spiel.</p>
 <p><b>Energie → Spiel · MFD ablesen</b><br>Am PC unter Displays → Control Deck „Pips vom MFD lesen“ aktivieren. Im Pilotensitz die Energieverwaltung zeigen. Die Zahlen in der Mitte sind optische Schätzungen nach drei stabilen Bildern. Ein Strich bedeutet unbekannt. Bei anderer Ansicht das MFD am PC kalibrieren. Für das Ablesen kannst du die Tasten gesperrt lassen.</p>
 <p>Pips im Spiel · Auf dem PC unter Displays beim gekoppelten Gerät „Pips im Spiel“ aktivieren. Am Tablet oder Handy Energie → Spiel wählen. Waffen F5, Triebwerke F6 und Schilde F7. Minus verwendet zusätzlich die linke Alt-Taste. Belegung prüfen, Chat schließen und im Pilotensitz das Spiel im Vordergrund lassen. Eine Sendebestätigung bezieht sich auf Windows. Die tatsächliche Verteilung zeigt das Spiel. Jede Berührung löst höchstens ein Tastenkürzel aus.</p>
@@ -262,7 +719,11 @@ body.night .powerRow,body.minimal .powerRow{--tone:var(--active)!important}
 <p><b>Flugansicht</b><br>Vier Lieblingswerte bleiben auf allen Seiten sichtbar. Schiffsübersicht und Endanflug unter Großansicht wählen. Schilde zeigen je nach Schiff eine Blase, zwei Seiten oder vier Sektoren. Ein Strich steht für fehlende Daten. Das farbige Band zeigt dein persönliches Sinkziel ohne Hindernisprüfung. Nach dem Aufsetzen erscheint „Gelandet“. Die Kopierfunktion überträgt die Kachelseite.</p>
 <p><b>Display-Manager</b><br>Der PC erhält Kachelanordnung, Browsergröße und Verbindungsqualität. Eine vom PC kopierte Seite wird erst nach Bestätigung als eigene Seite angelegt. Bei gesperrtem Editor zuerst entsperren.</p>
 <p><b>Fehlende Werte</b><br>Tippe auf einen Strich für Hinweise zur Ursache. Quantum-Zeiten brauchen einen aktiven Sprung und die Quantum-Auswertung. Kontostand am PC für dieses Display freigeben. Der Privatmodus sperrt den Betrag.</p>
-<p><b>Offline</b><br>Browser in den Vordergrund holen, am PC die Verbindung und unter Displays das Heimnetz prüfen. Bei einer Unterbrechung verbindet sich Flight Assist automatisch. Bei „Anzeige pausiert“ zuerst am PC das Heimnetz starten und hier „Erneut verbinden“ wählen. Nach IP-Wechsel oder Widerruf erneut am PC koppeln. Nach erneuter Kopplung den Kontostand bei Bedarf neu freigeben. Die Spielpassphrase bleibt auf dem PC.</p>
+<p id="memoryInfo" hidden></p>
+<p><b>Heimnetz und Pausen</b><br>Am PC unter Displays das Heimnetz automatisch starten und beim eigenen Gerät „Vertrauenswürdiges Gerät merken“ sowie „Automatisch wiederverbinden“ aktivieren. Speichere die normale HTTPS-Adresse als Lesezeichen. Halte den Tab offen oder öffne das Lesezeichen im selben Browser. Nach IP-Wechsel, gelöschten Cookies oder „Zugriff entziehen“ neu koppeln.</p>
+<p><b>Letzte Ansicht</b><br>Die letzte eigene Seite kommt auf Wunsch zurück, bei gemerkten Geräten auch Energie → Spiel. Ohne Wiederherstellung startet die Seite im Cockpit. Automatik und PC-Zuweisungen haben weiterhin Vorrang. Freigaben für Control Deck und Pips am PC einzeln setzen. Beim Verbinden wird kein Schaltbefehl wiederholt.</p>
+<p><b>Offline</b><br>Browser in den Vordergrund holen und am PC das Heimnetz prüfen. Bei „Anzeige pausiert“ nach dem Start des Heimnetzes „Erneut verbinden“ wählen. „Alle sperren“ am PC löscht die Steuerfreigaben, die Kopplung bleibt erhalten.</p>
+<p><b>Crew</b><br>Unten seitlich zur Seite Crew wischen. Sie zeigt deine eigene Sitzrolle sowie Puls, Körpertemperatur, Gesundheit, Sauerstoff, Nahrung und Wasser. Striche kennzeichnen fehlende Messwerte. Für andere Spieler liefert das SDK weder eine Party-Liste noch Vitalwerte.</p>
 <p><b>Profil sichern</b><br>Vor einem Browserwechsel exportieren. Der Import ersetzt nach Bestätigung das Profil dieses Displays. Erst die Editorsperre lösen. Weitere Hilfe am PC unter Hilfe → Displays-Tour.</p>
 <p><b>PC-Designer</b><br>Menü und Editor schließen, Editorsperre lösen und diese Seite im Vordergrund lassen. Am PC unter Displays beim Gerät „PC-Designer“ wählen. Bis „Übernehmen“ bleibt es eine Vorschau. Beim Speichern die Bestätigung am PC abwarten. „Verwerfen“ am PC oder „Abbrechen“ hier beendet sie.</p>
 <p><b>Vorlagen und Verlauf</b><br>Eine Vorlage als neue Seite anlegen. Unter Bearbeiten bei Tempo, Radarhöhe, Höhe NN, Vertikal, Schilden oder Boost „Verlauf · 30 s“ wählen. Die rechte Seite zeigt den neuesten Wert. Die Kurve beginnt nach Signalverlust von vorn.</p>
@@ -322,7 +783,7 @@ body.night .powerRow,body.minimal .powerRow{--tone:var(--active)!important}
 <script>
 'use strict';
 const $=id=>document.getElementById(id),native=!!window.chrome?.webview && location.protocol==='about:',demo=location.protocol==='file:';
-const pages={flight:'Cockpit',landing:'Landung',quantum:'Quantum',systems:'Systeme',combat:'Kampf',salvage:'Salvage',mining:'Mining',eva:'Außen',crew:'Crew',deck:'Control Deck',pips:'Energie'};
+const pages={flight:'Cockpit',flightdeck:'Flight Deck',landing:'Landung',quantum:'Quantum',systems:'Systeme',combat:'Kampf',salvage:'Salvage',mining:'Mining',eva:'Außen',crew:'Crew',deck:'Control Deck',pips:'Energie'};
 const instruments={
  ctlGear:['Fahrwerk'],ctlVtol:['VTOL'],ctlAtc:['ATC'],ctlLights:['Licht'],ctlDoors:['Türen'],ctlWeapons:['Waffen'],ctlShields:['Schilde'],ctlEngines:['Triebwerke'],ctlPower:['Hauptenergie'],
  pipWeapons:['Waffen'],pipShields:['Schilde'],pipEngines:['Triebwerke'],pipCoolers:['Kühler'],pipRadar:['Radar'],
@@ -335,6 +796,7 @@ const instruments={
 const base={
  deck:'ctlGear ctlVtol ctlDoors ctlLights ctlShields ctlWeapons ctlEngines ctlPower ctlAtc:d:1 shield:b boost:b',
  pips:'pipWeapons:d:1 pipShields:d:1 pipEngines:d:1 pipCoolers:d:1 pipRadar:d:1 power engines',
+ flightdeck:'speed:g:2 boost:b shield:b hull:b h2:b fuel:b gear vtol',
  flight:'speed:g:2 radar vertical boost:b shield:b h2:b fuel:b gear vtol',
  landing:'radar:g:2 vertical:g:2 speed:b gear vtol heading',
  quantum:'eta:d:2 km:d:1 arrival clock fuel:b h2:b calibration:b shield:b',
@@ -343,7 +805,7 @@ const base={
  salvage:'speed:g:2 radar vertical h2:b fuel:b shield:b hull:b mode clock',
  mining:'radar:g:2 speed vertical h2:b fuel:b shield:b hull:b mode heading',
  eva:'health:g:2 oxygen:b food:b drink:b clock mode balance',
- crew:'clock:d:2 health:b oxygen:b drink:b food:b balance mode'};
+ crew:'health:g:2 oxygen:b:1 drink:b food:b clock:d:1 mode balance'};
 const defaults=k=>parseBoard(base[k]);
 const parseBoard=items=>items.split(' ').map(item=>{const [id,type='d',size='0']=item.split(':');return {id,type,size:+size}});
 const fresh=()=>({version:1,pins:[],guide:true,visual:"tiles",target:2,split:false,expand:false,portrait:{},diagnostics:false,approach:false,flash:false,dim:false,theme:'classic',night:'off',standby:'clock',focus:false,locked:false,alarms:true,zoom:100,auto:true,page:'flight',custom:{},boards:{},ships:{}});
@@ -423,7 +885,7 @@ function observe(d){
  const now=performance.now();
  if(d.state!=='live'||data.model!==d.model||now-lastArrival>2600){history30=[];lastTick=-1000}
  if(d.state==='live'&&now-lastTick>=180){
-  history30.push({t:now,values:Object.fromEntries([...trends].map(k=>[k,d[k]]))});lastTick=now;
+  history30.push({t:now,values:Object.fromEntries([...trends,'gForce'].map(k=>[k,d[k]]))});lastTick=now;
   while(history30.length&&now-history30[0].t>30000)history30.shift();
  }
  if(lastArrival===null||now-lastArrival>2600){rateStart=now;packets=[];rtt=null}
@@ -589,6 +1051,7 @@ function receiveDraft(d,client){
 }
 function note(s){$('note').textContent=s;$('note').hidden=false;clearTimeout(toast);toast=setTimeout(()=>$('note').hidden=true,3400)}
 function send(kind,value){if(native)chrome.webview.postMessage({kind,value})}
+let saveRemoteView=()=>{};
 function savedProfile(){
  return profilePage&&label(localPage)?{...cfg,page:localPage}:cfg;
 }
@@ -600,7 +1063,7 @@ function saveProfile(value){
 function store(){
  if(preview)return;
  if(protectProfile){note('Beschädigtes Profil geschützt · Speichern erst nach gültigem Import');return}
- try{saveProfile(savedProfile())}catch(e){note(e instanceof RangeError?'Profil zu groß · letzter Speicherstand bleibt erhalten':'Speicher nicht verfügbar')}}
+ try{saveProfile(savedProfile());saveRemoteView()}catch(e){note(e instanceof RangeError?'Profil zu groß · letzter Speicherstand bleibt erhalten':'Speicher nicht verfügbar')}}
 function options(id,map,value){const s=$(id);s.replaceChildren(...Object.entries(map).map(([v,n])=>new Option(n,v)));s.value=value}
 let desktopPortrait=false,lastOrientation=null,sendStatus=null,profilePage='',localPage='',pendingPage='',lastProfile='',lastCopy='',reportAt=-5000;
 function portrait(){return cfg.split&&(desk?desktopPortrait:innerHeight>innerWidth)}
@@ -654,7 +1117,8 @@ function guideVisible(){return cfg.guide&&!guideDismissed&&data.state==='live'&&
 $('hgSwitch').onclick=()=>{guideDismissed=true;paint()};
 function visibleMode(){
  if(guideVisible())return 'hangar';
- if(cfg.page==='pips'||cfg.page==='deck')return 'tiles';
+ if(cfg.page==='flightdeck'&&!editing)return 'flightdeck';
+ if(['pips','deck','crew'].includes(cfg.page))return 'tiles';
  return editing?'tiles':cfg.visual==='smart'?({systems:'ship',landing:'final'}[cfg.page]||'tiles'):cfg.visual;
 }
 function managerStatus(){
@@ -784,7 +1248,7 @@ function bridgePaint(live){
   $('stage').hidden=mode!=='tiles';$('bridge').hidden=mode==='tiles';
   if(mode==='tiles')layout();
  }
- if(mode==='tiles')return;
+ if(mode==='tiles'||mode==='flightdeck')return;
  $('approach').hidden=true;
  $('shieldMap').hidden=mode!=='ship';$('finalMap').hidden=mode!=='final';
  const d=live?data:{},pct=v=>v==null?'—':Math.round(v)+' %',on=x=>x==null?'—':x?'An':'Aus';
@@ -870,7 +1334,7 @@ function resetPad(){
 }
 function showPad(active){
  resetPad();pipGame=active;
- if(active)go('pips');else paint();
+ if(active)go('pips');else{paint();saveRemoteView()}
  if(active)tapPip();
 }
 $('gamePips').onclick=()=>showPad(true);
@@ -943,7 +1407,7 @@ const switches={
 };
 let deckState={},deckSent=0,deckReq=null,deckAsk='',postDeck=null,deckAt=0;
 function deckAllowed(){
- return !pipGame&&!editing&&!desk&&!preview&&!demo&&!document.hidden&&data.state==='live'&&rows.some(r=>r.controls);
+ return !pipGame&&!editing&&!desk&&!preview&&!demo&&!document.hidden&&data.state==='live'&&(visibleMode()==='flightdeck'||rows.some(r=>r.controls)&&visibleMode()==='tiles');
 }
 function deckAnswer(reply){
  const req=deckReq;if(!req)return;
@@ -955,17 +1419,20 @@ function deckAnswer(reply){
  paint();
 }
 function requestDeck(Slot=''){
- if(!deckAllowed()||deckReq)return;
+ if(!deckAllowed())return;
+ if(deckReq){if(Slot)note('Anfrage läuft · bitte erneut antippen');return}
  if(Slot&&(!deckState.Slots?.includes(Slot)||Date.now()-deckAt>2400))return note('Freigabe aktualisieren');
  const req=deckReq={Slot,Ticket:deckState.Ticket||'',Confirm:Slot!==''&&Slot===deckAsk};
  deckSent=Date.now();
+ // A status poll can replace a ticket. Never queue a user action for a later state.
+ paint();
  if(native)send('deck',req);else if(postDeck)postDeck(req).then(v=>{if(deckReq===req)deckAnswer(v)});
 }
 setInterval(()=>{
  if(!deckAllowed()){deckState={};deckAsk='';deckReq=null;return}
  if(deckReq&&Date.now()-deckSent>3000)deckAnswer(null);
  if(deckAsk&&Date.now()-deckAt>3400)deckAsk='';
- if(!deckAsk&&Date.now()-deckSent>=950&&!deckReq)requestDeck();
+ if(!deckAsk&&Date.now()-deckSent>=950&&!deckReq&&!document.querySelector('button:active'))requestDeck();
 },250);
 function makeControls(id,box){
  const pip=id.startsWith('pip'),op=switches[id];
@@ -1017,7 +1484,8 @@ function makeControls(id,box){
   let any=false;
   for(const {btn,slot,caption,local} of buttons){
    const enabled=local?!editing&&!desk&&!preview:ready&&deckState.Slots?.includes(slot);
-   btn.disabled=!enabled;
+   btn.disabled=!enabled||(!local&&!!deckReq);
+   btn.classList.toggle('fdPolling',!!(enabled&&!local&&deckReq));
    btn.hidden=pip&&!local&&!enabled;
    const ask=!local&&slot===deckAsk;
    btn.classList.toggle('confirm',ask);const next=ask?'Bestätigen':caption;if(btn.textContent!==next)btn.textContent=next;
@@ -1027,13 +1495,77 @@ function makeControls(id,box){
  };
 }
 
+let clMode=0,clLast='';
+const clButtons=Array.from($('crewNav').querySelectorAll('button'));
+clButtons.forEach((b,i)=>b.onclick=()=>{clMode=i;clLast='';paint();layout()});
+function crewLink(){
+ const b=cfg.page==='crew'&&!editing&&visibleMode()==='tiles'&&data.crewLink;
+ const show=!!b&&clMode!==4;
+ $('app').classList.toggle('clView',show);$('crewNav').hidden=!b;$('clBoard').hidden=!show;
+ if(!b){if(clLast){$('clCards').replaceChildren();$('clRoom').textContent='';$('clSummary').replaceChildren();clLast=''}return}
+ $('clRoom').textContent=b.room;clButtons.forEach((el,i)=>el.classList.toggle('on',i===clMode));
+ if(!show)return;
+ const key=clMode+JSON.stringify(b);if(key===clLast)return;clLast=key;
+ const box=$('clCards'),head=$('clSummary'),offset=$('clBoard').scrollTop;
+ box.replaceChildren();head.replaceChildren();
+ function el(p,t,v='',cl=''){const e=document.createElement(t);e.textContent=v;e.className=cl;p.appendChild(e);return e}
+ const unit=(v,u='')=>Number.isFinite(v)?v.toLocaleString('de-DE',{maximumFractionDigits:1})+u:'—';
+ const online=b.members.filter(m=>m.online),pilots=online.filter(m=>m.data.pilot),sos=online.filter(m=>m.sos);
+ el(head,'b',online.length+' online   ·   '+pilots.length+' Schiffe   ·   '+(b.round?online.filter(m=>m.ready).length+' bereit':'Keine Abfrage'));
+ el(head,'span',sos.length?'SOS  /  '+sos.map(m=>m.name).join(' · '):'Kein aktiver Notruf',sos.length?'clWarning':'');
+ function card(title,subtitle,state,alert=false,offline=false){
+  const c=el(box,'article','','clPanel'+(alert?' clAlert':'')+(offline?' clOffline':''));
+  const r=el(c,'div','','clHead');el(r,'strong',title);el(r,'b',state);el(c,'small',subtitle);return c
+ }
+ function gauge(c,name,v,alarm=false){
+  const r=el(c,'div','','clGauge');el(r,'label',name);const bar=el(el(r,'span'),'i');
+  bar.style.width=(Number.isFinite(v)?Math.max(0,Math.min(v,100)):0)+'%';
+  if(alarm&&v!=null&&v<=25)bar.style.background='#ff817a';el(r,'strong',unit(v,' %'));
+ }
+ function footer(c,rows){const f=el(c,'div','','clFoot');for(const [k,v] of rows){const a=el(f,'span');el(a,'b',k+' ');el(a,'span',v)}}
+ if(clMode===3){
+  for(const [i,t] of b.tasks.entries())card(String(i+1).padStart(2,'0')+'   '+t.title,t.by||'Noch ausstehend',t.by?'ERLEDIGT':'OFFEN');
+ }else if(clMode===2){
+  for(const m of pilots){
+   const p=m.data.pilot,c=card(p.model||'Schiff',m.name+'   /   '+unit(p.speed,' m/s'),p.phase);
+   gauge(c,'Schilde',p.shield,true);gauge(c,'Hülle',p.hull,true);
+   footer(c,[['H₂',unit(p.hydrogen,'%')],['QT',unit(p.quantum,'%')],['Kanal',online.filter(o=>o.group===m.id).map(o=>o.name).join(', ')||'—']])
+  }
+ }else{
+  const members=[...b.members].sort((a,z)=>(+z.sos- +a.sos)||(+z.online- +a.online));
+  for(const m of members){
+   const v=m.data.medic,p=pilots.find(x=>x.id===m.group),alert=m.sos||(v?.health!=null&&v.health<=25)||(v?.oxygen!=null&&v.oxygen<=20);
+   const state=!m.online?'OFFLINE':m.sos?'SOS':alert?'KRITISCH':m.ready===true?'BEREIT':m.ready===false?'WARTET':b.round?'OFFEN':'ONLINE';
+   const c=card(m.name,[m.role,p?.data.pilot.model,m.data.seat&&m.data.seat!==m.role?m.data.seat:''].filter(Boolean).join('   /   '),state,alert,!m.online);
+   if(!v){el(c,'div',m.online?'Keine freigegebenen Messwerte':'Keine Verbindung','clFoot');continue}
+   gauge(c,'Vitalität',v.health,true);gauge(c,'O₂',v.oxygen,true);
+   if(clMode===1){gauge(c,'Wasser',v.drink);gauge(c,'Nahrung',v.food)}
+   footer(c,[['Puls',unit(v.pulse,' bpm')],['Körper',unit(v.temp,' °C')]]);
+   if(clMode===1)footer(c,[['Last',unit(v.gravity,' g')],['Druck',unit(v.pressure,' atm')],['Intox.',unit(v.intoxication)]])
+  }
+ }
+ if(!box.children.length)el(box,'small',clMode===2?'Keine freigegebenen Pilotendaten':'Keine Einträge');
+ $('clBoard').scrollTop=offset;
+}
+function crewPaint(live){
+ const box=$('crewInfo');
+ box.hidden=cfg.page!=='crew'||editing||visibleMode()!=='tiles';
+ if(box.hidden)return;
+ const set=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v};
+ const title=data.crewRole||(data.phase==='eva'?'Zu Fuß / EVA':'');
+ set('crewTitle','Deine Vitalwerte'+(live&&title?' · '+title:''));
+ const any=live&&['pulse','temperature','health','oxygen','food','drink'].some(k=>Number.isFinite(data[k]));
+ set('crewWait',any?'':!live?(data.state==='standby'?'Spielmenü schließen · Auf Spielfigur warten':'Warte auf Live-Telemetrie vom PC'):'Noch keine Vitalwerte im aktuellen Signal');
+ const fmt=(n,d)=>!live||!Number.isFinite(n)?'—':n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+ set('crewPulse',fmt(data.pulse,0));set('crewTemp',fmt(data.temperature,1));
+}
 function paint(){
  const live=data.state==='live',now=Date.now();
- $('model').textContent=live?(data.model||pages[data.phase]||'Flight Assist'):'Flight Assist';
+ $('model').textContent=live?(cfg.page==='crew'&&data.crewRole?'Du · '+data.crewRole:data.model||pages[data.phase]||'Flight Assist'):'Flight Assist';
  $('status').className=live?'':'off';
  $('status').textContent=demo&&live?'SIMULATION':live?'LIVE':data.state==='standby'?'STANDBY':'OFFLINE';
  $('topclock').textContent=localTime();
- instrumentsPlus(live,now);expandTiles(live);bridgePaint(live);powerPaint();managerStatus();
+ instrumentsPlus(live,now);expandTiles(live);bridgePaint(live);powerPaint();crewLink();crewPaint(live);flightDeck42.paintDeck(live);managerStatus();
  const warn=live&&cfg.alarms?(data.warnings||[]):[];
  $('alert').hidden=!warn.length;$('alert').textContent=warn.map(k=>alertNames[k]).join('   •   ');
  rows.forEach(r=>{
@@ -1053,7 +1585,7 @@ function paint(){
   if(r.dial)r.dial.setAttribute('stroke-dasharray',(pct*100)+' 100');
   if(r.fill)r.fill.style.transform='scaleX('+pct+')';
  });
- const sleep=!desk&&!preview&&!live&&now-offlineAt>15000&&now>awake&&!editing&&!$('prefs').open&&cfg.standby!=='off';
+ const sleep=!desk&&!preview&&!(cfg.page==='crew'&&data.crewLink)&&!live&&now-offlineAt>15000&&now>awake&&!editing&&!$('prefs').open&&cfg.standby!=='off';
  $('sleep').hidden=!sleep;
  if(sleep){$('sleep').className=cfg.standby;$('sleep').firstElementChild.textContent=cfg.standby==='logo'?'Flight Assist':localTime();$('sleep').lastElementChild.textContent='STANDBY · ANTIPPEN'}
 }
@@ -1116,7 +1648,7 @@ function draw(){
 
 function go(key,manual=true){
  if(!validKey(key)||!label(key))return;
- if(manual){if(guideVisible())guideDismissed=true;cfg.auto=false;if(profilePage)localPage=key;pendingPage=''}
+ if(manual){awake=Date.now()+15000;if(guideVisible())guideDismissed=true;cfg.auto=false;if(profilePage)localPage=key;pendingPage=''}
  if(key!==cfg.page){selected=0;historyStack=[];$('stage').scrollTop=0}
  cfg.page=key;draw();store();
 }
@@ -1219,7 +1751,7 @@ function form(){
  $('newpage').disabled=cfg.locked||copies(cfg.custom)>=12;
  $('import').disabled=$('title').disabled=cfg.locked;
  $('demoOptions').hidden=!demo;extrasForm();
- if(demo){options('scenario',{...pages,hangar:'Hangar Assist',standby:'Standby',offline:'Offline'},testPhase);options('testship',{Asgard:'Asgard',M80:'M80',Fortune:'Fortune'},testModel)}
+ if(demo){options('scenario',{...pages,hangar:'Hangar Assist',standby:'Standby',offline:'Offline'},testPhase);options('testship',{Asgard:'Asgard',M80:'M80',Fortune:'Fortune',Galaxy:'Galaxy',...Object.fromEntries(library43.ships.filter(r=>library43.available(r[3])).map(r=>[r[0],r[0]]))},testModel)}
 }
 $('settings').onclick=()=>{form();$('prefs').showModal()};
 $('zoom').oninput=e=>{cfg.zoom=+e.target.value;theme();store()};
@@ -1261,11 +1793,12 @@ function follow(force=false){
  go(target,false);latched='';
 }
 function frame(d,received=true){
+ flightDeck42.observeFrame(d);
  if(received)observe(d);else{history30=[];lastTick=-1000;rtt=null;lastArrival=null;packets=[];nextPing=0}
  if(data.state==='live'&&d.state!=='live'){offlineAt=Date.now();document.body.classList.remove('focus')}
  if($('prefs').open&&(data.model!==d.model||data.phase!==d.phase)){$('scope').disabled=true;$('modelnote').textContent='Situation geändert. Menü erneut öffnen.'}
  if(d.state!=='live')latched='';
- data=d;lastPacket=Date.now();follow();paint();
+ data=d;lastPacket=Date.now();follow();paint();commander44.observe();
 }
 function setup(profile){
  try{cfg=profile===null?fresh():clean(profile)}catch{protectProfile=true;cfg=fresh();note('Profil ungültig · Original geschützt. Gültiges Profil importieren.')}
@@ -1286,23 +1819,1586 @@ function simulation(){
     Color:['#46e4e0','#5cf599','#ffd65f','#ff943d','#ff515c'][level],Limit:cap,Stop:speed+speed*speed/16,
     Yaw:yaw,Pitch:pitch,Meters:m,Right:right,Down:down,Forward:Math.sqrt(m*m-right*right-down*down),Funnel:true,Plan:true,Alpha:.88,Fov:90}});
  }
- const sample={state:'live',phase:testPhase,health:99,food:79,drink:84,oxygen:98};
+ const sample={state:'live',phase:testPhase,health:99,food:79,drink:84,oxygen:98,pulse:78,temperature:36.8};
  if(['eva','crew'].includes(testPhase))return frame(sample);
- frame({...sample,model:testModel,mfd:true,pips:{weapons:2,engines:3,shields:8},speed:Math.round((landing?18:182)+3*Math.sin(t)),radar:Math.round((landing?38:478)+6*Math.cos(t)),vertical:-2.2+Math.cos(t),heading:284,altitude:1825,shield:86,hull:97,boost:74,h2:68,fuel:91,gear:landing?'OUT':'IN',vtol:landing?'OUT':'IN',master:testPhase==='quantum'?'NAV':'SCM',power:true,engines:true,weapons:true,coupled:true,doors:'CLOSED',eta:testPhase==='quantum'?245-Math.floor(t)%100:null,km:testPhase==='quantum'?1832800:null,calibration:100,faces:[84,98,39+Math.round(20*Math.sin(t)),91],warnings:testPhase==='combat'?['missile']:[]});
+ frame({...sample,model:testModel,maker:({Asgard:'Anvil Aerospace',Galaxy:'RSI',Fortune:'MISC',M80:'Origin'})[testModel]||library43.lookup({model:testModel})?.[1],crewRole:'Pilot',
+   gForce:1.55+.72*Math.cos(t*2)+.32*Math.sin(t*5),gPeak:3.3,location:['Stanton','Area18','Riker Memorial Spaceport'],crime:0,
+   missions:true,mission:{title:'Versorgung für Area18',giver:'Logistik · Beispiel',objective:'Liefere die übrigen 2 von 5 Kisten ab.',done:3,total:5,end:null},destination:'Area18',
+   balance:812435,vram:10854,fps:Math.round(89+4*Math.cos(t)),gpu:9.2,main:6.3,render:4.7,serverFps:19,ping:45,
+   quantumState:testPhase==='quantum'?4:1,lights:true,limit:true,safe:false,night:true,locked:false,transform:'IN',shields:true,mfd:true,pips:{weapons:2,engines:3,shields:8},speed:cfg.page==='flightdeck'?145+17*Math.sin(t*.6)+8*Math.cos(t*1.3):Math.round((landing?18:182)+3*Math.sin(t)),radar:Math.round((landing?38:478)+6*Math.cos(t)),vertical:-2.2+Math.cos(t),heading:284,altitude:1825,shield:86,hull:97,boost:74,h2:68,fuel:91,gear:landing?'OUT':'IN',vtol:landing?'OUT':'IN',master:testPhase==='quantum'?'NAV':'SCM',power:true,engines:true,weapons:true,coupled:true,doors:'CLOSED',eta:testPhase==='quantum'?245-Math.floor(t)%100:null,km:testPhase==='quantum'?1832800:null,calibration:100,faces:[84,98,39+Math.round(20*Math.sin(t)),91],warnings:testPhase==='combat'?['missile']:[],...flightDeck42.mock});
 }
 $('scenario').onchange=e=>{testPhase=e.target.value;guideDismissed=false;simulation();form()};
-$('testship').onchange=e=>{testModel=e.target.value;simulation();form()};
+$('testship').onchange=e=>{testModel=e.target.value;flightDeck42.clearMock();simulation();form()};
+// Local, orthographic 3-D tactical model. All coordinates in arbitrary units.
+// Each section is (longitudinal position, half-width, deck height, half-thickness).
+function hull42(model){
+ const points=[],panels=[];
+ const wing=/galaxy|polaris|perseus|zeus|constellation|merchantman/i.test(model);
+ const industrial=/moth|prospector|vulture|fortune|reclaimer|mole|salvage/i.test(model);
+ const heavy=/asgard|valkyrie|carrack|hercules|freelancer|cutlass|corsair/i.test(model);
+ const style=industrial?'Industrie':wing?'Delta':heavy?'Transport':'Jäger';
+ function tube(x,sections,tone=0){
+  let last;
+  sections.forEach(([y,w,z,h,shift=0],n)=>{
+   const ring=[[-.62,1],[.62,1],[1,.44],[1,-.54],[.6,-1],[-.6,-1],[-1,-.54],[-1,.44]]
+    .map(([u,v])=>points.push([x+shift+w*u,y,z+h*v])-1);
+   if(last)for(let k=0;k<8;k++){
+    const j=(k+1)%8;
+    panels.push([[last[k],last[j],ring[j],ring[k]],tone]);
+   }
+   if(!n||n===sections.length-1)panels.push([ring,tone]);
+   last=ring;
+  })
+ }
+ function pod(x,y,w,l,z,h,col=0,taper=.77){
+  tube(x,[[y-l,w*taper,z,h*.55],[y-l*.73,w,z,h],[y+l*.8,w,z,h],[y+l,w*.84,z,h*.67]],col);
+ }
+ function plate(s,outline,z,h,color){
+  const a=outline.map(([x,y])=>points.push([s*x,y,z])-1),b=outline.map(([x,y])=>points.push([s*x,y,z-h])-1);
+  panels.push([a,color],[b,color]);
+  a.forEach((v,i)=>{const j=(i+1)%a.length;panels.push([[v,a[j],b[j],b[i]],color])});
+ }
+ const w=industrial?20:heavy?21:wing?18:12;
+ tube(0,[[-98,wing?3:10,1,2],[-87,wing?7:13,2,6],[-67,w*.76,3,10],[-38,w,3,12],[8,w+3,1,13],[37,w+1,0,12],[71,w,0,11],[86,w*.85,0,8]],0);
+ pod(0,20,w*.63,42,12,4,0);
+ tube(0,[[-85,4,7,1],[-71,9,10,5],[-58,10,12,6],[-42,8,14,4],[-31,5,14,1]],2);
+ for(const y of [-70,-55,-44])pod(0,y,9,.8,17,1,1);
+ pod(0,-12,5,15,16,2,1);pod(0,38,7,20,16,2,1);
+ for(const s of [-1,1]){
+  const offset=industrial?40:wing?33:heavy?43:32;
+  if(industrial){
+   plate(s,[[14,-20],[48,-32],[52,50],[15,63]],3,11,0);
+   tube(s*43,[[-92,4,0,3],[-87,8,0,5],[-67,7,0,4],[-33,7,0,5],[2,11,2,9],[42,10,3,8]],1);
+   for(const y of [-76,-55,-37,-20])pod(43*s,y,8,2,5,2,3);
+   pod(43*s,-88,7,5,3,4,2);
+  }else if(wing){
+   plate(s,[[3,-87],[11,-76],[71,53],[65,72],[15,68]],4,11,0);
+   plate(s,[[13,-51],[58,49],[35,33],[16,8]],6,2,1);
+   plate(s,[[46,8],[74,51],[70,72],[62,66]],5,6,1);
+  }else{
+   plate(s,[[9,-39],[22,-21],[heavy?59:74,31],[heavy?60:77,53],[31,51],[15,65]],3,9,0);
+   plate(s,[[15,-27],[23,-16],[heavy?54:69,32],[50,32],[19,12]],5,2,1);
+   plate(s,[[8,-62],[20,-55],[39,-27],[25,-29],[12,-42]],2,6,1);
+   if(heavy){
+    pod(42*s,-24,11,23,4,8,0,.57);pod(42*s,-28,6,11,13,1,1);
+    pod(42*s,-36,5,1.3,14,1,2);pod(42*s,9,6,16,3,5,1);
+   }
+  }
+  if(heavy){
+   plate(s,[[45,-32],[66,10],[66,36],[60,54],[51,30]],6,9,1);
+   plate(s,[[51,-6],[62,15],[63,31],[56,24]],8,2,0);
+   plate(s,[[26,12],[32,-10],[34,21],[26,33]],10,4,0);
+   pod(61*s,34,2,14,9,2,3);pod(61*s,31,1,7,10,1,2);
+  }
+  const span=heavy?15:industrial?12:10;
+  tube(offset*s,[[-4,span*.38,4,3],[8,span*.83,4,8],[25,span,3,10],[52,span,3,11],[70,span*.8,3,9],[77,span*.6,3,5]],1);
+  pod(offset*s,37,span*.65,24,12,3,0);
+  for(const y of [26,31,36,41,46])pod(offset*s,y,span*.43,1,15,1,3);
+  pod(offset*s,74,span*.74,7,4,7,3);pod(offset*s,82,span*.62,1.4,4,5,2);
+  pod((offset+span*.85)*s,55,2,18,14,7,1,.32);
+  pod((offset+span*.85)*s,43,1,5,20,1,2);
+  pod(s*(w-.9),-19,4,29,8,5,1);
+  pod(s*(w-.9),-48,2,16,8,2,3);
+  pod(s*(w-.9),-64,1.5,2,8,2,2);
+  for(const y of [-18,0,18,36,54])pod(s*w*.65,y,4.2,7.6,14,2,1);
+  pod(s*10,74,8,13,2,8,3);pod(s*10,87,7,1.2,2,6,2);
+  pod(5*s,2,1,12,18,1,2);
+  for(const y of [-27,-23,-19,-15,-11,-7])pod(6*s,y,2.4,.74,18.3,.52,3);
+  for(const y of [-28,-23,-18,-13,-8,0,6,12,18,24,30,36,42,48,54,60])
+   pod((w-.5)*s,y,1.4,1.8,12,.8,0);
+  pod(8*s,-53,1.4,17,16,2,1);
+  pod(4*s,-89,1,6,6,.7,1);
+  for(const y of [-83,-79,-75])pod(9*s,y,2,.63,10,.5,3);
+  pod(7*s,43,1,12,17,1,2);
+  for(const y of [14,19,55,60])pod(offset*s,y,4.6,.72,15,.65,1);
+  for(const side of [-1,1])pod((offset+side*span*.69)*s,37,1,19,12,2,0);
+ }
+ return {points,panels,style};
+}
+function readObj42(text){
+ const points=[],panels=[];
+ for(const raw of text.split('\n')){
+  const line=raw.split('#',1)[0].trim();
+  if(!/^[vf]\s/.test(line))continue;
+  const [kind,...args]=line.split(/\s+/);
+  if(kind==='v'){
+   const p=args.slice(0,3).map(Number);
+   if(p.length!==3||p.some(x=>!Number.isFinite(x)||Math.abs(x)>1e8)||points.length>=18000)throw Error('Modellkoordinaten prüfen');
+   points.push([p[0],p[2],p[1]]);
+  }else{
+   const face=args.map(s=>Number(s.split('/')[0])).map(n=>n<0?points.length+n:n-1);
+   if(face.length<3||face.length>24||panels.length>=10000||face.some(i=>!Number.isInteger(i)||i<0||i>=points.length))throw Error('OBJ mit höchstens 10.000 Flächen wählen');
+   panels.push([face,0]);
+  }
+ }
+ if(!panels.length)throw Error('Keine OBJ-Flächen gefunden');
+ const mid=[0,1,2].map(i=>{let v=points.map(p=>p[i]);return (Math.min(...v)+Math.max(...v))/2});
+ let size=0;
+ for(const p of points){for(let i=0;i<3;i++)p[i]-=mid[i];size=Math.max(size,Math.hypot(...p))}
+ if(!size)throw Error('Leeres Modell');
+ return {points:points.map(p=>p.map(x=>x*99/size)),panels,style:'OBJ'};
+}
+function project42(ctx,mesh,yaw,tilt,roll,damaged,tint){
+ const {width:w}=ctx.canvas,r=w/210;
+ ctx.clearRect(0,0,w,w);
+ const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(tilt),d=Math.sin(tilt),u=Math.cos(roll),v=Math.sin(roll);
+ const proj=mesh.points.map(([x,y,z])=>{
+  const z1=x*b+z*a,x1=x*a-z*b,y1=y*c-z1*d;
+  return [w/2+r*(x1*u-y1*v),w/2+r*(y1*u+x1*v),r*(y*d+z1*c)];
+ });
+ const order=mesh.panels.map(([ids,k])=>{
+  let z=0;for(let i of ids)z+=proj[i][2];return [ids,k,z/ids.length]
+ }).sort((a,b)=>a[2]-b[2]);
+ ctx.lineJoin='round';ctx.lineWidth=Math.max(.56,w/555);
+ const hue=damaged?17:tint;
+ for(const [ids,k] of order){
+  const p=proj[ids[0]],q=proj[ids[1]],l=proj[ids[2]];
+  const x=q[0]-p[0],y=q[1]-p[1],z=q[2]-p[2],i=l[0]-p[0],j=l[1]-p[1],h=l[2]-p[2];
+  const nx=y*h-z*j,ny=z*i-x*h,nz=x*j-y*i;
+  const norm=Math.hypot(nx,ny,nz)||1;
+  const light=Math.max(0,(-.45*nx-.5*ny+.74*nz)*Math.sign(nz)/norm);
+  const lev=k===2?60+light*25:k===3?8+light*11:(k===1?17:11)+light*23;
+  ctx.fillStyle='hsl('+hue+', '+(k===2?89:48)+'%, '+lev+'%)';
+  ctx.strokeStyle='hsla('+hue+', 90%, '+(lev+31)+'%, '+(mesh.style==='OBJ'?.26:.78)+')';
+  ctx.beginPath();ctx.moveTo(p[0],p[1]);
+  for(let n=1;n<ids.length;n++){const q=proj[ids[n]];ctx.lineTo(q[0],q[1])}
+  ctx.closePath();ctx.fill();ctx.stroke();
+ }
+}
+// Local FleetYards display meshes. The wire format is documented in tools/Fleet/pack.py.
+const library43=(()=>{
+ const ships=/*Ships43*/[],places=/*Places43*/[],recipes=/*Recipes43*/[];
+ const bundled=/*Bundle43*/{},cache=new Map(),pending=new Map(),bridge=new Map();
+ const normal=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const aliases=new Map();
+ for(const r of ships){
+  for(const key of [r[0],r[2],r[2].slice(r[2].indexOf('_')+1),r[1]+r[0]]){
+   const k=normal(key);aliases.set(k,aliases.has(k)&&aliases.get(k)!==r?null:r);
+  }
+ }
+ function lookup(d){
+  const found=aliases.get(normal(d.model));
+  if(!Number.isInteger(d.fleetModel)||found?.[3]===d.fleetModel)return found;
+  return ships.find(r=>r[3]===d.fleetModel)
+ }
+ function decode(buffer){
+  const view=new DataView(buffer),n=view.getUint32(4,true),count=view.getUint32(8,true);
+  if(view.getUint32(0,true)!==0x31444146||n<3||n>65535||count<1||count>51000||buffer.byteLength!==12+n*7+count*6)throw Error('Modellformat');
+  const bytes=new Uint8Array(buffer),xyz=new Float32Array(n*3),tri=new Uint16Array(count*3);
+  for(let k=0;k<3;k++){
+   let x=0;
+   for(let i=0;i<n;i++){
+    const j=12+i+k*n;x=(x+bytes[j]+(bytes[j+n*3]<<8))<<16>>16;xyz[3*i+k]=x/32760
+   }
+  }
+  let x=0;
+  for(let i=0;i<tri.length;i++){
+   const j=12+n*6+i;x=(x+bytes[j]+(bytes[j+tri.length]<<8))&65535;
+   if(x>=n)throw Error('Modellindex');tri[i]=x;
+  }
+  const ao=bytes.subarray(bytes.length-n);
+  return {xyz,tri,ao,style:'FleetYards',panels:{length:count}}
+ }
+ async function inflate(b64){
+  if(!b64)throw Error('Nur im Windows-Paket');
+  const raw=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+  return new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+ }
+ function reply(r){bridge.get(r?.ordinal)?.(r.blob)}
+ let network=null;
+ function load(id){
+  if(cache.has(id))return Promise.resolve(cache.get(id));
+  if(pending.has(id))return pending.get(id);
+  const task=(async()=>{
+   let buf;
+   if(demo)buf=await inflate(bundled[id]);
+   else if(native)buf=await inflate(await new Promise((ok,fail)=>{
+    const timer=setTimeout(()=>{bridge.delete(id);fail(Error('PC antwortet nicht'))},9000);
+    bridge.set(id,b=>{clearTimeout(timer);bridge.delete(id);ok(b)});send('fleetModel',id)
+   }));
+   else buf=await network(id);
+   const item=decode(buf);
+   if(cache.size>=4)cache.delete(cache.keys().next().value);
+   cache.set(id,item);
+   return item
+  })().finally(()=>pending.delete(id));
+  pending.set(id,task);return task
+ }
+ // Object coordinates are X right, Y up, -Z forward. Keep shield directions fixed.
+ function matrix([yaw,tilt,roll]){
+  const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(tilt),s=Math.sin(tilt),p=Math.cos(roll),q=Math.sin(roll);
+  return [a*p+b*s*q,c*q,b*p-a*s*q, -a*q+b*s*p,c*p,-b*q-a*s*p,-b*c,s,a*c]
+ }
+ // Shared WebGL surface keeps only one uploaded mesh across the two views.
+ let gpu;
+ function accelerator(){
+  const target=document.createElement('canvas'),gl=target.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
+  if(!gl||!gl.getExtension('OES_standard_derivatives'))return null;
+  const prog=gl.createProgram();
+  function shader(kind,src){
+   const sh=gl.createShader(kind);gl.shaderSource(sh,src);gl.compileShader(sh);
+   if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+   gl.attachShader(prog,sh)
+  }
+  shader(gl.VERTEX_SHADER,`attribute vec3 pos;attribute float ao;uniform mat3 rot;uniform vec2 scale;
+    varying vec3 v;varying vec2 light;
+    void main(){v=pos*rot;light=vec2(mod(ao,128.)/127.,step(128.,ao));
+        gl_Position=vec4(v.xy*scale,-v.z*.94,1.);}`);
+  shader(gl.FRAGMENT_SHADER,`#extension GL_OES_standard_derivatives : enable
+    precision highp float;varying vec3 v;varying vec2 light;uniform vec3 ink;
+    void main(){
+      vec3 n=normalize(cross(dFdx(v),dFdy(v)));
+      float diff=.23+.47*max(0.,dot(n,normalize(vec3(-.48,.63,.74))))+.15*max(0.,dot(n,normalize(vec3(.8,-.4,.48))));
+      float edge=pow(1.-abs(n.z),2.);
+      float spec=pow(max(0.,dot(n,normalize(vec3(-.32,.27,.87)))),12.);
+      vec3 base=ink*(diff*(.39+.65*light.x)+edge*.6)+vec3(.11,.14,.18)*spec;
+      base=mix(base,ink*.36+vec3(.01,.17,.22)+spec*.56,smoothstep(.35,.76,light.y));
+      gl_FragColor=vec4(base,1.);}`);
+  gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return null;
+  gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);
+  const buf=[gl.createBuffer(),gl.createBuffer(),gl.createBuffer()];
+  function upload(i,key,array,size,type){
+   const loc=gl.getAttribLocation(prog,key);
+   gl.bindBuffer(gl.ARRAY_BUFFER,buf[i]);gl.bufferData(gl.ARRAY_BUFFER,array,gl.STATIC_DRAW);
+   gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,type,false,0,0)
+  }
+  let last;
+  const u=k=>gl.getUniformLocation(prog,k),rot=u('rot'),scale=u('scale'),ink=u('ink');
+  return (ctx,item,m,k,col)=>{
+   const w=ctx.canvas.width,h=ctx.canvas.height;
+   if(gl.isContextLost())throw Error('GPU');
+   if(w!==target.width||h!==target.height){target.width=w;target.height=h}
+   gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   if(last!==item){
+    upload(0,'pos',item.xyz,3,gl.FLOAT);upload(1,'ao',item.ao,1,gl.UNSIGNED_BYTE);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf[2]);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,item.tri,gl.STATIC_DRAW);last=item
+   }
+   gl.uniformMatrix3fv(rot,false,m);gl.uniform2f(scale,k/w,k/h);gl.uniform3fv(ink,col);
+   gl.drawElements(gl.TRIANGLES,item.tri.length,gl.UNSIGNED_SHORT,0);
+   ctx.drawImage(target,0,0)
+  }
+ }
+ // Depth buffer fallback on browsers without hardware acceleration.
+ let scratch=null;
+ function raster(ctx,item,m,k,col){
+  const {xyz:p,tri:f,ao}=item,w=ctx.canvas.width,h=ctx.canvas.height;
+  if(!scratch||scratch.w!==w||scratch.h!==h)scratch={w,h,image:ctx.createImageData(w,h),depth:new Float32Array(w*h),space:new Float32Array(65536*3)};
+  const {image,depth,space:t}=scratch,pix=image.data;depth.fill(-2);pix.fill(0);
+  for(let i=0;i<p.length;i+=3){
+   const x=p[i],y=p[i+1],z=p[i+2];
+   t[i]=(w+k*(m[0]*x+m[1]*y+m[2]*z))*.5;t[i+1]=(h-k*(m[3]*x+m[4]*y+m[5]*z))*.5;
+   t[i+2]=m[6]*x+m[7]*y+m[8]*z
+  }
+  for(let i=0;i<f.length;i+=3){
+   const a=f[i]*3,b=f[i+1]*3,c=f[i+2]*3,ax=t[a],ay=t[a+1],az=t[a+2],x=t[b]-ax,y=t[b+1]-ay,z=t[b+2]-az,u=t[c]-ax,v=t[c+1]-ay,r=t[c+2]-az;
+   const det=x*v-y*u;if(Math.abs(det)<.001)continue;
+   const left=Math.max(0,Math.ceil(ax+Math.min(0,x,u))),right=Math.min(w-1,ax+Math.max(0,x,u)),top=Math.max(0,Math.ceil(ay+Math.min(0,y,v))),bottom=Math.min(h-1,ay+Math.max(0,y,v));
+   const nx=(y*r-z*v)*k*.5/det,ny=(z*u-x*r)*k*.5/det,n=Math.sqrt(1+nx*nx+ny*ny);
+   const l=ao[f[i]],val=(.25+.58*Math.max(0,(.72+.43*nx+.61*ny)/n))*(.36+(l&127)*.0053)+.49*(1-1/n);
+   for(let Y=top;Y<=bottom;Y++)for(let X=left;X<=right;X++){
+    const A=((X-ax)*v-(Y-ay)*u)/det,B=((Y-ay)*x-(X-ax)*y)/det;
+    if(A<0||B<0||A+B>1)continue;
+    const Z=az+z*A+r*B,j=Y*w+X;if(depth[j]>=Z)continue;
+    depth[j]=Z;pix[4*j]=255*val*col[0];pix[4*j+1]=255*val*col[1]+(l>127?33:0);pix[4*j+2]=255*val*col[2]+(l>127?48:0);pix[4*j+3]=255
+   }
+  }
+  ctx.putImageData(image,0,0)
+ }
+ function render(ctx,item,angles,zoom=1,bad=false){
+  const w=ctx.canvas.width,h=ctx.canvas.height,m=matrix(angles),k=Math.min(w,h)*zoom*.98;
+  const col=bad?[1,.43,.33]:document.body.classList.contains('night')?[1,.63,.32]:cfg.theme==='tactical'?[.59,.94,.71]:cfg.theme==='minimal'?[.92,.94,.96]:[.5,.82,1];
+  ctx.clearRect(0,0,w,h);
+  try{if(gpu===undefined)gpu=accelerator();if(gpu){gpu(ctx,item,m,k,col);return}}catch{gpu=null}
+  raster(ctx,item,m,k,col)
+ }
+ return {ships,places,recipes,lookup,normal,load,reply,render,decode,available:id=>!demo||!!bundled[id],setTransport:f=>network=f}
+})();
+
+// Flight Deck: displays the existing filtered display sample. No additional network channel.
+const flightDeck42=(()=>{
+ const icons={
+  flight:'M12 2L22 21 12 16 2 21Z M12 2V16',gear:'M4 3H20 M12 3V11 M6 16V12H18V16 M4 17h4v4H4z M16 17h4v4h-4z',
+  vtol:'M3 9L12 3 21 9 M3 15L12 9 21 15 M12 9V22',power:'M12 2V12 M7 5A9 9 0 1 0 17 5',
+  ready:'M12 3L15 10 21 12 15 14 12 21 9 14 3 12 9 10Z',engines:'M7 3H17L19 15H5Z M9 18V21 M15 18V21 M12 18V23',
+  shields:'M12 2L21 6 19 15 12 22 5 15 3 6Z M12 2V21',weapons:'M4 21V8L7 3 10 8V21Z M14 21V8L17 3 20 8V21Z M4 17H10 M14 17H20',
+  doors:'M3 21V4H21V21 M3 4L14 9V21L3 17 M11 13V14',lock:'M5 10H19V21H5Z M8 10V6A4 4 0 0 1 16 6V10 M12 14V17',
+  coupled:'M14 7H17A5 5 0 0 1 17 17H14 M10 7H7A5 5 0 0 0 7 17H10 M8 12H16',
+  limit:'M3 17A10 10 0 1 1 21 17Z M12 16L18 8 M6 11L7 12 M12 6V8',
+  safe:'M12 2L21 6 19 15 12 22 5 15 3 6Z M8 11L11 14 16 9',
+  night:'M1 12Q12 -3 23 12Q12 27 1 12Z M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12',
+  lights:'M13 5Q2 6 2 12Q2 18 13 19Z M16 6H22 M16 12H23 M16 18H22',
+  transform:'M12 2L15 11 22 16V19L12 16 2 19V16L9 11Z',ports:'M2 7H8V17H2 M22 7H16V17H22 M8 10H16 M8 14H16',
+  dock:'M2 12H22 M7 7L12 12 7 17 M16 4H21V20H16',atc:'M2 18H22 M6 21H18 M12 2V14 M7 9L12 14 17 9',
+  cargo:'M3 7L12 2 21 7V17L12 22 3 17Z M3 7L12 12 21 7 M12 12V22 M8 5L17 10',
+  ping:'M11 12H13 M8 7Q3 12 8 17 M16 7Q21 12 16 17 M5 3Q-3 12 5 21 M19 3Q27 12 19 21',
+  scan:'M3 8V3H8 M16 3H21V8 M21 16V21H16 M8 21H3V16 M2 12H22',
+  cube:'M12 2L21 7V17L12 22 3 17V7Z M3 7L12 12 21 7 M12 12V22',
+  pips:'M4 21V10H8V21Z M10 21V3H14V21Z M16 21V7H20V21Z',
+  full:'M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15',
+  settings:'M3 6H21 M3 12H21 M3 18H21 M8 4V8 M16 10V14 M10 16V20',
+  target:'M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12 M12 1V7 M12 17V23 M1 12H7 M17 12H23',
+  down:'M5 9L12 16 19 9',cockpit:'M3 3H11V12H3Z M15 3H21V12H15Z M3 16H21V21H3Z',
+  crew:'M14 8A4 4 0 1 1 6 8A4 4 0 1 1 14 8 M2 21Q2 10 10 15Q18 10 18 21 M17 4Q23 7 18 11 M19 14Q23 15 23 20',
+  fleet:'M12 2L17 12 12 10 7 12Z M6 13L10 22 6 20 2 22Z M18 13L22 22 18 20 14 22Z',
+  medic:'M3 10H10V3H14V10H21V14H14V21H10V14H3Z',more:'M3 12H5 M11 12H13 M19 12H21'
+ };
+ const fmt=(n,d=0)=>Number.isFinite(n)?n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+ const pct=n=>Number.isFinite(n)?fmt(n)+' %':'—';
+ function el(p,t,v='',cl=''){const e=document.createElement(t);e.textContent=v;e.className=cl;p.append(e);return e}
+ function icon(p,k){el(p,'i').dataset.fdIcon=k}
+ function set(id,v){const n=$(id);if(n.textContent!==v)n.textContent=v}
+ const bound=n=>Math.min(1,Math.max(0,n));
+ const fd=$('fd42'),popup=$('fdPopup'),content=$('fdContent');
+ function open(title){set('fdTitle',title);content.replaceChildren();popup.showModal()}
+ function action(caption,fn){const b=el(content,'button',caption);b.onclick=()=>{popup.close();fn()};return b}
+ $('fdClose').onclick=()=>popup.close();
+ $('fdMenu').onclick=()=>$('settings').click();
+ $('fdMax').onclick=()=>$('full').click();
+ const gauges=['hull','shield','h2','fuel'].map((k,i)=>{
+  const box=el($('fdLevels'),'div');el(box,'small',['Zustand','Schilde','H₂','Quantum'][i]);
+  const b=el(box,'b'),bar=el(el(box,'div','','fdTrack'),'i');box.title=instruments[k][0];return {k,b,bar}
+ });
+ const fieldColor=n=>n==null?'var(--fdMute)':n<25?'var(--fdWarn)':n<50?'#fabe73':'var(--fdOk)';
+ const noticeLog=[];
+ function event(msg,bad=false){
+  if(noticeLog[0]?.text===msg)return;
+  noticeLog.unshift({time:localTime(),text:msg,bad});noticeLog.splice(30);
+ }
+ $('fdEvent').onclick=()=>{
+  open('Ereignisse');
+  if(!noticeLog.length)el(content,'p','Noch keine Änderung im aktuellen Flug.');
+  for(const entry of noticeLog){const p=el(content,'p',entry.time+'   ·   '+entry.text);if(entry.bad)p.style.color='#ff997f'}
+ };
+ let before=null;
+ function observeFrame(d){
+  if(d.state!=='live'||before?.model!==d.model||lastArrival===null||performance.now()-lastArrival>2600){
+   before=null;noticeLog.length=0;deckAsk='';
+   if(popup.open)popup.close();
+   if(d.state!=='live')return;
+  }
+  if(before){
+   for(const [k,name] of [['shield','Schilde'],['hull','Zustand'],['h2','Wasserstoff'],['fuel','Quantum']]){
+    if(!Number.isFinite(d[k])||!Number.isFinite(before[k]))continue;
+    if((k==='shield'||k==='hull')&&before[k]-d[k]>=4)event(name+'  ·  '+pct(before[k])+' → '+pct(d[k]),true);
+    else if(before[k]>=25&&d[k]<25)event(name+' unter 25 %',true);
+   }
+   for(const [k,name] of [['master','Flugmodus'],['doors','Türen'],['gear','Fahrwerk'],['vtol','VTOL'],['power','Hauptenergie'],['coupled','Gekoppelt']]){
+    if(d[k]!=null&&before[k]!=null&&d[k]!==before[k])event(name+'  ·  '+status(k,d[k]));
+   }
+  }else if(d.model)event('Telemetrie verbunden  ·  '+d.model);
+  before=d;
+ }
+ function status(key,v){
+  if(v==null)return '—';
+  if(key==='gear')return v==='IN'?'Oben':v==='OUT'?'Unten':v;
+  if(key==='transform')return v==='IN'?'Ein':v==='OUT'?'Aus':v;
+  if(key==='vtol')return v==='OUT'?'An':v==='IN'?'Aus':v;
+  if(key==='doors')return v==='OPEN'?'Offen':'Zu';
+  if(key==='locked')return v?'Gesperrt':'Frei';
+  return typeof v==='boolean'?(v?'An':'Aus'):String(v);
+ }
+ const entries=[
+  ['ready','Flight Ready',null,'special'],['power','Alles aus',null,'danger'],['power','Kraftwerke','power'],
+  ['engines','Triebwerke','engines'],['shields','Schilde','shields'],['weapons','Waffen','weapons'],
+  ['gear','Fahrwerk','gear'],['vtol','VTOL','vtol'],['coupled','Gekoppelt','coupled'],
+  ['limit','Speed-Limit','limit'],['safe','G-Safe','safe'],['night','Nachtsicht','night'],
+  ['lights','Licht','lights'],['transform','Flugstellung','transform'],['doors','Türen','doors'],
+  ['lock','Türschloss','locked'],['ports','Ports'],['dock','Docking'],
+  ['atc','Start- und Landefreigabe'],['cargo','Ladebereich'],['ping','Ping'],
+  ['scan','Scanner'],['cube','3D drehen'],['pips','Energie',null,'energy']
+ ];
+ const switches=entries.map(([key,title,field,kind])=>{
+  const btn=el($('fdSystems'),'button','','fdSwitch '+(field?'':'single ')+(kind||''));
+  btn.id='fdButton'+(kind==='danger'?'off':key);
+  btn.setAttribute('aria-label',title);
+  const titlebox=el(btn,'b');icon(titlebox,key);const label=el(titlebox,'span',title);
+  let caption,lever;
+  if(field){const row=el(btn,'div');caption=el(row,'span');lever=el(row,'em')}
+  const sw={key,field,title,kind,btn,label,caption,lever};
+  btn.onclick=()=>press(sw);
+  return sw
+ });
+ const systems=new Map(switches.filter(s=>s.field).map(s=>[s.key,s]));
+ function onValue(v){return [true,'OUT','OPEN'].includes(v)}
+ const single=s=>!s.field||s.key==='coupled';
+ function code(s){return s.key+(s.kind==='danger'?'-':single(s)?'+':onValue(data[s.field])?'-':'+')}
+ const toggles={gear:['IN','OUT'],vtol:['IN','OUT'],transform:['IN','OUT'],doors:['CLOSED','OPEN']};
+ const mock={};
+ function clearMock(){for(const k of Object.keys(mock))delete mock[k]}
+ function emulate(slot){
+  const k=slot.slice(0,-1),sw=systems.get(k),enabled=slot.endsWith('+');
+  if(k==='scm'||k==='nav')mock.master=k.toUpperCase();
+  else if(k==='ready')Object.assign(mock,{power:true,engines:true,shields:true,weapons:true});
+  else if(k==='coupled')mock.coupled=!data.coupled;
+  else if(sw)mock[sw.field]=toggles[k]?.[Number(enabled)]??enabled;
+  event('Simulation  ·  '+(sw?.title||switches.find(s=>s.key===k)?.title||k.toUpperCase()));
+  simulation();
+ }
+ const critical=new Set(['map+','tracking+','facecam+','recenter+','mine+','salvage+','laser+','fracture+','disintegrate+','turret1+','turret2+','turret3+','doors+','gear-','weapons-','shields-','engines-','power-','ready+','lock-','ports+','dock+','safe-','limit-','coupled+','transform+','transform-','scm+','nav+']);
+ let sampleAsk='',askUntil=0,askAfter=0;
+ function promptSlot(){return demo?(Date.now()<askUntil?sampleAsk:''):deckAsk}
+ function permitted(slot){
+  if(desk||preview||editing||data.state!=='live'||data.crewRole!=='Pilot'||data.phase==='quantum'||document.hidden)return false;
+  return demo||!deckReq&&deckAllowed()&&deckState.Slots?.includes(slot)&&Date.now()-deckAt<2400
+ }
+ function dispatch(slot){
+  if(!permitted(slot))return;
+  if(!demo)return requestDeck(slot);
+  if(critical.has(slot)){
+   if(promptSlot()!==slot){sampleAsk=slot;askUntil=Date.now()+3500;askAfter=Date.now()+350;paint();return}
+   if(Date.now()<askAfter)return;
+  }
+  sampleAsk='';emulate(slot);
+ }
+ function press(sw){
+  if(sw.key==='cube'){turn();return}
+  if(sw.key==='pips'){go('pips');return}
+  if(sw.field&&data[sw.field]==null&&!single(sw)){
+   open(sw.title);el(content,'p','Zustand unbekannt. Gewünschte Aktion einzeln wählen.');
+   for(const sign of ['+','-']){
+    const slot=sw.key+sign;
+    const value=toggles[sw.field]?.[Number(sign==='+')]??(sign==='+');
+    action(promptSlot()===slot?'Bestätigen':status(sw.field,value),()=>dispatch(slot)).disabled=!permitted(slot)
+   }
+   return;
+  }
+  dispatch(code(sw))
+ }
+ function drawSwitches(d){
+  const ask=promptSlot();
+  for(const s of switches){
+   const {btn,key,field,caption,label}=s;
+   const val=d[field],slot=code(s),unknown=val==null;
+   const pending=ask===slot||unknown&&field&&ask===key+'-';
+   btn.classList.toggle('fdPolling',!!(deckReq&&deckState.Slots?.includes(slot)));
+   const fixed=key==='pips'||key==='cube';
+   btn.disabled=fixed?(key==='cube'?!d.model:!!preview):
+    !!(d[key+'Available']===false||val==='↓'||val==='↑'||
+    !(permitted(slot)||unknown&&!single(s)&&permitted(key+'-')));
+   btn.classList.toggle('confirming',!!pending);
+   btn.classList.toggle('active',field?onValue(val):key==='cube'&&spin);
+   const name=pending?'Bestätigen':key==='cube'&&spin?'Anhalten':s.title;
+   if(label.textContent!==name)label.textContent=name;
+   if(field){
+    const text=unknown?'—':status(field,val);
+    if(caption.textContent!==text)caption.textContent=text;
+    s.lever.hidden=unknown;
+   }
+   btn.title=btn.disabled?'Gesperrt · Freigabe am PC, Pilotensitz und SDK-Aktion prüfen':name;
+  }
+  for(const m of ['SCM','NAV']){
+   const b=$('fd'+m),slot=m.toLowerCase()+'+';
+   b.disabled=!permitted(slot)||d.master===m;b.classList.toggle('active',d.master===m);
+   b.classList.toggle('confirming',ask===slot);set(b.id,ask===slot?'OK?':m);
+  }
+ }
+ for(const m of ['SCM','NAV'])$('fd'+m).onclick=()=>dispatch(m.toLowerCase()+'+');
+ // Subpages retain the live status, alerts and navigation of the existing page.
+ const {ships,places,recipes,lookup,normal}=library43;
+ const tools=$('fd43'),body42=fd.querySelector('.fdBody');
+ let page43='flightdeck',update43=()=>{},stop43=()=>{};
+ const titles={flightdeck:'Flight',jobs:'Missionen',map:'Karte',finder:'Finder',industry:'Industrie',camera:'Kamera',planner:'Crew Planner',more:'Mehr'};
+ const icons43={
+  jobs:'M6 5H3V22H21V5H18 M8 2H16V7H8Z M7 12L9 14 12 10 M14 13H18 M7 18H17',
+  map:'M2 5L8 2 16 6 22 3V19L16 22 8 18 2 21Z M8 2V18 M16 6V22',
+  finder:'M15 15L22 22 M10 17A7 7 0 1 1 10 3A7 7 0 1 1 10 17Z',
+  industry:'M2 21V10L9 6V11L15 7V12L21 8V21Z M4 8V3H7V7 M6 16H8 M12 16H14 M17 16H19',
+  camera:'M2 6H14V18H2Z M14 10L22 6V18L14 14Z'
+ };
+ Object.assign(icons,icons43);
+ const box=(p,c='pod')=>el(p,'div','',c),pan=p=>box(p,'pan'),para=(p,s,c='')=>el(p,'p',s,c),sub=(p,s)=>el(p,'small',s);
+ function click(p,label,fn,id=''){
+  const b=el(p,'button',label);if(id)b.id=id;b.type='button';b.onclick=fn;return b
+ }
+ function choice(p,options,value,fn,id){
+  const n=el(p,'select');n.id=id;n.setAttribute('aria-label',options[0][1]);
+  for(const [v,l] of options){const o=el(n,'option',l);o.value=v}
+  n.value=value;n.onchange=()=>fn(n.value);return n
+ }
+ function input(p,title,id,type='search'){
+  const n=el(p,'input');n.id=id;n.type=type;n.placeholder=title;n.maxLength=100;n.autocomplete='off';n.setAttribute('aria-label',title);return n
+ }
+ function pair(p,a,b,cls=''){const r=box(p,'pair');el(r,'span',a);return el(r,'b',b,cls)}
+ function sdk(p,label,key){
+  const slot=key+'+',b=click(p,label,()=>dispatch(slot),'fa43'+key);
+  b.dataset.action=slot;b.dataset.label=label;
+  b.title='Manuelle SDK-Aktion · zum Bestätigen nach kurzer Pause erneut tippen';return b
+ }
+ function listing(list,items,onpick,selected){
+  list.replaceChildren();let visible=0;
+  function extend(){
+   const more=list.querySelector('.moreResults');if(more)more.remove();
+   const end=Math.min(items.length,visible+40);
+   for(;visible<end;visible++){
+    const [label,caption,value]=items[visible];
+    const b=click(list,'',()=>{
+     for(const old of list.querySelectorAll('.chosen'))old.classList.remove('chosen');
+     b.classList.add('chosen');onpick(value);
+     if(innerWidth<=760&&tools.querySelector('.work'))tools.scrollTop=tools.querySelector('.rail').offsetHeight;
+    });
+    el(b,'b',label);el(b,'span',caption);
+    if(value===selected)b.classList.add('chosen')
+   }
+   if(visible<items.length)click(list,'Weitere anzeigen',extend).className='moreResults'
+  }
+  extend();list.scrollTop=0;if(!items.length)para(list,'Keine Treffer. Suche oder Filter ändern.')
+ }
+ function refresh43(){
+  if(page43==='flightdeck')return;
+  update43();
+  for(const b of tools.querySelectorAll('[data-action]')){
+   b.disabled=!permitted(b.dataset.action);
+   b.classList.toggle('fdPolling',!!(deckReq&&deckState.Slots?.includes(b.dataset.action)));
+   const asked=promptSlot()===b.dataset.action;
+   b.textContent=asked?'Bestätigen':b.dataset.label;
+   b.classList.toggle('confirming',asked)
+  }
+ }
+ function section43(key,ref){
+  stop43();stop43=()=>{};update43=()=>{};page43=key;sampleAsk='';deckAsk='';
+  tools.replaceChildren();tools.scrollTop=0;
+  const home=key==='flightdeck';
+  tools.hidden=home;body42.hidden=!home;
+  for(const b of $('fdNav').children){
+   if(b.id==='fdNav'+key)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')
+  }
+  if(home){$('fdNav').scrollLeft=0;painted='';graphSig='';return}
+  spin=false;
+  const rail=box(tools,'rail'),work=box(tools,'work');
+  sub(rail,'FLIGHT DECK   /   '+('0'+Object.keys(titles).indexOf(key)).slice(-2));el(rail,'h2',titles[key]);
+  ({jobs:missions43,map:atlas43,industry:industry43,camera:camera43,finder:finder43,planner:crew43})[key](rail,work,ref);
+  refresh43()
+ }
+ const errands=[];
+ function missions43(rail,work){
+  sub(rail,'Eigene Aufgaben · dieser Tab');
+  const field=input(rail,'Aufgabe hinzufügen','fdTask','text');
+  const add=click(rail,'+ Eintragen',append,'fdTaskAdd');
+  field.onkeydown=e=>{if(e.key==='Enter')append()};
+  const tasks=box(rail,'results');
+  function append(){
+   if(!field.value.trim()||errands.length>=32)return;
+   errands.push({label:field.value.trim(),done:false});field.value='';show()
+  }
+  function show(){
+   tasks.replaceChildren();add.disabled=errands.length>=32;
+   for(const t of errands){
+    const row=pan(tasks);
+    click(row,(t.done?'✓  ':'○  ')+t.label,()=>{t.done=!t.done;show()}).classList.toggle('good',t.done);
+    click(row,'Entfernen',()=>{errands.splice(errands.indexOf(t),1);show()})
+   }
+  }
+  show();const detail=box(work),route=box(work);let previous='';
+  sub(route,'Navigation');const destination=para(route,'');
+  const buttons=pan(route);click(buttons,'Karte öffnen',()=>section43('map'));click(buttons,'Im Finder suchen',()=>section43('finder',data.destination||''));
+  update43=()=>{
+   const job=data.mission,d=job?.end?Math.max(0,Math.floor((job.end-Date.now())/1000)):null;
+   destination.textContent=data.destination?'Quantum-Ziel · '+data.destination:'Kein freigegebenes Quantum-Ziel';
+   const sig=JSON.stringify([job,data.missions,d,data.state]);if(sig===previous)return;
+   previous=sig;detail.replaceChildren();sub(detail,'Star Citizen   /   Verfolgter Auftrag');
+   if(!job){el(detail,'h2',data.state!=='live'?'Warte auf Telemetrie':!data.missions?'Missionsdetails gesperrt':'Kein aktueller Auftrag');
+    para(detail,data.missions?'Wähle im Spiel einen Auftrag zur Verfolgung.':'Am PC unter Displays für diese Anzeige „Missionsdetails“ erlauben. Im Privatmodus bleiben Auftragsdaten verborgen.');return}
+   el(detail,'h2',job.title||'Auftrag');
+   if(job.giver)para(detail,job.giver);
+   el(detail,'div',job.objective||'Kein aktives Ziel','big');
+   if(job.total){const bar=box(detail,'route');box(bar,'').style.width=bound(job.done/job.total)*100+'%';pair(detail,'Erledigte Ziele',job.done+' / '+job.total)}
+   if(d!==null)pair(detail,'Restzeit',d?[Math.floor(d/3600),Math.floor(d/60)%60,d%60].map(x=>String(x).padStart(2,'0')).join(':'):'Frist abgelaufen',d<300?'hot':'good')
+  }
+ }
+ const placesBy=Object.fromEntries(['Stanton','Pyro','Nyx'].map(s=>[s,places.filter(r=>r[0]===s)]));
+ function atlas43(rail,work,ref){
+  let system=ref?.[0]||data.location?.find(x=>Object.hasOwn(placesBy,x))||'Stanton';
+  let target=ref||null,anchor=null,points=[],zoom=1,ox=0,oy=0,projected=[],drag=null;
+  const bar=pan(rail);
+  for(const s of Object.keys(placesBy))click(bar,s,()=>{system=s;target=anchor=null;search.value='';resetMap();listingMap()},'fdSys'+s);
+  const search=input(rail,'Ort, Station, Planet','fdPlace'),list=box(rail,'results');
+  const nav=pan(work);
+  click(nav,'−',()=>scale(.62),'fdMapMinus');click(nav,'+',()=>scale(1.6),'fdMapPlus');
+  click(nav,'Übersicht',resetMap);click(nav,'Standort',locate,'fdLocate');sdk(nav,'Sternenkarte im Spiel','map');
+  const caption=para(work,''),pane=box(work,'frame43'),canvas=el(pane,'canvas');canvas.id='fdMapCanvas';canvas.setAttribute('aria-label','Systemkarte, verschiebbar. Ziele auch in der Liste auswählen.');
+  const info=box(work,'pod');let loc='';
+  function locate(){
+   const h=data.location||[],hits=h.slice().reverse().map(n=>placesBy[system].filter(p=>normal(p[1])===normal(n))).find(x=>x.length===1&&x[0][2]!=='Stern');
+   if(!hits)return;
+   center(hits[0]);listingMap()
+  }
+  function resetMap(){zoom=1;ox=oy=0;drawMap()}
+  function scale(k){zoom=Math.max(.65,Math.min(4096,zoom*k));drawMap()}
+  function center(p){target=p;ox=-p[4];oy=-p[5];zoom=Math.max(zoom,1.35);drawMap()}
+  function listingMap(){
+   for(const b of bar.children)b.classList.toggle('chosen',b.textContent===system);
+   points=placesBy[system];
+   const q=normal(search.value),a=points.filter(p=>normal(p[1]+p[2]).includes(q)).sort((a,b)=>a[1].localeCompare(b[1],'de'));
+   listing(list,a.map(p=>[p[1],p[2]+(p[3]?'  ·  QT':''),p]),center,target);
+   drawMap()
+  }
+  let unit=1;
+  function drawMap(){
+   if(!canvas.isConnected||!canvas.clientWidth)return;
+   const w=canvas.clientWidth,h=canvas.clientHeight,sc=Math.min(2,devicePixelRatio||1);
+   canvas.width=Math.round(w*sc);canvas.height=Math.round(h*sc);
+   const c=canvas.getContext('2d');c.scale(sc,sc);
+   const ink=prop('Hi'),muted=prop('Mute'),ok=prop('Ok');
+   const all=placesBy[system],span=Math.max(1,...all.map(p=>Math.max(Math.abs(p[4]),Math.abs(p[5]))));
+   unit=Math.min(w,h)*.43/span*zoom;
+   const xy=p=>[w/2+(p[4]+ox)*unit,h/2-(p[5]+oy)*unit];
+   c.strokeStyle=prop('Line');c.lineWidth=.85;
+   for(let j=0;j<w+h;j+=32){c.beginPath();c.moveTo(j,0);c.lineTo(j,h);c.moveTo(0,j);c.lineTo(w,j);c.stroke()}
+   const sun=all.find(p=>p[2]==='Stern');
+   if(sun){
+    const [x,y]=xy(sun);
+    for(const p of all.filter(p=>p[2]==='Planet')){
+     c.beginPath();c.arc(x,y,Math.hypot(p[4],p[5])*unit,0,Math.PI*2);c.stroke()
+    }
+   }
+   if(anchor&&target){
+    c.strokeStyle=ok;c.setLineDash([6,4]);c.beginPath();c.moveTo(...xy(anchor));c.lineTo(...xy(target));c.stroke();c.setLineDash([])
+   }
+   projected=[];const labels=[];
+   for(const p of all){
+    const [x,y]=xy(p);if(x<0||y<0||x>w||y>h)continue;
+    projected.push([x,y,p]);
+    const special=p===target||p===anchor,major=['Stern','Planet','Gateway','Landezone','Station'].includes(p[2]);
+    c.fillStyle=special?ok:p===sun?'#ffbf74':major?ink:muted;
+    c.beginPath();c.arc(x,y,special?5:p===sun?5:p[2]==='Planet'?4:major?2.3:1.15,0,7);c.fill();
+    if(special||major||zoom>55)labels.push([x,y,p,special?0:p===sun?1:p[2]==='Planet'?2:3])
+   }
+   const used=[];c.font='12px system-ui';
+   for(const [x,y,p,t] of labels.sort((a,b)=>a[3]-b[3])){
+    const width=c.measureText(p[1]).width+8,X=x+width+9<w?x+8:x-width-7,Y=y+3;
+    if(X<0||Y<12||Y>h||used.some(([a,b,l])=>Math.abs(b-Y)<15&&a<X+width&&X<a+l))continue;
+    used.push([X,Y,width]);c.fillStyle=prop('Bg');c.fillRect(X,Y-11,width,15);c.fillStyle=t===0?ok:ink;c.fillText(p[1],X+3,Y)
+   }
+   info.replaceChildren();sub(info,system+'   /   '+(target?target[2]:all.length+' Orte')+'   ·   Atlas 5.0');
+   el(info,'h3',target?.[1]||'Ziel antippen oder links suchen');
+   if(target){
+    const btns=pan(info);
+    click(btns,'Als Start setzen',()=>{anchor=target;drawMap()},'fdAnchor');
+    click(btns,'Zentrieren',()=>center(target));
+    if(anchor){
+     const dist=Math.hypot(...[4,5,6].map(k=>anchor[k]-target[k]));
+     pair(info,'Luftlinie ab '+anchor[1],fmt(dist,1)+' km','good');
+     click(btns,'Start löschen',()=>{anchor=null;drawMap()})
+    }
+   }
+   para(info,'Karte verschieben oder zoomen. Distanzen sind direkte 3D-Abstände der Atlaspunkte. Hindernisse und Sprungwege bleiben unberücksichtigt.')
+  }
+  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,ox,oy]};
+  canvas.onpointermove=e=>{if(!drag)return;ox=drag[2]+(e.clientX-drag[0])/unit;oy=drag[3]-(e.clientY-drag[1])/unit;drawMap()};
+  canvas.onpointerup=e=>{
+   if(!drag)return;
+   if(Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<6){
+    const r=canvas.getBoundingClientRect(),dist=v=>Math.hypot(v[0]-e.clientX+r.left,v[1]-e.clientY+r.top);
+    const p=projected.sort((a,b)=>dist(a)-dist(b))[0];if(p&&dist(p)<20){target=p[2];listingMap()}
+   }drag=null
+  };
+  canvas.onpointercancel=()=>drag=null;canvas.onwheel=e=>{e.preventDefault();scale(e.deltaY<0?1.32:1/1.32)};
+  search.oninput=listingMap;listingMap();
+  const ro=new ResizeObserver(drawMap);ro.observe(canvas);stop43=()=>ro.disconnect();
+  update43=()=>{
+   const text=(data.location?.join('  ›  ')||'Kein freigegebener Standort')+(data.destination?'   •   QT → '+data.destination:'');
+   if(loc!==text){loc=text;caption.textContent=text}
+   $('fdLocate').disabled=!data.location?.some(n=>placesBy[system].filter(p=>p[2]!=='Stern'&&normal(n)===normal(p[1])).length===1)
+  }
+ }
+
+ function industry43(rail,work,ref){
+  const search=input(rail,'Bauplan oder Material','fdRecipe');
+  const label=para(rail,''),list=box(rail,'results');
+  let current=ref||recipes[0],amount=1;
+  const order=box(work);
+  function show(r){
+   current=r;order.replaceChildren();sub(order,'Fertigung   /   Katalog 5.0');el(order,'h2',r[0]);
+   const line=pan(order);click(line,'−',()=>bump(-1));const quantity=input(line,'Stück','fdQty','number');
+   quantity.min='1';quantity.max='999';quantity.step='1';quantity.style.width='6em';quantity.value=amount;
+   click(line,'+',()=>bump(1),'fdQtyPlus');el(line,'span','Stück');
+   const total=box(order,'');
+   function bump(delta){quantity.value=Math.max(1,Math.min(999,amount+delta));calc()}
+   function calc(){
+    total.replaceChildren();const x=quantity.valueAsNumber;
+    if(!Number.isInteger(x)||x<1||x>999){para(total,'1 bis 999 ganze Stück eingeben.','hot');return}
+    amount=x;
+    let volume=0;
+    for(const [name,scu,number] of r[2]){
+     if(Number.isFinite(scu))volume+=scu*x;
+     pair(total,name,Number.isFinite(scu)?format43(scu*x)+' SCU':Number.isFinite(number)?fmt(number*x)+' Stück':'—')
+    }
+    if(volume)pair(total,'Summe der SCU-Positionen',format43(volume)+' SCU','good');
+    if(r[1])pair(total,'Fertigungszeit in Serie',format43(r[1]*x/60)+' min');
+   }
+   quantity.oninput=calc;calc();
+   para(order,'Rezeptdaten ohne Prüfung deines Inventars oder deiner Freischaltungen.')
+  }
+  function filter(){
+   const q=normal(search.value),a=recipes.filter(r=>normal(r[0]).includes(q)||r[2].some(i=>normal(i[0]).includes(q)));
+   label.textContent=fmt(a.length)+' von '+fmt(recipes.length)+' Bauplänen';
+   listing(list,a.map(r=>[r[0],r[2].length+' Positionen'+(r[1]?'   ·   '+format43(r[1]/60)+' min':''),r]),show,current)
+  }
+  search.oninput=filter;show(current);filter();
+  const cargo=box(work);sub(cargo,'Fracht   /   Manuelle Kalkulation');
+  const row=box(cargo,'pairs');
+  function field(name,id){
+   const l=el(row,'label',name),n=input(l,'0',id,'number');n.min=0;n.max=1e10;n.step='any';n.oninput=recalc;return n
+  }
+  const vol=field('Menge in SCU','fdVolume'),buy=field('Einkauf je SCU','fdCost'),sell=field('Verkauf je SCU','fdSale');
+  const result=para(cargo,''),limit=para(cargo,'');
+  function recalc(){
+   const numbers=[vol,buy,sell].map(x=>x.valueAsNumber),[v,b,s]=numbers;
+   const valid=numbers.every(n=>n>=0&&n<=1e10)&&v>0&&v<=1e6;
+   result.textContent=valid?'Einsatz '+format43(b*v)+' aUEC   ·   Differenz '+format43((s-b)*v)+' aUEC':'Menge und beide Preise eingeben.';
+   result.className=valid?(s>=b?'good':'hot'):'';
+   const cap=lookup(data)?.[5];
+   limit.textContent=Number.isFinite(cap)?data.model+'   ·   Katalog '+format43(cap)+' SCU'+(v>cap?'   ·   Kapazität überschritten':''):'Frachtraum unbekannt';
+   limit.className=v>cap&&Number.isFinite(cap)?'hot':''
+  }
+  update43=recalc;
+  const acts=box(work);sub(acts,'Steuerung   /   Pilotensitz');const bar=pan(acts);
+  for(const [key,name] of [['mine','Mining'],['laser','Lasertyp'],['salvage','Salvage'],['fracture','Fracture'],['disintegrate','Disintegrate']])sdk(bar,name,key)
+ }
+ function format43(v){return v.toLocaleString('de-DE',{maximumFractionDigits:5})}
+ function finder43(rail,work,needle){
+  const search=input(rail,'Ort, Schiff, Material …','fdFind');search.value=needle||'';
+  const filter=choice(rail,[['all','Alle Kategorien'],['map','Orte'],['camera','Schiffe & Fahrzeuge'],['industry','Baupläne und Material']],'all',show,'fdFilter');
+  const count=para(rail,''),list=box(rail,'results');
+  const records=[
+   ...ships.map(s=>[s[0],s[1]+' · '+(s[8]?'Fahrzeug':'Schiff'),'camera',s,s[2]+' '+s[4]]),
+   ...places.map(p=>[p[1],p[0]+' · '+p[2],'map',p,'']),
+   ...recipes.map(p=>[p[0],'Bauplan · '+p[2].length+' Positionen','industry',p,p[2].map(x=>x[0]).join(' ')])
+  ];
+  const matches=records.map(r=>[normal(r[0]),normal(r[1]+' '+r[4])]);
+  function detail(r){
+   work.replaceChildren();if(!r){para(work,'Suche nach einem Namen oder Material.');return}
+   const [label,caption,k,v]=r;
+   const card=box(work);sub(card,titles[k]+'   /   Katalog 5.0');el(card,'div',label,'big');para(card,caption);
+   if(k==='camera')shipDetails(card,v);
+   if(k==='map'){pair(card,'System',v[0]);pair(card,'Typ',v[2]);pair(card,'Quantum-Punkt laut Atlas',v[3]?'Ja':'Nein')}
+   if(k==='industry')for(const [n,s,a] of v[2])pair(card,n,s!=null?format43(s)+' SCU':a!=null?a+' Stück':'—');
+   click(pan(card),({map:'Auf der Karte zeigen',camera:'In 3D ansehen',industry:'Bedarf berechnen'})[k],()=>section43(k,v),'fdOpenHit').className='chosen';
+   para(work,'Lokaler Datenstand 5.0.0-LIVE.13486822 · FleetYards, Atlas und Star Citizen Wiki aus dem Projektbestand.')
+  }
+  function show(){
+   const q=normal(search.value),a=[];
+   records.forEach((r,i)=>{
+    if(filter.value!=='all'&&filter.value!==r[2])return;
+    const [n,t]=matches[i],p=n===q?0:n.startsWith(q)?1:n.includes(q)?2:t.includes(q)?3:4;
+    if(p<4)a.push([r,p])
+   });
+   a.sort((a,b)=>a[1]-b[1]||a[0][0].localeCompare(b[0][0],'de'));
+   count.textContent=fmt(a.length)+' Treffer';const first=a[0]?.[0];
+   listing(list,a.map(([r])=>[r[0],r[1],r]),detail,first);detail(first)
+  }
+  search.oninput=show;show()
+ }
+ function shipDetails(p,r){
+  pair(p,'Typ',r[4]||'—');pair(p,'Besatzung',r[6]||'—');
+  pair(p,'Fracht laut Katalog',r[5]==null?'—':format43(r[5])+' SCU');
+  if(r[7]?.length===3)pair(p,'L × B × H',r[7].map(x=>Number.isFinite(x)?format43(x):'—').join(' × ')+' m')
+ }
+ function crew43(rail,work){
+  const shortcuts=pan(rail);
+  click(shortcuts,'Ship Commander',()=>commander44.open(),'fdCommander');
+  for(const [key,name] of [['crew','Crew'],['medic','Medic'],['fleet','Flotte']])click(shortcuts,name,()=>navigate(key),'fdNav'+key);
+  const team=box(rail,'results');
+  const assignments=new Map();let snapshot='',oldRoom;
+  update43=()=>{
+   const b=data.crewLink;
+   for(const k of ['medic','fleet'])$('fdNav'+k).disabled=!b;
+   // Refresh on roster or readiness changes. No local edit goes back to the crew.
+   const sig=JSON.stringify([b?.room,b?.round,b?.tasks,b?.members?.map(m=>[m.id,m.group,m.name,m.online,m.ready,m.role,m.sos,m.data?.pilot?.model])]);
+   if(snapshot===sig)return;snapshot=sig;team.replaceChildren();work.replaceChildren();
+   if(oldRoom!==b?.room||!b)assignments.clear();oldRoom=b?.room;
+   if(!b){el(work,'h2','Crew Link verbinden');para(work,'Unter Crew Link am PC „Crew auf eigenen Zusatzanzeigen“ einschalten. Hier erscheinen Rollen, Bereitschaft und die gemeinsame Checkliste.');return}
+   const online=b.members.filter(m=>m.online),ready=online.filter(m=>m.ready===true).length;
+   const vessels=online.filter(m=>m.data?.pilot?.model);
+   sub(team,b.room||'Crew Link');el(team,'div',ready+' / '+online.length+' bereit','big');
+   para(team,vessels.length+' Schiffe   ·   '+(b.round?'Runde '+b.round:'Keine Abfrage'));
+   for(const t of b.tasks||[])pair(team,t.title,t.by||'Offen',t.by?'good':'');
+   el(work,'h3','Stationsplanung');para(work,'Vorschläge für diese Ansicht. Verbindliche Rollen und Aufgaben vergibt die Leitung am PC.');
+   const cards=box(work,'cards');
+   for(const m of b.members){
+    const c=box(cards);sub(c,vessels.find(p=>p.id===m.group)?.data.pilot.model||'Ohne Zuordnung');
+    el(c,'h2',m.name);pair(c,m.role||'Crew',m.sos?'SOS':!m.online?'Offline':m.ready===true?'Bereit':m.ready===false?'Wartet':'Online',m.sos?'hot':m.ready===true?'good':'');
+    const slots=['Pilot','Copilot','Medic','Technik','Geschütz','Fracht','Bergung'];
+    const sel=choice(c,[['','Station planen'],...slots.map(x=>[x,x])],assignments.get(m.id)||'',v=>assignments.set(m.id,v),'station'+cards.children.length);
+    sel.setAttribute('aria-label','Station für '+m.name);sel.disabled=!m.online
+   }
+  }
+ }
+
+ function camera43(rail,work,ref){
+  const search=input(rail,'Name oder Hersteller','fdHullSearch');
+  let chosen=ref||lookup(data)||ships.find(s=>s[0]==='Hermes')||ships[0],job=0,model,rot=[-.56,1,0],zoom=1,animateId=0,move=null,last=0;
+  let followShip=!ref&&!!lookup(data);
+  const own=click(rail,'Aktuelles Schiff',()=>{followShip=true;search.value='';choose(lookup(data));filter()},'fdMyHull');
+  const label=para(rail,''),list=box(rail,'results');
+  const title=el(work,'h3',''),line=para(work,''),pane=box(work,'frame43'),canvas=el(pane,'canvas'),flag=el(pane,'div','','caption');
+  canvas.id='fdGallery';canvas.tabIndex=0;canvas.setAttribute('aria-label','3D-Modell drehen');
+  const bar=pan(work);
+  function pose(a){rot=a;stopAuto();plot()}
+  function stopAuto(){cancelAnimationFrame(animateId);animateId=0;rotate.textContent='Drehen'}
+  function step(now){
+   if(!canvas.isConnected||!model||document.hidden){stopAuto();return}
+   if(now-last>67){rot[0]+=Math.min(.075,(now-last)*.00052);last=now;plot()}
+   animateId=requestAnimationFrame(step)
+  }
+  const rotate=click(bar,'Drehen',()=>{if(animateId)stopAuto();else{rotate.textContent='Anhalten';last=performance.now();animateId=requestAnimationFrame(step)}},'fdRotate');
+  click(bar,'Oben',()=>pose([0,Math.PI/2,0]));click(bar,'Seite',()=>pose([Math.PI/2,0,0]));click(bar,'Bug',()=>pose([Math.PI,0,0]));click(bar,'Heck',()=>pose([0,0,0]));
+  click(bar,'−',()=>magnify(.8));click(bar,'+',()=>magnify(1.25));click(bar,'Zurücksetzen',()=>{zoom=1;pose([-.56,1,0])});
+  const options=box(work);sub(options,'Spiel   /   Kamera und Türme');const keys=pan(options);
+  for(const [k,l] of [['facecam','FOIP · Eigenansicht'],['recenter','Kopf zentrieren'],['tracking','Kopftracking'],['turret1','Turm 1'],['turret2','Turm 2'],['turret3','Turm 3']])sdk(keys,l,k);
+  para(options,'Die 3D-Ansicht zeigt das gewählte Katalogmodell. Die freigegebenen SDK-Tasten wirken auf dein aktuelles Spiel. Das SDK liefert hier kein Live-Kamerabild.');
+  const facts=box(work);
+  function magnify(x){zoom=Math.max(.5,Math.min(3,zoom*x));plot()}
+  function plot(){
+   if(!canvas.clientWidth)return;
+   const c=surface(canvas,880);
+   if(!model){c.clearRect(0,0,canvas.width,canvas.height);return}
+   library43.render(c,model,rot,zoom)
+  }
+  function filter(){
+   const q=normal(search.value),a=ships.filter(s=>normal(s[0]+s[1]+s[2]).includes(q)).sort((a,b)=>
+    Number(library43.available(b[3]))-Number(library43.available(a[3]))||a[0].localeCompare(b[0],'de'));
+   label.textContent=a.length+' / '+ships.length+' Modelle';
+   listing(list,a.map(s=>[s[0],s[1]+(library43.available(s[3])?'':'  ·  PC-Paket'),s]),v=>{followShip=false;choose(v)},chosen)
+  }
+  function choose(s){
+   const ticket=++job;chosen=s;stopAuto();model=null;zoom=1;rotate.disabled=true;
+   title.textContent=s?s[1]+'   /   '+s[0]:'Kein Modell';facts.replaceChildren();
+   line.textContent=followShip?'Aktuelles Schiff   ·   FleetYards':'Katalogvorschau   ·   FleetYards';
+   flag.textContent='Lade Geometrie …';plot();if(!s)return;
+   shipDetails(facts,s);
+   if(!library43.available(s[3])){flag.textContent='3D in der Windows-Version';return}
+   library43.load(s[3]).then(item=>{
+    if(job!==ticket||!canvas.isConnected)return;
+    model=item;rotate.disabled=false;flag.textContent=fmt(s[9])+' Dreiecke';plot()
+   }).catch(()=>{if(job===ticket)flag.textContent='Modell nicht geladen · erneut auswählen'})
+  }
+  canvas.onpointerdown=e=>{if(!e.isPrimary)return;stopAuto();canvas.setPointerCapture(e.pointerId);move=[e.clientX,e.clientY,...rot]};
+  canvas.onpointermove=e=>{if(!move||!e.isPrimary)return;rot=[move[2]+(e.clientX-move[0])*.012,move[3]+(e.clientY-move[1])*.012,0];plot()};
+  canvas.onlostpointercapture=()=>move=null;
+  canvas.onwheel=e=>{e.preventDefault();magnify(e.deltaY<0?1.18:.85)};
+  canvas.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();rot[+(e.key==='ArrowUp'||e.key==='ArrowDown')]+=e.key==='ArrowRight'||e.key==='ArrowDown'?.14:-.14;plot()};
+  const ro=new ResizeObserver(plot);ro.observe(canvas);
+  stop43=()=>{job++;stopAuto();ro.disconnect()};
+  search.oninput=filter;filter();choose(chosen);
+  update43=()=>{
+   const active=lookup(data);own.disabled=!active;
+   if(followShip&&active!==chosen){
+    if(active)choose(active);
+    else{followShip=false;line.textContent='Katalogvorschau   ·   Keine Schiffsdaten'}
+    filter()
+   }
+  }
+ }
+ let flightMatch=null,requested43=0;
+ function standard43(ship,record){
+  const n=++requested43;
+  mesh=ship?(localModels.get(ship)||hull42(ship)):null;
+  if(!ship||!record||localModels.has(ship)||!library43.available(record[3]))return;
+  library43.load(record[3]).then(v=>{
+   if(n!==requested43||identity!==ship||localModels.has(ship))return;
+   mesh=v;painted='';paint()
+  }).catch(()=>{if(n===requested43)set('fdKind','Schema')})
+ }
+
+
+ function navigate(key){
+  if(Object.hasOwn(titles,key)&&key!=='more'){if(!preview){section43(key);paint()}return}
+  if(preview)return;
+  if(['crew','medic','fleet'].includes(key)){
+   if(!data.crewLink&&key!=='crew'){note('Crew Link am PC verbinden und für eigene Zusatzanzeigen freigeben.');return}
+   clMode={crew:0,medic:1,fleet:2}[key];clLast='';go('crew');return;
+  }
+  if(key==='more'){
+   open('Anzeigen');
+   action('Ship Commander',()=>commander44.open());
+   for(const [k,n] of [['crew','Crew'],['medic','Medic'],['fleet','Flotte']])action(n,()=>navigate(k));
+   for(const k of Object.keys({...pages,...cfg.custom}))if(k!=='crew')action(label(k),()=>k==='flightdeck'?navigate(k):go(k));
+   action(cfg.auto?'Automatik aus':'Automatik ein',()=>$('auto').click());
+   action('Einstellungen',()=>$('settings').click());
+   return;
+  }
+  go(key)
+ }
+ for(const [key,name] of Object.entries(titles)){
+  const symbol=({flightdeck:'flight',planner:'crew'})[key]||key;
+  const b=el($('fdNav'),'button');icon(b,symbol);el(b,'span',name);b.id='fdNav'+key;b.onclick=()=>navigate(key);
+ }
+ $('fdNavflightdeck').setAttribute('aria-current','page');
+ for(const node of fd.querySelectorAll('[data-fd-icon]'))node.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="'+icons[node.dataset.fdIcon]+'"/></svg>';
+
+ function surface(canvas,max=820){
+  const scale=Math.min(devicePixelRatio||1,2.25,max/Math.max(1,canvas.clientWidth));
+  const w=Math.max(1,Math.round(canvas.clientWidth*scale)),h=Math.max(1,Math.round(canvas.clientHeight*scale));
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  return canvas.getContext('2d');
+ }
+ const prop=k=>getComputedStyle(fd).getPropertyValue('--fd'+k).trim();
+ let angles=[0,-.12,0],spin=false,lastAnim=0,raf=0,drag=null,mesh=null,identity='',painted='',ringSig='',graphSig='';
+ const craft=$('fdCraft');
+ const localModels=new Map();
+ function renderShip(){
+  if(!mesh||!craft.clientWidth||page43!=='flightdeck')return;
+  const c=surface(craft,mesh.style==='OBJ'?620:790);
+  const dark=document.body.classList.contains('night'),bad=Number.isFinite(data.hull)&&data.hull<35;
+  const sig=[identity,...angles,craft.width,dark,bad,cfg.theme].join(':');
+  if(sig===painted)return;
+  painted=sig;
+  if(mesh.xyz){library43.render(c,mesh,[angles[0],angles[1]+Math.PI/2,angles[2]],1,bad);return}
+  project42(c,mesh,...angles,bad,dark?32:cfg.theme==='tactical'?151:201);
+ }
+ function animate(now){
+  raf=0;
+  if(!spin||fd.hidden||document.hidden||!mesh||$('app').hidden||!$('sleep').hidden)return;
+  if(now-lastAnim>(mesh.panels.length>4000?84:48)){
+   angles[0]+=Math.min(.1,(now-lastAnim)*.00057);lastAnim=now;renderShip()
+  }
+  raf=requestAnimationFrame(animate)
+ }
+ function turn(){
+  spin=!spin;if(!spin)cancelAnimationFrame(raf);raf=0;
+  if(spin){if(!angles[1])angles[1]=-.38;lastAnim=performance.now();raf=requestAnimationFrame(animate)}
+  paint();
+ }
+ function reset(){angles=[0,0,0];spin=false;drag=null;cancelAnimationFrame(raf);raf=0;painted=''}
+ $('fdNorth').onclick=()=>{reset();paint()};
+ craft.onpointerdown=e=>{
+  if(!mesh||!e.isPrimary)return;
+  spin=false;craft.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,...angles];drawSwitches(data)
+ };
+ craft.onpointermove=e=>{
+  if(!drag||!e.isPrimary)return;
+  angles[0]=drag[2]+(e.clientX-drag[0])*.016;angles[1]=drag[3]-(e.clientY-drag[1])*.016;
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;renderShip()})
+ };
+ craft.onlostpointercapture=()=>drag=null;
+ craft.onkeydown=e=>{
+  if(!['ArrowUp','ArrowDown','ArrowRight','ArrowLeft','Home'].includes(e.key))return;
+  e.preventDefault();spin=false;
+  if(e.key==='Home')reset();else angles[+(['ArrowUp','ArrowDown'].includes(e.key))]+=e.key==='ArrowRight'||e.key==='ArrowUp'?.22:-.22;
+  paint()
+ };
+ $('fdModel').onclick=()=>{
+  open('Schiffsmodell');
+  el(content,'p','Mit dem Finger drehen oder „3D drehen“ wählen. Die Schildsektoren bleiben am Bug, Heck, links und rechts ausgerichtet. Hüllenwerte zeigen den Gesamtzustand.');
+  el(content,'p','254 FleetYards-Außenmodelle. Bei fehlender Zuordnung erscheint ein Schema. Du kannst eine eigene OBJ-Datei für dieses Schiff lokal im geöffneten Display verwenden. Keine Übertragung an PC oder Crew.');
+  action('Modellbibliothek öffnen',()=>navigate('camera'));
+  if(mesh?.xyz&&flightMatch)el(content,'p',flightMatch[1]+' '+flightMatch[0]+'   ·   FleetYards');
+  if(!identity)return;
+  action('Draufsicht',()=>{reset();paint()});
+  action('Um 90° drehen',()=>{angles[2]+=Math.PI/2;paint()});
+  action('Seitenansicht',()=>{reset();angles[0]=Math.PI/2;paint()});
+  action('Automatische Auswahl',()=>{localModels.delete(identity);reset();standard43(identity,flightMatch);paint()});
+  action('Schema nutzen',()=>{requested43++;if(localModels.size>=4&&!localModels.has(identity))localModels.delete(localModels.keys().next().value);localModels.set(identity,hull42(identity));mesh=localModels.get(identity);reset();paint()});
+  el(content,'p','OBJ · bis 3 MiB und 10.000 Flächen, ohne Materialien. Bleibt bis zum Neuladen im Arbeitsspeicher.');
+  const input=el(content,'input');input.type='file';input.accept='.obj';input.setAttribute('aria-label','Eigenes OBJ-Modell');
+  const requested=identity;
+  input.onchange=async()=>{
+   try{
+    const f=input.files[0];if(!f)return;
+    if(f.size>3145728||!f.name.toLowerCase().endsWith('.obj'))throw Error('OBJ-Datei bis 3 MiB wählen');
+    const custom=readObj42(await f.text());
+    if(requested!==identity||!popup.open||!input.isConnected)return;
+    if(localModels.size>=4&&!localModels.has(identity))localModels.delete(localModels.keys().next().value);
+    localModels.set(identity,custom);mesh=custom;reset();popup.close();paint()
+   }catch(e){if(input.isConnected)el(content,'p',e.message)}
+  }
+ };
+ function rings(faces){
+  const c=surface($('fdRings')),w=c.canvas.width,r=w*.448;
+  const signature=[w,...faces,cfg.theme,document.body.classList.contains('night')].join(':');
+  if(ringSig===signature)return;
+  ringSig=signature;c.clearRect(0,0,w,w);c.save();c.translate(w/2,w/2);
+  const color=prop('Hi'),line=prop('Line');
+  c.strokeStyle=line;c.lineWidth=w*.002;
+  for(const size of [.86,.94,1.055]){
+   c.beginPath();c.arc(0,0,r*size,0,Math.PI*2);c.stroke()
+  }
+  const count=faces.length||1,seq=count===4?[0,3,1,2]:[0,1];
+  for(let n=0;n<count;n++){
+   const band=2*Math.PI/count,mid=band*n,v=faces[seq[n]],steps=144/count;
+   for(let j=0;j<steps;j++){
+    const a=mid+band*((j+.5)/steps-.5);
+    const lit=v!=null&&j<Math.round(steps*bound(v/100));
+    c.save();c.rotate(a);
+    c.fillStyle=lit?v<25?'#ff756a':v<50?'#fabe73':color:line;
+    if(count===1||j!==0)c.fillRect(-w*.007,-r-w*.01,w*.014,w*.02);
+    if(!(j%3)){c.fillStyle=line;c.fillRect(-w*.0015,-r*.94,w*.003,r*(j%12?.027:.048))}
+    c.restore()
+   }
+  }
+  c.restore();
+  ['Front','Back','Left','Right'].forEach((side,i)=>{
+   const label=$('fd'+side),v=faces[i];
+   set(label.id,i<faces.length?pct(v):'');label.style.color=fieldColor(v)
+  })
+ }
+ function graph(name,canvas,ink){
+  const ctx=surface(canvas,600),{width:w,height:h}=canvas;
+  ctx.clearRect(0,0,w,h);ctx.fillStyle=prop('Line');
+  for(let i=1;i<4;i++)ctx.fillRect(0,h*i/4,w,1);
+  const values=history30.map(x=>x.values[name]).filter(Number.isFinite);
+  if(values.length<2)return;
+  let lo=Math.min(...values),hi=Math.max(...values);
+  if(hi-lo<.25){hi+=.2;lo-=.2}
+  let first=true;
+  ctx.beginPath();
+  const base=lastTick-30000;
+  for(const p of history30){
+   const value=p.values[name];if(!Number.isFinite(value)){first=true;continue}
+   const x=(p.t-base)/(lastTick-base)*w,y=h*(.82-.65*(value-lo)/(hi-lo));
+   if(first)ctx.moveTo(x,y);else ctx.lineTo(x,y);first=false
+  }
+  ctx.strokeStyle=ink;ctx.lineWidth=Math.max(1.7,w*.006);ctx.stroke()
+ }
+ function paintDeck(live){
+  const active=visibleMode()==='flightdeck';
+  $('app').classList.toggle('fdActive',active);
+  if(!active){
+   if(!fd.hidden){if(page43!=='flightdeck')section43('flightdeck');fd.hidden=true;spin=false;sampleAsk='';if(popup.open)popup.close()}
+   return
+  }
+  fd.hidden=false;
+  const d=live?data:{},match=lookup(d),ship=d.model||match?.[0]||'';
+  if(ship!==identity||match!==flightMatch){
+   reset();identity=ship;flightMatch=match;standard43(ship,match);
+   if(!ship)craft.getContext('2d').clearRect(0,0,craft.width,craft.height);
+   sampleAsk='';if(popup.open)popup.close()
+  }
+  $('fdMax').hidden=$('full').hidden;
+  $('fdMenu').disabled=!!preview;
+  set('fdShip',ship||'Kein Schiff');$('fdShip').title=ship;
+  set('fdMaker',d.maker||match?.[1]||'Flight Assist');
+  set('fdKind',mesh?.style==='OBJ'?'OBJ':mesh?.xyz?'3D':'Schema');$('fdModel').title=mesh?.style||'Kein Schiff';
+  set('fdPhase',(d.crewRole||'—')+'  /  '+(d.phase==='flight'?'Flug':pages[d.phase]||'—'));
+  set('fdMoney',fmt(d.balance)+' aUEC');
+  set('fdLaw','CrimeStat  '+fmt(d.crime));
+  set('fdLive',demo?'SIMULATION':desk||preview?'VORSCHAU':live?'LIVE':data.state==='standby'?'STANDBY':'OFFLINE');
+  set('fdLink',!live?'Keine Daten':demo?'Lokaler Test':desk||preview?'Gesperrt':deckState.Slots?.length&&Date.now()-deckAt<2400?'Steuerung an':'Nur Anzeige');
+  set('fdFPS',fmt(d.fps));set('fdNet','Server '+fmt(d.serverFps)+'  ·  '+fmt(d.ping)+' ms');
+  set('fdRam',d.vram==null?'—':fmt(d.vram/1024,1)+' GiB');
+  for(const k of ['Main','Render','GPU']){const t=d[k.toLowerCase()];set('fd'+k,t==null?'—':fmt(t,1)+' ms')}
+  set('fdSpeed',fmt(d.speed));$('fdArc').setAttribute('stroke-dasharray',100*bound((d.speed??0)/400)+' 100');
+  set('fdForce',fmt(d.gForce,2)+' g');$('fdForce').title='Spitze '+fmt(d.gPeak,2)+' g';
+  set('fdBoostVal',pct(d.boost));$('fdBoostBar').style.width=bound((d.boost||0)/100)*100+'%';
+  $('fdBoostVal').style.color=fieldColor(d.boost);
+  set('fdQt','QT · '+(['—','Aus','Bereit','Ausrichten','Sprung','Kühlt'][d.quantumState]||'—'));
+  set('fdWhere',d.location?.join('  ›  ')||'—');$('fdWhere').title=$('fdWhere').textContent;
+  for(const g of gauges){
+   const n=d[g.k];g.b.textContent=pct(n);g.b.style.color=fieldColor(n);g.bar.style.width=bound((n||0)/100)*100+'%';g.bar.style.background=n>=50?'var(--fdHi)':fieldColor(n)
+  }
+  const sig=[lastTick,cfg.theme,fd.clientWidth,fd.clientHeight,live,document.body.classList.contains('night')].join();
+  if(page43==='flightdeck'&&sig!==graphSig){graphSig=sig;graph('speed',$('fdSpeedPlot'),prop('Hi'));graph('gForce',$('fdGPlot'),prop('Ok'))}
+  if(page43==='flightdeck'){
+  rings([1,2,4].includes(d.faces?.length)?d.faces:[]);
+  renderShip();if(spin&&!raf)raf=requestAnimationFrame(animate);
+  drawSwitches(d);
+  }else refresh43();
+  const sos=data.crewLink?.members?.filter(m=>m.online&&m.sos).length||0;
+  $('fdNavplanner').classList.toggle('sos',!!sos);
+  const warnings=cfg.alarms?(d.warnings||[]).map(k=>alertNames[k]).filter(Boolean):[];
+  if(sos)warnings.unshift('Notruf · Crew ('+sos+')');
+  const last=noticeLog[0],urgent=warnings.length;
+  set('fdTime',urgent||!last?localTime():last.time);
+  set('fdLatest',urgent?warnings.join('   ·   '):last?.text||(live?'Telemetrie aktiv':'Warte auf Flugdaten'));
+  $('fdLatest').style.color=urgent||last?.bad?'var(--fdWarn)':'var(--fdText)';
+  set('fdCount',noticeLog.length===1?'1 Eintrag':noticeLog.length?noticeLog.length+' Einträge':'');
+ }
+ return {observeFrame,paintDeck,mock,clearMock}
+})();
+
+// Occupancy cells are 40 cm apart. The grid for one vessel is unpacked on demand.
+// Four-way steps and measured deck transitions only. Never draw a direct fallback.
+function scGraph(plan){
+ const {w,h,grid,links}=plan,N=w*h,total=N*grid.length;
+ const floor=new Uint8Array(total),jumps=new Map(),boxes=[];
+ for(let d=0;d<grid.length;d++){
+  const bytes=atob(grid[d]);let i=0,cell=0;
+  function number(){let v=0,b,s=0;do{b=bytes.charCodeAt(i++);v|=(b&127)<<s;s+=7}while(b&128);return v}
+  let l=w,r=0,t=h,b=0;
+  while(i<bytes.length){
+   cell+=number();let run=number();
+   for(let c=cell;c<cell+run;c++){const x=c%w,y=Math.floor(c/w);l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)}
+   floor.fill(1,d*N+cell,d*N+cell+run);cell+=run;
+  }
+  boxes.push([l,t,r+1,b+1])
+ }
+ for(const [a,b,k] of links)for(const [x,y] of [[a,b],[b,a]]){
+  if(!jumps.has(x))jumps.set(x,[]);
+  jumps.get(x).push([y,k])
+ }
+ const deck=u=>Math.floor(u/N),xy=u=>[u%w+.5,Math.floor(u%N/w)+.5];
+ function route(from,to,blocked=[]){
+  if(!floor[from]||!floor[to])return null;
+  const prev=new Int32Array(total),queue=new Int32Array(total);
+  for(const z of blocked)if(z!==from)prev[z]=-1;
+  if(prev[to])return null;
+  let a=0,b=1;queue[0]=from;prev[from]=from+1;
+  function push(v,u){if(floor[v]&&prev[v]===0){prev[v]=u+1;queue[b++]=v}}
+  while(a<b&&!prev[to]){
+   const u=queue[a++],c=u%N;
+   if(c>=w)push(u-w,u);
+   if(u%w)push(u-1,u);
+   if(u%w<w-1)push(u+1,u);
+   if(c<N-w)push(u+w,u);
+   if(jumps.has(u))for(const [v] of jumps.get(u))push(v,u);
+  }
+  if(!prev[to])return null;
+  const trail=[];let length=0;
+  for(let u=to;;u=prev[u]-1){trail.push(u);if(u===from)break;if(deck(u)===deck(prev[u]-1))length+=.4}
+  trail.reverse();
+  const steps=[],parts=[];let part;
+  for(let i=0;i<trail.length;i++){
+   const u=trail[i],d=deck(u),v=trail[i-1];
+   if(!part||part.deck!==d){
+    if(i)steps.push([jumps.get(v).find(entry=>entry[0]===u)[1],d]);
+    part={deck:d,cells:[]};parts.push(part)
+   }
+   if(!i||i===trail.length-1||u-v!==trail[i+1]-u)part.cells.push(u)
+  }
+  return {length,parts,steps,trail}
+ }
+ return {floor,deck,xy,route,boxes,N}
+}
+let postCommander=null;
+const commander44=(()=>{
+ const atlas=/*Commander44*/[],dlg=$('sc44'),canvas=$('scMap'),ctx=canvas.getContext('2d');
+ const norm=library43.normal,byId=new Map(atlas.map(s=>[s.id,s])),autoKey=storageKey+'.commander44';
+ const names={lift:'Aufzug',ladder:'Leiter',stairs:'Treppe'},roles=['Crew','Pilot','Copilot','Captain','Schütze','Engineer','Medic','Navigation','Sicherung','Fracht','Bergung','Raffinerie'];
+ const groups=['Alle','Stationen','Räume','Technik','Medizin','Ausgänge','Wege'];
+ const group=k=>k==='post'||k==='terminal'?1:['room','near','pin','cargo_grid'].includes(k)?2:k.startsWith('medical')?4:['exit','escape_pod'].includes(k)?5:names[k]?6:3;
+ const hue=['','#71f1dc','#b5ddff','#ffc475','#ff9cbc','#b3fa81','#c7b5ff'];
+ let ship,G,deck=0,target=0,start=-1,way=null,tab=0,filter=0,stamp='',cue='',last='',lastSeen=0,selected='',tim,source='',draft=false;
+ let angle=0,zoom=1,tilt=false,ox=0,oy=0,raf=0,spots=[],sheets=[],pan=new Map(),gesture=null;
+ const T=(id,s)=>$(id).textContent=s;
+ const btn=(p,label,fn,cls='')=>{let b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;p.append(b);return b};
+ function row(parent,label,info,tag,fn,active=false,danger=false){
+  const b=btn($(parent),'',fn,'sc-row'+(active?' active':'')),a=document.createElement('span'),txt=document.createElement(danger?'strong':'span'),t=document.createElement('em');
+  txt.textContent=label;a.append(txt);t.textContent=tag;b.append(a,t);
+  if(info){let sm=document.createElement('small');sm.textContent=info;a.append(sm)}
+  return b
+ }
+ function flash(msg){clearTimeout(tim);T('scFlash',msg);$('scFlash').hidden=false;tim=setTimeout(()=>$('scFlash').hidden=true,3300)}
+ function ask(text,ok){
+  T('scAsk',text);$('scConfirm').hidden=false;
+  $('scYes').onclick=()=>{$('scConfirm').hidden=true;ok()};$('scNo').onclick=()=>$('scConfirm').hidden=true
+ }
+ function resolve(d){
+  const m=library43.lookup(d),s=norm(d.model);
+  if(!m&&!s)return;
+  return atlas.find(a=>(m&&a.code&&a.code===m[2]))||atlas.find(a=>s&&[a.name,a.id,a.code].some(x=>norm(x)===s))
+ }
+ const board=()=>data.crewLink,pub=()=>board()?.plan,local=()=>ship&&pub()?.ship===ship.id?pub():null;
+ const write=()=>!!(data.commandEnabled&&pub()&&!desk&&!preview&&!demo);
+ const lead=()=>!!(write()&&board()?.admin);
+ let feedback='',knownModel='';
+ const text=(i)=>ship.points[i]?((ship.points[i][2]==='near'?'≈ ':ship.points[i][2]==='pin'?'◇ ':'')+ship.points[i][0]):'—';
+ const depth=i=>G.deck(ship.points[i][1]);
+ const title=i=>ship.points[i]?'D'+(depth(i)+1)+' · '+text(i):'—';
+ const mine=()=>pub()?.orders.find(o=>o.member===board().self);
+ const here=()=>pub()?.mode==='evac'?pub().muster:mine()?.point;
+ function respond(queued){flash(queued?'An Crew Link übergeben · Serverstand abwarten':'Freigabe oder Plan hat sich geändert. Bitte erneut prüfen.')}
+ function commit(op,values={},question=''){
+  if(!write()||(!lead()&&!['report','mark'].includes(op)))return flash('Am PC unter Displays → Ship Commander freigeben.');
+  const p=pub(),msg={op,session:p.session,revision:p.revision,ship:ship.id,...values};
+  const go=async()=>{
+   if(!write()||pub().session!==msg.session||pub().revision!==msg.revision||ship.id!==msg.ship)return respond(false);
+   if(native)return send('commander',msg);
+   try{respond(await postCommander?.(msg))}catch{respond(false)}
+  };
+  if(question)ask(question,go);else go()
+ }
+ function fit(){zoom=1;angle=0;ox=oy=0;draw()}
+ function switchShip(s,why){
+  if(!s)return;
+  ship=s;source=why;G=scGraph(s);sheets=[];start=-1;way=null;selected='';filter=0;stamp='';
+  $('scJob').value=$('scSearch').value='';$('scShip').value=s.id;
+  target=s.points.findIndex(p=>p[0]==='Pilot');
+  if(target<0)target=Math.max(0,s.points.findIndex(p=>group(p[2])===1||group(p[2])===2));
+  deck=depth(target);
+  $('scMod').value=local()?.module||'';
+  fit();showTab(0);refresh(true)
+ }
+ function showTab(t){
+  tab=t;
+  ['scFind','scTeam','scOps','scProfile','scDocs'].forEach((id,i)=>{$(id).hidden=i!==t;$('scTabs').children[i]?.classList.toggle('active',i===t)});
+  $('scPanel').scrollTop=0;refresh(true)
+ }
+ function selectPoint(i,stay=false){
+  if(!ship.points[i])return;
+  target=i;
+  if(depth(i)!==deck){deck=depth(i);fit()}
+  if(!stay&&zoom>1.3)fit();
+  refresh(true)
+ }
+ function blocked(){
+  return (local()?.marks||[]).filter(m=>['Brand','Gesperrt'].includes(m.kind)&&ship.points[m.point]).map(m=>ship.points[m.point][1])
+ }
+ function path(){
+  way=start<0||ship.points[start][2]==='pin'||ship.points[target][2]==='pin'?null:G.route(ship.points[start][1],ship.points[target][1],blocked());
+  T('scItinerary',start<0?ship.points[target][2]==='pin'?'◇ Ohne Wegeanschluss · anderen Start wählen':'Wo bist du? Startpunkt wählen.':title(start)+'   →   '+title(target));
+  T('scSteps',start<0?'Ziel antippen und „Als Start“ wählen. Danach das Ziel wechseln.':
+    !way?'Kein bestätigter Weg im Plan. Übergänge und Sperren vor Ort prüfen.':
+    start===target?'Start gesetzt. Jetzt ein Ziel wählen.':
+    '≈ '+Math.ceil(way.length)+' m auf Decks · '+(way.steps.map(([k,d])=>names[k]+' nach D'+(d+1)).join(' → ')||'gleiches Deck')+' · Vorschlag')
+ }
+ function decks(){
+  const p=$('scDecks');p.replaceChildren();
+  ship.decks.forEach((s,d)=>{
+   const b=btn(p,(s.startsWith('Deck ')?s:'D'+(d+1)+' · '+s)+(way?.parts.some(x=>x.deck===d)?' •':''),()=>{
+    deck=d;fit();decks();list()
+   },deck===d?'active':'');
+   b.setAttribute('aria-pressed',String(d===deck))
+  });
+  const a=p.children[deck];if(a.offsetLeft<p.scrollLeft||a.offsetLeft+a.offsetWidth>p.scrollLeft+p.clientWidth)p.scrollLeft=a.offsetLeft-p.clientWidth/3
+ }
+ function list(){
+  const search=norm($('scSearch').value),box=$('scPlaces');box.replaceChildren();
+  const ids=ship.points.map((_,i)=>i).filter(i=>(!filter||group(ship.points[i][2])===filter)&&norm(title(i)).includes(search));
+  const order=i=>(depth(i)===deck?0:100)+(i===target?-1:group(ship.points[i][2]));
+  ids.sort((i,j)=>order(i)-order(j));
+  for(const i of ids){
+   const p=local(),order=p?.orders.find(o=>o.point===i);
+   const person=order&&board().members.find(m=>m.id===order.member);
+   const info=[p?.moduleAt===i?p.module:'',person?person.name+' · '+(person.online?order.status:'Offline'):'',p?.marks.filter(m=>m.point===i).map(m=>m.kind).join(' · ')].filter(Boolean).join(' · ');
+   const b=row('scPlaces',text(i),info,'D'+(depth(i)+1),()=>selectPoint(i),i===target);
+   b.style.borderLeft='3px solid '+hue[group(ship.points[i][2])]
+  }
+  if(!ids.length)box.textContent='Kein Treffer für diesen Filter.';
+  Array.from($('scTypes').children).forEach((b,i)=>b.classList.toggle('active',filter===i))
+ }
+ function team(b,p){
+  const old=$('scPanel').scrollTop;
+  $('scMembers').replaceChildren();$('scMy').replaceChildren();
+  $('scOrders').hidden=!(p&&lead());
+  if(!b){T('scMembers','Crew Link am PC verbinden und „Crew auf eigenen Zusatzanzeigen“ einschalten. Der Lageplan funktioniert auch alleine.');return}
+  const mem=b.members.filter(m=>m.online||p?.orders.some(o=>o.member===m.id));
+  const pick=$('scPerson');pick.replaceChildren();
+  for(const m of mem){
+   const o=p?.orders.find(o=>o.member===m.id),vit=m.online&&m.data?.medic;
+   const bad=m.online&&(m.sos||o?.status==='Hilfe nötig'||(vit?.health??100)<=25||(vit?.oxygen??100)<=20);
+   const detail=[o?title(o.point):'Ohne Station',o?.job,m.online&&m.data?.seat?'Sitzart · '+m.data.seat:'',vit?.health!=null?'LP '+vit.health+'%':'',vit?.oxygen!=null?'O₂ '+vit.oxygen+'%':''].filter(Boolean).join(' · ');
+   row('scMembers',(bad?'SOS · ':'')+m.name+' / '+(o?.role||m.role),detail,!m.online?'Offline':o?.status||(m.ready?'Bereit':'Online'),()=>{
+    selected=m.id;
+    if(o){$('scJob').value=o.job;$('scRole').value=o.role;selectPoint(o.point)}
+    else refresh(true)
+   },selected===m.id,bad);
+   pick.add(new Option(m.name,m.id))
+  }
+  if(mem.some(m=>m.id===selected))pick.value=selected;
+  selected=pick.value;
+  $('scRelease').disabled=!p?.orders.some(o=>o.member===selected);
+  if(p&&write()&&mine()){
+   const wrap=$('scMy'),h=document.createElement('h3');h.textContent='Meine Rückmeldung';wrap.append(h);
+   for(const value of ['Unterwegs','Besetzt','Erledigt','Hilfe nötig'])btn(wrap,value,()=>commit('report',{point:mine().point,value}),value===mine().status?'active':'')
+  }
+  $('scPanel').scrollTop=old
+ }
+ function operations(p){
+  $('scMarks').replaceChildren();$('scExits').replaceChildren();
+  $('scAlert').hidden=!(write()&&p);$('scCaptain').hidden=!(lead()&&p);
+  if(!p?.marks.length)T('scMarks','Keine manuellen Schadensmeldungen im Plan.');
+  for(const m of p?.marks||[])row('scMarks',m.kind+' · '+text(m.point),'Gemeldet von '+m.by,'D'+(depth(m.point)+1),()=>selectPoint(m.point),m.point===target,true);
+  $('scClear').disabled=!p?.marks.some(m=>m.point===target);
+  let exits=ship.points.map((a,i)=>[i,a]).filter(([,a])=>group(a[2])===5);
+  for(const [i] of exits)row('scExits',text(i),'','D'+(depth(i)+1),()=>selectPoint(i),i===target);
+  if(!exits.length)T('scExits','Keine bestätigten Ausstiege erfasst.')
+ }
+ function profiles(p){
+  $('scProfiles').replaceChildren();
+  $('scModule').hidden=ship.id!=='rsi_galaxy';$('scPin').disabled=!(p&&lead());
+  if(p?.module)row('scProfiles',p.module+' · Zugang',title(p.moduleAt),'→',()=>selectPoint(p.moduleAt));
+  for(const value of ['Flug','Gefecht','Industrie','Rettung']){
+   const exists=p?.profiles.includes(value),h=document.createElement('h3');h.textContent=value+(exists?' · gespeichert':'');$('scProfiles').append(h);
+   const wrap=document.createElement('div');wrap.className='sc-wrap';$('scProfiles').append(wrap);
+   btn(wrap,'Sichern',()=>commit('save',{value},value+' mit diesen Rollen und Aufträgen auf dem Crew-Host '+(exists?'überschreiben?':'speichern?'))).disabled=!(lead()&&p?.orders.length);
+   if(exists){
+    btn(wrap,'Laden',()=>commit('restore',{value},'Aktuelle Stationen und Einsatzmodus durch '+value+' ersetzen?')).disabled=!lead();
+    btn(wrap,'Löschen',()=>commit('delete',{value},'Profil '+value+' löschen?')).disabled=!lead()
+   }
+  }
+ }
+ function refresh(recalc){
+  if(!ship||!dlg.open)return;
+  const b=board(),p=local(),q=pub(),count=b?.members.filter(m=>m.online).length||0;
+  T('scSignal',demo?'SIMULATION · LOKAL':source+' · '+(b?count+' ONLINE':'LOKAL'));
+  $('sc44').classList.toggle('evac',q?.mode==='evac');
+  const shared=q?.ship&&byId.get(q.ship);
+  const own=mine();
+  const state=[q?.mode==='evac'?'EVAKUIEREN':q?.mode==='combat'?'GEFECHT':'',shared?.name,
+    p?.module?p.module+' · Zugang '+title(p.moduleAt):'',p?.mode==='evac'?'Sammelpunkt '+title(p.muster):'',
+    own&&p?own.role+' · '+title(own.point)+' · '+own.job:'',
+    p?p.orders.length+' Aufträge · '+p.marks.length+' Meldungen':'',
+    !demo&&b&&!q?'Host-Update erforderlich':b?(write()?(b.admin?'Leitung':'Crew'):'Nur Anzeige'):'Statischer Plan · keine Live-Ortung'].filter(Boolean);
+  T('scState',state.join('   /   '));
+  T('scShare',shared&&!p?'Zu '+shared.name:p?'Aktiv':'Schiff teilen');
+  $('scShare').hidden=!!p||(!shared&&!lead());$('scMine').hidden=here()==null;
+  T('scMine',q?.mode==='evac'?'Zum Sammelpunkt':'Mein Ziel');
+  $('scToTeam').hidden=!(lead()&&p);
+  $('scTarget').textContent=title(target)+(p?.moduleAt===target?' · '+p.module:'');
+  $('scReset').disabled=start<0;$('scStart').disabled=ship.points[target][2]==='pin';
+  T('scHint',tab===4?'':tab===0&&data.model&&!resolve(data)&&!p?'Für '+data.model+' fehlt ein eindeutiger Plan. Manuelle Auswahl · '+ship.name:!demo&&b&&!q?'Für die gemeinsame Planung CrewServer 0.5.44 verwenden.':b&&!write()?'Nur Anzeige · Freigabe am PC unter Displays.':
+    tab>0&&!p?(shared?'Gemeinsam aktiv · '+shared.name:lead()?'Schiff zuerst mit der Crew teilen.':'Die Leitung teilt den Einsatzplan über Crew Link.'):'');
+  if(shared&&!p&&lead()){$('scShare').hidden=false;T('scShare','Plan wechseln')}
+  if(recalc){path();decks()}if(tab===0)list();
+  if(tab===1)team(b,p);
+  if(tab===2)operations(p);
+  if(tab===3)profiles(p);
+  draw()
+ }
+ // Image-space picking is independent of projection. The texture cache lives for one hull.
+ function floorTile(d){
+  if(sheets[d])return sheets[d];
+  const {w,h}=ship,t=document.createElement('canvas');t.width=w;t.height=h;
+  const c=t.getContext('2d'),img=c.createImageData(w,h),a=G.floor;
+  for(let i=0;i<G.N;i++){
+   let j=i+G.N*d;
+   if(!a[j])continue;
+   const edge=!a[j-w]||!a[j+w]||!a[j-1]||!a[j+1];
+   const k=i*4;
+   img.data[k]=edge?83:21;img.data[k+1]=edge?174:67;img.data[k+2]=edge?203:91;img.data[k+3]=255
+  }
+  c.putImageData(img,0,0);sheets[d]=t;return t
+ }
+ function draw(){if(!raf&&dlg.open)raf=requestAnimationFrame(paint)}
+ function paint(){
+  raf=0;if(!dlg.open||!G)return;
+  const W=canvas.clientWidth,H=canvas.clientHeight;if(!W||!H)return;
+  const ratio=Math.min(2,window.devicePixelRatio||1);
+  if(canvas.width!==Math.round(W*ratio)||canvas.height!==Math.round(H*ratio)){canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio)}
+  const g=ctx;g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,W,H);
+  const a=Math.cos(angle),b=Math.sin(angle),v=tilt?.59:1;
+  let [l,t,r,f]=G.boxes[deck];
+  for(const [,u] of ship.points)if(G.deck(u)===deck){let [px,py]=G.xy(u);l=Math.min(l,px);r=Math.max(r,px);t=Math.min(t,py);f=Math.max(f,py)}
+  const mx=(l+r)/2,my=(t+f)/2;
+  const ww=Math.abs(a)*(r-l)+Math.abs(b)*(f-t),hh=Math.abs(b)*(r-l)+Math.abs(a)*(f-t);
+  const scale=Math.max(.08,Math.min((W-82)/ww,(H-51)/(hh*v)))*zoom;
+  const cx=W*.48+ox,cy=H*.49+oy;
+  const proj=z=>{let [x,y]=G.xy(z);x-=mx;y-=my;return [cx+scale*(a*x-b*y),cy+scale*v*(b*x+a*y)]};
+  function layer(d,y,alpha){
+   g.save();g.translate(cx,cy+y);g.scale(scale,scale*v);g.rotate(angle);g.imageSmoothingEnabled=false;
+   g.globalAlpha=alpha;g.drawImage(floorTile(d),-mx,-my);g.restore()
+  }
+  if(tilt){
+   for(let i=0;i<ship.decks.length;i++)if(i!==deck)layer(i,(deck-i)*Math.min(38,H*.13),.18/Math.abs(i-deck));
+   for(let y=8;y>0;y-=2)layer(deck,y,.3)
+  }
+  layer(deck,0,1);
+  if(way){
+   for(const seg of way.parts){
+    if(seg.deck!==deck)continue;
+    g.beginPath();for(const z of seg.cells)g.lineTo(...proj(z));
+    g.strokeStyle='#041420';g.lineJoin=g.lineCap='round';g.lineWidth=7;g.stroke();
+    g.strokeStyle='#ffdc7f';g.lineWidth=3.5;g.stroke()
+   }
+  }
+  spots=[];const crew=board(),p=local(),pins=[],labels=[];
+  const nodes=ship.points.map(([name,z,k],i)=>{
+   const m=p?.marks.find(x=>x.point===i),o=p?.orders.find(x=>x.point===i);
+   const person=o&&crew.members.find(x=>x.id===o.member);
+   const rally=p?.mode==='evac'&&p.muster===i;
+   const module=p?.moduleAt===i;
+   const crisis=!!m||person?.sos||o?.status==='Hilfe nötig'||rally;
+   const color=crisis?'#ff8b76':i===target?'#fff5b4':i===start?'#fff':person?'#67f6ae':hue[group(k)];
+   const title=(i===start?'START · ':'')+(rally?'SAMMELPUNKT · ':'')+(m?m.kind+' · ':'')+(module?p.module+' · ':'')+(person?person.name+' / ':'')+name;
+   return {i,z,k,name:title,color,crisis,rank:i===target?0:i===start?1:crisis?2:person||module?3:group(k)===1?4:group(k)===2?5:group(k)===5?6:9}
+  }).filter(x=>G.deck(x.z)===deck).sort((a,b)=>a.rank-b.rank);
+  for(const node of nodes){
+   const {i,z,k,rank,color,crisis}=node,[x,y]=proj(z);
+   if(x<0||y<0||x>W||y>H)continue;
+   spots.push({x,y,i});
+   if(rank>3&&pins.some(s=>Math.hypot(s.x-x,s.y-y)<7))continue;
+   pins.push({x,y});g.fillStyle=color;g.strokeStyle='#061425';g.lineWidth=1.6;
+   const size=rank<4?6:rank<7?4.8:3.6;
+   g.beginPath();
+   if(crisis){g.moveTo(x,y-8);g.lineTo(x+7,y+6);g.lineTo(x-7,y+6);g.closePath()}
+   else if(group(k)===5){g.moveTo(x,y-6);g.lineTo(x+6,y);g.lineTo(x,y+6);g.lineTo(x-6,y);g.closePath()}
+   else if(group(k)===3)g.rect(x-size,y-size,size*2,size*2);
+   else g.arc(x,y,size,0,Math.PI*2);
+   g.fill();g.stroke();
+   if(rank<2){g.strokeStyle=color;g.lineWidth=1.6;g.beginPath();g.arc(x,y,10,0,Math.PI*2);g.stroke()}
+   if(rank>6&&zoom<1.6&&group(k)!==filter)continue;
+   if(rank>3&&labels.length>Math.floor(W*H/44000)+2)continue;
+   g.font=(rank<=3?'bold ':'')+(W>580?13:11)+'px system-ui';
+   const name=node.name.length>31?node.name.slice(0,29)+'…':node.name;
+   const width=g.measureText(name).width+14;
+   let pos;
+   for(const delta of [0,-24,24,-48,48,-72,72])for(const side of (x<W/2?[-1,1]:[1,-1])){
+    if(pos)break;
+    const gap=W>=620?Math.max(28,Math.min(ww*scale*.43,111)-Math.abs(cx-x)+24):22;
+    const X=x+(side<0?-width-gap:gap),Y=y+delta-11;
+    if(X<5||X+width>W-50||Y<8||Y>H-42||labels.some(q=>X<q.x+q.w+4&&X+width+4>q.x&&Math.abs(Y-q.y)<24))continue;
+    pos={x:X,y:Y,w:width,i}
+   }
+   if(!pos)continue;
+   labels.push(pos);
+   const X=pos.x,Y=pos.y;
+   g.strokeStyle=color;g.globalAlpha=.68;g.lineWidth=.9;g.beginPath();g.moveTo(x,y);g.lineTo(X<x?X+width:X,Y+11);g.stroke();g.globalAlpha=1;
+   g.fillStyle='#061421f5';g.beginPath();if(g.roundRect)g.roundRect(X,Y,width,22,4);else g.rect(X,Y,width,22);g.fill();g.globalAlpha=.6;g.stroke();g.globalAlpha=1;g.fillStyle=color;
+   g.fillText(name,X+7,Y+15)
+  }
+  for(const label of labels)spots.unshift({...label,label:true});
+  T('scCompass',['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(angle*4/Math.PI)%8+8)%8]+' BUG · '+Math.round((angle*180/Math.PI%360+360)%360)+'°');
+  $('scCompass').style.transformOrigin='center';
+ }
+ const clamp=z=>Math.max(.5,Math.min(8,z));
+ function touch(){
+  const [one,two]=Array.from(pan.values());
+  if(!one)return null;
+  if(!two)return {x:one[0],y:one[1],ox,oy,moved:false};
+  return {x:(one[0]+two[0])/2,y:(one[1]+two[1])/2,ox,oy,zoom,angle,
+   dist:Math.max(1,Math.hypot(one[0]-two[0],one[1]-two[1])),dir:Math.atan2(one[1]-two[1],one[0]-two[0]),moved:true}
+ }
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pan.set(e.pointerId,[e.clientX,e.clientY]);gesture=touch()};
+ canvas.onpointermove=e=>{
+  if(!gesture||!pan.has(e.pointerId))return;pan.set(e.pointerId,[e.clientX,e.clientY]);
+  const m=touch(),dx=m.x-gesture.x,dy=m.y-gesture.y;
+  if(!gesture.moved&&Math.hypot(dx,dy)<5)return;
+  gesture.moved=true;ox=gesture.ox+dx;oy=gesture.oy+dy;
+  if(m.dist&&gesture.dist){zoom=clamp(gesture.zoom*m.dist/gesture.dist);angle=gesture.angle+m.dir-gesture.dir}draw()
+ };
+ canvas.onpointerup=e=>{
+  if(gesture&&!gesture.moved){
+   const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+   const hit=spots.find(s=>s.label&&s.x<=x&&x<=s.x+s.w&&s.y<=y&&y<=s.y+22)||
+    spots.filter(s=>!s.label).map(s=>({...s,dist:Math.hypot(s.x-x,s.y-y)})).filter(s=>s.dist<18).sort((a,b)=>a.dist-b.dist||Number(a.i===target)-Number(b.i===target))[0];
+   if(hit)selectPoint(hit.i,true)
+  }
+  pan.delete(e.pointerId);gesture=touch();if(gesture)gesture.moved=true
+ };
+ canvas.onpointercancel=()=>{pan.clear();gesture=null};
+ canvas.onwheel=e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.001));draw()};
+ new ResizeObserver(draw).observe(canvas);
+ function open(s,why){
+  if(desk||preview||editing||$('app').hidden)return;
+  if($('prefs').open)$('prefs').close();
+  if(!dlg.open)dlg.showModal();
+  s=s||byId.get(pub()?.ship)||resolve(data)||resolve({model:data.boardingModel})||ship||byId.get('rsi_galaxy');
+  if(s!==ship)switchShip(s,why||(s.id===pub()?.ship?'CREW':s===resolve(data)?'SDK':'AUSWAHL'));
+  else refresh(true);
+  if(!why&&!pub()?.ship&&!resolve(data)&&data.model)flash('Kein eindeutiger Plan für '+data.model+' · Schiff manuell wählen.')
+ }
+ function personal(){
+  const p=pub(),s=byId.get(p?.ship),i=here();if(!s||i==null||!s.points[i])return;
+  open(s,'CREW');if(dlg.open){selectPoint(i);showTab(p.mode==='evac'?2:1)}
+ }
+ function observe(){
+  const b=board(),p=pub();
+  const personalKey=[p?.session,p?.ship,p?.mode,here(),mine()?.job].join('|');
+  const detected=data.state==='live'&&(data.model?resolve(data):resolve({model:data.boardingModel}));
+  if(detected){
+   const changed=last!==detected.id;last=detected.id;lastSeen=Date.now();
+   if(changed&&$('scAuto').checked&&!dlg.open&&!$('prefs').open&&!document.hidden&&!demo)open(detected,data.model?'SDK':'SCHIFFSKANAL')
+  }else if(Date.now()-lastSeen>30000)last='';
+  if(cue!==personalKey){
+   cue=personalKey;
+   if(p&&here()!=null&&dlg.open&&!$('scConfirm').hidden){$('scConfirm').hidden=true;flash('Neue Zuweisung · bitte prüfen')}
+   if(p&&here()!=null&&(dlg.open||$('scAuto').checked&&!document.hidden&&!$('prefs').open))personal()
+  }
+  if(!dlg.open)return;
+  if(knownModel!==data.model){knownModel=data.model;stamp=''}
+  const sig=JSON.stringify([p,b?.self,b?.admin,b?.feedback,write(),b?.members.map(m=>[m.id,m.online,m.ready,m.role,m.sos,m.data?.seat,tab===1?m.data?.medic?.health:null,tab===1?m.data?.medic?.oxygen:null])]);
+  if(String(p?.revision)+'|'+sig!==stamp){
+   if(!write())$('scConfirm').hidden=true;
+   if(!b){$('scConfirm').hidden=true;$('scJob').value='';selected='';$('scMembers').replaceChildren();$('scPerson').replaceChildren();$('scMarks').replaceChildren();$('scProfiles').replaceChildren();$('scMy').replaceChildren()}
+   if(b?.feedback!==feedback){feedback=b?.feedback||'';if(feedback)flash(feedback)}
+   const changedPlan=stamp.split('|',1)[0]!==String(p?.revision);
+   stamp=String(p?.revision)+'|'+sig;refresh(changedPlan)
+  }
+ }
+ for(const s of atlas)$('scShip').add(new Option(s.name,s.id));
+ for(const role of roles)$('scRole').add(new Option(role,role));
+ for(const [i,t] of groups.entries())btn($('scTypes'),t,()=>{filter=i;list();draw()});
+ for(const [i,b] of Array.from($('scTabs').children).entries())b.onclick=()=>showTab(i);
+ $('scShip').onchange=e=>switchShip(byId.get(e.target.value),'AUSWAHL');
+ $('scSearch').oninput=list;
+ $('scFit').onclick=fit;$('scPlus').onclick=()=>{zoom=clamp(zoom*1.35);draw()};$('scMinus').onclick=()=>{zoom=clamp(zoom/1.35);draw()};
+ $('scRotate').onclick=()=>{angle+=Math.PI/4;draw()};$('scDim').onclick=()=>{tilt=!tilt;angle=tilt?.56:0;T('scDim',tilt?'2D':'3D');draw()};
+ $('scClose').onclick=()=>dlg.close();$('scHelp').onclick=()=>showTab(tab===4?0:4);
+ $('scStart').onclick=()=>{start=target;refresh(true)};
+ $('scReset').onclick=()=>{start=-1;refresh(true)};
+ $('scToTeam').onclick=()=>showTab(1);
+ $('scPerson').onchange=e=>{selected=e.target.value;$('scJob').value='';team(board(),local())};
+ $('scAssign').onclick=()=>commit('assign',{member:selected,role:$('scRole').value,point:target,value:$('scJob').value},
+   $('scPerson').selectedOptions[0]?.textContent+' als '+$('scRole').value+' an '+title(target)+' einteilen?');
+ $('scRelease').onclick=()=>commit('release',{member:selected},'Zuweisung lösen?');
+ $('scShare').onclick=()=>{if(lead())commit('select',{},ship.name+' für alle teilen? Aktive Aufträge und Meldungen des bisherigen Plans werden zurückgesetzt.');else open(byId.get(pub()?.ship),'CREW')};
+ $('scMine').onclick=personal;
+ for(const value of ['Schaden','Brand','Gesperrt','Medic'])btn($('scMarkButtons'),value,()=>commit('mark',{point:target,value},value+' bei '+title(target)+' melden?'));
+ $('scClear').onclick=()=>commit('clear',{point:target},'Alle Meldungen an diesem Ziel löschen?');
+ $('scEvac').onclick=()=>commit('evac',{point:target},'Evakuierung für die Crew ausrufen? Sammelpunkt · '+title(target));
+ $('scBattle').onclick=()=>commit('combat',{},'Gefechtsalarm für die aktuelle Besatzung auslösen?');
+ $('scNormal').onclick=()=>commit('normal',{},'Entwarnung an die Crew geben?');
+ $('scPin').onclick=()=>commit('module',{point:$('scMod').value?target:-1,value:$('scMod').value},'Modulmarkierung für die Crew ändern?');
+ try{$('scAuto').checked=localStorage.getItem(autoKey)==='1'}catch{}
+ $('scAuto').onchange=()=>{try{localStorage.setItem(autoKey,$('scAuto').checked?'1':'0')}catch{flash('Nur bis zum Neuladen aktiv')}};
+ dlg.onclose=()=>{$('scConfirm').hidden=true;pan.clear();gesture=null;stamp='';$('scJob').value=''};
+ dlg.oncancel=e=>{if(!$('scConfirm').hidden){e.preventDefault();$('scConfirm').hidden=true}};
+ $('openCommander').onclick=()=>open();
+ return {observe,open,respond}
+})();
+
 function remote(){
  let profile=null;try{const raw=localStorage.getItem(storageKey);if(raw!==null)profile=JSON.parse(raw)??false}catch{profile=false}
  setup(profile);
  if(demo){simulation();setInterval(simulation,250);return}
  let source,retry;
+ library43.setTransport(async id=>{
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000);
+  try{
+   const r=await fetch('/fleet-model?index='+id,{signal:ctrl.signal,credentials:'same-origin'});
+   if(!r.ok)throw Error('Modell nicht verfügbar');
+   return await r.arrayBuffer()
+  }finally{clearTimeout(timer)}
+ });
+ let prefs=null,attempts=0,refreshAt=0;
+ const viewKey=id=>storageKey+'.resume.'+id;
+ function forgetView(id){try{localStorage.removeItem(viewKey(id))}catch{}}
+ saveRemoteView=()=>{
+  if(!prefs?.trusted||!prefs.restore||preview||editing||profilePage||protectProfile)return;
+  try{localStorage.setItem(viewKey(prefs.id),JSON.stringify({page:cfg.page,game:cfg.page==='pips'&&pipGame}))}
+  catch{note('Letzte Ansicht konnte nicht gespeichert werden')}
+ };
+ async function refreshCookie(stream){
+  refreshAt=Date.now()+86400000;
+  try{
+   const r=await fetch('/display-session',{method:'POST',cache:'no-store'});
+   if(!r.ok)throw Error();
+  }catch{if(source===stream){refreshAt=Date.now()+60000;note('Gerätekopplung konnte nicht verlängert werden')}}
+ }
+ function preferences(stream,next,initial){
+  if(typeof next?.id!=='string'||!/^[a-f0-9]{32}$/.test(next.id))return;
+  const previous=prefs;
+  prefs=next;
+  const info=$('memoryInfo');info.hidden=false;
+  info.textContent=[prefs.trusted?'Vertrauenswürdiges Gerät':'Standardkopplung',prefs.reconnect?'Automatisch wiederverbinden':'Manuell verbinden',prefs.restore?'Letzte Ansicht':'Start im Cockpit'].join(' · ');
+  if(prefs.trusted&&(initial||!previous?.trusted)||!prefs.trusted&&previous?.trusted)refreshCookie(stream);
+  if(!prefs.trusted||!prefs.restore)forgetView(prefs.id);
+  if(initial&&!editing&&!preview&&!profilePage&&!protectProfile){
+   let view=null;
+   if(!prefs.restore)view={page:'flight'};
+   else if(prefs.trusted){
+    try{view=JSON.parse(localStorage.getItem(viewKey(prefs.id)))}catch{}
+   }
+   if(view&&validKey(view.page)&&label(view.page)){
+    cfg.page=view.page;pipGame=cfg.page==='pips'&&view.game===true;
+    selected=0;historyStack=[];draw();
+   }
+  }
+  saveRemoteView();
+ }
  postPips=async(req,signal)=>{
   const prior=source;
   if(prior?.readyState!==1)return null;
   const r=await fetch('/pips',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',signal,body:JSON.stringify(req)});
   if(source!==prior||!r.ok)return null;
   return r.json();
+ };
+ postCommander=async msg=>{
+  const prior=source;
+  if(prior?.readyState!==1)return false;
+  const r=await fetch('/commander',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify(msg)});
+  return prior===source&&r.status===202
  };
  postDeck=async req=>{
   if(source?.readyState!==1)return null;
@@ -1331,16 +3427,28 @@ function remote(){
  window.addEventListener('pagehide',cancelDraft);
  let watchdog,stamp=0;
  function stop(){
-  resetPad();cancelDraft();clearTimeout(retry);clearTimeout(watchdog);
+  resetPad();deckState={};deckAsk='';deckReq=null;deckAt=deckSent=0;cancelDraft();clearTimeout(retry);clearTimeout(watchdog);
   const old=source;source=null;old?.close();
  }
  function connect(){
   if($('app').hidden)return;
   stop();stamp=Date.now();
   const stream=source=new EventSource('/events?view='+client);
-  function fail(){
+  let initial=true;
+  stream.addEventListener('preferences',e=>{
    if(stream!==source)return;
-   stop();managerCommand({seq:'disconnected'});frame({state:'offline'},false);retry=setTimeout(connect,2200);
+   try{preferences(stream,JSON.parse(e.data),initial);initial=false}catch{fail()}
+  });
+  function fail(reason){
+   if(stream!==source)return;
+   stop();managerCommand({seq:'disconnected'});frame({state:'offline'},false);
+   if(reason==='revoked'||prefs?.reconnect===false||reason==='disabled'&&!prefs?.trusted){
+    if(reason==='revoked'&&prefs){forgetView(prefs.id);prefs=null}
+    $('sc44').close();$('prefs').close();$('app').hidden=true;$(reason==='revoked'?'lost':'paused').hidden=false;
+    wantWake=false;releaseWake();return;
+   }
+   if(reason==='disabled')note('Warte auf Heimnetz · Kopplung bleibt erhalten');
+   if(!document.hidden)retry=setTimeout(connect,Math.min(10000,2200*(++attempts)));
   }
   // The host sends a heartbeat even with no game data. A suspended stream
   // may never emit an error, particularly after a phone changes networks.
@@ -1348,6 +3456,7 @@ function remote(){
   stream.onmessage=e=>{
    if(stream!==source)return;
    try{frame(JSON.parse(e.data))}catch{fail();return}
+   attempts=0;if(prefs?.trusted&&Date.now()>=refreshAt)refreshCookie(stream);
    stamp=Date.now();clearTimeout(watchdog);watchdog=setTimeout(fail,4200);
   };
   stream.onerror=fail;
@@ -1358,28 +3467,31 @@ function remote(){
   });
   for(const event of ['disabled','revoked'])stream.addEventListener(event,()=>{
    if(stream!==source)return;
-   restoreDraft();stop();frame({state:'offline'},false);$('prefs').close();$('app').hidden=true;$(event==='disabled'?'paused':'lost').hidden=false;wantWake=false;releaseWake();
+   restoreDraft();fail(event);
   });
  }
  function resume(){
   if($('app').hidden)return;
-  frame({state:'offline'},false);connect();
+  if(prefs?.reconnect===false){source?.dispatchEvent(new Event('error'));return}
+  attempts=0;frame({state:'offline'},false);connect();
  }
  connect();
  window.addEventListener('pageshow',e=>{if(e.persisted)resume()});
  window.addEventListener('online',resume);
  document.addEventListener('visibilitychange',()=>{
   if(document.hidden)cancelDraft();
-  else if(Date.now()-stamp>2600)resume();
+  else if(!source||Date.now()-stamp>2600)resume();
  });
 }
 window.addEventListener('hashchange',()=>{if(!native&&!demo&&location.hash.startsWith('#join='))location.reload()});
 if(native){
  document.addEventListener('keydown',e=>{
   if(e.key==='F11'){e.preventDefault();send('full')}
-  if(e.key==='Escape'&&!$('prefs').open)send('window');
+  if(e.key==='Escape'&&!$('sc44').open&&!$('prefs').open)send('window');
  });
  chrome.webview.addEventListener('message',e=>{
+  if(e.data.kind==='fleetModel')library43.reply(e.data.value);
+  if(e.data.kind==='commander')commander44.respond(e.data.value);
   if(e.data.kind==='deck')deckAnswer(e.data.value);
   if(e.data.kind==='waiting'){$('desk').hidden=false;$('deskInfo').textContent='Lade Displayprofil · '+e.data.value}
   if(e.data.kind==='designer')openDesigner(e.data.value);
@@ -1402,7 +3514,7 @@ if(native){
 }else remote();
 setInterval(()=>{
  if($('app').hidden)return;
- if(lastPacket&&Date.now()-lastPacket>2600&&data.state!=='offline')frame({state:'offline'},false);
+ if(lastPacket&&Date.now()-lastPacket>2600&&(data.state!=='offline'||data.crewLink))frame({state:'offline'},false);
  else{follow();paint()}theme()
 },500);
 </script>

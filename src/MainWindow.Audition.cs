@@ -32,8 +32,8 @@ public partial class MainWindow
                 {
                     if(run!=auditionRun||closing||busy||(sample==null?prefs.German!=de:picked!=Choice))return;
                     var item=Audition.Set[i];list.SelectedIndex=i;
-                    var a=new Announcement("audition",item.En,item.De,0);
-                    mix.Edits[VoiceStudio.Id(a.Key,de)]=new SpeechEdit(Ipa:de?item.GermanPhones:item.EnglishPhones);
+                    var a=item.IsWelcome?PreviewGreeting(Greeting.First,sample!=null):new Announcement("audition",item.En,item.De,0);
+                    if(!item.IsWelcome)mix.Edits[VoiceStudio.Id(a.Key,de)]=new SpeechEdit(Ipa:de?item.GermanPhones:item.EnglishPhones);
                     Speak(a,true,sample,trial:mix);
                     int token=serial;
                     while(run==auditionRun&&!closing&&busy&&token==serial)await Task.Delay(80);
@@ -45,7 +45,7 @@ public partial class MainWindow
         Cmd(row,"Original",()=>Play(true,false));
         Cmd(row,"Mit Profil",()=>Play(false,false));
         Cmd(row,"Alle 8 abspielen",()=>Play(false,true));
-        Cmd(row,"Stopp",()=>{auditionRun++;if(busy&&speakingKey=="audition")StopSpeech();});
+        Cmd(row,"Stopp",()=>{auditionRun++;if(busy&&!liveAudio&&(speakingKey=="audition"||speakingKey==Greeting.First))StopSpeech();});
         var bank=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
         var path=Path.Combine(dataDir,"sound-presets.json");
         var area=new StackPanel();

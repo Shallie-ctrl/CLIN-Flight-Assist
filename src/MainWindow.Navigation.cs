@@ -13,6 +13,7 @@ public partial class MainWindow
             "Copilot"=>"M3,16 V11 A9,9 0 0 1 21,11 V17 Q21,22 13,22 M3,11 H7 V18 H3 Z M21,11 H17 V18 H21 Z",
             "Schiffsprofile"=>"M12,2 L22,20 L12,16 L2,20 Z M12,9 V16 M9,21 H15",
             "Hangar Assist"=>"M2,20 V9 L12,3 L22,9 V20 H2 M6,20 V10 H18 V20 M12,12 V18 M9,15 H15",
+            "Crew Link"=>"M12 2 A4 4 0 1 1 11.99 2 M5 21 V18 Q5 12 12 12 Q19 12 19 18 V21 Z M2 6 A3 3 0 0 0 2 12 M22 6 A3 3 0 0 1 22 12 M1 20 V17 L3 15 M23 20 V17 L21 15",
             "Displays"=>"M2,3 H22 V17 H2 Z M12,17 V21 M6,21 H18 M5,13 L9,9 L13,12 L18,7",
             "Warntöne"=>"M2,9 H6 L12,4 V20 L6,15 H2 Z M15,8 Q20,12 15,16 M18,4 Q26,12 18,20",
             "Flugbuch"=>"M4,2 H20 V22 H4 Z M8,7 H16 M8,12 H16 M8,17 H14",

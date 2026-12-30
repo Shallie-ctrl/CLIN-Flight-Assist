@@ -72,8 +72,8 @@ with sync_playwright() as pw:
   for(let n=0;n<12;n++){const k='p'+(400+n);cfg.custom[k]='Kopie '+n;cfg.boards[k]=defaults('landing')}
   cfg.boards.flight=Object.keys(instruments).map(id=>({id,type:'d',size:0}));
   const copy=clean(JSON.parse(JSON.stringify(cfg)));
-  return Object.keys(copy.custom).length===23&&copies(copy.custom)===12&&copy.boards.flight.length===47;
- }""");ok('eleven renamed templates, twelve copies and all 47 instruments')
+  return Object.keys(pages).length===12&&Object.keys(copy.custom).length===24&&copy.custom.flightdeck==='Ziel flightdeck'&&copies(copy.custom)===12&&copy.boards.flight.length===47;
+ }""");ok('twelve renamed templates, twelve copies and all 47 instruments')
  p.evaluate("localStorage.setItem(storageKey,'{broken')")
  p.reload();p.click('#auto');assert p.evaluate("localStorage.getItem(storageKey)")=="{broken";ok('corrupt local profile retained')
  p.evaluate("localStorage.removeItem(storageKey)");p.reload()

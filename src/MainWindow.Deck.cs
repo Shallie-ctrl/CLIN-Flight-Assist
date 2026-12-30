@@ -46,9 +46,9 @@ public partial class MainWindow
     void DeckSettings(Panel host){
         var section=Section(host,"Control Deck · SDK und Pip-Pad");
         MeterSettings(section);
-        DeckNote(section,"Tablet und Handy · Weiter unten beim gekoppelten Gerät „Pips im Spiel“ für diese Sitzung aktivieren. Dann am Gerät Energie → Spiel wählen. Jeder Tipp sendet genau ein Windows-Tastenkürzel an das aktive Spiel. Keine Zusatzsoftware. Vorher Belegung prüfen und Chat schließen.");
+        DeckNote(section,"Tablet und Handy · Weiter unten beim gekoppelten Gerät „Pips im Spiel“ aktivieren. Auf einem gemerkten Gerät optional „Pips dauerhaft erlauben“ wählen. Dann am Gerät Energie → Spiel wählen. Jeder Tipp sendet genau ein Windows-Tastenkürzel an das aktive Spiel. Keine Zusatzsoftware. Vorher Belegung prüfen und Chat schließen.");
         DeckNote(section,"Waffen F5 · Triebwerke F6 · Schilde F7 · Zum Verringern jeweils Alt links dazu. Für das Pip-Pad genügt die verbundene Spieltelemetrie. Am Schiffsdisplay prüfen, ob der Wert übernommen wurde.");
-        DeckNote(section,"Für SDK-Schalter im Spiel Game Telemetry Actions einschalten. Gerät oder Monitor einzeln für diese Sitzung freigeben. Auf der Anzeige Control Deck wählen. Kritische Schalter zweimal bestätigen. Privatmodus, Simulation und Spielmenü sperren Befehle.");
+        DeckNote(section,"Für SDK-Schalter im Spiel Game Telemetry Actions einschalten. Gerät oder Monitor einzeln freigeben. Optional „Control Deck merken“ für eigene Tablets und Handys aktivieren. Auf der Anzeige Flight Deck oder Control Deck wählen. Standort und CrimeStat bei Bedarf getrennt erlauben. Kritische Schalter zweimal bestätigen. Privatmodus, Simulation und Spielmenü sperren Befehle.");
         section.Children.Add(deckStatus);
         section.Children.Add(deckResult);
         var tools=new WrapPanel();section.Children.Add(tools);
@@ -83,9 +83,16 @@ public partial class MainWindow
         Closed+=(_,_)=>joyTimer.Stop();
         DeckInfo();
     }
-    void ResetDeck(){
+    void ClearLiveControls(){
+        displayFeed.RevokePlans();
         meterEnabled.IsChecked=false;pipPad.Reset();deck.Clear();allowedDecks.Clear();joyEnabled.IsChecked=false;UpdateJoy();
-        Screens(true);Devices(true);deckResult.Text="Alle Steuerfreigaben entfernt";
+        Screens(true);Devices(true);
+    }
+    void ResetDeck(){
+        ClearLiveControls();
+        try{displayAccess?.ForgetControls();blockSavedControls=false;}
+        catch(Exception ex){ControlSaveError(ex);return;}
+        Devices(true);deckResult.Text="Alle aktiven und gespeicherten Steuerfreigaben entfernt";
     }
     static IEnumerable<string> JoyChoices()=>ControlDeck.Known.Keys.Where(k=>!ControlDeck.Critical(k))
         .Concat(ControlDeck.Pools.SelectMany(pool=>new[]{"pip"+pool+"+","pip"+pool+"-"}));

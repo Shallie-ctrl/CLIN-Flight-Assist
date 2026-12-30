@@ -150,6 +150,7 @@ public partial class MainWindow
     private bool FreshCall(Announcement call,bool up)
     {
         if(HangarCalls.Is(call.Key))return !demo&&hangarOptions.Enabled&&hangarOptions.Announce&&PrivateView.IsChecked!=true&&clock.Elapsed.TotalSeconds-received<1.5&&hangar.Current(call,latest);
+        if(call.Key.StartsWith("ops.crew."))return !demo&&PrivateView.IsChecked!=true&&CrewMessages.StillCurrent(call,crewClient?.View);
         if(demo)return true;
         if(call.Key.StartsWith("stage.")&&!stages.Current(call.Key))return false;
         if(Suppressed(call)||!Checklist.Current(call,latest,prefs)||!custom.Allows(custom.Select(latest),call,prefs))return false;
@@ -175,7 +176,7 @@ public partial class MainWindow
         if(backlog.Count==0||closing)return;
         double now=clock.Elapsed.TotalSeconds;
         lock(gate)backlog.RemoveAll(b=>{
-            var why=b.Epoch!=epoch?"Signalwechsel":!prefs.Enabled?"Stumm":now-b.Time>VoicePolicy.Lifetime(b.Call.Key)?"Wartezeit abgelaufen":!FreshCall(b.Call,b.Up)?"Bedingung entfallen":"";
+            var why=b.Epoch!=epoch&&!Greeting.Is(b.Call.Key)?"Signalwechsel":!prefs.Enabled?"Stumm":now-b.Time>VoicePolicy.Lifetime(b.Call.Key)?"Wartezeit abgelaufen":!FreshCall(b.Call,b.Up)?"Bedingung entfallen":"";
             if(why=="")return false;Reason(b.Call,why);return true;});
         if(backlog.Count==0)return;
         var next=backlog.OrderByDescending(b=>VoicePolicy.Rank(b.Call)).First();

@@ -22,9 +22,16 @@ namespace Clin.FlightAssist;
 
 public partial class MainWindow
 {
-    private sealed record DisplayPrefs(string[] Startup,bool Money=false,string Address="",bool StartNetwork=false,bool Enabled=true);
+    private sealed record DisplayPrefs(string[] Startup,bool Money=false,string Address="",bool StartNetwork=false,bool Enabled=true,bool Navigation=false,bool Missions=false);
     private DisplayPrefs displayPrefs=new(Array.Empty<string>());
     private readonly DisplayFeed displayFeed=new();
+    private bool SubmitPlan(string device,Link.PlanEdit edit)
+    {
+        if(!displaysOn||closing||demo||PrivateView.IsChecked==true||displayFeed.CrewJson==null||
+            !displayFeed.Permitted(device)||!Link.PlanCatalog.Valid(edit)||crewClient?.View is not {Plan:{} p} b||
+            !b.Admin&&edit.Op is not ("report" or "mark")||edit.Session!=p.Session||edit.Revision!=p.Revision)return false;
+        return crewClient.Send(new("plan",Edit:edit));
+    }
     private readonly Dictionary<string,Window> displayWindows=new();
     private readonly Dictionary<string,Window> designWindows=new();
     private DisplayServer? displayServer;
@@ -119,10 +126,10 @@ public partial class MainWindow
             host.Visibility=enabled?Visibility.Visible:Visibility.Collapsed;
             try
             {
-                if(enabled){RefreshAddresses();Screens(true);Devices(true);displayTicker.Start();displayNote.Text="Zusatzanzeigen aktiv · Geräte und Monitore auswählen.";}
+                if(enabled){RefreshAddresses();Screens(true);Devices(true);displayTicker.Start();displayNote.Text="Zusatzanzeigen aktiv · Geräte und Monitore auswählen.";await ArmNetwork();}
                 else
                 {
-                    ResetDeck();ClearDisplayQr();displayTicker.Stop();HideBackup();CloseDesigners();CloseDisplays();fleetControl.Clear();fleetLast="";
+                    lanStartup.Cancel();ClearLiveControls();ClearDisplayQr();displayTicker.Stop();HideBackup();CloseDesigners();CloseDisplays();fleetControl.Clear();fleetLast="";
                     if(displayServer!=null)await ToggleNetwork();
                     fleetControl.Clear();thumbnails.Children.Clear();
                     displayNote.Text=stored?"Zusatzanzeigen aus · Profile bleiben erhalten.":"Für diese Sitzung aus. Einstellung konnte nicht gespeichert werden.";
@@ -135,6 +142,8 @@ public partial class MainWindow
         Note(desktop,T("Display öffnen und über „Bearbeiten“ einrichten. F11 wechselt das Vollbild, Esc verlässt es. Jedes Display speichert seine eigenen Seiten.",
             "Open a display to edit its independent pages. F11 toggles full screen, Esc exits full screen."));
         desktop.Children.Add(displayScreens);
+        DisplayOption(desktop,T("Missionsdetails auf lokalen Monitoren","Mission details on local monitors"),displayPrefs.Missions,v=>SaveDisplayPrefs(displayPrefs with{Missions=v}));
+        DisplayOption(desktop,T("Standort und CrimeStat auf lokalen Monitoren","Location and CrimeStat on local monitors"),displayPrefs.Navigation,v=>SaveDisplayPrefs(displayPrefs with{Navigation=v}));
         DisplayOption(desktop,T("Kontostand auf lokalen Monitoren erlauben","Allow balance on local monitors"),displayPrefs.Money,v=>SaveDisplayPrefs(displayPrefs with{Money=v}));
         var row=new WrapPanel();desktop.Children.Add(row);
         Cmd(row,T("Bildschirme aktualisieren","Refresh screens"),()=>{Screens(true);if(displayServer==null)RefreshAddresses();});
@@ -148,7 +157,7 @@ public partial class MainWindow
         inviteDisplay=Cmd(controls,T("Gerät koppeln","Pair device"),InviteDisplay);
         clearDisplay=Cmd(controls,T("QR-Code verwerfen","Cancel invitation"),ClearDisplayQr);
         inviteDisplay.IsEnabled=clearDisplay.IsEnabled=false;
-        var startup=new CheckBox{Content=T("Bei Programmstart dieselbe private IP verwenden und Heimnetz starten","Start LAN on startup with the same private IP"),
+        var startup=new CheckBox{Content=T("Heimnetz bei Programmstart automatisch starten · gespeicherte private IP","Start LAN on startup with the same private IP"),
             Margin=new Thickness(6),Foreground=ivory,IsChecked=displayPrefs.StartNetwork};
         net.Children.Add(startup);
         startup.Click+=(_,_)=>{
@@ -159,6 +168,7 @@ public partial class MainWindow
             }
             if(!SaveDisplayPrefs(displayPrefs with{StartNetwork=startup.IsChecked==true,Address=displayAddress.SelectedItem as string??displayPrefs.Address}))
                 startup.IsChecked=displayPrefs.StartNetwork;
+            if(!displayPrefs.StartNetwork)lanStartup.Cancel();
         };
         net.IsEnabled=displayAccess!=null;
         Note(net,T("HTTPS mit lokalem Zertifikat. Vor dem Koppeln die angezeigte Adresse und den SHA-256-Fingerabdruck am Gerät prüfen. Bei Abweichung abbrechen. QR-Code privat halten.",
@@ -167,17 +177,22 @@ public partial class MainWindow
         net.Children.Add(displayPin);net.Children.Add(displayQr);net.Children.Add(displayCountdown);
         Note(net,T("PC-Designer · Gerät im Vordergrund lassen, Menü und Editor dort schließen. Änderungen erscheinen als Live-Vorschau. Erst „Übernehmen“ speichert auf diesem Gerät.",
             "PC designer · Keep the device in the foreground with settings and editor closed. Only Apply saves the preview on the device."));
+        Note(net,T("Eigenes Tablet oder Handy einmal koppeln. Für Pausen und Neustarts Gerät merken und automatische Verbindung aktivieren. Im selben Browser die HTTPS-Adresse als Lesezeichen speichern. Bei verspätetem WLAN wartet der PC auf die gespeicherte IP.",
+            "Pair your own tablet or phone once. Trust the device and enable reconnect for breaks and restarts. Bookmark the HTTPS address in the same browser. The PC waits for the saved IP."));
+        Note(net,T("Ship Commander erlaubt diesem Gerät Eingaben mit deiner Crew-Rolle. Nur für diese Sitzung und nur auf eigenen Geräten aktivieren.","Ship Commander acts with your crew rights. Only enable it for this session on your own devices."));
+        Note(net,T("Steuerung und Pips im Spiel gelten bis zum Heimnetz-Stopp. Nur auf eigenen Geräten dauerhaft erlauben. Abwählen löscht die jeweilige Freigabe. „Alle sperren“ löscht alle Steuerfreigaben. „Zugriff entziehen“ entfernt das Gerät.",
+            "Controls and pips last until LAN stops. Only remember them on your own devices. Uncheck to remove permission. Lock all clears control grants. Revoke removes a device."));
         net.Children.Add(displayDevices);
         Note(net,T("Auf dem Gerät im Browser öffnen. Über ☰ lassen sich Design, Nachtmodus, Standby und automatische Seiten pro Schiff einstellen. Kontostand je Gerät separat freigeben.",
             "Open in a browser. Use ☰ to select theme, standby, night mode and per-ship pages. Allow balance separately for each device."));
         if(displaysOn){RefreshAddresses();Screens(true);Devices(true);}
         displayAddress.SelectionChanged+=(_,_)=>{
             if(!refreshingAddresses&&displayPrefs.StartNetwork&&displayServer==null&&displayAddress.SelectedItem is string addr)
-                SaveDisplayPrefs(displayPrefs with{Address=addr});
+                {lanStartup.Cancel();SaveDisplayPrefs(displayPrefs with{Address=addr});}
         };
         Tabs.SelectionChanged+=(_,e)=>{if(e.OriginalSource==Tabs&&!displayTab.IsSelected&&displayQr.Source!=null)ClearDisplayQr();};
         IsVisibleChanged+=(_,_)=>{if(!IsVisible&&displayQr.Source!=null)ClearDisplayQr();};
-        displayTicker.Tick+=(_,_)=>{
+        displayTicker.Tick+=async (_,_)=>{
             if(closing)return;
             if(displayQr.Source!=null)
             {
@@ -188,15 +203,14 @@ public partial class MainWindow
             if(displayTab.IsSelected||displayWindows.Count>0)Screens();
             DeckInfo();FleetTick();BackupTick();
             if(displayTab.IsSelected)Devices();
+            await TryAutoNetwork();
         };
         if(displaysOn)displayTicker.Start();
         Loaded+=async (_,_)=>{
             if(closing||!displaysOn)return;
             foreach(var screen in Forms.Screen.AllScreens.Where(x=>displayPrefs.Startup.Contains(x.DeviceName)))OpenDisplay(screen,true);
             if(displayAccess==null)return;
-            if(displayPrefs.StartNetwork&&displayPrefs.Address!=""&&displayPrefs.Address==displayAddress.SelectedItem as string&&displayServer==null)
-                await ToggleNetwork();
-            else if(displayPrefs.StartNetwork&&displayServer==null)displayNote.Text=T("Gespeicherte private IP fehlt. Heimnetz bleibt aus.","Saved IP unavailable. LAN remains off.");
+            await ArmNetwork();
         };
         return tab;
     }
@@ -298,6 +312,15 @@ public partial class MainWindow
                     var root=doc.RootElement;
                     switch(root.GetProperty("kind").GetString())
                     {
+                        case "fleetModel":
+                            if(loaded&&root.GetProperty("value").TryGetInt32(out int ordinal)&&ordinal is >=0 and <FleetLibrary.Count)
+                                Message("fleetModel",new{ordinal,blob=FleetLibrary.Packet(ordinal)});
+                            break;
+                        case "commander":
+                            if(!design&&loaded&&root.GetProperty("value").Deserialize<Link.PlanEdit>(
+                                new JsonSerializerOptions{PropertyNameCaseInsensitive=true}) is {} command)
+                                Message("commander",SubmitPlan("desktop",command));
+                            break;
                         case "deck":
                             if(!design&&loaded&&root.GetProperty("value").Deserialize<Deck.Request>() is {} req){
                                 var view=await DeckCall(key,req);
@@ -356,7 +379,7 @@ public partial class MainWindow
                     if(!displaysOn)return;
                     if(!design&&fleetControl.Read(key) is {} cmd&&!ReferenceEquals(lastCommand,cmd))
                     {lastCommand=cmd;Message("fleet",cmd);}
-                    bool money=displayPrefs.Money;
+                    bool money=displayPrefs.Money,navigation=displayPrefs.Navigation,missions=displayPrefs.Missions;
                     if(bridge!=null)
                     {
                         var draft=bridge.Read(key);
@@ -371,9 +394,12 @@ public partial class MainWindow
                             initialized=true;
                             Message("designer",new{name=device!.Name,width=draft.Width,height=draft.Height,profile=draft.Profile});
                         }
-                        money=displayAccess.Devices.FirstOrDefault(x=>x.Id==key)?.Money==true;
+                        var targetDevice=displayAccess.Devices.FirstOrDefault(x=>x.Id==key);
+                        money=targetDevice?.Money==true;
+                        navigation=targetDevice?.Navigation==true;
+                        missions=targetDevice?.Missions==true;
                     }
-                    core.PostWebMessageAsJson("{\"kind\":\"data\",\"value\":"+displayFeed.Read(money&&PrivateView.IsChecked!=true)+"}");
+                    core.PostWebMessageAsJson("{\"kind\":\"data\",\"value\":"+displayFeed.ForDisplay(money&&PrivateView.IsChecked!=true,navigation&&PrivateView.IsChecked!=true,missions&&PrivateView.IsChecked!=true,design?"":"desktop")+"}");
                 }
                 catch(Exception ex){if(design)EndDesign(ex.Message);else{timer.Stop();displayNote.Text=ex.Message;}}
             };
@@ -388,22 +414,36 @@ public partial class MainWindow
     {
         if(displayAccess==null)return;
         var list=displayAccess.Devices;
-        string signature=string.Join("|",list.Select(d=>d.Id+d.Money+displayAccess.Online(d.Id)));
+        string signature=string.Join("|",list.Select(d=>d.Id+d.Money+d.Navigation+d.Missions+displayFeed.Permitted(d.Id)+(displayFeed.CrewJson!=null)+d.Trusted+d.Reconnect+d.RestoreView+d.RememberDeck+d.RememberPips+displayAccess.Online(d.Id)));
         if(!force&&signature==deviceSignature)return;
         deviceSignature=signature;displayDevices.Children.Clear();
         foreach(var d in list)
         {
-            var row=new WrapPanel();displayDevices.Children.Add(row);
+            var group=new StackPanel{Margin=new Thickness(0,6,0,9)};displayDevices.Children.Add(group);
+            var row=new WrapPanel();group.Children.Add(row);
             row.Children.Add(LabelOps(d.Name+" · "+(displayServer!=null&&displayAccess.Online(d.Id)?"Online":"Offline")));
-            Permit(row,d.Id);
-            Option(row,"Pips im Spiel",pipPad.Permitted(d.Id),enabled=>{
-                pipPad.Permit(d.Id,enabled);
-                deckResult.Text=enabled?d.Name+" · Energie → Spiel · F5/F6/F7 und Alt links im Spiel prüfen":d.Name+" · Pip-Tasten aus";
-            });
+            DeviceOptions(group,d);
+            var planOption=new CheckBox{Content=T("Ship Commander · für diese Verbindung","Ship Commander · this connection"),
+                Margin=new Thickness(4),IsChecked=displayFeed.Permitted(d.Id),IsEnabled=displayFeed.CrewJson!=null&&displayAccess.Online(d.Id)};
+            planOption.Click+=(_,_)=>displayFeed.Permit(d.Id,planOption.IsChecked==true&&displayFeed.CrewJson!=null&&displayAccess.Online(d.Id));
+            row.Children.Add(planOption);
+            Option(row,T("Missionsdetails","Mission details"),d.Missions,v=>{try{displayAccess.AllowMissions(d.Id,v);}catch(Exception ex){displayNote.Text=ex.Message;Devices(true);}});
+            Option(row,T("Standort und CrimeStat","Location and CrimeStat"),d.Navigation,v=>{try{displayAccess.AllowNavigation(d.Id,v);}catch(Exception ex){displayNote.Text=ex.Message;Devices(true);}});
             Option(row,T("Kontostand","Balance"),d.Money,v=>{try{displayAccess.AllowMoney(d.Id,v);}catch(Exception ex){displayNote.Text=ex.Message;Devices(true);}});
             Cmd(row,T("PC-Designer","PC designer"),()=>OpenDisplay(Forms.Screen.FromHandle(new WindowInteropHelper(this).Handle),false,d))
                 .IsEnabled=displayServer!=null&&displayAccess.Online(d.Id);
-            Cmd(row,T("Zugriff entziehen","Revoke"),()=>{try{displayAccess.Revoke(d.Id);deck.Revoke(d.Id);pipPad.Permit(d.Id,false);allowedDecks.Remove(d.Id);fleetControl.Forget(d.Id);if(designWindows.TryGetValue(d.Id,out var w))w.Close();Devices(true);}catch(Exception ex){displayNote.Text=ex.Message;}});
+            Cmd(row,T("Zugriff entziehen","Revoke"),async ()=>{
+                try{displayFeed.Permit(d.Id,false);displayAccess.Revoke(d.Id);}
+                catch(Exception ex)
+                {
+                    if(displayServer!=null)await ToggleNetwork();
+                    ControlSaveError(ex,true);return;
+                }
+                SetDeviceControl(d.Id,false,false);SetDeviceControl(d.Id,true,false);
+                fleetControl.Forget(d.Id);
+                if(designWindows.TryGetValue(d.Id,out var w))w.Close();
+                Devices(true);
+            });
         }
     }
     private void ClearDisplayQr()
@@ -443,12 +483,12 @@ public partial class MainWindow
     private async Task ToggleNetwork()
     {
         if(displayBusy||closing||displayAccess==null)return;
-        displayBusy=true;startDisplay.IsEnabled=false;
+        lanStartup.Cancel();displayBusy=true;startDisplay.IsEnabled=false;
         try
         {
             if(displayServer!=null)
             {
-                foreach(var d in displayAccess.Devices){deck.Revoke(d.Id);pipPad.Permit(d.Id,false);allowedDecks.Remove(d.Id);}
+                foreach(var d in displayAccess.Devices){displayFeed.Permit(d.Id,false);deck.Revoke(d.Id);pipPad.Permit(d.Id,false);allowedDecks.Remove(d.Id);}
                 meterEnabled.IsChecked=false;ClearDisplayQr();CloseDesigners();var server=displayServer;displayServer=null;BackupTick();await server.DisableAsync();foreach(var peer in displayAccess.Devices)fleetControl.Forget(peer.Id);fleetLast="";
                 displayCertificate?.Dispose();displayCertificate=null;displayPin.Text="";
                 displayNote.Text=T("Heimnetz aus.","LAN off.");return;
@@ -458,8 +498,9 @@ public partial class MainWindow
             {displayNote.Text=T("Keine private IPv4-Adresse. LAN oder WLAN prüfen.","No private IPv4 address.");return;}
             displayAddress.IsEnabled=false;
             var next=new DisplayServer(displayAccess,displayFeed,fleetControl);
+            next.Commander=(id,e)=>Dispatcher.InvokeAsync(()=>displayServer==next&&displayAccess.Online(id)&&displayAccess.Devices.Any(d=>d.Id==id)&&SubmitPlan(id,e)).Task;
             next.Pips=(id,req,ct)=>Dispatcher.InvokeAsync(()=>PipTap(next,id,req,ct),DispatcherPriority.Normal,ct).Task;
-            next.Control=(id,req)=>Dispatcher.InvokeAsync(()=>displayServer==next&&displayAccess.Devices.Any(d=>d.Id==id)
+            next.Control=(id,req)=>Dispatcher.InvokeAsync(()=>displayServer==next&&displayAccess.Online(id)&&displayAccess.Devices.Any(d=>d.Id==id)
                 ?DeckCall(id,req):Task.FromResult(Locked("Gesperrt"))).Task.Unwrap();
             byte[]? issuer=null;
             string file=TrustFile(ip);
@@ -469,6 +510,7 @@ public partial class MainWindow
             catch{cert.Dispose();throw;}
             if(closing||!displaysOn){await next.DisposeAsync();cert.Dispose();return;}
             displayServer=next;displayCertificate=cert;
+            if(!blockSavedControls)displayAccess.RestoreControls(allowedDecks,pipPad);
             displayPin.Text=next.Origin+"   ·   Server · SHA-256\n"+cert.GetCertHashString(HashAlgorithmName.SHA256)+
                 "\nGültig bis "+cert.NotAfter.ToString("d")+(issuer==null?" · Standard · selbst signiert":"\n"+TrustDescription(issuer));
             trustInfo.Text=issuer==null?"":"Tablet-Zertifikat aktiv · Stammfingerabdruck unten prüfen.";

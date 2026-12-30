@@ -1,3 +1,114 @@
+# Flight Assist 0.5.44 · 30.12.2026
+
+## Ship Commander
+
+| Funktion | Status | Stand |
+| --- | --- | --- |
+| Atlas und Suche | Implementiert | 88 Modelle, 190 Decks, 3.878 anwählbare Einträge. 2D und drehbare gestaffelte Ansicht |
+| Wege, Leitern, Ausgänge und Stationen | Implementiert | Nutzer legt Start fest. 513 Verbindungen über Deckgrenzen. Fehlende Wege werden gemeldet |
+| Optionale Einstiegsanzeige | Implementiert | SDK-Modell oder frischer deutscher Kanalhinweis. Auswahl bleibt möglich |
+| Crew-Zuweisung und persönliche Navigation | Implementiert | Rollen je Einsatz, Station, Auftrag, Rückmeldung und persönliche Sprachausgabe |
+| Captain, Gefecht und Evakuierung | Implementiert | Aufträge, Bereitschaft, Sammelpunkt, Alarm und Entwarnung |
+| Schadenskontrolle und Medic | Implementiert | Manuelle Meldungen, freigegebene Vitalwerte und eigene Hilferufe |
+| Besatzungsprofile | Implementiert | Vier benannte Profile pro Schiff und Modulzugang auf dem Host |
+| Galaxy | Implementiert | Gemeinsame, manuell gesetzte Zugangsmarkierung für Fracht, Raffinerie und Medizin |
+| Abweichende Modulwände und fehlende Innenpläne | Blockiert | Keine bestätigten Grundrisse |
+| Automatische Innenraumortung und Raumschäden | Nicht unterstützt | Keine belastbaren SDK-Daten |
+| Tutorial und Hilfe | Implementiert | 37 Einführungsschritte, 66 Displayschritte, Suchhilfe, Offline-Übung und Kurzhilfe auf der Karte |
+
+Die lokale Testabdeckung ist in TEST_RESULTS.md dokumentiert. Am Spiel noch nicht abgenommen.
+
+---
+
+# Flight Assist 0.5.43 · 30.12.2026
+
+| Bereich | Status | Umfang |
+| --- | --- | --- |
+| 3D-Bibliothek | Implementiert | 254 Katalogeinträge, 253 Außenformen, 19 Hersteller, lokaler Abruf und OBJ-Alternative |
+| Missionen | Implementiert | Freigabe je Gerät, aktueller Auftrag, Ziel, Fortschritt, Restzeit und persönliche Aufgaben |
+| Karte | Implementiert | 707 Orte, drei Systeme, Auswahl, Schwenken, Zoom und direkte Distanz |
+| Finder | Implementiert | Suche in Orten, Schiffen, Fahrzeugen, Rezepten und Materialien mit Seitenwechsel |
+| Industrie | Implementiert | 1.721 Baupläne, Mengen und Fertigungszeit, manuelle Handelsspanne und einzelne SDK-Befehle |
+| Kamera | Implementiert | Modellansichten, Zoom, Drehung und bestätigte FOIP-, Kopftracking- und Turmaktionen |
+| Crew Planner | Implementiert | Bereitschaft, Aufgaben, Stationsvorschläge für die Ansicht und Sprünge zu Crew, Medic und Flotte |
+| Hilfe und Tutorial | Implementiert | Browserhilfe, 35 Einführungsschritte und 60 Schritte der Displays-Tour |
+| Originaltexturen, Innenräume und weitere Varianten | Blockiert | Im verfügbaren 3D-Bestand fehlen diese Daten |
+| Spielkamera als Videostream | Nicht unterstützt | Kein Videostrom in der verwendeten Telemetrie |
+| Praxisabnahme | Vorgeschlagen | Echter Windows-PC mit WebView2, Star Citizen und Android-T80 stehen noch aus |
+
+Die lokale Crew-Verbindung bleibt als Ausfallschutz vorgesehen. Die Einrichtung des Mietservers ist separat offen.
+
+---
+
+# Flight Assist 0.5.42 · 30.12.2026
+
+| Bereich | Status | Nachweis oder Grenze |
+| --- | --- | --- |
+| Flight Deck, vier Designs, Quer- und Hochformat | Implementiert | Eigene Seite, PC-Zuweisung und Browserprüfung |
+| Flugwerte, G-Messer, Leistungsdaten, Ereignisse | Implementiert | Abhängig vom jeweiligen Telemetriesignal |
+| Schiffsansicht und Schildsektoren | Implementiert | Vier 3D-Schemata, lokaler OBJ-Import, eine, zwei oder vier Schildflächen |
+| Bedienung und Energie | Implementiert | 24 Felder einschließlich 3D und Energie. 36 mögliche SDK-Einzelaktionen inklusive SCM und NAV. Der PC begrenzt sie auf den gemeldeten Katalog |
+| Standort und CrimeStat | Implementiert | Standardmäßig aus. Je Browsergerät und für lokale Monitore getrennt wählbar |
+| Crew, Medic und Flotte | Implementiert | Zugriff über bestehende, freiwillig freigegebene Crew-Link-Daten |
+| Hilfe und Tutorial | Implementiert | Displays-Tour, geführte Hilfe und Anleitung im Browser erweitert |
+| Praxistest am T80 und im Pilotensitz | Vorgeschlagen | Ausstehend. Die automatisierten Prüfungen ersetzen keine Abnahme |
+| Originalschiff je Variante und grafischer Bauteilschaden | Nicht unterstützt | Keine vollständige Modellbibliothek oder verifizierte Schadenskarte in diesem Stand |
+
+Der Mietserver bleibt als Hauptserver vorgesehen, der lokale Host als Reserve. Die Bereitstellung ist weiterhin offen.
+
+---
+
+# Flight Assist 0.5.41 · 30.12.2026
+
+Der Mietserver ist das Hauptziel. Der lokale PC dient als vorbereitete Reserve. Der automatische Start der Reserve wurde mit echten lokalen Netzwerkverbindungen geprüft. Der SSH-Dialog für Windows und der Betrieb beim Anbieter stehen zur praktischen Abnahme aus.
+
+| Bereich | Status | Nachweis |
+| --- | --- | --- |
+| PC-Host, Einladungen und Teilnehmer | Implementiert | Lokale TLS-Sitzungen mit getrennten Teilnehmern |
+| Dauervertrauen, Sperren, Widerruf und automatisches Wiederverbinden | Implementiert | Neustart mit gespeichertem Gerät und Ausfalltest |
+| Optionaler Ubuntu-Dienst | Implementiert | Linux x64 gestartet, ARM64 gebaut, Dienstdatei geprüft |
+| Flotte, Pilotendaten und Kanalabgleich | Implementiert | Zwei Piloten, gleiche Modelle, Kanal und Mehrdeutigkeit simuliert |
+| Notruf und Medic | Implementiert | Alarme, Lebenszeichen und Entwarnung geprüft |
+| Rollen, Bereitschaft und gemeinsame Checkliste | Implementiert | Zugriffsrechte, veraltete Antworten und Aufgabenzuordnung geprüft |
+| Dashboard, Overlay, Ansagen und Warntöne | Implementiert | Browser und Sprachsynthese geprüft, WPF-Bedienung offen |
+| Anleitung und Hilfe | Implementiert | 33 Tutorialschritte, 49 Schritte in der Displays-Tour und Suchhilfe |
+| NAT-PMP und Internetbetrieb | Implementiert | Paketformat und lokale Verbindungen geprüft, realer Router und WAN ausstehend |
+| Nicht teilnehmende Party-Mitglieder | Nicht unterstützt | Keine vollständige Party-Quelle verfügbar |
+
+Keine Abnahme unter Windows oder im Live-Spiel. Der Stand wird als Testversion verteilt.
+
+---
+
+# Flight Assist 0.5.40 · 30.12.2026
+
+| Bereich | Status | Nachweis |
+| --- | --- | --- |
+| Persönliche Hörprobe und letzte Ansage | Implementiert | Deutsche und englische Piper-Synthese, Namensvarianten und Privatsphäre lokal geprüft |
+| Kanalbeitritt und Austritt | Implementiert | Zwei echte deutsche Logdateien ausgewertet |
+| Sitzwechsel und Rückkehr | Implementiert | Übergangsframes, Doppelauslösung und Zeitgrenzen geprüft |
+| Crew auf dem Zusatzdisplay | Implementiert | Eigene Werte, sechs Fenstergrößen und vier Ansichtsmodi getestet |
+| Anleitung und Hilfe | Implementiert | 28 Tutorialschritte, 46 Schritte in der Displays-Tour und aktualisierte Suchhilfe |
+| Party-Liste und Vitalwerte anderer Spieler | Nicht unterstützt | Kein vollständiger Datensatz im eingebundenen SDK oder in den vorliegenden Logs |
+| Windows-Spieltest und Android-T80 | In Entwicklung | Praktische Abnahme steht aus |
+
+---
+
+# Flight Assist 0.5.39 · 30.12.2026
+
+| Bereich | Status | Prüfung |
+| --- | --- | --- |
+| Heimnetzstart mit verspäteter IP | Implementiert | Startlogik, Abschalten und abweichende Adressen geprüft |
+| Vertrauenswürdige Geräte | Implementiert | Bestehende Daten, Cookie, gespeicherte Geräte und Widerruf geprüft |
+| Wiederverbindung | Implementiert | Automatisch, manuell und nach Serverneustart im Browser geprüft |
+| Control Deck merken | Implementiert | Separate Freigabe und Sperren geprüft |
+| Pips dauerhaft erlauben | Implementiert | Speicherung und Bedienung ohne wiederholte Eingabe geprüft |
+| Letzte Displayansicht | Implementiert | Hoch- und Querformat, neue Browsersitzung und Abschalten geprüft |
+| Begrüßung, Crew und Hilfe | Implementiert | Ansagetext, Sitzwechsel, Rollen, Suche und Sprungziele geprüft |
+| Abnahme auf Windows und T80 | In Entwicklung | Echtes WLAN, Schlafmodus, Star Citizen und Installer noch offen |
+| Vollständige Besatzungsliste | Nicht unterstützt | Der eingebundene Telemetriestand liefert die eigene Sitzrolle |
+
+---
+
 # Flight Assist 0.5.38 · 30.12.2026
 
 - Implementiert · Direkter Import des geprüften PFX für den HTTPS-Server. Prüfungen beim Erststart und Neustart.

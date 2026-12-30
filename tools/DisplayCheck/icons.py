@@ -13,7 +13,7 @@ panel=(src/'Displays/Panel.html').read_bytes()
 assert (folder/'WinRT.Runtime.dll').exists() and (folder/'Microsoft.Windows.SDK.NET.dll').exists()
 assert (src/'Displays/Tracker.html').read_bytes() in dll
 assert panel in dll and (stem+'.dll').encode() in exe
-assert ('-Desktop0538T1'.encode('utf-16le') in dll)==(stem=='FlightAssist')
+assert ('-Desktop0544T1'.encode('utf-16le') in dll)==(stem=='FlightAssist')
 for filename in ('FlightAssist.ico','FlightAssist-Tray.ico'):
     icon=(src/filename).read_bytes()
     assert struct.unpack_from('<HHH',icon)==(0,1,8)

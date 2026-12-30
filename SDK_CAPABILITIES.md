@@ -1,3 +1,66 @@
+# Flight Assist 0.5.44 · 30.12.2026
+
+## Ship Commander
+
+Der bestehende SDK-Pfad liefert Modell und bei sitzenden Spielern die allgemeine Sitzart. Eine aktuelle deutsche Beitrittsmeldung aus Game.log kann zusätzlich das Modell liefern. Nur der Modellhinweis erreicht das Panel, keine Kanal-ID und kein Besitzername. Der Privatmodus sperrt Crew- und Kanalinformationen. Zu Fuß fehlen kontinuierliche Koordinaten auf dem Schiffsdeck. Ein Auftrag, eine Meldung und eine SDK-Sitzart sind verschiedene Angaben.
+
+Das Raster, die Deckverbindungen und die markierten Anlagen sind statisch. Die Karte wird lokal berechnet. Gesundheits- und Sauerstoffwerte aus Crew Link benötigen die persönliche Freigabe. Schäden und der Standort eines Rettungseinsatzes werden manuell angegeben. Ship Commander sendet nur validierte Planänderungen an den eigenen Crew-Host. Keine neue SDK-Aktion, keine Tasteneingabe, kein Speicherzugriff und keine Eingabeautomatik. Ohne zusätzliche Berechtigung am PC bleibt die Anzeige lesend.
+
+---
+
+# Flight Assist 0.5.43 · 30.12.2026
+
+## Daten der neuen Rubriken
+
+- Actor.State.TrackedContract enthält eine Revision. Details können nur einmal gesendet werden. DisplayFeed übernimmt Titel, Auftraggeber, sichtbares Ziel, Zähler und eine plausible Endzeit. Keine Vertragskennung. Bei Revisionswechsel, Abmeldung, Verlust der Sitzung, Ablauf des Datenfensters oder fehlendem Auftrag werden alte Werte nicht weitergereicht. Die neue Missionsfreigabe ist getrennt von Standort, Kontostand und Steuerung. Im Privatmodus wird kein Auftrag weitergegeben.
+- Das gemeldete Quantum-Ziel aus Vehicle.State.QuantumTravel.Destination unterliegt der Standortfreigabe. Die drei Atlas-Systeme beruhen auf statischen Daten. Der Standort ist ein benannter Ort. Es wird keine kontinuierliche Position des Piloten behauptet.
+- FleetLibrary ordnet eine bekannte Fahrzeugklasse einem lokalen Modellindex zu. Der Browser kann zusätzlich über eindeutige Namen zuordnen. Spieleinträge, Bilder und Rohframes werden für den Modellabruf nicht an fremde Dienste gesendet.
+- Bis zu 48 manuelle SDK-Einzelaktionen. Neue Zuordnungen sind v_starmap, foip_viewownplayer, headtrack_recenter_device, headtrack_enabled, v_enter_remote_turret_1 bis _3, v_set_mining_mode, v_set_salvage_mode, v_toggle_mining_laser_type, v_salvage_focus_fracture und v_salvage_focus_disintegrate. Die neuen Zuordnungen erfordern Bestätigung. Ein gemeldeter Name garantiert keine erfolgreiche Aktion in jedem Schiff.
+- Die Stationsplanung ist eine lokale Anzeige. Änderungen am geteilten Crew-Zustand bleiben dem vorhandenen Crew-Link-Bereich vorbehalten. Katalogkapazitäten, Rezepte und manuell eingegebene Preise sind keine Live-Inventardaten.
+
+---
+
+# Flight Assist 0.5.42 · 30.12.2026
+
+## Anzeigen und Aktionen
+
+- Der G-Messer nutzt Instruments.GMeter.Current und Max. Die lokale Schwerkraft einer Person ist kein Ersatz. Game.Debug liefert, soweit verfügbar, FPS, Server-FPS, Netzwerk-Ping, VRAM sowie Main-, Render- und GPU-Zeit.
+- Der Standort besteht aus bis zu sechs Anzeigenamen aus Actor.State.Location.Hierarchy. Der PC lässt diese Namen und CrimeStat erst nach Freigabe passieren. Keine IDs, Missionsdaten oder Logtexte. Der Kontostand benötigt seine eigene Freigabe. Der Privatmodus sperrt diese Daten und die Crew-Anzeige.
+- Schildwerte stammen aus Vehicle.State.Shields.Faces. Der Ring unterstützt eine, zwei oder vier Flächen in der vorhandenen Zuordnung vorn, hinten, links, rechts. Der Gesamtzustand liefert keine Schäden pro Bauteil. Die Geometrie kommt aus der lokalen Anzeige.
+- Deck.Known umfasst 36 konkrete Aktionsnamen. Hinzu kommen Startbereitschaft, Kopplung, Begrenzer, G-Safe, Lichtverstärkung, Flugstellung, Türverriegelung, Ports, Docking, Ladebereich, Sensor-Ping, Scanner und SCM/NAV. Nur der Schnitt mit dem gemeldeten SDK-Katalog ist verfügbar. Je Bedienung höchstens eine Aktion. Gesperrte oder fehlende Aktionen lösen keinen Ersatzbefehl aus.
+- Alles aus fordert einmal v_power_set_off an. Es gibt keine Schaltfolge. Energie öffnet die eigene Pip-Seite. Die Berechtigungen für Pip-Eingaben und die MFD-Auswertung bleiben getrennt. Das Flight Deck benötigt weder einen weiteren Dienst noch einen neuen Netzwerkport.
+
+---
+
+# Flight Assist 0.5.41 · 30.12.2026
+
+Die Werte stammen pro teilnehmendem PC aus dessen eigenem SDK. Das SDK liefert keine komplette Gruppe. Die Sitzung verwendet freiwillige Rufnamen, Rollen, Notrufe, Bereitschaft und Aufgaben. Vertraute Geräte werden am Host anhand des gekoppelten Zugangs erkannt.
+
+- Actor.Vitals liefert Health, Oxygen, Hunger, Thirst, HeartRate, BodyTemperature.Current, Gravity, Pressure und IntoxicationLevel. Niedrige O₂-Werte passieren den vorhandenen Filter. Es werden keine Vitaldaten aus der Game.log geschätzt.
+- Die Pilotendaten verwenden die bestätigte Sitzrolle, Raumschiff, Modell, Schilde, Hülle, Wasserstoff, Quantum-Treibstoff, Geschwindigkeit und Flugphase. Eine manuelle Rollenvergabe ändert die vom Spiel bestätigte Sitzrolle nicht.
+- Der deutsche Schiffskanal wird aus der frischen HUD-Meldung über Beitritt und Austritt erfasst. Der Besitzername wird weder als Klartext weitergegeben noch gespeichert. Der erzeugte Vergleichswert ist an die Host-Identität gebunden und nicht als anonyme Identität zu verstehen. Er wird vom Host aus den verteilten Ansichten entfernt. Eine Flottenzuordnung verlangt genau einen Piloten mit passendem Modell und übereinstimmender Kennung.
+- Die Netzwerktypen enthalten keine SDK-Passphrase, Protokollzeilen, Bilder, Tastaturbefehle, Geldwerte oder Spielaktionen. Das Tablet erhält bei zusätzlicher Freigabe nur Raum, Mitglieder, Abfrage und Aufgaben. Die Crew-Übertragung hat keine Verbindung zu den lokalen Steuerrechten.
+
+---
+
+# Flight Assist 0.5.40 · 30.12.2026
+
+Der lokale Spieler liefert über Actor.Vitals die Felder Health, Oxygen, Thirst, Hunger, HeartRate und BodyTemperature.Current. Temperatur wird als gemeldeter Celsiuswert verarbeitet. Eine Sitzrolle kommt aus Actor.State.CrewRole. Bei unvollständigem ActorState werden nur vorhandene eigene Vitalwerte freigegeben. Bei fehlendem Spielkontext, offenem Menü oder Signalverlust verschwinden diese Werte. Es werden keine Spielernamen, Besitzer, Party-IDs oder Rohmeldungen über die Anzeige verteilt.
+
+Für den Schiffskanal wurde der deutsche Eintrag SHUDEvent_OnNotification mit „Du bist Kanal […] beigetreten“ und „Du hast Kanal […] verlassen“ anhand der beiden vorhandenen Logs bestätigt. Der Parser akzeptiert nur den ursprünglichen HUD-Eintrag, bekannte Modellbezeichnungen und frische Zeitstempel. Andere Benachrichtigungen, Kontakte, ATC und wiederholte Animationsmeldungen dienen nicht als Auslöser. Die Zuordnung zum Sitz bleibt ein separater SDK-Weg. Keine neuen Spielaktionen.
+
+Das eingebundene Protobuf-Schema enthält keinen Party-Kader. Die beiden ausgewerteten Dateien enthalten unter anderem Marker-IDs ohne verlässliche vollständige Mitgliedschaft und ohne Vitaldaten anderer Personen.
+
+---
+
+# Flight Assist 0.5.39 · 30.12.2026
+
+Der Heimnetzstart und die Wiederverbindung sind lokale Funktionen. Die Browser erhalten nur die eigenen Anzeigeoptionen und keine Spielpassphrase. Ein erneuertes Browsercookie erfordert eine gültige Kopplung. Die Freigaben für das Control Deck und die Windows-Pip-Tasten vergibt der PC unabhängig voneinander. Live-Telemetrie, Pilotensitz, Privatmodus, Spielmenü und die jeweiligen Bestätigungs- und Fokusprüfungen bleiben wirksam. Die optische MFD-Auswertung und der Joystick bleiben sitzungsbezogen. Es entstehen keine neuen SDK-Aktionsketten.
+
+Die Seite Crew liest bei sitzender Spielfigur Actor.State.CrewRole aus dem gebündelten Proto-Stand. Pilot, Gunner und Crew werden als Pilot, Schütze und Crew dargestellt. Beim Aufstehen oder ohne Rolle entfällt die Kennzeichnung. Es werden keine Sitznamen, fremden Namen oder Besatzungszahlen hergeleitet. Die Begrüßung verwendet weiterhin den Wechsel von zu Fuß oder EVA zum Pilotensitz und eine erkannte Schiffsklasse.
+
+---
+
 # Flight Assist 0.5.38 · 30.12.2026
 
 Keine neuen SDK-Befehle oder Berechtigungen. Die Änderungen betreffen den HTTPS-Schlüsselladevorgang auf dem PC und die Reihenfolge der Release-Schritte. Der Export für Android und iPad enthält weiterhin ausschließlich das öffentliche Stammzertifikat.

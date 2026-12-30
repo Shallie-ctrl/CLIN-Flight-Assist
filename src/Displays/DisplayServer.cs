@@ -23,8 +23,11 @@ public sealed class DisplayServer: IAsyncDisposable
     private readonly DisplayFeed feed;
     private WebApplication? app;
     private const string Cookie="__Host-CLINDisplay";
+    private static CookieOptions DeviceCookie(bool trusted)=>new(){HttpOnly=true,Secure=true,Path="/",
+        SameSite=SameSiteMode.Strict,MaxAge=TimeSpan.FromDays(trusted?365:180)};
     public Func<string,Deck.Request,Task<Deck.View>>? Control {get;set;}
     public Func<string,PipPad.Request,CancellationToken,Task<PipPad.Reply>>? Pips {get;set;}
+    internal Func<string,Link.PlanEdit,Task<bool>>? Commander {get;set;}
     public DisplayFleet Fleet {get;}
     public DisplayDesigner Designer {get;}=new();
     public string Origin {get;private set;}="";
@@ -69,14 +72,33 @@ public sealed class DisplayServer: IAsyncDisposable
                     var pair=await r.ReadFromJsonAsync<Invitation>(ct);
                     var token=access.Pair(pair?.Code,pair?.Name,DateTimeOffset.UtcNow,r.Cookies[Cookie]);
                     if(token==null){reply.StatusCode=403;return;}
-                    reply.Cookies.Append(Cookie,token,new CookieOptions{HttpOnly=true,Secure=true,Path="/",
-                        SameSite=SameSiteMode.Strict,MaxAge=TimeSpan.FromDays(180)});
+                    reply.Cookies.Append(Cookie,token,DeviceCookie(false));
                     reply.StatusCode=204;
                 }
                 catch(JsonException){reply.StatusCode=400;}
                 return;
             }
             var device=access.Find(r.Cookies[Cookie]);
+            if(r.Method=="GET"&&r.Path=="/fleet-model")
+            {
+                if(device==null){reply.StatusCode=403;return;}
+                if(!int.TryParse(r.Query["index"],System.Globalization.NumberStyles.None,
+                    System.Globalization.CultureInfo.InvariantCulture,out int ordinal)||ordinal is <0 or >=FleetLibrary.Count)
+                {reply.StatusCode=400;return;}
+                byte[] packet=FleetLibrary.Packet(ordinal);
+                reply.ContentType="application/octet-stream";
+                reply.Headers.ContentEncoding="gzip";
+                await reply.Body.WriteAsync(packet,ct);return;
+            }
+            if(r.Method=="POST"&&r.Path=="/display-session")
+            {
+                if(device==null||r.Headers.Origin.ToString()!=Origin||r.ContentLength is >0)
+                {reply.StatusCode=403;return;}
+                // Renew only an existing pairing. No granting or editing rights from the browser.
+                reply.Cookies.Append(Cookie,r.Cookies[Cookie]!,DeviceCookie(device.Trusted));
+                reply.StatusCode=204;
+                return;
+            }
             if(r.Method=="POST"&&r.Path=="/pips")
             {
                 if(Pips==null||device==null||r.Headers.Origin.ToString()!=Origin||!r.HasJsonContentType()||
@@ -97,6 +119,16 @@ public sealed class DisplayServer: IAsyncDisposable
                     await reply.WriteAsync(JsonSerializer.Serialize(state),ct);
                 }catch(OperationCanceledException){if(!reply.HasStarted)reply.StatusCode=408;}
                 return;
+            }
+            if(r.Method=="POST"&&r.Path=="/commander")
+            {
+                if(Commander==null||device==null||r.Headers.Origin.ToString()!=Origin||!r.HasJsonContentType()||
+                    r.ContentLength is not (>0 and <=1024)||!feed.Permitted(device.Id)){reply.StatusCode=403;return;}
+                Link.PlanEdit? edit;
+                try{edit=await r.ReadFromJsonAsync<Link.PlanEdit>(ct);}catch(JsonException){reply.StatusCode=400;return;}
+                if(edit==null||!Link.PlanCatalog.Valid(edit)||disabled||feed.PrivateView||feed.CrewJson==null||
+                    access.Find(r.Cookies[Cookie])?.Id!=device.Id||!await Commander(device.Id,edit)){reply.StatusCode=403;return;}
+                reply.StatusCode=202;return;
             }
             if(r.Method=="POST"&&r.Path=="/deck")
             {
@@ -149,7 +181,7 @@ public sealed class DisplayServer: IAsyncDisposable
             try
             {
                 await reply.WriteAsync("retry: 1800\n\n",ct);
-                string last="";int idle=0;DisplayDesigner.Draft? sent=null;DisplayFleet.Command? previous=null;
+                PairedDisplay? settings=null;string last="";int idle=0;DisplayDesigner.Draft? sent=null;DisplayFleet.Command? previous=null;
                 while(!ct.IsCancellationRequested&&!host.Lifetime.ApplicationStopping.IsCancellationRequested)
                 {
                     if(disabled)
@@ -161,6 +193,12 @@ public sealed class DisplayServer: IAsyncDisposable
                     {
                         await reply.WriteAsync("event: revoked\ndata: {}\n\n",ct);
                         await reply.Body.FlushAsync(ct);return;
+                    }
+                    if(settings!=current)
+                    {
+                        settings=current;
+                        await reply.WriteAsync("event: preferences\ndata: "+current.BrowserOptions()+"\n\n",ct);
+                        await reply.Body.FlushAsync(ct);
                     }
                     var command=Fleet.Read(device.Id);
                     if(command!=null&&!ReferenceEquals(command,previous))
@@ -176,7 +214,7 @@ public sealed class DisplayServer: IAsyncDisposable
                         await reply.WriteAsync("event: designer\ndata: "+DisplayDesigner.Wire(draft)+"\n\n",ct);
                         await reply.Body.FlushAsync(ct);
                     }
-                    var line=feed.Read(current.Money);
+                    var line=feed.ForDisplay(current.Money,current.Navigation,current.Missions,current.Id);
                     if(line!=last||idle++>=8)
                     {
                         await reply.WriteAsync("data: "+line+"\n\n",ct);

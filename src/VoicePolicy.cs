@@ -62,7 +62,7 @@ public static class VoicePolicy
 {
     // One policy at scheduling, dequeue, synthesis completion and playback.
     public static bool PrivateKey(string key)=>key is "ops.Hangar.start" or "ops.Trainer" or "ops.Mission" or "ops.Frist" or "ops.Kontostand" or "ops.Buchung"
-        ||key.StartsWith("ops.rule.",StringComparison.Ordinal);
+        ||key.StartsWith("ops.crew.",StringComparison.Ordinal)||key.StartsWith("ops.rule.",StringComparison.Ordinal);
     public static bool Private(Announcement a)=>a.User!=null||a.Balance!=null||a.Boarding!=null||PrivateKey(a.Key);
 
     public static int Rank(Announcement a)=>a.Key switch
@@ -81,7 +81,7 @@ public static class VoicePolicy
         =>busy ? rank>=4&&rank>current : rank>=5||now-finished>=(rank>=3?.2:pause);
     public static double Lifetime(string key)=>key switch
     {
-        Greeting.First or Greeting.Return=>5,
+        Greeting.First or Greeting.Return=>10,
         "ops.Hangar.left" or "ops.Hangar.right" or "ops.Hangar.slow" or "ops.Hangar.brake"=>1.5,
         "ops.Buchung" or "ops.Kontostand"=>45,"ops.Reisedauer"=>12,
         "height"=>.36,"prox" or "proxHigh" or "pullup" or "sink" or "missile"=>1.2,

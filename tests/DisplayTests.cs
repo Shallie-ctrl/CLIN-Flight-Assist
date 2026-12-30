@@ -1,4 +1,5 @@
 using Clin.FlightAssist;
+using Clin.FlightAssist.Link;
 using Sc.Game.Telemetry.V1;
 using System.Net;
 using System.Text.Json;
@@ -16,12 +17,79 @@ internal static class DisplayTests
     internal static void Run(Action<bool,string> check)
     {
         JsonElement Read(string s)=>JsonSerializer.Deserialize<JsonElement>(s);
-        check(HelpCatalog.Intro.Length==25&&HelpCatalog.Tour.Length==38,"guide paths");
-        foreach(var topic in new[]{"Android","Editor","PC-Designer"})
+        var signal=new DisplayFeed();
+        var boardingNow=DateTimeOffset.UtcNow;
+        signal.Put(S(),Frame());
+        var enter=new ShipChannelNotice(boardingNow,"Asgard",true){ChannelId="private-channel-id"};
+        signal.Boarding(enter,boardingNow);
+        check(Read(signal.ForDisplay(false)).GetProperty("boardingModel").GetString()=="Asgard"&&!signal.ForDisplay(false).Contains("private-channel-id"),"commander channel model only");
+        signal.PrivateView=true;check(!signal.ForDisplay(false).Contains("boardingModel"),"commander hides boarding in private mode");
+        signal.PrivateView=false;
+        signal.Boarding(enter with{Joined=false,Stamp=boardingNow.AddMilliseconds(10)},boardingNow);
+        signal.Boarding(enter,boardingNow);
+        check(!signal.ForDisplay(false).Contains("boardingModel"),"commander leave and stale join");
+        check(HelpCatalog.Intro.Length==37&&HelpCatalog.Tour.Length==66,"guide paths");
+        foreach(var topic in new[]{"Flight Deck","Kamera","Missionen","Karte","Finder","Industrie","Crew Planner","Ship Commander","Wege an Bord","Plan teilen","Station und Auftrag","Lage und Rettung","Besatzungsprofile","Android","Editor","PC-Designer","Heimnetz","Crew","Automatisch wiederverbinden","Vertrauenswürdiges Gerät merken","Control Deck merken","Pips dauerhaft erlauben","Letzte Ansicht wiederherstellen","Zugriff entziehen"})
             check(HelpCatalog.TourStep(topic) is int target&&target>=0&&HelpCatalog.Tour[target].StartsWith(topic+" · "),"tour shortcut "+topic);
-        foreach(var term in new[]{"Android T80","Android CA-Zertifikat","Landeansicht nach Flugdaten","Aufsetztendenz","Kontrastsuche","iPad Safari","Zertifikatsvertrauenseinstellungen","Hangar Assist HANGAR im HUD","MFD kalibrieren","Pips vom MFD lesen","Warnton-Designer","Gefahrenstufen","Blackbox","Nachflugbericht","Landungsbewertung","Ansagendiagnose","Adaptiver Copilot","Displays Zusatzanzeigen ausschalten","Displays Cockpitprofile","Displays Hochformat","Displays fehlende Werte","Displays Dynamische Instrumentengröße","Displays Display-Manager","Displays PC-Designer","Displays Live-Vorschau","Displays Großwarnung","Displays Landeassistent","Displays Vorlagenbibliothek","Displays Verlaufskurven","Displays Verbindungsdiagnose","Displays Helligkeit","Displays Bildschirm wachhalten","Displays QR","Displays Monitor","Displays Vollbild","Displays Heimnetz","Displays Smart","Displays Editor","Displays Import","Displays Schiffsprofil","Displays Nachtmodus","Displays Standby","Displays automatisch erneut","Displays Kontostand","Displays Tray","Displays Warnleiste","Displays Simulation","Displays Radarhöhe","Displays Schild hinten","Displays Reaktoren","Displays Quantum-Fuel","Displays Classic Glass Tactical Minimal","Begrüßung Asgard","Rückkehr Hall","F9","Boost Warntöne","Aegis","Piper","VoiceAttack","Updates","Raffinerie"})
+        foreach(var term in new[]{"Flight Deck Kamera","Flight Deck Industrie","Flight Deck Karte","Flight Deck Crew Planner","Flight Deck Missionen","Flight Deck Steuerung","Flight Deck OBJ","Flight Deck G-Last","Flight Deck CrimeStat","Flight Deck Ereignisse","Crew Link Vertrauen","Crew Link Ubuntu","Crew Link Ersatzhost","Crew Link Notruf","Crew Link Medic","Schiffskanal Game.log","Crew Party Puls","Begrüßung fehlt","Android T80","Android CA-Zertifikat","Landeansicht nach Flugdaten","Aufsetztendenz","Kontrastsuche","iPad Safari","Zertifikatsvertrauenseinstellungen","Hangar Assist HANGAR im HUD","MFD kalibrieren","Pips vom MFD lesen","Warnton-Designer","Gefahrenstufen","Blackbox","Nachflugbericht","Landungsbewertung","Ansagendiagnose","Adaptiver Copilot","Displays Zusatzanzeigen ausschalten","Displays Cockpitprofile","Displays Hochformat","Displays fehlende Werte","Displays Dynamische Instrumentengröße","Displays Display-Manager","Displays PC-Designer","Displays Live-Vorschau","Displays Großwarnung","Displays Landeassistent","Displays Vorlagenbibliothek","Displays Verlaufskurven","Displays Verbindungsdiagnose","Displays Helligkeit","Displays Bildschirm wachhalten","Displays QR","Displays Monitor","Displays Vollbild","Displays Heimnetz","Displays Smart","Displays Editor","Displays Import","Displays Schiffsprofil","Displays Nachtmodus","Displays Standby","Displays automatisch erneut","Displays Kontostand","Displays Tray","Displays Warnleiste","Displays Simulation","Displays Radarhöhe","Displays Schild hinten","Displays Reaktoren","Displays Quantum-Fuel","Displays Classic Glass Tactical Minimal","Begrüßung Asgard","Rückkehr Hall","F9","Boost Warntöne","Aegis","Piper","VoiceAttack","Updates","Raffinerie"})
             check(HelpCatalog.Search(term).Any(),"help "+term);
         check(!HelpCatalog.Search("unbekannterbegriff").Any(),"empty search");
+        var fd=Frame();
+        fd.Game.Debug=new(){Fps=89,MainThreadMs=6.3f,RenderThreadMs=4.7f,GpuMs=9.2f,
+            Vram=new(){UsedMb=10600},Network=new(){PingMs=45},Server=new(){Fps=19}};
+        fd.Vehicle.State.Flight.Instruments.GMeter=new(){Current=2.2f,Max=4};
+        fd.Actor.Vitals=new(){Gravity=.91f};
+        fd.Vehicle.State.Flight.Settings=new(){IfcsGSafe=new(){Enabled=true,Active=false},
+            IfcsSpeedLimiter=new(){Enabled=true,Active=true},FlightLightAmplification=true};
+        fd.Actor.State.CrimeStat=3;
+        fd.Actor.State.Location=new(){Hierarchy={new LocationName{DisplayName="Riker Memorial",Id="private-id"}}};
+        var privateFeed=new DisplayFeed();privateFeed.Put(S(),fd);privateFeed.Update(null,null,93543);
+        var deckView=Read(privateFeed.ForDisplay(true));
+        check(deckView.GetProperty("gForce").GetDouble()==2.2&&deckView.GetProperty("gPeak").GetDouble()==4,"fd42 g meter separate from gravity");
+        check(deckView.GetProperty("fps").GetInt32()==89&&deckView.GetProperty("serverFps").GetInt32()==19&&deckView.GetProperty("ping").GetInt32()==45&&
+              deckView.GetProperty("vram").GetInt32()==10600&&deckView.GetProperty("gpu").GetDouble()==9.2,"fd42 real debug fields");
+        check(!deckView.GetProperty("safe").GetBoolean()&&deckView.GetProperty("limit").GetBoolean()&&deckView.GetProperty("night").GetBoolean(),"fd42 IFCS feedback");
+        check(deckView.GetProperty("location").ValueKind==JsonValueKind.Null&&deckView.GetProperty("crime").ValueKind==JsonValueKind.Null,"fd42 no navigation from balance grant");
+        var nav=privateFeed.ForDisplay(false,true);
+        check(nav.Contains("Riker Memorial")&&!nav.Contains("private-id")&&!nav.Contains("93543")&&Read(nav).GetProperty("crime").GetInt32()==3,"fd42 navigation whitelist");
+        privateFeed.PrivateView=true;
+        var hidden=privateFeed.ForDisplay(true,true);
+        check(!hidden.Contains("93543")&&!hidden.Contains("Riker")&&Read(hidden).GetProperty("crime").ValueKind==JsonValueKind.Null,"fd42 privacy override");
+        var active=Frame();var jobFeed=new DisplayFeed();
+        active.Actor.State.TrackedContract=new(){Revision=9,Details=new(){Title="Rettungsflug",
+            ContractId="INTERNAL",GiverName="Stanton",CurrentObjective=new(){Text="Landung"},ObjectivesTotal=3, ObjectivesCompleted=1}};
+        jobFeed.Put(S(),active);
+        check(!jobFeed.ForDisplay(true,true).Contains("Rettungsflug"),"fd43 separate mission grant");
+        string mission=jobFeed.ForDisplay(false,false,true);
+        check(mission.Contains("Rettungsflug")&&mission.Contains("Landung")&&!mission.Contains("INTERNAL"),"fd43 filtered mission");
+        active.Actor.State.TrackedContract.Details=null;jobFeed.Put(S(),active);
+        check(jobFeed.ForDisplay(false,false,true).Contains("Landung"),"fd43 sparse SDK revision");
+        jobFeed.PrivateView=true;
+        check(!jobFeed.ForDisplay(true,true,true).Contains("Rettungsflug"),"fd43 mission privacy");
+        jobFeed.PrivateView=false;active.Actor.State.TrackedContract.Revision++;jobFeed.Put(S(),active);
+        check(!jobFeed.ForDisplay(false,false,true).Contains("Landung"),"fd43 expire stale objective");
+        active.Actor.State.TrackedContract.Details=new(){Title="Zweiter"};jobFeed.Put(S(),active);
+        active.Actor.State.TrackedContract=null;jobFeed.Put(S(),active);
+        check(!jobFeed.ForDisplay(false,false,true).Contains("Zweiter"),"fd43 untrack");
+        check(FleetLibrary.Resolve("anvl_ASGARD")==29&&FleetLibrary.Resolve("unknown")==null&&
+              FleetLibrary.Resolve("RSI_Hermes")==215&&FleetLibrary.Resolve("ARGO_MOTH")==68,"fd43 vehicle lookup");
+        for(int ordinal=0;ordinal<FleetLibrary.Count;ordinal++)
+        {
+            using var stream=new MemoryStream(FleetLibrary.Packet(ordinal));
+            using var gz=new System.IO.Compression.GZipStream(stream,System.IO.Compression.CompressionMode.Decompress);
+            using var unpacked=new MemoryStream();gz.CopyTo(unpacked);var b=unpacked.GetBuffer();
+            var points=BitConverter.ToInt32(b,4);var triangles=BitConverter.ToInt32(b,8);
+            check(BitConverter.ToUInt32(b)==0x31444146&&points is >=3 and <=65535&&triangles is >=1 and <=51000&&
+                  unpacked.Length==12+points*7+triangles*6,"fd43 validated packed mesh "+ordinal);
+        }
+        check(DisplayFeed.Html.Contains("rsi_hermes")&&DisplayFeed.Html.Contains("Levski")&&DisplayFeed.Html.Contains("Omnisky III Cannon"),"fd43 embedded catalogs");
+        var absent=Read(DisplayFeed.Encode(S(),Frame(),null,null,null));
+        foreach(var k in new[]{"safe","limit","gpu","ping","gForce","serverFps","locked","transform"})
+            check(absent.GetProperty(k).ValueKind==JsonValueKind.Null,"fd42 unknown "+k);
+        fd.Actor.State.CrewRole=ActorCrewRole.Gunner;
+        check(Read(DisplayFeed.Encode(S(),fd,null,null,null)).GetProperty("gForce").ValueKind==JsonValueKind.Null,"fd42 no pilot G value outside pilot seat");
+        var bundle=new DisplayFleet();bundle.Show("d","flightdeck");
+        check(bundle.Read("d")?.page=="flightdeck","fd42 profile command");
         var paused=Frame();paused.Game.MenuOpen=true;
         check(DisplayFeed.Encode(S(),paused,null,null,98765)=="{\"state\":\"standby\"}","pause hides live and private values");
         var invalid=Read(DisplayFeed.Encode(S(jump:4),Frame(),-1,-1,null));
@@ -116,6 +184,23 @@ internal static class DisplayTests
         packet.Game.State=GameState.FrontEnd;
         check(!DisplayFeed.Encode(S(),packet,null,null,987654).Contains("987654"),"standby clears data");
         feed.Reset();check(!feed.Read(true).Contains("987654"),"disconnect clears private data");
+        packet.Game.State=GameState.InGame;
+        check(Read(DisplayFeed.Encode(S(),packet,null,null,null)).GetProperty("crewRole").GetString()=="Schütze","crew role without seat name");
+        packet.Actor.State.Locomotion=ActorLocomotionState.OnFoot;
+        check(Read(DisplayFeed.Encode(S(),packet,null,null,null)).GetProperty("crewRole").ValueKind==JsonValueKind.Null,"clear stale crew role on foot");
+        packet.Actor.Vitals=new(){HeartRate=81,BodyTemperature=new(){Current=36.8f},
+            Health=new(){Current=88,Max=100},Hunger=new(){Current=4,Max=5},Thirst=new(){Current=3,Max=4}};
+        var vital=Read(DisplayFeed.Encode(S(),packet,null,null,null));
+        check(vital.GetProperty("pulse").GetDouble()==81&&vital.GetProperty("temperature").GetDouble()==36.8,"crew uses SDK pulse and current body temperature");
+        packet.Actor.State=null;
+        var partial=Read(DisplayFeed.Encode(S() with{Data=null},packet,null,null,11111));
+        check(partial.GetProperty("health").GetDouble()==88&&partial.GetProperty("food").GetDouble()==80&&
+            !partial.TryGetProperty("balance",out _)&&!partial.TryGetProperty("speed",out _),"own crew vitals before actor state without flight data");
+        packet.Actor.Vitals.HeartRate=float.NaN;packet.Actor.Vitals.BodyTemperature.Current=0;
+        var missing=Read(DisplayFeed.Encode(S(),packet,null,null,null));
+        check(missing.GetProperty("pulse").ValueKind==JsonValueKind.Null&&missing.GetProperty("temperature").ValueKind==JsonValueKind.Null,"crew unknown vital signs are not zero");
+        packet.Game.MenuOpen=true;
+        check(DisplayFeed.Encode(S(),packet,null,null,null)=="{\"state\":\"standby\"}","crew privacy during menu");
         string saved="[]";var a=new DisplayAccess(saved,v=>saved=v);
         var now=DateTimeOffset.UtcNow;
         check(!a.Devices.Any()&&!a.Invited,"no default network permission");
@@ -130,6 +215,9 @@ internal static class DisplayTests
         var t2=a.Pair(a.Invite(now),"B",now)!;
         check(!a.Find(token)!.Money&&!a.Find(t2)!.Money,"financial opt-in required");
         string id=a.Find(token)!.Id;
+        check(!a.Find(token)!.Navigation,"fd42 opt in required");
+        a.AllowNavigation(id,true);
+        check(new DisplayAccess(saved,_=>{}).Find(token)!.Navigation&&!a.Find(t2)!.Navigation&&!a.Find(token)!.Money,"fd42 independent navigation persistence");
         a.AllowMoney(id,true);check(a.Find(token)!.Money&&!a.Find(t2)!.Money,"separate permissions");
         check(new DisplayAccess(saved,_=>{}).Find(t2)!=null,"device persists");
         a.Revoke(id);check(a.Find(token)==null&&a.Active(id)==null&&a.Find(t2)!=null,"selective revocation");
@@ -150,9 +238,19 @@ internal static class DisplayTests
     // Explicit, loopback-only browser smoke test with synthetic data. Never loaded by the application.
     internal static async Task Host()
     {
-        var access=new DisplayAccess("[]",_=>{});var feed=new DisplayFeed();
+        string saved="[]";var access=new DisplayAccess(saved,v=>saved=v);var feed=new DisplayFeed();
         using var cert=DisplayAccess.Certificate(IPAddress.Loopback);
         var server=new DisplayServer(access,feed);
+        string path=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString("N"));
+        var room=new CrewRoom(path,"Test",5);
+        room.Join(new("Captain",Rules.Secret(),room.Issue(true)),out var user);
+        var board=room.Poll(user,new(new())).Board!;
+        server.Commander=(id,e)=>{
+            var reply=room.Poll(user,new(new(),new("plan",Edit:e))).Board!;
+            bool changed=reply.Plan!.Revision!=board.Plan!.Revision;
+            board=reply;feed.CrewJson=CrewSource.Panel(board);
+            return Task.FromResult(changed);
+        };
         var pip=new PipPad();var sent=new List<string>();
         server.Pips=(id,req,ct)=>{
             lock(pip) return Task.FromResult(pip.Handle(id,req,"test-pilot",Environment.TickCount64,
@@ -177,6 +275,13 @@ internal static class DisplayTests
         using var timer=new System.Threading.Timer(_=>{
             var p=Volatile.Read(ref phase);if(p=="pause")return;
             var frame=Frame(p=="other"?"Carrack":"Asgard");
+            frame.Actor.State.Location=new(){Hierarchy={new LocationName{DisplayName="Riker Memorial"}}};
+            frame.Actor.State.CrimeStat=3;
+            frame.Actor.State.TrackedContract=new(){Revision=1,Details=new(){Title="Testauftrag",CurrentObjective=new(){Text="Fracht 3/5"}}};
+            if(p=="gunner"){
+                frame.Actor.State.CrewRole=ActorCrewRole.Gunner;
+                frame.Actor.Vitals=new(){HeartRate=81,BodyTemperature=new(){Current=36.8f}};
+            }
             if(p=="eva")frame.Actor.State.Locomotion=ActorLocomotionState.OnFoot;
             feed.Put(p switch{"landing"=>S(2,3),"quantum"=>S(2,3,4),"combat"=>S(3),"mining"=>S(7),"salvage"=>S(11),_=>S()},frame);
             feed.Update(137,1234567,87654321,meter:p switch{
@@ -193,6 +298,9 @@ internal static class DisplayTests
         try{
             while(Console.ReadLine() is string line&&line!="stop")
             {
+                if(line=="plan:enable"){feed.CrewJson=CrewSource.Panel(board);feed.Permit(access.Devices.First().Id,true);Console.WriteLine("OK");continue;}
+                if(line=="plan:disable"){feed.RevokePlans();Console.WriteLine("OK");continue;}
+                if(line=="plan:off"){feed.RevokePlans();feed.CrewJson=null;Console.WriteLine("OK");continue;}
                 if(line=="pip:history"){lock(pip)Console.WriteLine(JsonSerializer.Serialize(sent));continue;}
                 if(line is "pip:allow" or "pip:off"){
                     lock(pip)pip.Permit(access.Devices.First().Id,line=="pip:allow");
@@ -213,7 +321,22 @@ internal static class DisplayTests
                     else if(!server.Designer.Edit(id,d!.Id,JsonSerializer.Deserialize<JsonElement>(line.Split(':',3)[2]),line.StartsWith("design:commit:")))
                         throw new InvalidOperationException();
                 }
+                else if(line=="memory:reboot"){
+                    await server.DisposeAsync();
+                    access=new DisplayAccess(saved,v=>saved=v);
+                    server=new DisplayServer(access,feed);
+                    await server.Start(IPAddress.Loopback,port,cert);
+                }
+                else if(line.StartsWith("memory:"))access.Configure(access.Devices.First().Id,d=>line switch{
+                    "memory:on"=>d with{Trusted=true,Reconnect=true,RestoreView=true,RememberDeck=true,RememberPips=true},
+                    "memory:off"=>d with{Trusted=false},
+                    "memory:manual"=>d with{Reconnect=false},
+                    "memory:norestore"=>d with{RestoreView=false},
+                    _=>throw new InvalidOperationException()
+                });
                 else if(line=="revoke")access.Revoke(access.Devices.First().Id);
+                else if(line is "job:on" or "job:off")access.AllowMissions(access.Devices.First().Id,line=="job:on");
+                else if(line is "nav:on" or "nav:off")access.AllowNavigation(access.Devices.First().Id,line=="nav:on");
                 else if(line=="money")access.AllowMoney(access.Devices.First().Id,true);
                 else if(line=="disable")await server.DisableAsync();
                 else if(line=="enable"){server=new DisplayServer(access,feed);await server.Start(IPAddress.Loopback,port,cert);}
@@ -225,6 +348,6 @@ internal static class DisplayTests
                 else Volatile.Write(ref phase,line);
                 Console.WriteLine("OK");
             }
-        }finally{await server.DisposeAsync();}
+        }finally{await server.DisposeAsync();if(Directory.Exists(path))Directory.Delete(path,true);}
     }
 }
