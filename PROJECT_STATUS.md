@@ -1,3 +1,22 @@
+# Flight Assist 0.5.45 · 31.12.2026
+
+## Energie und Schalter
+
+| Funktion | Status | Nachweis oder Grenze |
+| --- | --- | --- |
+| Kompakte Energieverwaltung | Implementiert | Zehn auswählbare Gruppen, zwei Ansichten, Rückweg und Sollwerte pro Modell |
+| Optische Pip-Zahl | Implementiert | Bisherige Erkennung von Waffen, Schilden und Triebwerken |
+| Restenergie im Spiel | Blockiert | Keine verifizierte vollständige Zuteilung oder Reaktorkapazität |
+| Speed-Limit | Implementiert | Explizites Einschalten bei inaktivem Status mit vorhandener SDK-Aktion |
+| Ports und Türschloss | Implementiert | Getrennte Befehle, manuelle Bestätigung für kritische Aktionen |
+| Scanner | Implementiert | Moduswahl und Auslösen getrennt. Keine automatische Aktionsfolge |
+| Tutorial und Hilfe | Implementiert | Einstieg, Displays-Tour, Suchhilfe, Panel und Startanleitung |
+| Windows- und Spieltest | Angenommen | Noch keine Abnahme am realen Client |
+
+**Implementiert** · Linienstärke im Hangar Assist. PC-Overlay, Übungsfenster, Zusatzanzeige und Zielverfolgung. Im Browser geprüft, Windows-Sichtprüfung offen.
+
+---
+
 # Flight Assist 0.5.44 · 30.12.2026
 
 ## Ship Commander

@@ -37,17 +37,21 @@ public sealed partial class Telemetry
             return sample.Active&&!sample.Menu?serial+"|"+sample.ShipClass+"|"+sample.Ship:null;
         }
     }
-    public async Task<string> Press(string action,string session){
+    internal async Task<DeckFeedback> Press(string action,string session){
         try{
             AsyncUnaryCall<TriggerGameActionResponse> call;
+            Link sent;
             lock(sync){
-                if(link==null||DeckSession()!=session||!Actions.Names.Contains(action))return "Sitzung geändert";
+                if(link==null||DeckSession()!=session||!Actions.Names.Contains(action))return new("Sitzung geändert");
+                sent=link;
                 call=link.Client.TriggerGameActionAsync(new(){ActionName=action},Auth(link),DateTime.UtcNow.AddMilliseconds(800),link.Token);
             }
             using(call){
                 var reply=await call.ResponseAsync.ConfigureAwait(false);
-                return (int)reply.Status==1?"Vom Spiel angenommen":"Spiel · "+reply.Status;
+                return DeckFeedback.From(reply,sent.Pass);
             }
-        }catch{return "Keine Bestätigung · Spiel prüfen";}
+        }catch(RpcException ex){
+            return new("Keine Bestätigung · Spiel prüfen","Verbindung zum Spiel · "+ex.StatusCode);
+        }catch(Exception ex){return new("Keine Bestätigung · Spiel prüfen",ex.GetType().Name);}
     }
 }

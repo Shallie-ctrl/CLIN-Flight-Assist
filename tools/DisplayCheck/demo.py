@@ -21,14 +21,15 @@ setInterval(()=>{follow();theme()},500);
 hangar=panel.replace("testPhase='flight'","testPhase='hangar'").replace("flightassist.simulator.21","flightassist.hangar.27")
 hangar=hangar.replace('<button class="wide" id="hgSwitch">Zurück zur Seite</button>',"""<div class="wide" style="display:flex;gap:6px;flex-wrap:wrap">
 <button id="form27">Rahmen</button><button id="night27">Nacht</button><button id="pause27">Pause</button>
-<button hidden id="hgSwitch">Zurück</button></div>""").replace("Funnel:true,Plan:true,Alpha:.88","Funnel:funnel27,Night:night27,Plan:true,Alpha:.88")
+<button id="width45">Linien 35 %</button><button hidden id="hgSwitch">Zurück</button></div>""").replace("Funnel:true,Plan:true,Alpha:.88","Funnel:funnel27,Night:night27,Plan:true,GuideWidth:width45,Alpha:.88")
 hangar=hangar.replace("performance.now()%28000","time27%28000")
 hangar=hangar.replace("if(demo){simulation();setInterval(simulation,250);return}", """if(demo){
  cfg.guide=true;cfg.auto=false;guideDismissed=false;
  simulation();setInterval(()=>{let now=performance.now();if(!paused27)time27+=now-at27;at27=now;simulation()},100);return}""")
 (dest/(prefix+'Hangar-Demo.html')).write_text(hangar+"""
-let time27=0,at27=performance.now(),paused27=false,funnel27=true,night27=false;
+let width45=35,time27=0,at27=performance.now(),paused27=false,funnel27=true,night27=false;
 $('form27').onclick=()=>{funnel27=!funnel27;$('form27').textContent=funnel27?'Rahmen':'Trichter'};
+$('width45').onclick=()=>{width45=width45===35?100:width45===100?20:35;$('width45').textContent='Linien '+width45+' %';simulation()};
 $('night27').onclick=()=>{night27=!night27;$('night27').textContent=night27?'Tag':'Nacht'};
 $('pause27').onclick=()=>{paused27=!paused27;$('pause27').textContent=paused27?'Weiter':'Pause'};
 remote();
@@ -142,6 +143,11 @@ for i in [13,29,68,73,142,156,194,214,215,221]:
         bundle[str(i)]=base64.b64encode(f.read(b-a)).decode()
 fd=fd.replace('/*Bundle43*/{}',json.dumps(bundle,separators=(',',':')))
 (dest/(prefix+'Flight-Deck.html')).write_text(fd)
+
+# Energy opens directly on the Galaxy, with the same offline Flight Deck on return.
+energy=fd.replace('flightassist.fd.43','flightassist.power.45').replace("testModel='Asgard'","testModel='Galaxy'")
+energy=energy.replace('cfg.auto=false;go("flightdeck");','cfg.auto=false;go("pips");')
+(dest/(prefix+'Energie.html')).write_text(energy)
 
 # Dedicated Ship Commander exercise. It contains no production network client.
 ex=(dest/(prefix+'Demo.html')).read_text().replace('flightassist.simulator.21','flightassist.training.44')

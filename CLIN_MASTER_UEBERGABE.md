@@ -1,3 +1,15 @@
+# Flight Assist 0.5.45 · 31.12.2026
+
+## Arbeitsstand
+
+Aufbau auf dem veröffentlichten Quellstand 0.5.44. Energieverwaltung im bestehenden Panel, ein direkter Rückweg zum Flight Deck, Systemauswahl pro Schiff, getrennte lokale Sollwerte und optische Messwerte. Die Freigaben für Pip-Pad und SDK bleiben getrennt. Rückmeldung und Diagnose aus dem separaten Teststand D1 übernommen. Speed-Limit, Ports, Türschloss und Scanner überarbeitet. Einführung, Displays-Tour und Hilfe erweitert.
+
+**Implementiert, lokal geprüft.** Windows und laufendes Spiel stehen zur Abnahme aus. Quellcode, GitHub-Workflow, getrenntes Testprofil und Setup bleiben im bisherigen Verfahren. Keine Änderung des CrewServers, keine Veröffentlichung. Die Anleitung steht in START_0.5.45.txt. Grenzen und offene Aufgaben finden sich in KNOWN_ISSUES.md und ROADMAP.md.
+
+Hangar Assist verwendet standardmäßig 35 % der bisherigen Linienstärke. Der Wert gilt für die Darstellung. Geometrie, Erkennung, Ansagen und Bremsprofil bleiben erhalten.
+
+---
+
 # Flight Assist 0.5.44 · 30.12.2026
 
 ## Ship Commander

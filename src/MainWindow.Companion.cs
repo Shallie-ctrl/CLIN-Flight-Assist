@@ -140,7 +140,7 @@ public partial class MainWindow
                 Shortcut("Heimnetz merken","Heimnetz");
                 Shortcut("Android-Zertifikat","Android");
                 Shortcut("Direkt zum Editor","Editor");
-                Shortcut("Zum PC-Designer","PC-Designer");Shortcut("Crew Link","Crew Link");Shortcut("Flight Deck","Flight Deck");Shortcut("Ship Commander","Ship Commander");
+                Shortcut("Zum PC-Designer","PC-Designer");Shortcut("Crew Link","Crew Link");Shortcut("Flight Deck","Flight Deck");Shortcut("Energie","Energie");Shortcut("Ship Commander","Ship Commander");
             }
             if(steps==HelpCatalog.Intro&&index==steps.Length-1)Cmd(nav,"Displays-Tour",()=>{
                 SafeOps(()=>Atomic(marker,"1"));Start(HelpCatalog.Tour);

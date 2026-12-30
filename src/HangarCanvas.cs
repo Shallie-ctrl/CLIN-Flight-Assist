@@ -38,7 +38,10 @@ internal sealed class HangarCanvas:FrameworkElement
         }
         if(view is not {} a){Text("Hangar Assist   /   Bereit für die Übung",cx,cy,15,Brushes.LightSteelBlue,w);return;}
         var color=new SolidColorBrush((Color)ColorConverter.ConvertFromString(a.Color));
-        var pen=new Pen(color,1.8*unit);var rim=new Pen(Line,unit);
+        double ratio=Math.Clamp(a.GuideWidth/100d,.2,1);
+        // Keep a visible subpixel outline in the small preview. Scale only the corridor.
+        var corridor=new Pen(color,Math.Max(.7,1.8*unit*ratio));
+        var pen=new Pen(color,Math.Max(1,1.8*unit*Math.Max(.62,ratio)));var rim=new Pen(Line,unit);
         dc.PushOpacity(a.Alpha);
         double focal=cx/Math.Tan(a.Fov*Math.PI/360);
         if(a.Yaw is double yaw)
@@ -65,15 +68,17 @@ internal sealed class HangarCanvas:FrameworkElement
             {
                 double size=label!=null?Math.Min(w,h)*.23:cy*(desktop?.62:.5);
                 double gate=a.Meters is double m?Math.Clamp(60/Math.Max(1,m),.09,.52):.12;
+                dc.PushOpacity(.62+.38*ratio);
                 for(int j=0;j<7;j++)
                 {
                     double u=j/6d,k=1/(1+u*(1/gate-1)),t=(1-k)/(1-gate);
                     dc.PushOpacity(.48+t*.52);
-                    dc.DrawRoundedRectangle(null,pen,new Rect(cx+(x-cx)*t-size*k*1.35,cy+(y-cy)*t-size*k,2.7*size*k,2*size*k),4,4);
+                    dc.DrawRoundedRectangle(null,corridor,new Rect(cx+(x-cx)*t-size*k*1.35,cy+(y-cy)*t-size*k,2.7*size*k,2*size*k),4,4);
                     dc.Pop();
                 }
                 if(a.Funnel)foreach(int sx in new[]{-1,1})foreach(int sy in new[]{-1,1})
-                    dc.DrawLine(pen,new Point(cx+sx*size*1.35,cy+sy*size),new Point(x+sx*size*gate*1.35,y+sy*size*gate));
+                    dc.DrawLine(corridor,new Point(cx+sx*size*1.35,cy+sy*size),new Point(x+sx*size*gate*1.35,y+sy*size*gate));
+                dc.Pop();
                 if(label is {} box)
                 {
                     double bx=w*box.X,by=h*box.CenterY,rx=w*box.Width/2+6*unit,ry=h*box.Height/2+5*unit;
@@ -85,7 +90,7 @@ internal sealed class HangarCanvas:FrameworkElement
                     }
                     if(a.Practice)Text("TEST",bx,by,12*unit,color,rx*2);
                 }
-                dc.DrawEllipse(null,label!=null?new Pen(Brushes.LightGoldenrodYellow,1.8*unit):pen,new Point(x,y),6*unit,6*unit);
+                dc.DrawEllipse(null,label!=null?new Pen(Brushes.LightGoldenrodYellow,pen.Thickness):pen,new Point(x,y),6*unit,6*unit);
             }
         }
         dc.DrawLine(pen,new Point(cx-14*unit,cy),new Point(cx-5*unit,cy));

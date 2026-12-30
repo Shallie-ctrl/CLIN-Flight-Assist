@@ -18,6 +18,18 @@ with sync_playwright() as pw:
  p.click('#pause27');a=p.evaluate('data.hangar.Meters');p.wait_for_timeout(360)
  assert a==p.evaluate('data.hangar.Meters')
  ok('pause')
+ for width,expected in [(35,.7),(100,2),(20,.65),(35,.7)]:
+  if p.evaluate('data.hangar.GuideWidth')!=width:p.click('#width45')
+  measured=p.evaluate('''() => {
+   const c=$('hangarGraphic').getContext('2d'),old=c.strokeRect,samples=[];
+   c.strokeRect=function(...args){samples.push(this.lineWidth);old.apply(this,args)};
+   try{paint()}finally{c.strokeRect=old}
+   return samples.slice(0,7)
+  }''')
+  assert len(measured)==7 and all(abs(x-expected)<.01 for x in measured),measured
+  assert p.evaluate('data.hangar.Meters')==a
+  ok('seven approach gates at '+str(width)+' percent')
+
  p.click('#form27');p.wait_for_function('!data.hangar.Funnel');ok('frames')
  p.click('#night27');p.wait_for_function('data.hangar.Night');ok('night')
  p.click('#pause27');p.wait_for_function('data.hangar.Meters<'+str(a));ok('resume')

@@ -1,3 +1,17 @@
+# Flight Assist 0.5.45 · 31.12.2026
+
+## Daten und einzelne Aktionen
+
+- VehiclePowerState liefert Coolers, Sensors, LifeSupport und GravityGenerators als Schaltzustände. Diese Felder beschreiben keine Pip-Zahlen. Das optische MFD liefert weiterhin maximal drei Gruppen. PipPad und SDK haben getrennte Berechtigungen.
+- Bei ausgeschaltetem Limit erlaubt das Flight Deck ausschließlich das explizit verfügbare v_ifcs_speed_limiter_on auch bei Enabled=false. Die Anzeige folgt Active. Ausschalten benötigt die bestehende Bestätigung. Kein automatischer Versuch per Toggle.
+- v_lock_all_ports, v_unlock_all_ports und v_toggle_all_portlocks betreffen Verriegelungen. v_lock_all_doors, v_unlock_all_doors und v_toggle_all_doorlocks bedienen die Türschlösser. Der Türstatus kommt aus VehicleDoorState.
+- ActorOperatorMode.Scanning meldet den Scanmodus. v_set_scan_mode, v_scanning_trigger_scan und v_set_flight_mode werden nur einzeln und nach Nutzeraktion angefordert. Der PC filtert die Liste der vom Spiel gemeldeten Aktionen. Keine Wiederholung bei MapInactive.
+- SDK-Detailmeldungen bleiben lokal am PC. Die Anzeige erhält den Kurzstatus. Steuerrechte, Sitzung und Befehl werden am PC geprüft.
+
+- Die Linienstärke GuideWidth ist ein lokaler Anzeigewert. Sie ändert keine Zieldaten und sendet nichts an Star Citizen.
+
+---
+
 # Flight Assist 0.5.44 · 30.12.2026
 
 ## Ship Commander

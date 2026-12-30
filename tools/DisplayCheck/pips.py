@@ -35,17 +35,17 @@ try:
             return p
         a=tablet(1024,768); b=tablet(375,667)
         a.evaluate("go('deck')");a.tap('#deckPips')
-        b.evaluate("go('pips')");b.tap('#gamePips')
+        b.evaluate("go('pips')")
         for p in (a,b):
             wait(p,"$('pipHint').textContent.includes('Am PC')")
-            assert p.locator('#pipRows button:enabled').count()==0
+            assert p.locator('#energy45 .adjust:enabled').count()==0
         ok('two paired browsers start without game permission')
         def readings(p, values):
             wait(p,"JSON.stringify(pipMeters.map(m=>m.meter.firstChild.textContent.trim()))==="+json.dumps(json.dumps(values,ensure_ascii=False,separators=(',',':'))))
         cmd('meter')
         for p in (a,b):
             readings(p,['2','8','3'])
-            assert p.locator('#pipRows button:enabled').count()==0
+            assert p.locator('#energy45 .adjust:enabled').count()==0
         ok('MFD reads with writes disabled on both devices')
         cmd('change')
         readings(a,['1','8','4'])
@@ -60,7 +60,7 @@ try:
         cmd('meter')
         cmd('pip:allow')
         wait(a,"pipButtons.every(b=>!b.disabled)")
-        assert b.locator('#pipRows button:enabled').count()==0
+        assert b.locator('#energy45 .adjust:enabled').count()==0
         assert not cmd('pip:history')
         ok('device-specific permission without output on page load')
         expected=[]
@@ -79,7 +79,26 @@ try:
         a.wait_for_timeout(1000)
         assert cmd('pip:history')==expected
         ok('idle does not repeat')
-        a.tap('#planPips')
+        assert not a.locator('#energy45').inner_text().count('F5')
+        a.tap('#energy45 #custom');a.tap('#energy45 #cb0');a.tap('#energy45 #cb8');a.tap('#energy45 #mark')
+        a.fill('#energy45 #capacity','28')
+        a.fill('#energy45 [data-val="1"]','7')
+        a.tap('#energy45 #save')
+        assert a.inner_text('#energy45 #free')=='21'
+        assert a.locator('#energy45 [data-pip="weapons+"]').count()==0
+        assert a.locator('#energy45 [data-pip="mining+"]').is_disabled()
+        assert '8' in a.inner_text('#energy45 article:first-child .reading')
+        a.tap('#energy45 #rows')
+        cmd('other');wait(a,"data.model==='Carrack'&&pipMeters.length===3")
+        cmd('meter');wait(a,"data.model==='Asgard'&&pipMeters.length===2")
+        assert a.inner_text('#energy45 #free')=='21'
+        assert a.locator('#energy45 #meters.rows').count()==1
+        a.tap('#energy45 #custom');a.tap('#energy45 #defaults');a.tap('#energy45 #mark');a.tap('#energy45 #save')
+        a.tap('#energy45 #cols')
+        wait(a,"pipButtons.length===6")
+        assert cmd('pip:history')==expected
+        ok('per-ship choices, independent local targets, SDK and pad isolation')
+        a.tap('#energy45 #custom');a.tap('#energy45 #classic')
         a.locator('.switches').first.locator('button').nth(1).tap()
         assert a.locator('.switches').first.locator('.lit').count()==1
         assert cmd('pip:history')==expected
@@ -91,7 +110,7 @@ try:
             a.wait_for_timeout(175)
             assert a.evaluate("""pipButtons.every(b=>b.clientWidth>=44&&b.clientHeight>=40&&
                 b.scrollHeight<=b.clientHeight+1&&b.scrollWidth<=b.clientWidth+1)&&
-                $('pipRows').scrollHeight<=$('pipRows').clientHeight+1"""),(w,h)
+                $('energy45').shadowRoot.querySelector('main').scrollHeight<=$('energy45').clientHeight+1"""),(w,h)
             ok('tap geometry '+str(w))
         cmd('pip:off')
         wait(a,"pipButtons.every(b=>b.disabled)")

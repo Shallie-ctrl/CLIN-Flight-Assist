@@ -1,3 +1,13 @@
+# Flight Assist 0.5.45 · 31.12.2026
+
+- **Angenommen** · Auf dem T80 und am zweiten Monitor die 0.5.45 am stehenden Schiff prüfen. Schiffswechsel, Bildverlust, ausgeblendete Messwerte und Berechtigungsentzug testen.
+- **Angenommen** · Den Begrenzer aus- und wieder einschalten. Portverriegelung am Schiff und Türschloss per Telemetrie kontrollieren. Scanmodus, Zielscan und Rückkehr in den Flugmodus einzeln prüfen. Bei Ablehnung Status und Meldung auf dem PC notieren.
+- **Blockiert** · Vollständige optische Pip-Bilanz und weitere echte Eingaben benötigen verifizierbare Daten oder eindeutige Spielaktionen. Keine künstliche Hochrechnung und keine automatischen Schaltfolgen.
+
+- **Angenommen** · Im Cockpit 20 %, 35 % und 100 % Linienstärke bei Tageslicht und nachts vergleichen. Lesbarkeit der Zielmarkierung und der getrennten Warnhinweise prüfen.
+
+---
+
 # Flight Assist 0.5.44 · 30.12.2026
 
 ## Nächste Prüfungen

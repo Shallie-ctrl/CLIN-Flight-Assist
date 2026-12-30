@@ -353,6 +353,8 @@ public partial class MainWindow
         Option(styles,"Draufsicht",draft.Plan,v=>draft=draft with{Plan=v});
         var scales=Band(config);
         var opacity=Dial23(scales,"Deckkraft %",20,100,draft.Opacity,1);
+        var guideWidth=Dial23(scales,"Linienstärke %",20,100,draft.GuideWidth,5);
+        Info23(config,"35 % für feine Führungslinien, 100 % für die bisherige Stärke. Speichern und mit „Overlay testen · 15 s“ im Spiel prüfen.");
         var shift=Dial23(scales,"Auto · Versatz in % der Schrifthöhe",0,400,draft.AutoOffset,25);
         var fov=Dial23(scales,"Sichtfeld horizontal °",45,150,draft.Fov);
         Info23(config,"R = rechts, V = vorwärts, U = unter dir. Angaben in Metern zur geschätzten Marke. Grün gilt für Landetempo, Gelb bis Rot für Überschreitungen. Die Bremswerte sind einstellbare Richtwerte.");
@@ -380,7 +382,7 @@ public partial class MainWindow
         var mark=Entry27(buttons,"Markieren",draft.Mark);var range=Entry27(buttons,"Vorwahl",draft.Range);var cancel=Entry27(buttons,"Beenden",draft.Cancel);
         var feedback=Info23(keys,"");
         save=()=>{
-            HangarTry(()=>SaveHangar(draft with{Mark=mark.Text.Trim(),Cancel=cancel.Text.Trim(),Range=range.Text.Trim(),Opacity=(int)opacity.Value,Fov=(int)fov.Value,AutoOffset=(int)shift.Value}));
+            HangarTry(()=>SaveHangar(draft with{Mark=mark.Text.Trim(),Cancel=cancel.Text.Trim(),Range=range.Text.Trim(),Opacity=(int)opacity.Value,GuideWidth=(int)guideWidth.Value,Fov=(int)fov.Value,AutoOffset=(int)shift.Value}));
             feedback.Text=hangarNote.Text;
         };
         Cmd(keys,"Einstellungen speichern",()=>save());

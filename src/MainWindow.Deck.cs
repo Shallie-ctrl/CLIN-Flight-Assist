@@ -46,11 +46,12 @@ public partial class MainWindow
     void DeckSettings(Panel host){
         var section=Section(host,"Control Deck · SDK und Pip-Pad");
         MeterSettings(section);
-        DeckNote(section,"Tablet und Handy · Weiter unten beim gekoppelten Gerät „Pips im Spiel“ aktivieren. Auf einem gemerkten Gerät optional „Pips dauerhaft erlauben“ wählen. Dann am Gerät Energie → Spiel wählen. Jeder Tipp sendet genau ein Windows-Tastenkürzel an das aktive Spiel. Keine Zusatzsoftware. Vorher Belegung prüfen und Chat schließen.");
+        DeckNote(section,"Tablet und Handy · Weiter unten beim gekoppelten Gerät „Pips im Spiel“ aktivieren. Auf einem gemerkten Gerät optional „Pips dauerhaft erlauben“ wählen. Dann Flight Deck → Energie öffnen. Systeme auswählen speichert die Ansicht für das Schiff. Jeder Tipp sendet genau ein Windows-Tastenkürzel an das aktive Spiel. Keine Zusatzsoftware. Vorher Belegung prüfen und Chat schließen.");
         DeckNote(section,"Waffen F5 · Triebwerke F6 · Schilde F7 · Zum Verringern jeweils Alt links dazu. Für das Pip-Pad genügt die verbundene Spieltelemetrie. Am Schiffsdisplay prüfen, ob der Wert übernommen wurde.");
         DeckNote(section,"Für SDK-Schalter im Spiel Game Telemetry Actions einschalten. Gerät oder Monitor einzeln freigeben. Optional „Control Deck merken“ für eigene Tablets und Handys aktivieren. Auf der Anzeige Flight Deck oder Control Deck wählen. Standort und CrimeStat bei Bedarf getrennt erlauben. Kritische Schalter zweimal bestätigen. Privatmodus, Simulation und Spielmenü sperren Befehle.");
         section.Children.Add(deckStatus);
         section.Children.Add(deckResult);
+        DeckNote(section,"Bei Failed im Spiel Game Telemetry Actions prüfen. Menü schließen, im Pilotensitz Licht testen. Der angezeigte Fensterfokus ist eine Beobachtung und kein Fehlergrund.");
         var tools=new WrapPanel();section.Children.Add(tools);
         Cmd(tools,"SDK neu prüfen",()=>connection.Probe());
         Cmd(tools,"SDK-Liste kopieren",()=>{
@@ -84,7 +85,7 @@ public partial class MainWindow
         DeckInfo();
     }
     void ClearLiveControls(){
-        displayFeed.RevokePlans();
+        deckResult.Text="";displayFeed.RevokePlans();
         meterEnabled.IsChecked=false;pipPad.Reset();deck.Clear();allowedDecks.Clear();joyEnabled.IsChecked=false;UpdateJoy();
         Screens(true);Devices(true);
     }
@@ -171,9 +172,12 @@ public partial class MainWindow
         if(deckBusy)return view with{Message="Bitte kurz warten"};
         deckBusy=true;
         try{
+            bool front=GameFront();
             var result=await connection.Press(action,session);
-            deckResult.Text=req.Slot+" · "+result;
-            return view with{Message=result};
+            if(!closing&&PrivateView.IsChecked!=true&&displaysOn)
+                deckResult.Text=$"{DateTime.Now:HH:mm:ss} · {action} · "+(front?"Spiel im Vordergrund":"Spiel nicht im Vordergrund erkannt")+
+                    Environment.NewLine+(result.Detail.Length==0?result.Summary:result.Detail);
+            return view with{Message=result.Summary};
         }finally{deckBusy=false;}
     }
 }

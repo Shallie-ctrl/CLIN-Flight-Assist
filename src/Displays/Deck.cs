@@ -25,6 +25,9 @@ public sealed class Deck
         ["night+"]="v_light_amplification_on",["night-"]="v_light_amplification_off",
         ["transform+"]="v_transform_deploy",["transform-"]="v_transform_retract",
         ["lock+"]="v_lock_all_doors",["lock-"]="v_unlock_all_doors",
+        ["portLock+"]="v_lock_all_ports",["portLock-"]="v_unlock_all_ports",
+        ["doorToggle+"]="v_toggle_all_doorlocks",
+        ["scanMode+"]="v_set_scan_mode",["flightMode+"]="v_set_flight_mode",
         ["ports+"]="v_toggle_all_portlocks",["dock+"]="v_toggle_docking_request",
         ["cargo+"]="v_atc_loading_area_request",["ping+"]="v_invoke_ping",["scan+"]="v_scanning_trigger_scan",
         ["scm+"]="v_master_mode_set_scm",["nav+"]="v_master_mode_set_nav",
@@ -41,14 +44,14 @@ public sealed class Deck
         ["fracture+"]="v_salvage_focus_fracture",
         ["disintegrate+"]="v_salvage_focus_disintegrate"
     };
-    public static readonly string[] Pools={"Weapons","Shields","Engines","Coolers","Radar"};
+    public static readonly string[] Pools={"Weapons","Shields","Engines","Coolers","Radar","Quantum","LifeSupport","Gravity","Mining","Salvage"};
     public static bool Increment(string name,bool up)=>name.Length<=100&&
         Regex.IsMatch(name,@"^v_[a-z0-9_]+$")&&
         name.Split('_').Any(x=>x is "power" or "capacitor" or "allocation")&&
         name.Split('_').Any(x=>up?x is "inc" or "increase" or "up" or "add":x is "dec" or "decrease" or "down" or "remove")&&
         !name.Split('_').Any(x=>x is "toggle" or "max" or "min" or "reset" or "all" or "off" or "on" or "self" or "eject");
     public static bool Critical(string slot)=>slot is "doors+" or "gear-" or "weapons-" or "shields-" or "engines-" or "power-"
-        or "ready+" or "lock-" or "ports+" or "dock+" or "safe-" or "limit-" or "coupled+"
+        or "ready+" or "lock-" or "portLock+" or "portLock-" or "doorToggle+" or "ports+" or "dock+" or "safe-" or "limit-" or "coupled+"
         or "transform+" or "transform-" or "scm+" or "nav+"
         or "map+" or "facecam+" or "recenter+" or "tracking+" or "turret1+" or "turret2+" or "turret3+" or "mine+" or "salvage+" or "laser+" or "fracture+" or "disintegrate+";
     readonly Dictionary<string,(string Token,long Start,string Ask)> tickets=new();

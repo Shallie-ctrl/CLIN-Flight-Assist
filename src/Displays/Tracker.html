@@ -32,7 +32,7 @@ footer{margin-top:14px;color:var(--dim);font-size:13px}
 </head>
 <body>
 <main>
-<header><div><div class="cap">Flight Assist &nbsp; / &nbsp; Hangar &nbsp; / &nbsp; 0.5.44</div><h1>Automatische Zielverfolgung</h1></div><span id="badge">LOKAL</span></header>
+<header><div><div class="cap">Flight Assist &nbsp; / &nbsp; Hangar &nbsp; / &nbsp; 0.5.45</div><h1>Automatische Zielverfolgung</h1></div><span id="badge">LOKAL</span></header>
 <div class="row"><button id="share">Spielfenster wählen</button><button id="open">Video öffnen</button><button id="demo">Testflug</button><button id="overlay" hidden>Overlay testen · 15 s</button><button id="stop" disabled>Stopp</button></div>
 <input type="file" id="file" accept="video/mp4,video/webm,.mp4,.webm" hidden>
 <p id="source"></p>
@@ -240,18 +240,20 @@ function stop(message='Beendet. Eine Freigabe muss erneut gestartet werden.'){
 }
 function drawTarget(hit){
  const w=out.width,h=out.height,unit=Math.max(1,w/850),x=hit.x*w,y=hit.targetY*h;
- pen.save();pen.lineWidth=1.6*unit;pen.strokeStyle='#6dffe4';pen.shadowBlur=4;pen.shadowColor='#00263a';
+ const width=(35/*GuideWidth45*/)/100;
+ pen.save();pen.lineWidth=Math.max(1,1.6*unit*Math.max(.62,width));pen.strokeStyle='#6dffe4';pen.shadowBlur=4*width;pen.shadowColor='#00263a';
  const fw=hit.w*w/2+6*unit,fh=hit.h*h/2+5*unit;
  for(let i of [-1,1])for(let j of [-1,1]){
   const bx=x+fw*i,by=hit.y*h+fh*j;
   pen.beginPath();pen.moveTo(bx-i*10*unit,by);pen.lineTo(bx,by);pen.lineTo(bx,by-j*6*unit);pen.stroke();
  }
+ pen.save();pen.lineWidth=Math.max(.7,1.6*unit*width);
  const size=Math.min(w,h)*.23;
  for(let k=0;k<6;k++){
   const scale=1/(1+k*.97),t=(1-scale)/(1-1/5.85),r=size*scale;
-  pen.globalAlpha=.35+.44*t;pen.strokeRect(w*.5+(x-w*.5)*t-r*1.35,h*.5+(y-h*.5)*t-r,2.7*r,2*r);
+  pen.globalAlpha=(.35+.44*t)*(.62+.38*width);pen.strokeRect(w*.5+(x-w*.5)*t-r*1.35,h*.5+(y-h*.5)*t-r,2.7*r,2*r);
  }
- pen.globalAlpha=1;pen.strokeStyle='#fff4c0';pen.beginPath();pen.arc(x,y,5*unit,0,Math.PI*2);pen.stroke();pen.restore();
+ pen.restore();pen.globalAlpha=1;pen.strokeStyle='#fff4c0';pen.beginPath();pen.arc(x,y,5*unit,0,Math.PI*2);pen.stroke();pen.restore();
 }
 function processFrame(t){
  const obtained=Date.now();lastRead=performance.now();

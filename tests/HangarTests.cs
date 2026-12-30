@@ -8,6 +8,12 @@ internal static class HangarTests
     {
         void Test(bool ok,string name)=>check(ok,"Hangar · "+name);
         var prefs=new HangarOptions(Enabled:true,Estimate:true);
+        check(HangarOptions.Parse("{}").GuideWidth==35,"thin approach default for previous profiles");
+        foreach(int width in new[]{20,35,100}){
+            var thin=HangarOptions.Parse(JsonSerializer.Serialize(prefs with{GuideWidth=width}));
+            var projected=HangarAssist.Build(thin,1,25,1,new Aim(4,3,200));
+            check(projected.GuideWidth==width&&projected.Yaw==4&&projected.Meters==200,"approach width independent of projection "+width);
+        }
         var frame=new FlightSample("Asgard","ANVL_Asgard",true,false,true,300,-2,10,1,0,0,
             Data:new Systems(Pilot:true,Coupled:true));
         var h=new HangarAssist();
@@ -111,7 +117,7 @@ internal static class HangarTests
         var profile=prefs with{Models=new(){[frame.ShipClass]=3},Night=true,Funnel=true};
         var parsed=HangarOptions.Parse(JsonSerializer.Serialize(profile));
         Test(parsed.Select(frame.ShipClass)==3&&parsed.Select("no")==1&&HangarAssist.Build(parsed,1,1,1,null) is {Alpha:<.5,Funnel:true},"custom model, night and funnel");
-        foreach(var bad in new[]{prefs with{Fov=5},prefs with{Models=new(){["abc"]=5}},prefs with{Range="F11",Mark="F11"},prefs with{Opacity=110}})
+        foreach(var bad in new[]{prefs with{Fov=5},prefs with{Models=new(){["abc"]=5}},prefs with{Range="F11",Mark="F11"},prefs with{Opacity=110},prefs with{GuideWidth=19},prefs with{GuideWidth=101}})
         {
             bool refused=false;try{HangarOptions.Parse(JsonSerializer.Serialize(bad));}catch(InvalidDataException){refused=true;}
             Test(refused,"bad settings rejected");

@@ -146,47 +146,11 @@ body.night #app{filter:brightness(var(--light,.65))}
 .segments i{flex:1;background:var(--line);border-radius:3px}.segments .lit{background:var(--pip)}
 .switches button:active:enabled{border-color:var(--active);color:var(--active)}
 #pipBar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
-#pipChoice{display:flex;gap:5px}
 #pipBar button{white-space:nowrap;min-width:72px}
 #pipHint{font-size:clamp(11px,1.5vw,16px);color:var(--sub);text-align:right;line-height:1.25;overflow-wrap:anywhere}
 #pipHint.go{color:var(--active)}
 #stage.pipHidden{display:none}
-#pipRows{flex:1;display:grid;min-height:0;gap:var(--gap);grid-template-rows:repeat(3,minmax(62px,1fr));overflow-y:auto;scrollbar-width:thin}
-.powerRow{container-type:size;display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:stretch;padding:clamp(5px,1vw,14px);border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
-.powerRow>div,.powerRow button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(2px,4cqh,10px)}
-.powerRow svg{width:min(7cqw,38cqh);fill:none;stroke:var(--tone);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.powerRow strong{font-size:clamp(13px,min(3cqw,19cqh),28px);font-weight:550}
-.powerRow button{padding:0;min-height:40px;touch-action:manipulation;user-select:none;-webkit-touch-callout:none;line-height:1;background:color-mix(in srgb,var(--tone) 6%,var(--base));border-color:color-mix(in srgb,var(--tone) 39%,var(--line));color:var(--tone)}
-.powerRow b{font-size:clamp(21px,min(10cqw,46cqh),66px);font-weight:400;line-height:.92;transform:translateY(.11em)}
-.powerRow small{font-size:clamp(10px,min(2.6cqw,20cqh),17px);color:var(--ink);font-weight:500;line-height:1.1}
-.powerRow button:active:enabled,.powerRow button.tapped{background:var(--tone);color:#06151a}
-.powerRow button:active:enabled small,.powerRow button.tapped small{color:#06151a}
-body.night .powerRow,body.minimal .powerRow{--tone:var(--active)!important}
 @media(max-width:540px){#pipBar button{min-width:54px;padding:4px 8px}#pipHint{font-size:11px}}
-.powerRow output{font-size:clamp(16px,min(6cqw,30cqh),56px);font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--tone)}
-.powerRow output em{font-size:max(9px,.39em);letter-spacing:.1em;vertical-align:middle;font-weight:600;font-style:normal;color:var(--sub)}
-.powerRow .bars{display:flex;width:74%;justify-content:center;gap:clamp(2px,.4cqw,6px);height:clamp(4px,6cqh,10px)}
-.powerRow .bars i{flex:1;max-width:23px;background:var(--tone);border-radius:1px}
-.powerRow .readout{gap:clamp(2px,3cqh,8px);min-width:0}
-.powerRow .readout svg{width:min(5.5cqw,20cqh)}
-.powerRow .readout strong{font-size:clamp(12px,min(3cqw,16cqh),26px);line-height:1.04}
-.powerRow .unknown output{color:var(--sub)}
-.powerRow .unknown .bars{height:auto;line-height:1.1;font-size:clamp(10px,min(2.2cqw,11cqh),15px);color:var(--sub);white-space:nowrap}
-@container(max-width:500px) and (min-height:96px){
- .powerRow .readout svg{width:min(7.5cqw,20cqh)}
- .powerRow .readout output{font-size:min(9cqw,28cqh)}
- .powerRow .readout strong{font-size:clamp(12px,4cqw,18px)}
-}
-@container(max-height:95px){
- .powerRow .readout svg{display:none}
- .powerRow .readout{gap:2px}
-}
-@container(min-width:570px) and (max-height:95px){
- .powerRow .readout{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;align-content:center;justify-items:center;gap:4px 10px}
- .powerRow .readout strong{font-size:14px}
- .powerRow .readout output{font-size:21px}
- .powerRow .readout .bars{grid-column:span 2;width:100%}
-}
 #crewNav{display:flex;align-items:center;gap:6px;overflow-x:auto;flex-shrink:0;scrollbar-width:thin}
 #crewNav b{margin-right:auto;white-space:nowrap;color:var(--active);padding:0 10px}
 #crewNav button{white-space:nowrap;min-height:36px;font-size:14px}
@@ -324,6 +288,9 @@ body.night .powerRow,body.minimal .powerRow{--tone:var(--active)!important}
 #fdContent p,#fdContent h4,#fdContent input{grid-column:1/-1;margin:4px 0;line-height:1.4}
 #fdContent p{font-size:14px;color:#c0d3de}
 #fdContent button{font-size:14px}
+#fdContent button[data-choice]{min-height:50px;white-space:normal;overflow-wrap:anywhere}
+#fdContent button[data-choice]:nth-of-type(3),#fdContent output{grid-column:1/-1}
+#fdContent output{font-size:14px;color:var(--accent);line-height:1.5}
 @media(min-width:761px) and (max-height:501px){
  #fd42{grid-template-rows:48px minmax(0,1fr) 27px 36px;font-size:clamp(10px,1.3vw,12px)}
  .fdHead .fdPerf{font-size:.65em!important}.fdBody>div{min-height:320px}.fdSystems{gap:3px;padding:.3em}
@@ -556,9 +523,101 @@ body.night .powerRow,body.minimal .powerRow{--tone:var(--active)!important}
 <div class="readings"><strong>Endanflug</strong><div>Radarhöhe<b id="radNum"></b></div><div>Vertikal<b id="vertNum"></b></div><div>Fahrwerk<b id="gearNum"></b></div><div>Geschwindigkeit<b id="velNum"></b></div><button id="targetRate"></button></div>
 </div></section>
 <div id="pipBar" hidden>
-<div id="pipChoice"><button id="gamePips">Spiel</button><button id="planPips">Plan</button></div>
+<button id="gamePips">Energieverwaltung</button>
 <button id="deckPips" hidden>Pips im Spiel</button><span id="pipHint" role="status"></span></div>
-<div id="pipRows" hidden></div>
+<div id="energy45" hidden></div><template id="energyTemplate45"><style>
+
+*{box-sizing:border-box;min-width:0}:host{background:#071019;color:#ecf6ff;font:16px "Segoe UI",Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums;color-scheme:dark;--line:#243d4f;--dim:#a1bbcc;--gold:#ffca81;--mint:#68e7c2;--gap:clamp(7px,1.15vw,22px);--edge:clamp(12px,1.85vw,38px)}body{margin:0}button,select{cursor:pointer;touch-action:manipulation;color:inherit;font:inherit;font-weight:700;background:#10202d;border:1px solid #304b5e;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:.55em;padding:0 1em;min-height:44px;white-space:nowrap}button:enabled:active{transform:scale(.97);filter:brightness(1.35)}button:disabled{opacity:.35;cursor:default}button:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:1px}svg{width:1.35em;height:1.35em;vertical-align:middle;flex:none}button svg{pointer-events:none}[hidden]{display:none!important}
+@media(hover:hover){button:hover:enabled{border-color:var(--c,#91cbe0);background-color:#1b3242}}
+#deck{position:fixed;inset:0;height:100%;width:100%;border:0}
+main{height:100vh;height:100dvh;min-height:380px;display:grid;grid-template-rows:auto auto 1fr auto;gap:clamp(7px,1.8vh,22px);padding:0 max(env(safe-area-inset-right),var(--edge)) env(safe-area-inset-bottom) max(env(safe-area-inset-left),var(--edge));background:radial-gradient(ellipse at 42% 0,#10223280,transparent 70%),#060f18;user-select:none;-webkit-user-select:none; -webkit-tap-highlight-color:transparent}
+.powerHeader,.powerFooter,.row,#budget,.group{display:flex;align-items:center;gap:var(--gap)}.powerHeader{min-height:clamp(60px,11vh,96px);border-bottom:1px solid var(--line);font-size:clamp(13px,1.22vw,21px)}
+#back{height:clamp(44px,6.6vh,62px);background:#112739;border-color:#446176;color:#e3f5ff}#powerTitle{padding-left:var(--edge);margin-left:.3vw;border-left:1px solid #345064}
+.eyebrow{font-size:clamp(10px,.87vw,15px);font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+#ship{color:#8ed8eb;display:block;margin-bottom:3px}h1{font-size:clamp(18px,1.98vw,36px);letter-spacing:-.03em;line-height:1.1;margin:0}
+.spacer{flex:1}.demo{display:flex;align-items:center;gap:8px;color:var(--gold);letter-spacing:.09em;margin-right:.45vw}.demo:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 11px #ffbd5866}
+#custom{height:clamp(44px,6.6vh,62px);color:#e6f4fb}#custom svg{color:#86d3ec}
+#budget{border-radius:11px;border:1px solid #294455;background:linear-gradient(110deg,#102232,#0c1925);padding:0 1.65vw;min-height:clamp(65px,12.4vh,129px);gap:2.1vw}
+#bolt{color:var(--gold);width:clamp(24px,2.7vw,50px);height:auto}.stat{display:grid;gap:3px}.num{font-size:clamp(22px,2.34vw,50px);font-weight:700;letter-spacing:-.04em;line-height:1.12}.num span{font-size:.68em;letter-spacing:0;color:#a6bece}.free{color:var(--mint);text-align:right}.free .eyebrow{color:inherit}
+#total{flex:1;display:grid;grid-template-columns:repeat(28,1fr);height:clamp(18px,3.8vh,39px);gap:clamp(2px,.31vw,7px)}#total i{border-radius:2px;background:var(--c);box-shadow:inset 0 1px #ffffff38}#total i.empty{border:1px solid #4d6979;background:repeating-linear-gradient(130deg,#253a4a 0 2px,#162736 2px 6px);box-shadow:none}
+#meters{display:grid;gap:clamp(6px,.8vw,18px);grid-template-columns:repeat(var(--n),1fr);min-height:0}
+article{position:relative;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:clamp(6px,1.65vh,20px);padding:clamp(10px,2.35vh,27px) clamp(6px,.88vw,24px) clamp(8px,1.65vh,21px);border:1px solid #2b4353;border-radius:11px;background:linear-gradient(180deg,var(--wash),transparent 33%),linear-gradient(180deg,#0e1e2b,#0a1722);text-align:center;align-items:stretch}
+article:before{content:'';position:absolute;top:-1px;width:42%;height:2px;left:29%;background:var(--c);box-shadow:0 0 12px var(--wash)}
+.label{display:flex;align-items:center;flex-direction:column;gap:1.15vh;font-weight:700;font-size:clamp(12px,min(1.23vw,9.3vw / var(--n)),22px);letter-spacing:-.02em;line-height:1.1}
+.label svg{color:var(--c);width:clamp(24px,min(2.7vw,5.1vh),52px);height:auto;filter:drop-shadow(0 0 7px var(--wash))}
+.adjust{padding:0;color:var(--c);background:var(--wash);border-color:var(--rim);font-size:clamp(19px,1.72vw,32px);height:clamp(44px,7.3vh,84px);width:100%;border-radius:7px}
+.adjust svg{stroke-width:2.35}
+.bars{position:relative;display:grid;grid-template-rows:repeat(var(--levels,8),1fr);gap:min(.64vh,calc(26px / var(--levels,8)));padding:0;width:74%;max-width:170px;margin:0 auto}
+.bars i{display:block;border-radius:3px;background:#1a303f;box-shadow:inset 0 0 0 1px #294151;position:relative}
+.bars i.on{background:linear-gradient(to bottom,#ffffff24,transparent 52%),var(--c);box-shadow:0 0 11px var(--wash),inset 0 1px #ffffff47}
+.bars i.spent{visibility:hidden}.bars i.target:after{content:'';position:absolute;left:calc(100% + 4px);top:0;border-left:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-right:8px solid white;transform:translateY(-50%)}
+.bars i.zero:after{top:100%}.reading{font-size:clamp(23px,min(2.64vw,5.2vh),55px);font-weight:700;line-height:1;color:#f4f9ff;display:flex;align-items:baseline;justify-content:center;gap:.28em}.reading small{font-size:.58em;color:#93acbf;font-weight:400}
+.powerFooter{justify-content:space-between;border-top:1px solid var(--line);min-height:clamp(58px,9.8vh,92px);font-size:clamp(12px,1.15vw,21px);color:#b4cad8}
+.group{gap:4px;background:#091521;padding:3px;border:1px solid var(--line);border-radius:10px}.group button{background:transparent;border-color:transparent;min-height:40px}.group button[aria-pressed=true]{background:#1b3646;border-color:#39586a;color:#a8eafd}
+.meta{margin-right:auto;display:flex;gap:.68em;align-items:center}.meta svg{color:#88b2cb}.meta.has{color:var(--gold)}
+#powerUndo{background:transparent}.note{font-size:.92em;color:#8daabc}
+#meters.rows{grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr}
+.rows article{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.16fr) auto minmax(46px,.46fr);grid-template-rows:1fr;align-items:center;padding:0 1.1vw;gap:1vw}
+.rows article:before{left:-1px;top:24%;height:52%;width:2px}.rows .label{flex-direction:row;gap:.6vw;font-size:clamp(12px,1.25vw,23px)}
+.rows .label svg{width:2.1vw}.rows .adjust{width:clamp(42px,4.2vw,80px);height:min(75%,65px);min-height:min(90%,44px)}.rows .minus{grid-column:2;grid-row:1}.rows .plus{grid-column:4;grid-row:1}
+.rows .bars{height:clamp(17px,4.5vh,50px);width:100%;max-width:none;grid-template-rows:1fr;grid-template-columns:repeat(var(--cap),1fr);gap:clamp(2px,.27vw,5px);grid-auto-flow:column}.rows .bars i.spent{display:none}.rows .bars i.target:after{top:calc(100% + 3px);left:100%;transform:translateX(-50%);border:5px solid transparent;border-top:0;border-bottom:7px solid white}.rows .bars i.zero:after{left:0}
+.rows .reading{font-size:clamp(19px,2vw,39px)}
+dialog{background:#0d1d2b;color:#eaf4fb;border:1px solid #39596f;border-radius:15px;width:min(760px,96vw);padding:0;max-height:96dvh;box-shadow:0 18px 90px #000b}
+dialog::backdrop{background:#020811b8;backdrop-filter:blur(5px)}form{display:flex;flex-direction:column;max-height:95dvh}
+dialog .row{justify-content:space-between}dialog h2{margin:0;font-size:clamp(19px,2vw,26px)}dialog .fixed{padding:14px 22px;background:#112433;border-bottom:1px solid var(--line)}.body{padding:16px 22px;overflow:auto}#names{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}
+#names label{background:#112636;border:1px solid #2c4354;min-height:44px;display:flex;align-items:center;gap:9px;padding:4px 10px;border-radius:7px;cursor:pointer;font-size:15px}
+#names label:has(input:not(:checked)){background:#0a1620;color:#96adbe}#names svg{color:var(--c)}input{accent-color:#6be1c8;width:21px;height:21px;margin:0;cursor:pointer;flex:none}
+input[type=number]{width:55px;height:34px;background:#091622;border:1px solid #456780;text-align:center;border-radius:6px;font-size:16px;color:#fff;cursor:text}#names input[type=number]{margin-left:auto}#names .tiny{font-size:12px;color:var(--dim);margin-left:auto}
+dialog p{margin:10px 0;color:#b1c8d9;font-size:14px;line-height:1.45}dialog select{padding:0 12px}#save{background:var(--gold);color:#0a131c;border:0}#close{padding:0;width:44px}
+#targets{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;padding:7px 0}.fixed:last-child{border-top:1px solid var(--line);border-bottom:none}#error{color:#ffc984;font-size:13px}
+@media(max-height:570px){article{gap:1.35vh;padding-top:1.5vh;padding-bottom:1.3vh}.label{gap:.65vh}.bars{gap:min(2.6px,calc(20px / var(--levels,8)))}.label svg{width:23px}#budget{min-height:55px}.powerHeader{min-height:54px}.powerFooter{min-height:53px}.group button{min-height:36px}.reading{font-size:22px}#names{grid-template-columns:repeat(3,1fr)}#names label{gap:6px;padding:3px 6px;font-size:13px}#names label svg{display:none}dialog .fixed{padding:7px 15px}.body{padding:8px 15px}}
+@media(max-width:980px){.note{display:none}.label{font-size:min(1.38vw,10.5vw / var(--n))}#meters:not(.rows) .label b{letter-spacing:-.04em}.group button{padding:0 .7em}}
+@media(max-width:760px){.demo{font-size:0;gap:0}#powerTitle{margin:0}#custom span{display:none}#custom{padding:0 11px}.meta svg{display:none}.powerFooter{font-size:12px}.rows article{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto 45px}.rows .label svg{display:none}.rows .label{font-size:11px}}
+@media(max-aspect-ratio:1/1),(max-width:620px) and (min-height:560px){
+main{min-height:620px}#meters:not(.rows){grid-template-columns:repeat(var(--split),1fr);grid-auto-rows:1fr}
+#meters:not(.rows) article{gap:.85vh;padding:1vh 1vw}.label{font-size:clamp(11px,2.15vw,19px);gap:.5vh}.label svg{width:min(3.2vh,5vw)}
+.adjust{height:5vh;min-height:35px}.bars{gap:2px}.reading{font-size:clamp(17px,2.7vh,34px)}
+#meters.rows{grid-template-columns:1fr}.rows article{grid-template-columns:minmax(0,1fr) auto minmax(0,1.1fr) auto minmax(42px,.5fr);gap:1.6vw;padding:0 2vw}.rows .label{font-size:clamp(11px,2.42vw,18px);gap:1vw}.rows .label svg{display:block;width:4vw}.rows .adjust{width:clamp(38px,7vw,68px)}.rows .bars{height:2.6vh}
+.powerHeader{min-height:76px}#budget{min-height:74px}.note{display:none}.powerFooter{min-height:64px}.demo{display:none}
+}
+@media(max-width:600px){#names{grid-template-columns:1fr 1fr}#names label{padding:4px;gap:4px;font-size:12px}#names label svg,#names .tiny,.meta svg,.powerFooter button span,#bolt,#custom span{display:none}input[type=number]{width:38px}#back{padding:0 8px;gap:3px;font-size:12px}h1{font-size:clamp(14px,4.3vw,19px)}.eyebrow{font-size:9px}.group button,#powerUndo{padding:0;width:40px}dialog .fixed,.body{padding:10px}dialog select{font-size:13px}.num{font-size:18px}#total{gap:1px}.label{font-size:min(2.65vw,12vw / var(--split))}.rows .label svg{display:none}.rows article{gap:1vw}.rows .label{font-size:11px;letter-spacing:-.04em}#meters{gap:4px}.meta{font-size:11px}#meters:not(.rows) article{padding-left:3px;padding-right:3px}}
+@media(min-width:761px) and (max-width:890px){.rows article{grid-template-columns:1.12fr auto 1fr auto 46px}}
+#names label{position:relative}#names label:has(input[type=number]){padding-right:65px}#names label input[type=number]{position:absolute;right:4px}
+@media(max-width:600px){#names label:has(input[type=number]){padding-right:46px}}
+@media(max-width:800px) and (max-height:570px){#names{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.demo{display:none}#ship:after{content:' · Demo';color:var(--gold)}}
+
+:host{position:absolute;inset:0;z-index:3;display:block;overflow:auto;overscroll-behavior:contain}
+:host([hidden]){display:none!important}
+#total{font-size:clamp(11px,1.3vw,19px);color:var(--dim);text-align:center;align-content:stretch;line-height:1.2}
+#total:has(i){line-height:1}
+#feedback{font-size:.9em;text-align:right;max-width:38vw;overflow-wrap:anywhere;line-height:1.2;color:#b9d1e0}
+#budgetRow{margin-top:5px}#capacity{width:85px}
+#profile{overflow-wrap:anywhere}
+#tag{max-width:16vw}
+#classic{font-size:.87em;min-height:40px}
+.adjust.tapped{background:var(--c);color:#06121e}
+.unmeasured{position:absolute;inset:0;display:grid;place-items:center;align-content:center;color:#aac0cf;font-size:clamp(10px,1.12vw,18px);overflow-wrap:anywhere}
+.bars{gap:min(.6vh,calc(22px / var(--levels,8)))}
+.rows .bars{gap:min(.27vw,calc(22px / var(--cap)))}
+#meters:not(.rows) .bars{width:72%}
+@media(max-width:980px){#powerUndo span,.note{display:none}#powerUndo{padding:0 10px}.meta svg{display:none}#feedback{max-width:39vw;font-size:11px}}
+@media(max-width:730px){.meta{display:none}#feedback{max-width:48vw}.rows .unmeasured{font-size:10px}}
+@media(max-width:540px){#feedback{font-size:10px}#powerUndo{padding:0}.rows .reading,.reading{flex-wrap:wrap;font-size:17px}.reading small{font-size:10px}.rows .label{font-size:10px}.rows .bars{gap:1px}#total{font-size:10px}}
+@media(max-height:500px) and (orientation:landscape){main{gap:4px}#budget{min-height:46px}.bars{gap:min(2px,calc(11px / var(--levels,8)))}.label{flex-direction:row;justify-content:center}.label svg{display:none}article{gap:4px}.adjust{min-height:43px}.reading{font-size:19px}}
+@media(max-width:450px) and (orientation:portrait){main{min-height:560px;gap:6px;padding:0 6px}.powerHeader,#budget,.powerFooter{min-height:54px}.adjust{min-height:42px}#meters:not(.rows) article{gap:4px}.label svg{width:17px}.bars{gap:1px}#meters:not(.rows) .label{font-size:clamp(9px,2.4vw,12px)}}
+</style><main id="power">
+<div class="powerHeader"><button id="back"><i data-icon="back"></i>Flight Deck</button><div id="powerTitle"><b id="ship" class="eyebrow"></b><h1>Energieverwaltung</h1></div><div class="spacer"></div><span id="tag" class="eyebrow demo">Vorschau</span><button id="custom" aria-label="Systeme auswählen"><i data-icon="filter"></i><span>Systeme auswählen</span></button></div>
+<section id="budget"><div class="row"><i data-icon="bolt"></i><div class="stat"><div class="eyebrow" id="usage">Belegt</div><div class="num" id="used"></div></div></div><div id="total" aria-hidden="true"></div><div class="stat free"><div class="eyebrow" id="freeLabel">Frei</div><div class="num" id="free"></div></div></section>
+<section id="meters" aria-label="Energieverteilung"></section>
+<div class="powerFooter"><div class="group"><button id="cols" aria-label="Spalten"><i data-icon="cols"></i><span>Spalten</span></button><button id="rows" aria-label="Zeilen"><i data-icon="rows"></i><span>Zeilen</span></button></div><div class="meta" id="meta"></div><span id="feedback" role="status"></span><button id="powerUndo" aria-label="Rückgängig"><i data-icon="undo"></i><span>Rückgängig</span></button></div>
+</main>
+<dialog id="powerSettings"><form id="form"><div class="row fixed"><h2>Systeme auswählen</h2><button type="button" id="close" aria-label="Schließen"><i data-icon="close"></i></button></div>
+<div class="body"><div class="row"><b>Schiffsprofil</b><b id="profile"></b></div>
+<p>Wähle die sichtbaren Systeme für dieses Schiff. Ausgeblendete Systeme behalten ihre Energie.</p>
+<div id="names"></div><label id="targets"><input type="checkbox" id="mark">Lokale Sollwerte anzeigen</label>
+<label class="row" id="budgetRow">Pip-Budget (optional)<input type="number" inputmode="numeric" id="capacity" min="1" max="200"></label><p id="powerHelp"></p><p id="memory"></p><button type="button" id="classic">Kachelansicht öffnen</button></div><div class="row fixed"><button id="defaults" type="button">Vorgabe</button><span id="error" role="status"></span><button type="submit" id="save">Übernehmen</button></div></form></dialog>
+</template>
 <div id="crewNav" hidden><b id="clRoom"></b><button>Übersicht</button><button>Medic</button><button>Flotte</button><button>Checkliste</button><button>Eigene Werte</button></div>
 <section id="clBoard" hidden><div id="clSummary"></div><div id="clCards"></div></section>
 <section id="crewInfo" aria-label="Eigene Vitalwerte" hidden>
@@ -707,9 +766,12 @@ body.night .powerRow,body.minimal .powerRow{--tone:var(--active)!important}
 <p><b>Freigaben</b><br>Standort und CrimeStat sowie Kontostand am PC getrennt erlauben. Für Medic und Flotte Crew Link am PC für die eigenen Zusatzanzeigen freigeben. Die Ereigniszeile öffnet die letzten 30 Änderungen im aktuellen Flug. „Mehr“ führt zur Seitenauswahl und zur Automatik.</p>
 <p><b>Crew Link</b><br>Im PC-Menü Crew Link verbinden und die Anzeige auf eigenen Zusatzanzeigen erlauben. Unten Crew wählen. Übersicht, Medic, Flotte und Checkliste sind schreibgeschützt. „Eigene Werte“ zeigt deine bisherigen Kacheln. Notruf und Bereitschaft am PC bedienen. Ein Strich bedeutet fehlende Messwerte.</p>
 <p>Control Deck · Steuerung am PC pro Gerät freigeben und im Spiel Game Telemetry Actions aktivieren. Ausgegraute Schalter benötigen eine Freigabe und eine verfügbare SDK-Aktion. Befehle mit „Bestätigen“ innerhalb von vier Sekunden erneut antippen. Der Status kommt vom Spiel.</p>
-<p><b>Energie → Spiel · MFD ablesen</b><br>Am PC unter Displays → Control Deck „Pips vom MFD lesen“ aktivieren. Im Pilotensitz die Energieverwaltung zeigen. Die Zahlen in der Mitte sind optische Schätzungen nach drei stabilen Bildern. Ein Strich bedeutet unbekannt. Bei anderer Ansicht das MFD am PC kalibrieren. Für das Ablesen kannst du die Tasten gesperrt lassen.</p>
-<p>Pips im Spiel · Auf dem PC unter Displays beim gekoppelten Gerät „Pips im Spiel“ aktivieren. Am Tablet oder Handy Energie → Spiel wählen. Waffen F5, Triebwerke F6 und Schilde F7. Minus verwendet zusätzlich die linke Alt-Taste. Belegung prüfen, Chat schließen und im Pilotensitz das Spiel im Vordergrund lassen. Eine Sendebestätigung bezieht sich auf Windows. Die tatsächliche Verteilung zeigt das Spiel. Jede Berührung löst höchstens ein Tastenkürzel aus.</p>
-<p>Energie · PLAN ist eine lokale Notiz je Modell mit bis zu 20 Punkten pro Zeile, ohne Prüfung des Energiebudgets. Nur ausdrücklich mit Live markierte Tasten senden einen einzelnen zugeordneten SDK-Schritt. Optisch gemessene Werte ändern den Plan nicht.</p>
+<p><b>Hangar Assist · Linienstärke</b><br>Am PC unter Anzeige und Bremsprofil die Linienstärke einstellen und speichern. 35 % zeigt feine Rahmen, 100 % stellt die bisherige Breite wieder her.</p>
+<p><b>Energie · MFD ablesen</b><br>Am PC unter Displays → Control Deck „Pips vom MFD lesen“ aktivieren. Im Pilotensitz die Energieverwaltung zeigen. Die Zahlen in der Mitte sind optische Schätzungen nach drei stabilen Bildern. Ein Strich bedeutet unbekannt. Bei anderer Ansicht das MFD am PC kalibrieren. Für das Ablesen kannst du die Tasten gesperrt lassen.</p>
+<p><b>Energieverwaltung</b><br>Unter Displays am PC „Pips im Spiel“ für dieses Tablet erlauben. Im Pilotensitz Chat schließen und das Spiel im Vordergrund lassen. Plus oder Minus sendet höchstens einen Schritt. Nur die Rückmeldung am Schiff bestätigt den Wert.</p>
+<p><b>Systeme auswählen</b><br>Spalten oder Zeilen wählen. Mining und Salvage je Schiff einblenden. Erkannt zählt die sicheren optischen Messwerte, auch bei ausgeblendeten Systemen. An und Aus sind Stromzustände. Lokal eingetragene Sollwerte erscheinen als Dreiecke mit eigener Bilanz. Die Kachelansicht enthält die bisherigen Notizen. Oben links führt Flight Deck direkt zurück.</p>
+<p><b>Speed-Limit, Ports und Türschloss</b><br>Das Limit begrenzt das Tempo auf deinen eingestellten Wert. Verriegeln oder Entriegeln im jeweiligen Menü auswählen. Den Portstatus am Schiff prüfen. Türen bewegen sich über Türen.</p>
+<p><b>Scanner</b><br>Scanmodus wählen, Ziel anvisieren und Scan auslösen. Bei MapInactive am Schiff den Modus prüfen. Mit Flugmodus zurück.</p>
 <p><b>Seiten wechseln</b><br>Im Flug quer über die Instrumente wischen oder unten eine Seite wählen. Das pausiert die Automatik. Tippe auf „Manuell“, um Auto wieder einzuschalten. Schließe das Menü, damit die Seite wechselt.</p>
 <p><b>Instrumente anordnen</b><br>„Bearbeiten“ wählen und eine Kachel antippen. Auf eine andere ziehen zum Tauschen oder mit den Pfeilen verschieben. Größe und Stil wählen. Über „+ Instrument“ ergänzen. „Zurück“ macht Änderungen bis zum Seitenwechsel rückgängig. „Fertig“ beendet den Editor.</p>
 <p><b>Eigene Ansicht pro Schiff</b><br>Unter „Seite kopieren“ eine Kopie anlegen und benennen. Im Pilotensitz bei „Für dieses Schiff“ die Zielseite für die angezeigte Situation auswählen. „Standard“ entfernt diese Zuordnung.</p>
@@ -721,7 +783,7 @@ body.night .powerRow,body.minimal .powerRow{--tone:var(--active)!important}
 <p><b>Fehlende Werte</b><br>Tippe auf einen Strich für Hinweise zur Ursache. Quantum-Zeiten brauchen einen aktiven Sprung und die Quantum-Auswertung. Kontostand am PC für dieses Display freigeben. Der Privatmodus sperrt den Betrag.</p>
 <p id="memoryInfo" hidden></p>
 <p><b>Heimnetz und Pausen</b><br>Am PC unter Displays das Heimnetz automatisch starten und beim eigenen Gerät „Vertrauenswürdiges Gerät merken“ sowie „Automatisch wiederverbinden“ aktivieren. Speichere die normale HTTPS-Adresse als Lesezeichen. Halte den Tab offen oder öffne das Lesezeichen im selben Browser. Nach IP-Wechsel, gelöschten Cookies oder „Zugriff entziehen“ neu koppeln.</p>
-<p><b>Letzte Ansicht</b><br>Die letzte eigene Seite kommt auf Wunsch zurück, bei gemerkten Geräten auch Energie → Spiel. Ohne Wiederherstellung startet die Seite im Cockpit. Automatik und PC-Zuweisungen haben weiterhin Vorrang. Freigaben für Control Deck und Pips am PC einzeln setzen. Beim Verbinden wird kein Schaltbefehl wiederholt.</p>
+<p><b>Letzte Ansicht</b><br>Die letzte eigene Seite kommt auf Wunsch zurück, bei gemerkten Geräten auch Energie. Ohne Wiederherstellung startet die Seite im Cockpit. Automatik und PC-Zuweisungen haben weiterhin Vorrang. Freigaben für Control Deck und Pips am PC einzeln setzen. Beim Verbinden wird kein Schaltbefehl wiederholt.</p>
 <p><b>Offline</b><br>Browser in den Vordergrund holen und am PC das Heimnetz prüfen. Bei „Anzeige pausiert“ nach dem Start des Heimnetzes „Erneut verbinden“ wählen. „Alle sperren“ am PC löscht die Steuerfreigaben, die Kopplung bleibt erhalten.</p>
 <p><b>Crew</b><br>Unten seitlich zur Seite Crew wischen. Sie zeigt deine eigene Sitzrolle sowie Puls, Körpertemperatur, Gesundheit, Sauerstoff, Nahrung und Wasser. Striche kennzeichnen fehlende Messwerte. Für andere Spieler liefert das SDK weder eine Party-Liste noch Vitalwerte.</p>
 <p><b>Profil sichern</b><br>Vor einem Browserwechsel exportieren. Der Import ersetzt nach Bestätigung das Profil dieses Displays. Erst die Editorsperre lösen. Weitere Hilfe am PC unter Hilfe → Displays-Tour.</p>
@@ -1209,12 +1271,14 @@ function hangarPaint(a,set){
   if(Math.abs(a.Yaw)>a.Fov/2||Math.abs(y)>=128){
    label(a.Cue,0,-103);circle(x,y,10);
   }else{
+   const width=Math.min(1,Math.max(.2,(a.GuideWidth??35)/100));
+   ctx.save();ctx.lineWidth=Math.max(.65,2*width);ctx.globalAlpha*=.62+.38*width;
    for(let j=0;j<=6;j++){
     const k=1/(1+j/6*(1/g-1)),t=(1-k)/(1-g);
     ctx.strokeRect(t*x-165*k,t*y-110*k,330*k,220*k);
    }
    if(a.Funnel)for(const i of [-1,1])for(const j of [-1,1])line(i*165,j*110,x+i*165*g,y+j*110*g);
-   circle(x,y,6);
+   ctx.restore();ctx.lineWidth=Math.max(1.2,2*width);circle(x,y,6);
   }
  }else label(a.Mode==='HUD · OPTISCH'?'SUCHE HANGARSCHRIFT':'KEINE PEILUNG',0,-65);
  ctx.globalAlpha=1;line(-18,0,-6,0);line(6,0,18,0);line(0,-6,0,6);
@@ -1283,46 +1347,220 @@ function bridgePaint(live){
 }
 // Plan and game input have independent controls. Never switch to a live key on a
 // permission update. Entering the game view always requires a deliberate tap.
-let pipGame=false,pipState=null,pipBusy=null,pipUpdated=0,pipFlash=0,postPips=null;
+let legacyTiles=false,pipGame=false,pipState=null,pipBusy=null,pipUpdated=0,pipFlash=0,postPips=null;
 const pipButtons=[],pipMeters=[];
-function drawMeters(active){
- const fresh=active&&pipLive()&&(demo||Date.now()-lastPacket<1400);
- const value=fresh&&data.mfd?data.pips:null;
- for(const {id,element,meter,bars} of pipMeters){
-  const n=value?.[id],ok=Number.isInteger(n)&&n>=1&&n<=20;
-  const label=ok?String(n):'—';
-  const state=ok?'':!fresh?'Pausiert':!data.mfd?'MFD aus':value?'Unklar':'Kein Wert';
-  const key=label+state;if(element.dataset.reading===key)continue;
-  element.dataset.reading=key;
-  element.classList.toggle('unknown',!ok);
-  meter.innerHTML=label+' <em>'+(demo?'DEMO':'MFD')+'</em>';
-  meter.setAttribute('aria-label',ok?label+' Pips · '+(demo?'Simulation':'optisch'):state);
-  bars.textContent=state;
-  if(ok)for(let k=0;k<n;k++)bars.append(document.createElement('i'));
+// Compact power view. Keep the existing device permissions and independent desktop layout.
+const energy45=(()=>{
+const host=document.getElementById('energy45'),root=host.attachShadow({mode:'open'});
+root.append(document.getElementById('energyTemplate45').content.cloneNode(true));
+const $=id=>root.getElementById(id);
+const paths={
+back:'M21 12H3m8-8-8 8 8 8',filter:'M3 6h12m4 0h2M3 18h3m4 0h11M3 12h6m4 0h8M15 4h4v4h-4zM6 16h4v4H6zM9 10h4v4H9z',
+bolt:'M14 2 4 14h7l-1 8 10-13h-7z',cols:'M4 20V9h3v11zm6.5 0V4h3v16zm6.5 0V7h3v13z',rows:'M3 4h17v3H3zM3 10.5h11v3H3zM3 17h15v3H3z',undo:'M9 4 3 10l6 6M4 10h10a7 7 0 0 1 7 7v2',close:'M5 5l14 14M19 5 5 19',
+plus:'M4 12h16M12 4v16',minus:'M4 12h16',eye:'M2 12Q12 -3 22 12Q12 27 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+gun:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M2 12h5m10 0h5M12 2v5m0 10v5M11 12h2M12 11v2',
+shield:'M12 2 3.5 5v6Q4 18 12 22q8-4 8.5-11V5z M8 11.5l3 3 5.5-6',
+jet:'M12 2 3 16l9-4 9 4z M7 17l-1 3m6-4v6m5-5 1 3',
+jump:'M19 12A7 7 0 1 1 5 12a7 7 0 1 1 14 0 M5 13C-6 25 14 15 20 9q5-6-4-3M10 12h4',
+cool:'M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3.3 7l17.4 10M3.3 17 20.7 7M4 10l3.5-.5L6 6m12 12-1.5-3.5L20 14M4 14l3.5.5L6 18M18 6l-1.5 3.5L20 10',
+radar:'M21 10A9 9 0 1 1 14 3M17 11a5 5 0 1 1-4-4M12 12l8-8M11 12h2',
+life:'M5 14Q0 8 5 4q4-3 7 2 4-5 8-1 4 4-2 10l-6 6-4-4M2 12h5l2-3 3 7 2-5 1 1h7',
+grav:'M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5',
+mine:'M4 3q11 0 17 12L9 7zM14 8 4 21l-2-2L12 6',salv:'M3 3v6l6 3M21 3v6l-6 3M8 3l4 4 4-4M12 7v8M6 21l6-6 6 6M9 21h6'};
+function icon(k){return '<svg '+(k==='bolt'?'id="bolt"':'')+' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'}
+root.querySelectorAll('[data-icon]').forEach(x=>x.outerHTML=icon(x.dataset.icon));
+const ids=['weapons','shields','engines','quantum','coolers','radar','life','gravity','mining','salvage'];
+const sdk=['Weapons','Shields','Engines','Quantum','Coolers','Radar','LifeSupport','Gravity','Mining','Salvage'];
+const labels=['Waffen','Schilde','Triebwerke','Quantum','Kühler','Radar','Lebenserhalt','Gravitation','Mining','Salvage'];
+const icons=['gun','shield','jet','jump','cool','radar','life','grav','mine','salv'];
+const colors=['#68e6b5','#70b8ff','#ffb573','#af9aff','#7fdfef','#f2d578','#fc909d','#61d8cd','#deab70','#a4df83'];
+const sum=a=>a.reduce((s,n)=>s+(n??0),0),valid=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
+const caps=[6,8,7,5,4,3,3,3,5,5]; // simulation only
+let model=null,mode='cols',profile,edit,storage=true,previous=null,values=[],last='',built='',history=[],entries=[];
+const memory=new Map();
+const key=()=>storageKey+'.energy45.'+model;
+const planKey=i=>storageKey+'.plan.'+(model||'default')+'.pip'+sdk[i];
+function read(k){try{return localStorage.getItem(k)}catch{storage=false;return null}}
+function write(k,v){try{localStorage.setItem(k,v)}catch{storage=false}}
+function defaults(){
+ return ids.map((_,i)=>i<8||i===8&&/\b(Prospector|MOLE|Golem|ROC|Arrastra)\b/i.test(model)||i===9&&/\b(Reclaimer|Vulture|Fortune|Moth)\b/i.test(model))
+}
+function load(){
+ const next=String(data.model||'').trim();
+ if(next===model&&profile)return;
+ if($('powerSettings').open)$('powerSettings').close();
+ resetPad();model=next;built=last='';previous=null;history=[];
+ let saved=memory.get(model);
+ if(!saved)try{saved=JSON.parse(read(key()))}catch{}
+ const def=defaults();
+ values=def[8]?[1,4,4,2,3,2,2,2,5,0]:def[9]?[2,5,4,2,3,2,2,2,0,4]:[4,6,5,2,3,2,2,2,0,0];
+ const show=saved?.show;
+ profile={
+  show:Array.isArray(show)&&show.length===10&&show.every(x=>typeof x==='boolean')&&show.some(Boolean)?show:def,
+  targets:ids.map((_,i)=>{
+   const raw=read(planKey(i)),n=raw===null?saved?.targets?.[i]:Number(raw);
+   return valid(n,20)?n:demo?values[i]:0
+  }),
+  mark:saved?.mark===true,budget:valid(saved?.budget,200)?saved.budget:demo?28:0
+ };
+ mode=saved?.mode==='rows'?'rows':'cols';
+ $('ship').textContent=model||'Standardprofil';
+ $('profile').textContent=model||'Standardprofil';
+}
+function save(){
+ memory.set(model,{...profile,mode});
+ write(key(),JSON.stringify({...profile,mode}));
+ profile.targets.forEach((v,i)=>write(planKey(i),String(v)));
+ if(!storage)note('Speichern nicht möglich · Auswahl gilt für diese Sitzung')
+}
+function build(){
+ const meters=$('meters'),n=profile.show.filter(Boolean).length;
+ meters.style.setProperty('--n',n);meters.style.setProperty('--split',Math.ceil(n/2));
+ meters.replaceChildren();entries=[];pipButtons.length=pipMeters.length=0;
+ ids.forEach((id,i)=>{
+  if(!profile.show[i])return;
+  const c=colors[i],name=labels[i],article=document.createElement('article');
+  article.style.cssText='--c:'+c+';--wash:'+c+'16;--rim:'+c+'58';
+  article.innerHTML='<div class="label">'+icon(icons[i])+'<b>'+name+'</b></div><div class="bars"></div><div class="reading"></div>';
+  const meter=article.querySelector('.reading'),bars=article.querySelector('.bars');
+  const controls=[];
+  for(const sign of ['+','-']){
+   const b=document.createElement('button'),kind=sign==='+'?'plus':'minus';
+   b.id=kind+i;b.className='adjust '+kind;b.dataset.pip=id+sign;b.disabled=true;
+   b.setAttribute('aria-label',name+(sign==='+'?' erhöhen':' verringern'));
+   b.innerHTML=icon(kind);b.onkeydown=e=>{if(e.repeat)e.preventDefault()};
+   b.onclick=e=>{
+    if(!e.isTrusted||b.disabled||!pipLive()||model!==String(data.model||'').trim()||$('powerSettings').open)return;
+    if(demo){
+     history.push(values.slice());if(history.length>100)history.shift();
+     values[i]+=sign==='+'?1:-1;paint();return;
+    }
+    if(b.dataset.via==='pad')tapPip(id+sign);
+    else if(b.dataset.via==='sdk'&&sdkReady(i,sign))requestDeck('pip'+sdk[i]+sign);
+   };
+   if(i<3)pipButtons.push(b);
+   if(sign==='+')article.insertBefore(b,bars);else article.append(b);
+   controls.push({b,sign})
+  }
+  if(i<3)pipMeters.push({id,meter,bars});
+  entries.push({i,id,article,bars,meter,controls});meters.append(article)
+ });
+ last=''
+}
+function sdkReady(i,sign){
+ return !demo&&pipLive()&&data.crewRole==='Pilot'&&data.phase!=='quantum'&&deckAllowed()&&
+  !deckReq&&Date.now()-deckAt<2400&&deckState.Slots?.includes('pip'+sdk[i]+sign)
+}
+function render(active,msg,ready){
+ host.hidden=!active;
+ if(!active){if($('powerSettings').open)$('powerSettings').close();if(!demo||legacyTiles){model=null;profile=null}return}
+ load();
+ const signature=profile.show.join();
+ if(built!==signature){build();built=signature}
+ const live=pipLive()&&(demo||Date.now()-lastPacket<1400);
+ const v=demo?values:ids.map((id,i)=>{
+  const n=live&&data.mfd&&i<3?data.pips?.[id]:null;
+  return valid(n,20)&&n>0?n:null
+ });
+ for(const {i,controls} of entries)for(const {b,sign} of controls){
+  const via=demo?'demo':i<3&&ready&&!native?'pad':sdkReady(i,sign)?'sdk':'';
+  b.dataset.via=via;
+  b.disabled=!live||!via||!!pipBusy?.sending||!!deckReq?.Slot||$('powerSettings').open||
+   (demo&&(sign==='+'?v[i]>=caps[i]||sum(v)>=28:v[i]===0));
+  b.title=via==='sdk'?'Ein SDK-Schritt':via==='pad'?'Ein Pip-Schritt':demo?'Simulation':'Kein freigegebener Eingabekanal'
+ }
+ const feedback=msg.replace(/^(Alt links \+ )?F[567] an Windows gesendet$/,'Eingabe gesendet · MFD prüfen');
+ const hasSDK=entries.some(e=>e.controls.some(t=>t.b.dataset.via==='sdk'));
+ const feedbackText=demo?'Simulation · keine Spielbefehle':hasSDK?feedback.replace(' · nur Anzeige','')+' · SDK':feedback;
+ if($('feedback').textContent!==feedbackText)$('feedback').title=$('feedback').textContent=feedbackText;
+ const switches=live?data.energySystems:null;
+ const stamp=JSON.stringify([v,mode,profile,switches,live,!!previous,history.length]);
+ if(stamp===last)return;
+ last=stamp;
+ $('meters').className=mode;
+ for(const k of ['cols','rows'])$(k).setAttribute('aria-pressed',mode===k);
+ $('powerUndo').disabled=demo?!history.length:!previous;
+ const plan=!demo&&profile.mark,counts=plan?profile.targets:v;
+ const known=counts.some(Number.isInteger),total=sum(counts),budget=demo?28:plan?profile.budget:0;
+ const hidden=sum(counts.map((x,i)=>profile.show[i]?0:x));
+ $('tag').textContent=demo?'Vorschau':live?'Telemetrie':'Offline';
+ $('usage').textContent=demo?'Belegt':plan?'Soll gesamt':'Erkannt';
+ $('used').innerHTML=(known?total:'—')+' <span>'+(budget?'/ '+budget+' ':'')+'Pips</span>';
+ $('free').textContent=budget?budget-total:'—';
+ $('freeLabel').textContent=plan?'Soll frei':'Frei';
+ const track=$('total');track.replaceChildren();
+ const size=Math.max(total,budget);
+ track.style.gridTemplateColumns='repeat('+Math.max(1,size)+',1fr)';
+ track.style.gap=size>100?'0px':size>40?'1px':'';
+ if(!size)track.textContent=plan?'Lokale Sollwerte':live?'Keine Pip-Zahlen vom MFD':'Warte auf Telemetrie';
+ else{
+  for(let i=0;i<counts.length;i++)for(let j=0;j<counts[i];j++){
+   const el=document.createElement('i');el.style.setProperty('--c',profile.show[i]?colors[i]:'#8296a3');track.append(el)
+  }
+  for(let i=total;i<budget;i++){const el=document.createElement('i');el.className='empty';track.append(el)}
+ }
+ $('meta').innerHTML=icon('eye')+'<span>'+(hidden?hidden+' Pip'+(hidden===1?'':'s')+' verborgen':entries.length+' / 10 Systeme')+(profile.mark?' · ◂ Soll':'')+'</span>';
+ $('meta').classList.toggle('has',!!hidden);
+ for(const {id,i,bars,meter,article} of entries){
+  const x=v[i],target=profile.targets[i],mark=profile.mark;
+  const on=switches?.[id];
+  const status=typeof on==='boolean'?on?'An':'Aus':'';
+  const scale=demo?8:Math.max(8,...v,mark?Math.max(...profile.targets):0);
+  const max=demo?caps[i]:Math.max(1,x||0,mark?target:0);
+  article.style.setProperty('--cap',max);
+  bars.style.setProperty('--levels',scale);
+  let html='';
+  for(let j=1;j<=scale;j++){
+   const h=mode==='rows'?j:scale+1-j;
+   html+='<i class="'+(h>max?'spent':h<=x?'on':'off')+(mark&&Math.max(1,target)===h?' target'+(target===0?' zero':''):'')+'"></i>'
+  }
+  bars.innerHTML=html;
+  if(!demo&&x===null&&!mark)bars.innerHTML='<span class="unmeasured">'+(status?'Strom '+status.toLowerCase():i<3?'MFD —':'Keine Daten')+'</span>';
+  meter.innerHTML=(x??'—')+(demo?' <small>/ '+max+'</small>':mark?' <small>Soll '+target+'</small>':x!==null?' <small>MFD</small>':'');
+  meter.setAttribute('aria-label',(x??'Unbekannt')+(mark?', Soll '+target:''));
  }
 }
-for(const [id,title,f,ink,path] of [
- ['weapons','Waffen',5,'#66e5af','M15 7H8v7M25 7h7v7M8 26v7h7M32 26v7h-7M20 14v12M14 20h12'],
- ['shields','Schilde',7,'#6ab9ff','M20 5l12 5v9q0 10-12 16Q8 29 8 19v-9zM14 19l4 4 8-8'],
- ['engines','Triebwerke',6,'#ffb676','M8 26l12-18 12 18-12-5zM13 29l-2 5M20 27v7M27 29l2 5']
-]){
- const row=document.createElement('section');row.className='powerRow';row.style.setProperty('--tone',ink);
- const name=document.createElement('div');name.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="'+path+'"/></svg><strong>'+title+'</strong>';
- name.className='readout';
- const meter=document.createElement('output'),bars=document.createElement('span');
- bars.className='bars';name.append(meter,bars);
- pipMeters.push({id,element:name,meter,bars});
- for(const sign of ['-','+']){
-  if(sign==='+')row.append(name);
-  const btn=document.createElement('button'),slot=id+sign;
-  btn.dataset.pip=slot;btn.disabled=true;btn.setAttribute('aria-label',title+(sign==='+'?' erhöhen':' verringern'));
-  btn.innerHTML='<b>'+(sign==='+'?'+':'−')+'</b><small>'+(sign==='+'?'':'L-Alt + ')+'F'+f+'</small>';
-  btn.onkeydown=e=>{if(e.repeat)e.preventDefault()};
-  btn.onclick=e=>{if(e.isTrusted&&!btn.disabled)tapPip(slot)};
-  pipButtons.push(btn);row.append(btn);
- }
- $('pipRows').append(row);
+$('back').onclick=()=>go('flightdeck');
+$('powerUndo').onclick=()=>{
+ if(demo&&history.length)values=history.pop();
+ else if(!demo&&previous){profile=previous;previous=null;save()}
+ paint()
+};
+for(const k of ['cols','rows'])$(k).onclick=()=>{mode=k;save();paint()};
+function check(){
+ const validTargets=edit.targets.every(x=>valid(x,20));
+ const total=sum(edit.targets);
+ $('error').textContent=!edit.show.some(Boolean)?'Ein System wählen':!validTargets?'0 bis 20 Pips':
+  edit.mark&&edit.budget&&total>edit.budget?'Soll über Budget':'';
+ $('save').disabled=!!$('error').textContent;
 }
+function form(){
+ $('mark').checked=edit.mark;$('budgetRow').hidden=!edit.mark;
+ $('capacity').value=edit.budget||'';
+ $('names').innerHTML=labels.map((n,i)=>'<label for="cb'+i+'" style="--c:'+colors[i]+'"><input id="cb'+i+'" type="checkbox" data-show="'+i+'" '+(edit.show[i]?'checked':'')+'>'+icon(icons[i])+n+(edit.mark?'<input aria-label="Sollwert '+n+'" type="number" inputmode="numeric" min="0" max="'+(demo?caps[i]:20)+'" value="'+edit.targets[i]+'" data-val="'+i+'">':'')+'</label>').join('');
+ $('powerHelp').textContent=edit.mark?'Weiße Dreiecke markieren lokale Ziele. Die Bilanz oben zeigt dann dein Soll. Das Budget kannst du leer lassen.':'Deine Wunschwerte bleiben beim Ausblenden gespeichert.';
+ $('memory').textContent=storage?'Die Auswahl gilt auf diesem Gerät für das angezeigte Schiff.':'Speichern ist nur für diese Sitzung möglich.';
+ check()
+}
+$('custom').onclick=()=>{edit=structuredClone(profile);form();$('powerSettings').showModal();paint()};
+$('powerSettings').onclose=()=>paint();
+$('names').oninput=e=>{
+ const b=e.target;
+ if(b.dataset.show!=null)edit.show[+b.dataset.show]=b.checked;
+ else if(b.dataset.val!=null)edit.targets[+b.dataset.val]=Number(b.value);
+ check()
+};
+$('mark').onchange=e=>{edit.mark=e.target.checked;form()};
+$('capacity').oninput=e=>{edit.budget=Number(e.target.value)||0;check()};
+$('defaults').onclick=()=>{edit.show=defaults();form()};
+$('close').onclick=()=>$('powerSettings').close();
+$('classic').onclick=()=>{$('powerSettings').close();showPad(false)};
+$('form').onsubmit=e=>{
+ e.preventDefault();check();if($('save').disabled)return;
+ previous=profile;profile=edit;save();$('powerSettings').close();paint()
+};
+return {render,open:()=>$('powerSettings').open}
+})();
 function powerPage(){
  return cfg.page==='pips'&&!editing&&!preview&&!desk&&!$('app').hidden&&visibleMode()==='tiles';
 }
@@ -1333,22 +1571,22 @@ function resetPad(){
  readyHint='';pipBusy?.abort();pipBusy=null;pipState=null;pipUpdated=pipFlash=0;
 }
 function showPad(active){
- resetPad();pipGame=active;
+ resetPad();legacyTiles=!active;pipGame=active;
  if(active)go('pips');else{paint();saveRemoteView()}
  if(active)tapPip();
 }
 $('gamePips').onclick=()=>showPad(true);
-$('planPips').onclick=()=>showPad(false);
+
 $('deckPips').onclick=()=>showPad(true);
 function powerPaint(){
  const energy=powerPage(),active=energy&&pipGame;
- drawMeters(active);
+
  const deck=cfg.page==='deck'&&!editing&&!preview&&!desk&&visibleMode()==='tiles';
- $('pipBar').hidden=!energy&&!deck;
- $('pipChoice').hidden=!energy;$('deckPips').hidden=!deck||native;
+ $('pipBar').hidden=active||(!energy&&!deck);
+ $('gamePips').hidden=!energy;$('deckPips').hidden=!deck||native;
  $('gamePips').classList.toggle('on',active);
- $('planPips').classList.toggle('on',!active);
- $('pipRows').hidden=!active;$('stage').classList.toggle('pipHidden',active);
+
+ $('stage').classList.toggle('pipHidden',active);
  if(!pipLive()&&(pipState||pipBusy))resetPad();
  const fresh=pipState&&performance.now()-pipUpdated<1650;
  const ready=!!(!native&&fresh&&pipState.Ticket);
@@ -1364,7 +1602,7 @@ function powerPaint(){
     !fresh?'Verbindung prüfen …':!ready&&data.mfd?optical+' · nur Anzeige':
     performance.now()<pipFlash||!ready?pipState.Message:demo?'Vorschau · keine Spielbefehle':optical+' · Tasten bereit';
  }else msg.textContent='Plan · nur auf diesem Gerät';
- for(const btn of pipButtons)btn.disabled=!active||!ready||!!pipBusy?.sending;
+ energy45.render(active,msg.textContent,ready);
 }
 async function tapPip(slot=''){
  if(!pipLive()||native||pipBusy?.sending)return;
@@ -1389,7 +1627,7 @@ async function tapPip(slot=''){
   pipFlash=pipUpdated+1450;
   if(reply?.Sent||demo){
    const b=pipButtons.find(x=>x.dataset.pip===slot);
-   b.classList.add('tapped');setTimeout(()=>b.classList.remove('tapped'),220);
+   if(b)b.classList.add('tapped');setTimeout(()=>b?.classList.remove('tapped'),220);
   }
  }else if(readyHint&&pipUpdated<pipFlash&&pipState.Ticket)pipState.Message=readyHint;
  readyHint=pipState.Message;
@@ -1407,14 +1645,18 @@ const switches={
 };
 let deckState={},deckSent=0,deckReq=null,deckAsk='',postDeck=null,deckAt=0;
 function deckAllowed(){
- return !pipGame&&!editing&&!desk&&!preview&&!demo&&!document.hidden&&data.state==='live'&&(visibleMode()==='flightdeck'||rows.some(r=>r.controls)&&visibleMode()==='tiles');
+ return !editing&&!desk&&!preview&&!demo&&!document.hidden&&data.state==='live'&&(visibleMode()==='flightdeck'||powerPage()||rows.some(r=>r.controls)&&visibleMode()==='tiles');
 }
 function deckAnswer(reply){
  const req=deckReq;if(!req)return;
  deckReq=null;deckState=reply||{};deckAt=Date.now();
  if(req.Slot){
   deckAsk=reply?.Ask?req.Slot:'';
-  note(reply?.Message||'Keine Bestätigung · Spiel prüfen');
+  const msg=reply?.Message||'Keine Bestätigung · Spiel prüfen';
+  const info=$('fdContent').querySelector('output');
+  if($('fdPopup').open&&info&&Array.from($('fdContent').querySelectorAll('[data-choice]')).some(b=>b.dataset.choice===req.Slot))
+   info.textContent=req.Slot==='scan+'&&msg.includes('inaktiv')?'Scan hier inaktiv · Scanmodus und Ziel am Schiff prüfen':msg;
+  else note(msg);
  }
  paint();
 }
@@ -1585,7 +1827,7 @@ function paint(){
   if(r.dial)r.dial.setAttribute('stroke-dasharray',(pct*100)+' 100');
   if(r.fill)r.fill.style.transform='scaleX('+pct+')';
  });
- const sleep=!desk&&!preview&&!(cfg.page==='crew'&&data.crewLink)&&!live&&now-offlineAt>15000&&now>awake&&!editing&&!$('prefs').open&&cfg.standby!=='off';
+ const sleep=!desk&&!preview&&!(cfg.page==='crew'&&data.crewLink)&&!live&&now-offlineAt>15000&&now>awake&&!editing&&!energy45.open()&&!$('prefs').open&&cfg.standby!=='off';
  $('sleep').hidden=!sleep;
  if(sleep){$('sleep').className=cfg.standby;$('sleep').firstElementChild.textContent=cfg.standby==='logo'?'Flight Assist':localTime();$('sleep').lastElementChild.textContent='STANDBY · ANTIPPEN'}
 }
@@ -1616,7 +1858,9 @@ function layout(){
  grid.style.gridTemplateRows='repeat('+bits.length+', minmax('+(w<550?87:h<450?73:104)+'px,1fr))';
 }
 function draw(){
- if(cfg.page!=='pips'||editing||desk||preview){pipGame=false;resetPad()}
+ if(cfg.page!=='pips')legacyTiles=false;
+ pipGame=cfg.page==='pips'&&!legacyTiles&&!editing&&!desk&&!preview;
+ if(!pipGame)resetPad();
  deckAsk='';
  theme();const b=board();selected=Math.min(selected,b.length-1);
  $('editbar').hidden=!editing;$('edit').textContent=editing?'Fertig':cfg.locked?'Gesperrt':'Bearbeiten';
@@ -1646,9 +1890,15 @@ function draw(){
  $('stage').replaceChildren(...rows.map(r=>r.box));layout();toolbar();paint();
 }
 
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&pipGame&&powerPage()&&!energy45.open()&&!$('prefs').open&&!$('sc44').open){
+  e.stopImmediatePropagation();e.preventDefault();go('flightdeck')
+ }
+},true);
 function go(key,manual=true){
  if(!validKey(key)||!label(key))return;
  if(manual){awake=Date.now()+15000;if(guideVisible())guideDismissed=true;cfg.auto=false;if(profilePage)localPage=key;pendingPage=''}
+ if(key==='pips'&&manual)legacyTiles=false;
  if(key!==cfg.page){selected=0;historyStack=[];$('stage').scrollTop=0}
  cfg.page=key;draw();store();
 }
@@ -1825,7 +2075,7 @@ function simulation(){
    gForce:1.55+.72*Math.cos(t*2)+.32*Math.sin(t*5),gPeak:3.3,location:['Stanton','Area18','Riker Memorial Spaceport'],crime:0,
    missions:true,mission:{title:'Versorgung für Area18',giver:'Logistik · Beispiel',objective:'Liefere die übrigen 2 von 5 Kisten ab.',done:3,total:5,end:null},destination:'Area18',
    balance:812435,vram:10854,fps:Math.round(89+4*Math.cos(t)),gpu:9.2,main:6.3,render:4.7,serverFps:19,ping:45,
-   quantumState:testPhase==='quantum'?4:1,lights:true,limit:true,safe:false,night:true,locked:false,transform:'IN',shields:true,mfd:true,pips:{weapons:2,engines:3,shields:8},speed:cfg.page==='flightdeck'?145+17*Math.sin(t*.6)+8*Math.cos(t*1.3):Math.round((landing?18:182)+3*Math.sin(t)),radar:Math.round((landing?38:478)+6*Math.cos(t)),vertical:-2.2+Math.cos(t),heading:284,altitude:1825,shield:86,hull:97,boost:74,h2:68,fuel:91,gear:landing?'OUT':'IN',vtol:landing?'OUT':'IN',master:testPhase==='quantum'?'NAV':'SCM',power:true,engines:true,weapons:true,coupled:true,doors:'CLOSED',eta:testPhase==='quantum'?245-Math.floor(t)%100:null,km:testPhase==='quantum'?1832800:null,calibration:100,faces:[84,98,39+Math.round(20*Math.sin(t)),91],warnings:testPhase==='combat'?['missile']:[],...flightDeck42.mock});
+   quantumState:testPhase==='quantum'?4:1,lights:true,scanning:false,limit:true,safe:false,night:true,locked:false,transform:'IN',shields:true,mfd:true,pips:{weapons:2,engines:3,shields:8},speed:cfg.page==='flightdeck'?145+17*Math.sin(t*.6)+8*Math.cos(t*1.3):Math.round((landing?18:182)+3*Math.sin(t)),radar:Math.round((landing?38:478)+6*Math.cos(t)),vertical:-2.2+Math.cos(t),heading:284,altitude:1825,shield:86,hull:97,boost:74,h2:68,fuel:91,gear:landing?'OUT':'IN',vtol:landing?'OUT':'IN',master:testPhase==='quantum'?'NAV':'SCM',power:true,engines:true,weapons:true,coupled:true,doors:'CLOSED',eta:testPhase==='quantum'?245-Math.floor(t)%100:null,km:testPhase==='quantum'?1832800:null,calibration:100,faces:[84,98,39+Math.round(20*Math.sin(t)),91],warnings:testPhase==='combat'?['missile']:[],...flightDeck42.mock});
 }
 $('scenario').onchange=e=>{testPhase=e.target.value;guideDismissed=false;simulation();form()};
 $('testship').onchange=e=>{testModel=e.target.value;flightDeck42.clearMock();simulation();form()};
@@ -2234,7 +2484,7 @@ const flightDeck42=(()=>{
   event('Simulation  ·  '+(sw?.title||switches.find(s=>s.key===k)?.title||k.toUpperCase()));
   simulation();
  }
- const critical=new Set(['map+','tracking+','facecam+','recenter+','mine+','salvage+','laser+','fracture+','disintegrate+','turret1+','turret2+','turret3+','doors+','gear-','weapons-','shields-','engines-','power-','ready+','lock-','ports+','dock+','safe-','limit-','coupled+','transform+','transform-','scm+','nav+']);
+ const critical=new Set(['map+','tracking+','facecam+','recenter+','mine+','salvage+','laser+','fracture+','disintegrate+','turret1+','turret2+','turret3+','doors+','gear-','weapons-','shields-','engines-','power-','ready+','lock-','portLock+','portLock-','doorToggle+','ports+','dock+','safe-','limit-','coupled+','transform+','transform-','scm+','nav+']);
  let sampleAsk='',askUntil=0,askAfter=0;
  function promptSlot(){return demo?(Date.now()<askUntil?sampleAsk:''):deckAsk}
  function permitted(slot){
@@ -2250,7 +2500,59 @@ const flightDeck42=(()=>{
   }
   sampleAsk='';emulate(slot);
  }
+ // Each action is its own user gesture. Never dispatch a follow-up when telemetry changes.
+ const menus={
+  ports:[['portLock+','Ports verriegeln'],['portLock-','Ports entriegeln'],['ports+','Verriegelung umschalten']],
+  lock:[['lock+','Türen verriegeln'],['lock-','Türen entriegeln'],['doorToggle+','Verriegelung umschalten']],
+  scan:[['scanMode+','Scanmodus'],['scan+','Scan auslösen'],['flightMode+','Flugmodus']]
+ };
+ function canChoose(slot){
+  return permitted(slot)&&!(slot==='scan+'&&data.scanning===false)&&
+   !(slot==='scanMode+'&&data.scanning===true)
+ }
+ function refreshChoices(){
+  if(!popup.open||!content.querySelector('[data-choice]'))return;
+  const type=content.dataset.panel,ask=promptSlot();
+  const hint=type==='scan'?(data.scanning===false?'Zuerst Scanmodus wählen. Danach Ziel anvisieren und Scan einzeln auslösen.':
+    data.scanning===true?'Scanmodus aktiv. Ziel anvisieren und Scan auslösen.':'Modus unbekannt. Scanmodus am Schiff prüfen.'):
+   type==='lock'?'Türschloss · '+status('locked',data.locked)+' · Öffnen und Schließen unter Türen.':
+   'Alle Ports · Das Spiel meldet keinen Verriegelungszustand. Am Schiff prüfen.';
+  const txt=content.querySelector('p');
+  if(txt.textContent!==hint)txt.textContent=hint;
+  for(const b of content.querySelectorAll('[data-choice]')){
+   const slot=b.dataset.choice,confirm=slot===ask;
+   b.disabled=!canChoose(slot);
+   const name=(confirm?'Bestätigen · ':'')+b.dataset.caption;
+   if(b.textContent!==name)b.textContent=name;
+   b.classList.toggle('on',confirm);
+  }
+ }
+ function choose(sw){
+  open(sw.title);content.dataset.panel=sw.key;
+  el(content,'p','');
+  for(const [slot,caption] of menus[sw.key]){
+   if(!demo&&!deckState.Slots?.includes(slot))continue;
+   const b=el(content,'button',caption);b.dataset.choice=slot;b.dataset.caption=caption;
+   b.onclick=e=>{
+    if(!e.isTrusted||!canChoose(slot))return;
+    if(demo){
+     if(critical.has(slot)&&promptSlot()!==slot){dispatch(slot);refreshChoices();return}
+     if(critical.has(slot)&&Date.now()<askAfter)return;
+     if(slot==='scanMode+'||slot==='flightMode+')mock.scanning=slot==='scanMode+';
+     if(slot==='doorToggle+')mock.locked=!data.locked;
+     dispatch(slot);refreshChoices();
+     content.querySelector('output').textContent='Simulation · '+caption;
+    }else{
+     content.querySelector('output').textContent='Anfrage läuft …';
+     dispatch(slot);
+    }
+   };
+  }
+  el(content,'output',demo?'Simulation · keine Spielbefehle':'Nur vom Spiel gemeldete Aktionen verfügbar.');
+  refreshChoices()
+ }
  function press(sw){
+  if(menus[sw.key]){choose(sw);return}
   if(sw.key==='cube'){turn();return}
   if(sw.key==='pips'){go('pips');return}
   if(sw.field&&data[sw.field]==null&&!single(sw)){
@@ -2265,6 +2567,7 @@ const flightDeck42=(()=>{
   dispatch(code(sw))
  }
  function drawSwitches(d){
+  refreshChoices();
   const ask=promptSlot();
   for(const s of switches){
    const {btn,key,field,caption,label}=s;
@@ -2272,12 +2575,15 @@ const flightDeck42=(()=>{
    const pending=ask===slot||unknown&&field&&ask===key+'-';
    btn.classList.toggle('fdPolling',!!(deckReq&&deckState.Slots?.includes(slot)));
    const fixed=key==='pips'||key==='cube';
-   btn.disabled=fixed?(key==='cube'?!d.model:!!preview):
-    !!(d[key+'Available']===false||val==='↓'||val==='↑'||
+   // An inactive limiter may report Enabled=false. Only the advertised,
+   // explicit ON command can re-arm it. Never toggle or retry.
+   const restore=key==='limit'&&val===false&&slot==='limit+'&&permitted(slot);
+   btn.disabled=menus[key]?!menus[key].some(([id])=>permitted(id)):fixed?(key==='cube'?!d.model:!!preview):
+    !!((d[key+'Available']===false&&!restore)||val==='↓'||val==='↑'||
     !(permitted(slot)||unknown&&!single(s)&&permitted(key+'-')));
    btn.classList.toggle('confirming',!!pending);
    btn.classList.toggle('active',field?onValue(val):key==='cube'&&spin);
-   const name=pending?'Bestätigen':key==='cube'&&spin?'Anhalten':s.title;
+   const name=pending&&!menus[key]?'Bestätigen':key==='cube'&&spin?'Anhalten':s.title;
    if(label.textContent!==name)label.textContent=name;
    if(field){
     const text=unknown?'—':status(field,val);
@@ -3356,7 +3662,7 @@ function remote(){
  function forgetView(id){try{localStorage.removeItem(viewKey(id))}catch{}}
  saveRemoteView=()=>{
   if(!prefs?.trusted||!prefs.restore||preview||editing||profilePage||protectProfile)return;
-  try{localStorage.setItem(viewKey(prefs.id),JSON.stringify({page:cfg.page,game:cfg.page==='pips'&&pipGame}))}
+  try{localStorage.setItem(viewKey(prefs.id),JSON.stringify({page:cfg.page,game:cfg.page==='pips'&&pipGame,classic:cfg.page==='pips'&&legacyTiles}))}
   catch{note('Letzte Ansicht konnte nicht gespeichert werden')}
  };
  async function refreshCookie(stream){
@@ -3381,7 +3687,7 @@ function remote(){
     try{view=JSON.parse(localStorage.getItem(viewKey(prefs.id)))}catch{}
    }
    if(view&&validKey(view.page)&&label(view.page)){
-    cfg.page=view.page;pipGame=cfg.page==='pips'&&view.game===true;
+    cfg.page=view.page;legacyTiles=cfg.page==='pips'&&view.classic===true;pipGame=cfg.page==='pips'&&!legacyTiles;
     selected=0;historyStack=[];draw();
    }
   }
@@ -3444,7 +3750,7 @@ function remote(){
    stop();managerCommand({seq:'disconnected'});frame({state:'offline'},false);
    if(reason==='revoked'||prefs?.reconnect===false||reason==='disabled'&&!prefs?.trusted){
     if(reason==='revoked'&&prefs){forgetView(prefs.id);prefs=null}
-    $('sc44').close();$('prefs').close();$('app').hidden=true;$(reason==='revoked'?'lost':'paused').hidden=false;
+    $('sc44').close();$('prefs').close();$('app').hidden=true;energy45.render(false);$(reason==='revoked'?'lost':'paused').hidden=false;
     wantWake=false;releaseWake();return;
    }
    if(reason==='disabled')note('Warte auf Heimnetz · Kopplung bleibt erhalten');
@@ -3487,7 +3793,7 @@ window.addEventListener('hashchange',()=>{if(!native&&!demo&&location.hash.start
 if(native){
  document.addEventListener('keydown',e=>{
   if(e.key==='F11'){e.preventDefault();send('full')}
-  if(e.key==='Escape'&&!$('sc44').open&&!$('prefs').open)send('window');
+  if(e.key==='Escape'&&!energy45.open()&&!$('sc44').open&&!$('prefs').open)send('window');
  });
  chrome.webview.addEventListener('message',e=>{
   if(e.data.kind==='fleetModel')library43.reply(e.data.value);

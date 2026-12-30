@@ -1,3 +1,32 @@
+# Flight Assist 0.5.45 · 31.12.2026
+
+## Lokale Prüfung unter Linux
+
+- .NET 8 Release mit 1964 erfolgreichen Einzelprüfungen und zwei Log-Wiedergaben. Enthalten sind die Zuordnung aller 53 SDK-Befehle, Bestätigung, Gerätesitzung, alte Hangarprofile ohne Linienstärke, Grenzwerte und unveränderte Projektion.
+- 14 Browser-Prüfgruppen mit 338 bestandenen Prüfpunkten. Zwei Browser über lokales HTTPS mit simulierten Telemetriewerten und abgefangener Eingabe. Im Testfall mit deaktiviertem Speed-Limit und Enabled=false wird der Einschaltbefehl nur beim freigegebenen Gerät angeboten. G-Safe bleibt gesperrt. Ports und Türen erhielten getrennte Befehle. Im Flugmodus wurde kein Scan ausgelöst. Die simulierte Modusrückmeldung erlaubte anschließend den manuellen Scan.
+- Energie in acht Bildschirmgrößen von 320 × 568 bis 1475 × 915, zwei Anordnungen, versteckte Energie, Rückweg und Demo-Budget. MFD-Ausfall, unklare Einzelwerte, Modellauswahl, lokale Ziele, Geräteentzug und keine wiederholten Tastendrücke. Keine Spielverbindung.
+- Die Linienstärke aller sieben Anflugrahmen wurde am Browser-Canvas mit 20 %, 35 % und 100 % überprüft. Die Distanz blieb gleich. Bestehende Trackerprüfungen und Hangar-Demo in vier Designs erfolgreich.
+- Reguläres Windows-x64-Programm und getrennte Testfassung lokal erstellt. Prüfung der eingebetteten Anzeige, der Tracking-Seite und beider Icon-Ressourcen. Die Sitzungen in GitHub Actions, der Installer, Windows-Laufzeit, T80 und Star Citizen sind noch nicht abgenommen.
+
+## Prüfpunkte pro Browsergruppe
+
+- atlas · 8
+- cockpit · 19
+- commander · 7
+- crew · 13
+- crewlink · 32
+- editor · 30
+- energy · 11
+- flightdeck · 31
+- hangar · 22
+- memory · 10
+- network · 74
+- pages · 24
+- pips · 21
+- tracking · 36
+
+---
+
 # Flight Assist 0.5.44 · 30.12.2026
 
 ## Lokale Prüfung · Ship Commander

@@ -1,3 +1,26 @@
+# Flight Assist 0.5.45 · 31.12.2026
+
+Energieverwaltung und Flight Deck
+
+1. Im Flight Deck rechts unten Energie wählen. Oben links bringt dich Flight Deck direkt zurück. Spalten und Zeilen wechseln die Anordnung.
+2. Systeme auswählen öffnen. Haken für die gewünschten Systeme setzen und Übernehmen antippen. Die Auswahl gilt auf diesem Gerät je erkanntem Schiffsmodell. Bei unbekanntem Modell gilt das Standardprofil. Die Vorgabe für Mining und Salvage nutzt Modellnamen und lässt sich korrigieren.
+3. Am PC unter Displays → Control Deck „Pips vom MFD lesen“ für diese Sitzung aktivieren. Im Pilotensitz die Energieverwaltung zeigen und bei Bedarf kalibrieren. Für Waffen, Schilde und Triebwerke ist die Zahl eine optische Schätzung. „Erkannt“ addiert nur diese verfügbaren Werte einschließlich ausgeblendeter Systeme. Ein Strich steht für einen unbekannten Wert. Der Status An oder Aus beschreibt die Stromversorgung.
+4. Über Systeme auswählen → Lokale Sollwerte anzeigen kannst du je System einen Wunschwert und optional das Gesamtbudget eintragen. Die weißen Dreiecke markieren deine Ziele. Oben stehen dann Soll gesamt und Soll frei. Im Live-Betrieb nimmt Rückgängig die letzte Änderung am lokalen Profil in der offenen Ansicht zurück. Über Kachelansicht öffnen erreichst du die bisherigen Kacheln. Es werden keine Einstellungen an das Spiel übertragen.
+5. Für echte Eingaben das Tablet am PC unter Displays mit „Pips im Spiel“ freigeben. Chat und Spielmenü schließen und Star Citizen im Vordergrund lassen. Plus und Minus bei Waffen, Schilden und Triebwerken zuerst im Stand überprüfen. Für weitere Gruppen braucht es einen vom Spiel gemeldeten, am PC einzeln zugeordneten SDK-Schritt und die Freigabe Steuerung. Eine ausgegraute Taste hat keinen verfügbaren Eingabeweg.
+6. Für Flight-Deck-Schalter im Spiel Game Telemetry Actions aktivieren. Auf dem PC Steuerung für die jeweilige Anzeige erlauben. Speed-Limit begrenzt das Tempo auf deinen eingestellten Wert. Zum Ausschalten bestätigen, zum Einschalten einmal tippen und am Schiff überprüfen.
+7. Unter Ports oder Türschloss Verriegeln oder Entriegeln wählen. Bei Bestätigen nach kurzer Pause dieselbe Taste erneut antippen. Beim Umschalten muss der vorherige Zustand bekannt sein. Den Portstatus am Schiff kontrollieren. Zum Öffnen und Schließen der Türen gibt es die separate Kachel Türen.
+8. Scanner öffnen und Scanmodus einschalten. Die Rückmeldung abwarten, Ziel anvisieren und Scan auslösen antippen. Flugmodus führt wieder zurück. MapInactive bedeutet, dass der Spielmodus den Befehl gerade nicht annimmt. Im Zweifel die letzte SDK-Antwort unter Displays am PC prüfen.
+
+PC-Test und Betrieb
+
+Die Windows-Testfassung vollständig in einen eigenen Ordner entpacken und FlightAssist.exe starten. Zuvor die laufende Anwendung im Tray beenden. Im getrennten Testprofil Desktop0545T1 die Verbindung und das Gerät neu einrichten. Die reguläre Installation verwendet ihr vorhandenes Profil. Auf dem Tablet nach dem Update die Seite neu laden. Der CrewServer 0.5.44 bleibt kompatibel. Ein Serverupdate ist für diese Änderungen nicht erforderlich.
+
+Die mitgelieferte FlightAssist-0.5.45-Energie.html im Testpaket simuliert eine Galaxy mit 28 Pips. Diese Beispieldaten gelten nur für die Vorschau. Die Windows-Anwendung stellt den Live-Betrieb über die gekoppelte Anzeige bereit.
+
+Hangar Assist → 03 Anzeige und Bremsprofil → Linienstärke % einstellen und Änderungen speichern. Die Vorgabe ist 35 %. Bei 100 % erhältst du wieder die frühere Linienbreite. Mit „Overlay testen · 15 s“ im Spiel prüfen. Für die separate Zielverfolgung das Vorschaufenster neu öffnen. In der Hangar-Demo schaltet „Linien“ zwischen 35, 100 und 20 % um.
+
+---
+
 # Flight Assist 0.5.44 · 30.12.2026
 
 ## Ship Commander · Erste Schritte für die Testpakete

@@ -176,6 +176,7 @@ public sealed class DisplayFeed
             gForce=Num(i?.GMeter?.Current),gPeak=Num(i?.GMeter?.Max),
             lights=pilot?(bool?)v?.LightsEnabled:null,night=settings?.FlightLightAmplification,
             safe=settings?.IfcsGSafe?.Active,limit=settings?.IfcsSpeedLimiter?.Active,
+            scanning=pilot&&actor.HasOperatorMode?(bool?)((int)actor.OperatorMode==6):null,
             safeAvailable=settings?.IfcsGSafe?.Enabled,limitAvailable=settings?.IfcsSpeedLimiter?.Enabled,
             coupledAvailable=settings?.IfcsCoupled?.Enabled,
             transform=st?.HasTransformation==true?State((int)st.Transformation):null,
@@ -183,6 +184,10 @@ public sealed class DisplayFeed
             quantumState=pilot&&v?.QuantumTravel!=null?(int?)v.QuantumTravel.State:null,
             crewRole=actor.Locomotion==ActorLocomotionState.Seated?actor.CrewRole switch{
                 ActorCrewRole.Pilot=>"Pilot",ActorCrewRole.Gunner=>"Schütze",ActorCrewRole.Crew=>"Crew",_=>null}:null,
+            // These switches carry no numeric pip count or capacity.
+            energySystems=pilot&&v?.Power is {} groups?new{
+                coolers=groups.Coolers,radar=groups.Sensors,life=groups.LifeSupport,gravity=groups.GravityGenerators
+            }:null,
             mfd=meter!=null,mfdStatus=meter?.Status.ToString(),
             pips=meter is {Current:true,Values:{} values}
                 ?new{weapons=values.Weapons,engines=values.Engines,shields=values.Shields}:null,

@@ -28,10 +28,10 @@ internal static class DisplayTests
         signal.Boarding(enter with{Joined=false,Stamp=boardingNow.AddMilliseconds(10)},boardingNow);
         signal.Boarding(enter,boardingNow);
         check(!signal.ForDisplay(false).Contains("boardingModel"),"commander leave and stale join");
-        check(HelpCatalog.Intro.Length==37&&HelpCatalog.Tour.Length==66,"guide paths");
-        foreach(var topic in new[]{"Flight Deck","Kamera","Missionen","Karte","Finder","Industrie","Crew Planner","Ship Commander","Wege an Bord","Plan teilen","Station und Auftrag","Lage und Rettung","Besatzungsprofile","Android","Editor","PC-Designer","Heimnetz","Crew","Automatisch wiederverbinden","Vertrauenswürdiges Gerät merken","Control Deck merken","Pips dauerhaft erlauben","Letzte Ansicht wiederherstellen","Zugriff entziehen"})
+        check(HelpCatalog.Intro.Length==38&&HelpCatalog.Tour.Length==76,"guide paths");
+        foreach(var topic in new[]{"Energie","Scanner","Speed-Limit","Flight Deck","Kamera","Missionen","Karte","Finder","Industrie","Crew Planner","Ship Commander","Wege an Bord","Plan teilen","Station und Auftrag","Lage und Rettung","Besatzungsprofile","Android","Editor","PC-Designer","Heimnetz","Crew","Automatisch wiederverbinden","Vertrauenswürdiges Gerät merken","Control Deck merken","Pips dauerhaft erlauben","Letzte Ansicht wiederherstellen","Zugriff entziehen"})
             check(HelpCatalog.TourStep(topic) is int target&&target>=0&&HelpCatalog.Tour[target].StartsWith(topic+" · "),"tour shortcut "+topic);
-        foreach(var term in new[]{"Flight Deck Kamera","Flight Deck Industrie","Flight Deck Karte","Flight Deck Crew Planner","Flight Deck Missionen","Flight Deck Steuerung","Flight Deck OBJ","Flight Deck G-Last","Flight Deck CrimeStat","Flight Deck Ereignisse","Crew Link Vertrauen","Crew Link Ubuntu","Crew Link Ersatzhost","Crew Link Notruf","Crew Link Medic","Schiffskanal Game.log","Crew Party Puls","Begrüßung fehlt","Android T80","Android CA-Zertifikat","Landeansicht nach Flugdaten","Aufsetztendenz","Kontrastsuche","iPad Safari","Zertifikatsvertrauenseinstellungen","Hangar Assist HANGAR im HUD","MFD kalibrieren","Pips vom MFD lesen","Warnton-Designer","Gefahrenstufen","Blackbox","Nachflugbericht","Landungsbewertung","Ansagendiagnose","Adaptiver Copilot","Displays Zusatzanzeigen ausschalten","Displays Cockpitprofile","Displays Hochformat","Displays fehlende Werte","Displays Dynamische Instrumentengröße","Displays Display-Manager","Displays PC-Designer","Displays Live-Vorschau","Displays Großwarnung","Displays Landeassistent","Displays Vorlagenbibliothek","Displays Verlaufskurven","Displays Verbindungsdiagnose","Displays Helligkeit","Displays Bildschirm wachhalten","Displays QR","Displays Monitor","Displays Vollbild","Displays Heimnetz","Displays Smart","Displays Editor","Displays Import","Displays Schiffsprofil","Displays Nachtmodus","Displays Standby","Displays automatisch erneut","Displays Kontostand","Displays Tray","Displays Warnleiste","Displays Simulation","Displays Radarhöhe","Displays Schild hinten","Displays Reaktoren","Displays Quantum-Fuel","Displays Classic Glass Tactical Minimal","Begrüßung Asgard","Rückkehr Hall","F9","Boost Warntöne","Aegis","Piper","VoiceAttack","Updates","Raffinerie"})
+        foreach(var term in new[]{"Flight Deck Scanner","Flight Deck Speed-Limit","Flight Deck Ports","Flight Deck Türschloss","Energieverwaltung","Lokale Sollwerte","Flight Deck Kamera","Flight Deck Industrie","Flight Deck Karte","Flight Deck Crew Planner","Flight Deck Missionen","Flight Deck Steuerung","Flight Deck OBJ","Flight Deck G-Last","Flight Deck CrimeStat","Flight Deck Ereignisse","Crew Link Vertrauen","Crew Link Ubuntu","Crew Link Ersatzhost","Crew Link Notruf","Crew Link Medic","Schiffskanal Game.log","Crew Party Puls","Begrüßung fehlt","Android T80","Android CA-Zertifikat","Landeansicht nach Flugdaten","Aufsetztendenz","Kontrastsuche","iPad Safari","Zertifikatsvertrauenseinstellungen","Hangar Assist HANGAR im HUD","MFD kalibrieren","Pips vom MFD lesen","Warnton-Designer","Gefahrenstufen","Blackbox","Nachflugbericht","Landungsbewertung","Ansagendiagnose","Adaptiver Copilot","Displays Zusatzanzeigen ausschalten","Displays Cockpitprofile","Displays Hochformat","Displays fehlende Werte","Displays Dynamische Instrumentengröße","Displays Display-Manager","Displays PC-Designer","Displays Live-Vorschau","Displays Großwarnung","Displays Landeassistent","Displays Vorlagenbibliothek","Displays Verlaufskurven","Displays Verbindungsdiagnose","Displays Helligkeit","Displays Bildschirm wachhalten","Displays QR","Displays Monitor","Displays Vollbild","Displays Heimnetz","Displays Smart","Displays Editor","Displays Import","Displays Schiffsprofil","Displays Nachtmodus","Displays Standby","Displays automatisch erneut","Displays Kontostand","Displays Tray","Displays Warnleiste","Displays Simulation","Displays Radarhöhe","Displays Schild hinten","Displays Reaktoren","Displays Quantum-Fuel","Displays Classic Glass Tactical Minimal","Begrüßung Asgard","Rückkehr Hall","F9","Boost Warntöne","Aegis","Piper","VoiceAttack","Updates","Raffinerie"})
             check(HelpCatalog.Search(term).Any(),"help "+term);
         check(!HelpCatalog.Search("unbekannterbegriff").Any(),"empty search");
         var fd=Frame();
@@ -42,9 +42,14 @@ internal static class DisplayTests
         fd.Vehicle.State.Flight.Settings=new(){IfcsGSafe=new(){Enabled=true,Active=false},
             IfcsSpeedLimiter=new(){Enabled=true,Active=true},FlightLightAmplification=true};
         fd.Actor.State.CrimeStat=3;
+        fd.Actor.State.OperatorMode=ActorOperatorMode.Scanning;
+        fd.Vehicle.State.Power=new(){Coolers=true,Sensors=false,LifeSupport=true,GravityGenerators=false};
         fd.Actor.State.Location=new(){Hierarchy={new LocationName{DisplayName="Riker Memorial",Id="private-id"}}};
         var privateFeed=new DisplayFeed();privateFeed.Put(S(),fd);privateFeed.Update(null,null,93543);
         var deckView=Read(privateFeed.ForDisplay(true));
+        check(deckView.GetProperty("scanning").GetBoolean(),"pilot scan mode feedback");
+        var systems=deckView.GetProperty("energySystems");
+        check(systems.GetProperty("coolers").GetBoolean()&&!systems.GetProperty("radar").GetBoolean()&&systems.GetProperty("life").GetBoolean()&&!systems.GetProperty("gravity").GetBoolean(),"energy switches are booleans, not counts");
         check(deckView.GetProperty("gForce").GetDouble()==2.2&&deckView.GetProperty("gPeak").GetDouble()==4,"fd42 g meter separate from gravity");
         check(deckView.GetProperty("fps").GetInt32()==89&&deckView.GetProperty("serverFps").GetInt32()==19&&deckView.GetProperty("ping").GetInt32()==45&&
               deckView.GetProperty("vram").GetInt32()==10600&&deckView.GetProperty("gpu").GetDouble()==9.2,"fd42 real debug fields");
@@ -277,6 +282,10 @@ internal static class DisplayTests
             var frame=Frame(p=="other"?"Carrack":"Asgard");
             frame.Actor.State.Location=new(){Hierarchy={new LocationName{DisplayName="Riker Memorial"}}};
             frame.Actor.State.CrimeStat=3;
+            if(p=="switches"||p=="scanner"){
+                frame.Actor.State.OperatorMode=p=="scanner"?ActorOperatorMode.Scanning:ActorOperatorMode.Flight;
+                frame.Vehicle.State.Flight.Settings=new(){IfcsSpeedLimiter=new(){Enabled=false,Active=false},IfcsGSafe=new(){Enabled=false,Active=false}};
+            }
             frame.Actor.State.TrackedContract=new(){Revision=1,Details=new(){Title="Testauftrag",CurrentObjective=new(){Text="Fracht 3/5"}}};
             if(p=="gunner"){
                 frame.Actor.State.CrewRole=ActorCrewRole.Gunner;
@@ -298,6 +307,7 @@ internal static class DisplayTests
         try{
             while(Console.ReadLine() is string line&&line!="stop")
             {
+                if(line=="sdk45"){lock(deck)deck.Configure("sdk45",Deck.Known.Values.ToArray(),new());Console.WriteLine("OK");continue;}
                 if(line=="plan:enable"){feed.CrewJson=CrewSource.Panel(board);feed.Permit(access.Devices.First().Id,true);Console.WriteLine("OK");continue;}
                 if(line=="plan:disable"){feed.RevokePlans();Console.WriteLine("OK");continue;}
                 if(line=="plan:off"){feed.RevokePlans();feed.CrewJson=null;Console.WriteLine("OK");continue;}

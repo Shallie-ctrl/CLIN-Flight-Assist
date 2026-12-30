@@ -12,13 +12,15 @@ public sealed record HangarOptions(bool Enabled=false,bool Automatic=true,bool O
     int Fov=90,int Profile=1,Dictionary<string,int>? Models=null,string Mark="",string Cancel="",string Range="",
     bool Estimate=false,bool AutoTrack=false,int AutoOffset=150,bool LandingWatch=false)
 {
+    // A property initializer also applies to profiles saved before 0.5.45.
+    public int GuideWidth {get;init;}=35;
     public static readonly string[] Names={"Leicht","Mittel","Schwer","Sehr schwer"};
     public int Select(string key)=>Models?.GetValueOrDefault(key,Profile)??Profile;
     public static HangarOptions Parse(string raw)
     {
         if(raw.Length>64000)throw new InvalidDataException("Profil zu groß.");
         var h=JsonSerializer.Deserialize<HangarOptions>(raw);
-        if(h is not {Opacity:>=20 and <=100,Palette:>=0 and <=3,Fov:>=45 and <=150,Profile:>=0 and <=3,
+        if(h is not {GuideWidth:>=20 and <=100,Opacity:>=20 and <=100,Palette:>=0 and <=3,Fov:>=45 and <=150,Profile:>=0 and <=3,
             AutoOffset:>=0 and <=400,Mark.Length:<=40,Cancel.Length:<=40,Range.Length:<=40}||h.Models?.Count>300||
             h.Models?.Any(x=>string.IsNullOrWhiteSpace(x.Key)||x.Key.Length>180||x.Value is <0 or >3)==true)
             throw new InvalidDataException("Hangarprofil ungültig.");
@@ -44,6 +46,7 @@ public sealed record HangarView(string Mode,string Cue,string SpeedHint,string C
     double? Yaw,double? Pitch,double? Meters,double? Right,double? Forward,double? Down,
     double Alpha,bool Funnel,bool Plan,bool Night,int Fov,int Level,bool Practice)
 {
+    public int GuideWidth {get;init;}=35;
     public string? LandingHint {get;init;}
     public static string Dist(double? n)=>n==null?"—":n>=1000?$"{n/1000:0.00} km":$"{n:0} m";
     public string Summary=>Mode+"   ·   "+Cue+"   ·   "+SpeedHint+"   ·   Richtwert "+Limit.ToString("0.#")+" m/s";
@@ -165,7 +168,7 @@ public sealed class HangarAssist
         return new(mode,cue,Hints[level],Colors[level==0?o.Palette:level+3],Math.Round(limit,1),Math.Round(stop,1),
             point?.Yaw,distance==null&&!optical?null:point?.Pitch,distance,flat*Math.Sin((point?.Yaw??0)*Rad),
             flat*Math.Cos((point?.Yaw??0)*Rad),distance*Math.Sin((point?.Pitch??0)*Rad),
-            o.Opacity/100d*(o.Night?.52:1),o.Funnel,o.Plan,o.Night,o.Fov,level,practice);
+            o.Opacity/100d*(o.Night?.52:1),o.Funnel,o.Plan,o.Night,o.Fov,level,practice){GuideWidth=o.GuideWidth};
     }
     public void Tick(FlightSample? sample,HangarOptions o,double heading,double now,string name="",bool optical=false,Aim? imagePoint=null)
     {

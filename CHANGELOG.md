@@ -1,3 +1,14 @@
+# Flight Assist 0.5.45 · 31.12.2026
+
+- Energieverwaltung mit horizontalen oder vertikalen Balken, Gesamtleiste, Filter je Schiff und sofortigem Rückweg. Der frühere Plan ist über die lokalen Sollwerte sowie die Kachelansicht zugänglich.
+- Die Tablet-Tasten zeigen keine Tastaturbelegung. Sichere MFD-Werte und lokale Ziele werden getrennt dargestellt. Vier zusätzliche Stromzustände stammen aus VehiclePowerState.
+- Der deaktivierte Geschwindigkeitsbegrenzer lässt sich bei gemeldeter Einschaltaktion wieder anfordern. Getrennte Auswahl für Port- und Türschlösser. Der Scanner bietet Scanmodus, einzelnen Scan und Flugmodus.
+- Lokale SDK-Diagnose, in der Anzeige kurze Rückmeldung, erweiterte PC-Hilfe und Tour. Bestehende Gerätefreigaben und der CrewServer bleiben erhalten.
+
+- Hangar Assist mit einem Regler für die Linienstärke von 20 bis 100 %. Rahmen und Trichter sind in der Grundeinstellung feiner und dezenter. Der Zielpunkt bleibt gut erkennbar.
+
+---
+
 # Flight Assist 0.5.44 · 30.12.2026
 
 ## Ship Commander

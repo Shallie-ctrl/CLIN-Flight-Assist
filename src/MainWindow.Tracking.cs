@@ -90,7 +90,9 @@ public partial class MainWindow
             web.AllowExternalDrop=false;win.Content=web;win.Show();
             using var page=typeof(MainWindow).Assembly.GetManifestResourceStream("FlightAssist.Tracker.html")
                 ??throw new IOException("Die eingebettete Vorschau fehlt.");
-            var html=new byte[checked((int)page.Length)];page.ReadExactly(html);
+            using var reader=new StreamReader(page,System.Text.Encoding.UTF8);
+            var html=System.Text.Encoding.UTF8.GetBytes(reader.ReadToEnd().Replace("35/*GuideWidth45*/",
+                hangarOptions.GuideWidth.ToString(System.Globalization.CultureInfo.InvariantCulture)));
             var env=await CoreWebView2Environment.CreateAsync(null,Path.Combine(dataDir,"HangarBrowser"));
             if(!Alive())return;
             await web.EnsureCoreWebView2Async(env);

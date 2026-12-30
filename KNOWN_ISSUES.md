@@ -1,3 +1,14 @@
+# Flight Assist 0.5.45 · 31.12.2026
+
+- Die Gesamtleiste im Messbetrieb enthält nur abgelesene Werte. Das SDK liefert keine vollständige Pip-Bilanz. „Soll frei“ beruht ausschließlich auf deinen Eingaben. Die gemeldete Aktionsliste der bisherigen Galaxy-Sitzung enthält keine zusätzlichen Pip-Schritte.
+- Die Vorgabe für Mining und Salvage ist eine Auswahl nach Modellnamen. Schiffsvarianten und modulare Ausrüstung können abweichen. Bei blockiertem Browserspeicher gilt die Auswahl nur für die Sitzung.
+- Die Portverriegelung hat keine eigene Telemetrie. Eine SDK-Annahme belegt keinen Zustandswechsel. Scanmodus, Ziel und Spielkontext können Aktionen sperren. Der Speed-Limit-Fall ist lokal simuliert. Die Wirkung im Spiel ist noch offen.
+- T80, WebView2, echte Windows-Eingaben, Installer und bestehende Installation sind hier nicht direkt geprüft. CrewServer und Spielprotokoll bleiben unverändert.
+
+- Bei sehr kleinen Ansichten gilt eine Mindestbreite für sichtbare Linien. Die separat geöffnete Zielverfolgung liest die Stärke beim Öffnen. Die Sichtprüfung über dem echten Spielbild steht noch aus.
+
+---
+
 # Flight Assist 0.5.44 · 30.12.2026
 
 ## Ship Commander
