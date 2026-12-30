@@ -1,3 +1,9 @@
+# Flight Assist 0.5.37 · 30.12.2026
+
+Keine neuen SDK-Aufrufe oder Spielrechte. Änderungen betreffen den lokalen HTTPS-Server und den Windows-Installer.
+
+---
+
 # Flight Assist 0.5.36 · 30.12.2026
 
 Die Landeansicht verarbeitet bestehende FlightSample-Werte mit Pilotensitz, aktivem Flug, Gear, Speed, Vertical und gültigem Radar. Der Zustandswechsel beim Ausfahren wird an frischen Telemetriepaketen erkannt. Eine manuelle oder optische Führung hat Vorrang. Die Landeansicht simuliert keine ATC-Meldung und löst keine SDK-Aktion aus. Die Aufsetztendenz schätzt die horizontale Geschwindigkeit aus Gesamt- und Vertikalgeschwindigkeit.

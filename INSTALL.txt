@@ -1,4 +1,6 @@
-Flight Assist 0.5.36
+Flight Assist 0.5.37
+Zielordner mit Durchsuchen waehlen. Fuer automatische Updates wird der registrierte Ordner verwendet.
+Choose a destination with Browse. Automatic updates use the registered folder.
 Hangar Assist ist optional. Auf Wunsch das aktive Star-Citizen-Fenster automatisch verfolgen. WebView2 fuer die manuelle Vorschau. Distanz und Bremsweg sind Schaetzungen.
 Hangar Assist is optional. Opt into automatic tracking of the foreground Star Citizen window. WebView2 for manual preview. Range and braking distance are estimates.
 Privater, inoffizieller Teststand fuer Star Citizen. Lokale Spieltelemetrie. Einzelne manuelle SDK-Aktionen und Pip-Tasten nach Freigabe. Keine Garantie fuer alle Warnungen. Lokale Einstellungen, optionale DPAPI-Passphrase und Audio-Cache verbleiben bei der Deinstallation im Benutzerprofil unter %LOCALAPPDATA%\CLIN\FlightAssist. Kein Sprachmodell im Installer. Tutorial und Programminfos unter Hilfe. Die optionale Anzeige im Heimnetz ist bei der Erstinstallation ausgeschaltet. Manuelle SDK-Aufnahmen enthalten persoenliche Spieldaten. Optionale GitHub-Pruefung beim Start und manuelle Downloads. Kategorien und Notizen bleiben lokal.

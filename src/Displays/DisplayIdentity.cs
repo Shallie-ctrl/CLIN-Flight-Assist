@@ -55,8 +55,8 @@ internal static class DisplayIdentity
     internal static X509Certificate2 Open(byte[] bundle,IPAddress ip,out byte[] publicDer)
     {
         var certs=new X509Certificate2Collection();
-        certs.Import(bundle,(string?)null,OperatingSystem.IsWindows()?X509KeyStorageFlags.UserKeySet:X509KeyStorageFlags.EphemeralKeySet);
-        X509Certificate2? keep=null;
+        certs.Import(bundle,(string?)null,X509KeyStorageFlags.EphemeralKeySet|X509KeyStorageFlags.Exportable);
+
         try{
             if(certs.Count!=2||certs[0].HasPrivateKey==certs[1].HasPrivateKey)throw new InvalidDataException();
             var root=certs[0].HasPrivateKey?certs[1]:certs[0];
@@ -69,7 +69,23 @@ internal static class DisplayIdentity
                 ||!server.MatchesHostname(ip.ToString(),false,false)||!chain.Build(server)||chain.ChainElements.Count!=2)
                 throw new InvalidDataException("Zertifikat und Heimnetzadresse stimmen nicht überein.");
             publicDer=root.RawData;
-            return keep=server;
-        }finally{foreach(var item in certs)if(item!=keep)item.Dispose();}
+            return ServerIdentity(server,OperatingSystem.IsWindows()?X509KeyStorageFlags.UserKeySet:X509KeyStorageFlags.EphemeralKeySet);
+        }finally{foreach(var item in certs)item.Dispose();}
+    }
+
+    // Isolate validation imports from the live Schannel key container. Hand
+    // Kestrel a fresh leaf-only PFX with no persisted issuer or key metadata.
+    internal static X509Certificate2 ServerIdentity(X509Certificate2 leaf,X509KeyStorageFlags storage)
+    {
+        using var source=leaf.GetRSAPrivateKey()??throw new InvalidDataException("Server-Schlüssel fehlt.");
+        using var key=RSA.Create();
+        byte[] raw=source.ExportPkcs8PrivateKey();
+        try{key.ImportPkcs8PrivateKey(raw,out _);}
+        finally{CryptographicOperations.ZeroMemory(raw);}
+        using var cert=new X509Certificate2(leaf.RawData);
+        using var pair=cert.CopyWithPrivateKey(key);
+        byte[] pfx=pair.Export(X509ContentType.Pfx);
+        try{return new X509Certificate2(pfx,(string?)null,storage);}
+        finally{CryptographicOperations.ZeroMemory(pfx);}
     }
 }

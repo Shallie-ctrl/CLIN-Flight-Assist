@@ -1,3 +1,11 @@
+# Flight Assist 0.5.37 · 30.12.2026
+
+Der genaue Grund für das unerwartete TLS-Verbindungsende unter Windows ist noch unbestätigt. Bei Wiederholung die Kestrel-Https-Diagnose in Run tests auswerten.
+
+Beim manuellen Setup den Zielordner über Durchsuchen auswählen, zum Beispiel D:\Spiele\Flight Assist. Bei erneuter Installation wird der bisherige Ordner vorgeschlagen. Automatische Updates verwenden den registrierten Installationsort. Das Benutzerprofil bleibt unter %LOCALAPPDATA%\CLIN\FlightAssist. Ein anderer Zielordner verschiebt keine alten Programmdateien.
+
+---
+
 # Flight Assist 0.5.36 · 30.12.2026
 
 - Bildauswertung ist experimentell. Sicht, Farbdarstellung, Auflösung, konkurrierende Texte und bewegte Blickrichtung beeinflussen sie. Die Führung kann aussetzen oder sich irren. Bei einer falschen Peilung den Anflug beenden. Die zusätzlichen Kontrastdurchgänge betreffen die native Windows-Automatik. Die separate Browser-Videovorschau verwendet ihren bisherigen Detektor.

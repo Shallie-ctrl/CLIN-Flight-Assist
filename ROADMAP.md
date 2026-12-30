@@ -1,3 +1,9 @@
+# Flight Assist 0.5.37 · 30.12.2026
+
+Im Windows-Workflow den HTTPS-Test und die Erstellung des Installers prüfen. Erstinstallation und erneute Installation auf D: testen. Nach einem Update den registrierten Pfad sowie das Benutzerprofil kontrollieren.
+
+---
+
 # Flight Assist 0.5.36 · 30.12.2026
 
 - Praktische Abnahme mit der Galaxy im randlosen Fenster. Helle und dunkle Stationen, kleine blaue Schrift, konkurrierende Marker, Verlust, Wiederaufnahme und Alt-Tab prüfen.

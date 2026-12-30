@@ -4,7 +4,7 @@
 [Setup]
 AppId=CLIN.FlightAssist
 AppName=Flight Assist
-AppVersion=0.5.36
+AppVersion=0.5.37
 DefaultDirName={localappdata}\Programs\Flight Assist
 DefaultGroupName=Flight Assist
 PrivilegesRequired=lowest
@@ -13,13 +13,15 @@ ArchitecturesInstallIn64BitMode=x64compatible
 UninstallDisplayIcon={app}\CLIN.FlightAssist.exe
 SetupIconFile=src\FlightAssist.ico
 OutputDir=Installer
-OutputBaseFilename=CLIN-Flight-Assist-0.5.36-Setup
+OutputBaseFilename=CLIN-Flight-Assist-0.5.37-Setup
 WizardStyle=modern
 Compression=lzma2
 SolidCompression=yes
 CloseApplications=yes
 RestartApplications=no
 UsePreviousAppDir=yes
+DisableDirPage=no
+AlwaysShowDirOnReadyPage=yes
 InfoBeforeFile=INSTALL.txt
 
 [Languages]
@@ -34,7 +36,7 @@ Type: files; Name: "{localappdata}\CLIN\FlightAssist\tray.flag"; Check: FreshIns
 Source: "github.txt"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#PublishRoot}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "README.md"; DestDir: "{app}"
-Source: "START_0.5.36.txt"; DestDir: "{app}"
+Source: "START_0.5.37.txt"; DestDir: "{app}"
 Source: "LICENSE"; DestDir: "{app}"
 Source: "NOTICE"; DestDir: "{app}"
 Source: "SDK_VERSION.md"; DestDir: "{app}"

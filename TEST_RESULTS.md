@@ -1,3 +1,11 @@
+# Flight Assist 0.5.37 · 30.12.2026
+
+1.344 .NET-Prüfungen unter Linux bestanden, einschließlich erneutem Import, Freigabe einer weiteren Kopie, Signaturprüfung beider Schlüssel und echtem HTTPS-Aufruf mit eigener Vertrauenskette. Reguläres Windows-x64-Paket mit .NET 8 erstellt. Version, Ordneroptionen und Updateparameter statisch geprüft. Der Windows-Runner, die Installer-Oberfläche und die Veröffentlichung sind noch offen.
+
+Der GitHub-Lauf #34 für v0.5.36 endete in DisplayIdentityTests beim ersten lokalen HTTPS-Abruf mit einem unerwarteten Verbindungsende. Der Auslöser auf dem Server ist aus dem Clientprotokoll allein nicht feststellbar. Die neue Fassung trennt das temporäre Prüfen des Zertifikatspakets vom Serverschlüssel. Kestrel erhält eine eigene Kopie des Serverzertifikats mit Schlüssel. Windows lädt diese im Benutzerkontext. Die Zertifikatskette, Adressprüfung und Kopplung bleiben aktiv.
+
+---
+
 # Flight Assist 0.5.36 · 30.12.2026
 
 ## Lokale Prüfung von 0.5.36

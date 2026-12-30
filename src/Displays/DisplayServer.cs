@@ -35,6 +35,9 @@ public sealed class DisplayServer: IAsyncDisposable
         var b=WebApplication.CreateSlimBuilder(new WebApplicationOptions{Args=Array.Empty<string>(),ContentRootPath=AppContext.BaseDirectory});
         b.Configuration.Sources.Clear();
         b.Logging.ClearProviders();
+        if(IPAddress.IsLoopback(address)&&Environment.GetEnvironmentVariable("GITHUB_ACTIONS")=="true")
+            b.Logging.AddConsole().AddFilter("Microsoft",LogLevel.None)
+                .AddFilter("Microsoft.AspNetCore.Server.Kestrel.Https",LogLevel.Debug);
         b.WebHost.ConfigureKestrel(k=>{
             k.AddServerHeader=false;k.Limits.MaxConcurrentConnections=48;k.Limits.MaxRequestBodySize=1024;
             k.Limits.MaxRequestHeadersTotalSize=8192;k.Limits.RequestHeadersTimeout=TimeSpan.FromSeconds(8);

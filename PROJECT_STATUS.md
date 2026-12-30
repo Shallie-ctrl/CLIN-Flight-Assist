@@ -1,3 +1,11 @@
+# Flight Assist 0.5.37 · 30.12.2026
+
+HTTPS-Korrektur und Ordnerwahl · Implementiert. Windows-Abnahme offen.
+
+1.344 .NET-Prüfungen unter Linux bestanden, einschließlich erneutem Import, Freigabe einer weiteren Kopie, Signaturprüfung beider Schlüssel und echtem HTTPS-Aufruf mit eigener Vertrauenskette. Reguläres Windows-x64-Paket mit .NET 8 erstellt. Version, Ordneroptionen und Updateparameter statisch geprüft. Der Windows-Runner, die Installer-Oberfläche und die Veröffentlichung sind noch offen.
+
+---
+
 # Flight Assist 0.5.36 · 30.12.2026
 
 | Bereich | Status | Stand |

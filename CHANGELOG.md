@@ -1,3 +1,10 @@
+# Flight Assist 0.5.37 · 30.12.2026
+
+- HTTPS-Schlüssel für den lokalen Displayserver getrennt geladen. Zusätzliche Tests und TLS-Diagnose für GitHub Actions.
+- Manuelles Setup zeigt die Zielordnerauswahl auch bei einer vorhandenen Installation.
+
+---
+
 # Flight Assist 0.5.36 · 30.12.2026
 
 - Schwache Hangarbeschriftungen werden mit einem zweiten Kontrastwert geprüft. Beide Durchgänge zählen zusammen als ein Bild. Eine schwächere, gleich gute Gegenmarke kann die Richtungsanzeige stoppen.

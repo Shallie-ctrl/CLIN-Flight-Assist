@@ -27,6 +27,17 @@ internal static class DisplayIdentityTests
             try{using var invalid=DisplayIdentity.Open(bundle,IPAddress.Parse("192.168.10.1"),out _);}
             catch(InvalidDataException){failed=true;}
             check(failed,"iPad rejects mismatched interface");
+            // A second import, including a failed validation, must not invalidate
+            // an already loaded server credential on Windows.
+            using(var sibling=DisplayIdentity.Open(bundle,address,out _))
+                check(sibling.RawData.SequenceEqual(again.RawData),"TLS repeated import retains identity");
+            foreach(var loaded in new[]{serverCert,again}){
+                using var signer=loaded.GetRSAPrivateKey()!;
+                using var pub=loaded.GetRSAPublicKey()!;
+                var challenge=RandomNumberGenerator.GetBytes(32);
+                var proof=signer.SignData(challenge,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);
+                check(pub.VerifyData(challenge,proof,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1),"TLS independent server key after disposal");
+            }
             using var wrong=DisplayAccess.Certificate(address);
             using var chain=new X509Chain{ChainPolicy=DisplayIdentity.Policy(wrong)};
             check(!chain.Build(serverCert),"iPad unrelated root rejected");

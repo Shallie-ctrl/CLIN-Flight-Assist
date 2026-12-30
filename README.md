@@ -1,3 +1,11 @@
+# Flight Assist 0.5.37 · 30.12.2026
+
+Beim manuellen Setup den Zielordner über Durchsuchen auswählen, zum Beispiel D:\Spiele\Flight Assist. Bei erneuter Installation wird der bisherige Ordner vorgeschlagen. Automatische Updates verwenden den registrierten Installationsort. Das Benutzerprofil bleibt unter %LOCALAPPDATA%\CLIN\FlightAssist. Ein anderer Zielordner verschiebt keine alten Programmdateien.
+
+Der GitHub-Lauf #34 für v0.5.36 endete in DisplayIdentityTests beim ersten lokalen HTTPS-Abruf mit einem unerwarteten Verbindungsende. Der Auslöser auf dem Server ist aus dem Clientprotokoll allein nicht feststellbar. Die neue Fassung trennt das temporäre Prüfen des Zertifikatspakets vom Serverschlüssel. Kestrel erhält eine eigene Kopie des Serverzertifikats mit Schlüssel. Windows lädt diese im Benutzerkontext. Die Zertifikatskette, Adressprüfung und Kopplung bleiben aktiv.
+
+---
+
 # Flight Assist 0.5.36 · 30.12.2026
 
 Windows x64 · Eigenständiger Teststand. Laufende Version im Tray beenden, ZIP vollständig in einen neuen Ordner entpacken und FlightAssist.exe öffnen. Im separaten Profil Desktop0536T1 Telemetrie erneut verbinden und Geräte neu koppeln. Der Live-Anflug und das T80 bleiben offen.
