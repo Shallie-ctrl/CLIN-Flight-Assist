@@ -49,6 +49,7 @@ internal static class AutomaticHangarTests
         Test(f.Track(double.NaN,[a])==null,"non-finite time");
         Test(f.Scan([],1920,0,0,1920,1080,1,1.5)==null&&f.Scan(new byte[320*180*4],320,1,0,320,180,1,1.5)==null,"invalid buffer and crop");
         Test(f.Scan(new byte[320*180*4],320,0,0,320,180,2,1.5)==null,"black surface");
+        CompactHangarTests.Run(Test);
         var assist=new HangarAssist();
         for(int i=1;i<=2;i++)
         {

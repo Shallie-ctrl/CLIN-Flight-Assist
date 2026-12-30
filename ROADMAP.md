@@ -1,3 +1,22 @@
+# Flight Assist 0.5.46 · 31.12.2026
+
+## Hangar Assist
+
+| Bereich | Status | Verhalten |
+| --- | --- | --- |
+| Kleine deutsche Beschriftung | Implementiert | Zusatzprüfung nach der bisherigen Suche |
+| Helle Tore und dunkle Umgebung | Implementiert | Lokaler Helligkeitsvergleich, normierte Schriftprobe |
+| Auflösung | Implementiert | Anpassung an die Größe des aufgenommenen Spielbereichs |
+| Zusatzmarker | Implementiert | Zweite Zeile oder Rautenform stützen die Schrift |
+| Verdeckung | Implementiert | Sofort ausblenden, enger Vergleich bis 0,55 s, danach Neuaufnahme |
+| Status | Implementiert | Fehlendes, verdecktes, unsicheres oder mehrdeutiges Ziel unterscheiden |
+| Rahmen | Implementiert für optionale Paketfassung, Windows-Test offen | Anfrage je Sitzung nach Bestätigung. Normaler Installer unterstützt nur die manuelle Alternative ohne Aufnahme |
+| Tutorial und Hilfe | Implementiert | Einstieg, Displays-Tour, Suchhilfe und Tablet-Hilfe |
+
+Nächste Abnahme mit beiden Piloten. Vor allem bei wechselnder Entfernung, Drehung, hellen Lichtflächen, konkurrierenden Markern und verdeckter Schrift prüfen. T80 und lokales Overlay vergleichen. Für die optionale Paketfassung die Windows-Zustimmung, Ablehnung, Rückkehr zum Rahmen und separate MFD-Aufnahme prüfen.
+
+---
+
 # Flight Assist 0.5.45 · 31.12.2026
 
 - **Angenommen** · Auf dem T80 und am zweiten Monitor die 0.5.45 am stehenden Schiff prüfen. Schiffswechsel, Bildverlust, ausgeblendete Messwerte und Berechtigungsentzug testen.

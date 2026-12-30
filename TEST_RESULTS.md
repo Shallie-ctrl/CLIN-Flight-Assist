@@ -1,3 +1,33 @@
+# Flight Assist 0.5.46 · 31.12.2026
+
+## Lokale Regression
+
+- .NET 8 Release unter Linux mit 1.983 erfolgreichen Prüfungen und zwei lokalen Log-Wiedergaben. Enthalten sind der anonymisierte Bildstreifen, helle und dunkle Hintergründe, eine versetzte Raute, zwei mögliche Ziele und fehlende Schrift. Der automatische Test verwendet nur die 80 × 12 Pixel um die obere Zeile. Die zweite Zeile ist künstlich.
+- Vollbildvergleich über den echten .NET-Detektor mit dem privat bereitgestellten 1483 × 854 Bild. Bei sechs zeitversetzten Wiederholungen mit zehn Bildern pro Sekunde lieferte 0.5.45 keinen Treffer. 0.5.46 lieferte ab Bild drei vier Treffer, Mitte bei etwa (745, 488). Es handelt sich um ein wiederholtes Standbild. Kein Nachweis der Bewegung im Spiel.
+- 17 erfolgreiche Vollbildprüfungen einschließlich Original, Verlust, zweitem Marker, seitlichem Versatz, zehn Skalierungen von 1024 bis 3840 Pixel Breite und drei Helligkeits- bzw. Kontrastvarianten. Reproduzierbar mit Python und Pillow nach Release-Build der Tests durch `python tools/DisplayCheck/compact_hangar.py <privates-Original.webp>`. Das Original bleibt außerhalb des Repositorys.
+- Vergleich der grünen Testbeschriftungen mit 0.5.45 in sechs Bildschirmgrößen von 960 × 540 bis 3840 × 2160. Der erste Versuch übernahm nach drei leeren Bildern einen neuen Marker zu früh. Nach der Korrektur sind die vollständigen Ausgaben der beiden Versionen identisch. Drei fehlende Bilder erzwingen eine neue Bestätigung. Zusätzlich drei Größen blauer und sechs Größen deutscher Testbeschriftungen samt Ablenkungen.
+- 338 erfolgreiche Browserprüfpunkte in 14 Gruppen mit Chromium und simulierten Daten. Keine echte Spielsteuerung. Die manuelle WebView2-Vorschau behält die bisherige Suche.
+- Reguläre und separate Win64-Testfassung sowie die ausführbare Variante für den optionalen MSIX-Build kompiliert. Für den regulären und den Test-Build beide Symbolressourcen geprüft. Der Packaging-Schritt mit MakeAppx, die Signatur, Windows-Zustimmung, das tatsächliche Verhalten des Rahmens, der Installer und der Anflug beider Piloten auf PC und Tablet sind offen.
+
+## Browsergruppen
+
+- atlas · 8
+- cockpit · 19
+- commander · 7
+- crew · 13
+- crewlink · 32
+- editor · 30
+- energy · 11
+- flightdeck · 31
+- hangar · 22
+- memory · 10
+- network · 74
+- pages · 24
+- pips · 21
+- tracking · 36
+
+---
+
 # Flight Assist 0.5.45 · 31.12.2026
 
 ## Lokale Prüfung unter Linux

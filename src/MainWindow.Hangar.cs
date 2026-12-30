@@ -329,6 +329,7 @@ public partial class MainWindow
         trackingActions.IsVisibleChanged+=(_,_)=>enableWidgets.Visibility=hideAll?Visibility.Visible:Visibility.Collapsed;
         widgetMenu.CheckedChanged+=(_,_)=>enableWidgets.Visibility=hideAll?Visibility.Visible:Visibility.Collapsed;
         main.Children.Add(autoInfo);
+        CaptureBorderOptions(main);
         main.Children.Add(trackingState);
         Info23(main,"Einmal „Hangar automatisch verfolgen“ aktivieren und speichern. Die Automatik sucht im HUD nach „HANGAR“, auch in blauen XL-Markern. Der Spielername wird nicht gelesen. Markierung und Tor selbst prüfen. Die App wertet danach das aktive Star-Citizen-Fenster lokal aus, auch nach einem Neustart. Keine Bilder werden gespeichert. Beim Fensterwechsel pausiert sie. „Zielverfolgung öffnen“ ist nur für Vorschau und manuelle Auswahl nötig.");
         main.Children.Add(hangarNote);main.Children.Add(hangarStatus);

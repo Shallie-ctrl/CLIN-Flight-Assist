@@ -1,3 +1,12 @@
+# Flight Assist 0.5.46 · 31.12.2026
+
+- Nur die automatische Windows-Suche hat die ergänzende Erkennung. Ein Symbol ohne lesbare Schrift liefert absichtlich keine Peilung. Das Ergebnis kann bei ungewöhnlichen HUD-Skalierungen, Sprachen und Perspektiven abweichen. Ein Standbild ersetzt keine reale Anflugsequenz.
+- Das Spiel liefert hier keine geprüfte Torposition oder Hindernisfreigabe. Die optische Führung kann ein fremdes Tor erfassen.
+- Normales Setup und ZIP haben keine MSIX-Paketberechtigung. Der Windows-Rahmen bleibt dort bei aktiver automatischer Aufnahme sichtbar. In der separaten Paketvariante hängen Freigabe und Sichtbarkeit von Windows und anderen laufenden Aufnahmen ab. Paketierung, Signatur und Start unter Windows sind offen.
+- Ein Testprofil kann eine erneute Kopplung des Tablets erfordern. Bestehende reguläre Profile und der Mietserver bleiben unberührt.
+
+---
+
 # Flight Assist 0.5.45 · 31.12.2026
 
 - Die Gesamtleiste im Messbetrieb enthält nur abgelesene Werte. Das SDK liefert keine vollständige Pip-Bilanz. „Soll frei“ beruht ausschließlich auf deinen Eingaben. Die gemeldete Aktionsliste der bisherigen Galaxy-Sitzung enthält keine zusätzlichen Pip-Schritte.

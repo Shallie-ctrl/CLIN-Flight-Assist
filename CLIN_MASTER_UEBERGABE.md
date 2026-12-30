@@ -1,3 +1,17 @@
+# Flight Assist 0.5.46 · 31.12.2026
+
+## Übergabe
+
+Grundlage ist das Quellarchiv 0.5.45. Am eigenen PC funktionierte die bisherige Erkennung. Beim zweiten Piloten fehlte der Korridor trotz sichtbarer XL-Beschriftung. Die alte und die neue Suche wurden mit demselben lokalen Eingabebild geprüft.
+
+Die bisherige automatische Suche hat Vorrang. Bleibt ein Treffer aus, prüft die PC-App kompakte deutsche HUD-Marker im aktiven Spielfenster. Dabei helfen lokaler Kontrast, die Form von HANGAR VON und entweder eine zweite Zeile oder ein zentriertes Rautensymbol. Die automatische Suche liest keine Spielernamen. Die Zuordnung zum eigenen Tor bleibt eine Sichtprüfung.
+
+Der neue Pfad betrifft die automatische Windows-Fensteraufnahme. Die bisherige manuelle WebView2-Vorschau behält ihren eigenen Detektor. Keine neuen Netzwerkfreigaben, SDK-Aktionen oder Serveränderungen. Die optische Peilung ist keine automatische Flugsteuerung. Die Testkopie verwendet Desktop0546T1.
+
+Nächster Schritt ist der Vergleich beider Cockpits mit den bisherigen Profilen und mit dem Tablet. Die Windows-Paketberechtigung ist separat zu prüfen. Auslieferung, Tag und GitHub-Release stehen aus.
+
+---
+
 # Flight Assist 0.5.45 · 31.12.2026
 
 ## Arbeitsstand

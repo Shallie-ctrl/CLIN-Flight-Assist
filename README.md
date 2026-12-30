@@ -1,3 +1,23 @@
+# Flight Assist 0.5.46 · 31.12.2026
+
+Die bisherige automatische Suche hat Vorrang. Bleibt ein Treffer aus, prüft die PC-App kompakte deutsche HUD-Marker im aktiven Spielfenster. Dabei helfen lokaler Kontrast, die Form von HANGAR VON und entweder eine zweite Zeile oder ein zentriertes Rautensymbol. Die automatische Suche liest keine Spielernamen. Die Zuordnung zum eigenen Tor bleibt eine Sichtprüfung.
+
+## Hangar Assist im Cockpit und auf dem Tablet
+
+1. Unter Hangar Assist die Optionen „Hangar Assist aktiv“, „Hangar automatisch verfolgen“ und „Cockpit-Overlay“ einschalten. Änderungen speichern. Bei Bedarf „Auf Displays umschalten“ aktivieren. Vorhandene Einstellungen können bleiben.
+
+2. Im Pilotensitz abheben, den Blick gerade halten und das Spielfenster im Vordergrund lassen. Die manuelle Vorschau schließen. Die Automatik verwendet die Größe des Spielfensters auf dem PC. Die Auflösung des Tablets spielt dabei keine Rolle.
+
+3. Bei „Kein Ziel“ die Hangarschrift vollständig ins Bild bringen. Bei „Schrift unsicher“ die Sicht auf den Marker verbessern. Bei mehreren Zielen den eigenen Marker einzeln anvisieren. Drei bestätigte Bilder ergeben die erste Peilung. Auf der Landeseite bleiben Tempo und Bremsweg auch ohne optischen Treffer sichtbar, sofern die Flugdaten vorliegen.
+
+4. Bei „Ziel verdeckt“ verschwindet die Richtung sofort. Die Automatik prüft kurz die bisherige Position. Bei längeren Lücken beginnt sie erneut. Der Korridor zeigt die geschätzte Sichtlinie. Zuweisung, Toröffnung und Hindernisse selbst prüfen.
+
+5. Der gelbe Windows-Rahmen zeigt die Aufnahme an. Für die manuelle Alternative unter „04 Tastatur und Joystick“ eine freie Taste für „Markieren“ vergeben und speichern. „Ohne Aufnahme peilen“ anklicken. Das pausiert die automatische Aufnahme, schließt die Vorschau und beendet auch das MFD-Lesen. Im Flug mit gültigem Kompasskurs Tor mittig anvisieren und die belegte Taste drücken. Bei Versatz neu peilen. Über „Automatik fortsetzen“ zurückkehren. MFD-Lesen bei Bedarf separat aktivieren.
+
+6. Nur die optionale Windows-Paketfassung bietet „Rahmen ausblenden anfragen“. Dafür ist eine Windows-Zustimmung erforderlich. Andere Aufnahmen können den Rand weiter erzwingen. Die normale ZIP und das reguläre Setup behalten bei aktiver Aufnahme den Windows-Rahmen.
+
+---
+
 # Flight Assist 0.5.45 · 31.12.2026
 
 Energieverwaltung und Flight Deck

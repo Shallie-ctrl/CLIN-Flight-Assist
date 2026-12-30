@@ -5,7 +5,7 @@ using System.Linq;
 namespace Clin.FlightAssist;
 
 // BGRA counterpart of the manual preview detector. No external OCR or browser is needed.
-internal sealed class AutoHangarFinder
+internal sealed partial class AutoHangarFinder
 {
     // The two normalized HANGAR templates match those used by Displays/Tracker.html.
     static readonly double[] Word=Filter("454464577547756668986336752589855667768a967aa8989a987459a738a898789988aba88bbaa99989957ab969a8998aaaaaabba9baabaaa89a79bbb79bab7789abbbbbbbaa9ba9a9aa8bb9a8a9797668aaa8679a98997789a9897577863665556763245666753345543343323212265334432346764322111111333210000"),Printed=Filter("b339626c525b53954aca4228b428ccb6b339628b725c83958a698339b528969ab43a6398835ba496a52442498728725bcbbc649593599696a435535969389699c87b65a7a4596996a45bb37a7a38bbb5b33967bab6594aa6a535a49bab5875a5b3396963785938c58a68a4a539787398b3397a425a6936c54aca55a32789726b");
@@ -32,17 +32,21 @@ internal sealed class AutoHangarFinder
     readonly List<HudLabel> hits=new();
     HudLabel? prior;
     double last=-1,seen=-1,vx,vy;
-    int count;
+    int count,misses;
     internal string Status {get;private set;}="Suche Hangarschrift";
     bool enhanced;
     int passStart;
-    void Reset(){prior=null;vx=vy=count=0;}
+    void Reset(){prior=null;vx=vy=count=misses=0;}
     internal HudLabel? Track(double t,IReadOnlyList<HudLabel> candidates)
     {
-        Status="Suche Hangarschrift";
+        Status=limited?"Zu viele Details · Blick eingrenzen":possible?"Schrift unsicher · näher heran":"Kein Ziel · HANGAR im Blick halten";
         if(!double.IsFinite(t)||t<0){Reset();return null;}
         if(t==last)return null;
-        if(t<last||t-seen>.28)Reset();
+        // Hide guidance immediately on a miss. Keep only the identity for a
+        // narrow reacquisition window, never a predicted bearing.
+        double gap=t-seen;
+        bool reacquire=count==3&&gap>.28&&gap<=.55&&t>=last;
+        if(t<last||gap>.28&&!reacquire)Reset();
         last=t;
         double dt=t-seen;
         bool locked=count>=3;
@@ -52,19 +56,32 @@ internal sealed class AutoHangarFinder
             if(!c.Valid||c.Score<(locked?.50:.52))continue;
             if(prior is {} old)
             {
+                if(reacquire&&(c.Score<.58||Math.Abs(c.X-old.X)>.025||
+                   Math.Abs(c.CenterY-old.CenterY)>.025||Math.Abs(c.Width-old.Width)>old.Width*.08||
+                   Math.Abs(c.Height-old.Height)>old.Height*.15))continue;
                 double dx=c.X-old.X-vx*dt,dy=c.CenterY-old.CenterY-vy*dt;
                 if(Math.Abs(c.Height-old.Height)>=old.Height*.65||Math.Abs(c.Width-old.Width)>=old.Width*.55||
-                   Math.Sqrt(dx*dx+dy*dy)>=Math.Min(.16,.035+.65*dt))continue;
+                   !reacquire&&Math.Sqrt(dx*dx+dy*dy)>=Math.Min(.16,.035+.65*dt))continue;
             }
             if(best==null||best.Value.Score<c.Score)best=c;
         }
-        if(best is not {} hit){if(!locked)Reset();return null;}
+        if(best is not {} hit){
+            if(!locked)Reset();
+            else{
+                if(++misses>=3||limited)Reset();
+                Status="Ziel verdeckt · neu erfassen";
+            }
+            return null;
+        }
         foreach(var c in candidates)
         {
             double dx=c.X-hit.X,dy=c.CenterY-hit.CenterY;
-            if(c.Valid&&c.Score>=.50&&hit.Score-c.Score<.08&&dx*dx+dy*dy>.035*.035){Reset();Status="Mehrere mögliche Ziele";return null;}
+            if(c.Valid&&c.Score>=.50&&(compact||hit.Score-c.Score<.08)&&dx*dx+dy*dy>.035*.035){Reset();Status="Mehrere mögliche Ziele";return null;}
         }
-        if(prior is {} prev&&dt>0)
+        if(reacquire){
+            count=1;vx=vy=0;
+        }
+        else if(prior is {} prev&&dt>0)
         {
             double dx=hit.X-prev.X,dy=hit.CenterY-prev.CenterY;
             vx=Math.Clamp(.65*vx+.35*dx/dt,-.7,.7);
@@ -72,8 +89,8 @@ internal sealed class AutoHangarFinder
             if(locked)hit=hit with{X=hit.X-.22*dx,CenterY=hit.CenterY-.22*dy,Y=hit.Y-.22*dy};
         }
         if(!hit.Valid){Reset();return null;}
-        prior=hit;seen=t;count=Math.Min(3,count+1);
-        Status=count<3?"Schrift prüfen · "+count+"/3":enhanced?"Erfasst · Kontrast":"Hangarschrift erfasst";
+        prior=hit;seen=t;misses=0;count=Math.Min(3,count+1);
+        Status=reacquire?"Ziel erneut prüfen · 2/3":count<3?"Schrift prüfen · "+count+"/3":compact?"Erfasst · HUD-Marker":enhanced?"Erfasst · Kontrast":"Hangarschrift erfasst";
         return count==3?hit:null;
     }
 
@@ -350,7 +367,7 @@ internal sealed class AutoHangarFinder
     {
         if(width<160||height<120||stride<width||left<0||left>stride-width||top<0||
            (long)top+height>p.Length/4/stride||!(offset is >=0 and <=4)){Reset();return null;}
-        hits.Clear();passStart=0;
+        hits.Clear();passStart=0;compact=limited=possible=false;
         GreenLines(p,stride,left,top,width,height,offset,1);
         GermanLines(p,stride,left,top,width,height,offset,1);
         // Faint HUD labels. Scale intensity, tint differences and squared energy
@@ -367,6 +384,10 @@ internal sealed class AutoHangarFinder
                 double dx=hits[j].X-candidate.X,dy=hits[j].CenterY-candidate.CenterY;
                 if(dx*dx+dy*dy<=.035*.035){hits.RemoveAt(i);break;}
             }
+        }
+        if(!hits.Exists(c=>c.Valid&&c.Score>=(count>=3?.50:.52))){
+            hits.Clear();
+            Compact(p,stride,left,top,width,height,offset);
         }
         return Track(stamp,hits);
     }

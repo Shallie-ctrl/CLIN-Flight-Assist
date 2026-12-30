@@ -2,6 +2,8 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework Condition="'$(FlightAssistMsix)' == 'true'">net8.0-windows10.0.22621.0</TargetFramework>
+    <SupportedOSPlatformVersion Condition="'$(FlightAssistMsix)' == 'true'">10.0.20348.0</SupportedOSPlatformVersion>
     <UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable><ImplicitUsings>disable</ImplicitUsings>
     <AssemblyName>CLIN.FlightAssist</AssemblyName>
@@ -11,7 +13,7 @@
     <AssemblyName Condition="'$(FlightAssistTrial)' == 'true'">FlightAssist</AssemblyName>
     <DefineConstants Condition="'$(FlightAssistTrial)' == 'true'">$(DefineConstants);CLIN_DESKTOP_TRIAL</DefineConstants>
     <RootNamespace>Clin.FlightAssist</RootNamespace>
-    <Version>0.5.45</Version>
+    <Version>0.5.46</Version>
   <ApplicationIcon>FlightAssist.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>

@@ -86,7 +86,7 @@ public partial class MainWindow
         {
             if(now<nextCapture){autoInfo.Text=captureProblem;return null;}
             ReleaseMeterWindow();
-            autoCapture=new(game,pid,b.Right,b.Bottom,hangarOptions.AutoOffset/100d);
+            autoCapture=new(game,pid,b.Right,b.Bottom,hangarOptions.AutoOffset/100d,omitBorder:omitHangarBorder);
             tray.Text="Flight Assist · Automatische Hangarsuche aktiv";
             SetTrackingInterval();
         }
@@ -97,7 +97,7 @@ public partial class MainWindow
             autoCapture.Matches(game,b.Right,b.Bottom));
         detectionText=autoLabel.HasValue||result.Label==null&&Stopwatch.GetElapsedTime(result.Timestamp).TotalSeconds<.4?
             result.Status:"Warte auf aktuelles Bild";
-        autoInfo.Text="Automatik · "+detectionText;
+        autoInfo.Text="Automatik · "+detectionText+(autoCapture.BorderRejected?" · Windows behält den Rahmen":"");
         if(autoLabel is not {} a)return null;
         return Aim.FromImage(a.X,a.Y,(double)b.Right/b.Bottom,hangarOptions.Fov,null);
     }

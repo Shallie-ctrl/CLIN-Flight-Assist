@@ -1,3 +1,11 @@
+# Flight Assist 0.5.46 · 31.12.2026
+
+## Reguläre Veröffentlichung
+
+Im bestehenden Projekt auf main prüfen, nur die beabsichtigten Änderungen committen und DEPLOY.cmd aufrufen. Nach Bestätigung wird zuerst main gebaut. Der erfolgreiche main-Build erlaubt erst den Tag v0.5.46. Erst der anschließende erfolgreiche Tag-Lauf veröffentlicht das Update. Die optionale MSIX-Variante bleibt außerhalb des Workflows. Der private Screenshot gehört nicht ins Repository.
+
+---
+
 # Flight Assist 0.5.38 · 30.12.2026
 
 ## Veröffentlichen

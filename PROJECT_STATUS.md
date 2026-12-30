@@ -1,3 +1,20 @@
+# Flight Assist 0.5.46 · 31.12.2026
+
+| Bereich | Status | Verhalten |
+| --- | --- | --- |
+| Kleine deutsche Beschriftung | Implementiert | Zusatzprüfung nach der bisherigen Suche |
+| Helle Tore und dunkle Umgebung | Implementiert | Lokaler Helligkeitsvergleich, normierte Schriftprobe |
+| Auflösung | Implementiert | Anpassung an die Größe des aufgenommenen Spielbereichs |
+| Zusatzmarker | Implementiert | Zweite Zeile oder Rautenform stützen die Schrift |
+| Verdeckung | Implementiert | Sofort ausblenden, enger Vergleich bis 0,55 s, danach Neuaufnahme |
+| Status | Implementiert | Fehlendes, verdecktes, unsicheres oder mehrdeutiges Ziel unterscheiden |
+| Rahmen | Implementiert für optionale Paketfassung, Windows-Test offen | Anfrage je Sitzung nach Bestätigung. Normaler Installer unterstützt nur die manuelle Alternative ohne Aufnahme |
+| Tutorial und Hilfe | Implementiert | Einstieg, Displays-Tour, Suchhilfe und Tablet-Hilfe |
+
+Die Abnahme im laufenden Spiel und auf dem Tablet steht aus. Der Mietserver bleibt unverändert.
+
+---
+
 # Flight Assist 0.5.45 · 31.12.2026
 
 ## Energie und Schalter

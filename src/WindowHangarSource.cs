@@ -75,17 +75,17 @@ internal sealed class WindowHangarSource : IDisposable
     internal volatile Measurement? Measured;
     readonly bool pipsOnly;
     internal volatile string? Error;
-    internal volatile bool Denied;
+    internal volatile bool Denied,BorderRejected;
     internal bool Finished=>worker.IsCompleted;
     internal bool Matches(IntPtr window,int w,int h)=>window==hwnd&&w==width&&h==height&&StillFront();
     bool StillFront()=>hwnd!=IntPtr.Zero&&GetForegroundWindow()==hwnd&&!IsIconic(hwnd)&&
         GetWindowThreadProcessId(hwnd,out var id)!=0&&id==process;
-    internal WindowHangarSource(IntPtr window,uint pid,int w,int h,double offset,bool pipsOnly=false)
+    internal WindowHangarSource(IntPtr window,uint pid,int w,int h,double offset,bool pipsOnly=false,bool omitBorder=false)
     {
         this.pipsOnly=pipsOnly;
         hwnd=window;process=pid;width=w;height=h;
         var token=stop.Token;
-        worker=Task.Run(()=>Run(offset,token));
+        worker=Task.Run(()=>Run(offset,token,omitBorder));
     }
     int disposed;
     public void Dispose()
@@ -94,7 +94,7 @@ internal sealed class WindowHangarSource : IDisposable
         ReadPips=null;Measured=null;stop.Cancel();
         _=worker.ContinueWith(_=>stop.Dispose(),TaskScheduler.Default);
     }
-    async Task Run(double offset,CancellationToken cancel)
+    async Task Run(double offset,CancellationToken cancel,bool omitBorder)
     {
         byte[]? pixels=null;
         try
@@ -112,6 +112,14 @@ internal sealed class WindowHangarSource : IDisposable
             using var pool=Direct3D11CaptureFramePool.CreateFreeThreaded(device,DirectXPixelFormat.B8G8R8A8UIntNormalized,2,size);
             using var session=pool.CreateCaptureSession(item);
             session.IsCursorCaptureEnabled=false;
+#if WINDOWS10_0_22621_0_OR_GREATER
+            if(omitBorder&&!pipsOnly&&OperatingSystem.IsWindowsVersionAtLeast(10,0,20348)){
+                try{session.IsBorderRequired=false;BorderRejected=session.IsBorderRequired;}
+                catch(Exception){BorderRejected=true;}
+            }
+#else
+            BorderRejected=omitBorder;
+#endif
             if(cancel.IsCancellationRequested||!StillFront())return;
             session.StartCapture();
             var finder=pipsOnly?null:new AutoHangarFinder();

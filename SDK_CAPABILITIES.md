@@ -1,3 +1,13 @@
+# Flight Assist 0.5.46 · 31.12.2026
+
+## Lokale Fensteraufnahme
+
+Die Zusatzprüfung nutzt ausschließlich BGRA-Bilder des bereits freigegebenen aktiven Star-Citizen-Fensters. Keine zusätzliche Spiel-API, keine Eingabe und keine Speicherung der Bilder. Der Desktop- und Tablet-Feed erhält die Peilung über den vorhandenen Datenweg. Ein Zielverlust liefert keine extrapolierte Richtung.
+
+Das optische Verfahren benötigt keine Berechtigung für Game Telemetry Actions. Die gelbe Fenstermarkierung steuert Windows. Das optionale Build-Profil FlightAssistMsix verwendet die Berechtigung graphicsCaptureWithoutBorder und GraphicsCaptureAccess.RequestAccessAsync mit Borderless. Nur nach Zustimmung setzt die Hangar-Sitzung IsBorderRequired auf false. Keine Änderung der separaten MFD-Sitzung. Siehe tools/Borderless/README.md und die dort verlinkte Microsoft-Dokumentation.
+
+---
+
 # Flight Assist 0.5.45 · 31.12.2026
 
 ## Daten und einzelne Aktionen
