@@ -10,6 +10,14 @@ internal static class DisplayIdentityTests
         byte[] bundle=DisplayIdentity.Create(address);
         try{
             using var serverCert=DisplayIdentity.Open(bundle,address,out var bytes);
+            bool publicRejected=false;
+            try{using var noKey=DisplayIdentity.Open(bytes,address,out _);}
+            catch(Exception e) when(e is InvalidDataException or CryptographicException){publicRejected=true;}
+            check(publicRejected,"TLS public CA cannot serve as server bundle");
+            using(var fresh=DisplayIdentity.Open(bundle,address,out var freshRoot)){
+                check(freshRoot.SequenceEqual(bytes),"TLS original PFX preserves root");
+                check(fresh.RawData.SequenceEqual(serverCert.RawData),"TLS original PFX preserves leaf");
+            }
             using var root=new X509Certificate2(bytes);
             check(!root.HasPrivateKey&&serverCert.HasPrivateKey&&root.Subject!=serverCert.Subject,"iPad exports public issuer only");
             check(X509Certificate2.GetCertContentType(bytes)==X509ContentType.Cert,"iPad DER format");
@@ -41,14 +49,20 @@ internal static class DisplayIdentityTests
             using var wrong=DisplayAccess.Certificate(address);
             using var chain=new X509Chain{ChainPolicy=DisplayIdentity.Policy(wrong)};
             check(!chain.Build(serverCert),"iPad unrelated root rejected");
-            var access=new DisplayAccess("[]",_=>{});
-            await using var server=new DisplayServer(access,new DisplayFeed());
-            await server.Start(address,0,again);
-            using var handler=new SocketsHttpHandler{UseProxy=false};
-            handler.SslOptions.CertificateChainPolicy=DisplayIdentity.Policy(root);
-            using var client=new HttpClient(handler){Timeout=TimeSpan.FromSeconds(8)};
-            check((await client.GetStringAsync(server.Origin+"/")).Contains("Flight Assist"),"iPad loopback HTTPS with custom trust and IP validation");
-            check((await client.GetStringAsync(server.Origin+"/events")).Contains("event: revoked"),"iPad trust never grants pairing");
+            await Probe(again,root,"first");
+            using var reopened=DisplayIdentity.Open(bundle,address,out _);
+            await Probe(reopened,root,"restart");
+            async Task Probe(X509Certificate2 credential,X509Certificate2 issuer,string phase)
+            {
+                var access=new DisplayAccess("[]",_=>{});
+                await using var server=new DisplayServer(access,new DisplayFeed());
+                await server.Start(address,0,credential);
+                using var handler=new SocketsHttpHandler{UseProxy=false};
+                handler.SslOptions.CertificateChainPolicy=DisplayIdentity.Policy(issuer);
+                using var client=new HttpClient(handler){Timeout=TimeSpan.FromSeconds(8)};
+                check((await client.GetStringAsync(server.Origin+"/")).Contains("Flight Assist"),"Tablet HTTPS with custom trust and IP validation · "+phase);
+                check((await client.GetStringAsync(server.Origin+"/events")).Contains("event: revoked"),"Tablet trust never grants pairing · "+phase);
+            }
         }finally{CryptographicOperations.ZeroMemory(bundle);}
     }
 }

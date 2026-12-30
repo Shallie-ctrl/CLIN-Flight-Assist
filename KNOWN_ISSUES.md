@@ -1,3 +1,9 @@
+# Flight Assist 0.5.38 · 30.12.2026
+
+Die konkrete Exportoperation aus 0.5.37 ist entfernt. Der frühere TLS-Abbruch aus 0.5.36 bleibt bis zum echten Windows-Lauf offen. Die lokale Prüfung verwendet Linux und PowerShell 7. Der Windows-Schlüsselspeicher, cmd.exe, das interaktive Setup und eine echte Veröffentlichung konnten hier nicht ausgeführt werden. Die Warteprüfung benötigt Zugriff über gh auf GitHub Actions. Bei fehlendem Zugriff bleibt der bereits übertragene main-Commit erhalten.
+
+---
+
 # Flight Assist 0.5.37 · 30.12.2026
 
 Der genaue Grund für das unerwartete TLS-Verbindungsende unter Windows ist noch unbestätigt. Bei Wiederholung die Kestrel-Https-Diagnose in Run tests auswerten.

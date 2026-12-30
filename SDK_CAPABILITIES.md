@@ -1,3 +1,9 @@
+# Flight Assist 0.5.38 · 30.12.2026
+
+Keine neuen SDK-Befehle oder Berechtigungen. Die Änderungen betreffen den HTTPS-Schlüsselladevorgang auf dem PC und die Reihenfolge der Release-Schritte. Der Export für Android und iPad enthält weiterhin ausschließlich das öffentliche Stammzertifikat.
+
+---
+
 # Flight Assist 0.5.37 · 30.12.2026
 
 Keine neuen SDK-Aufrufe oder Spielrechte. Änderungen betreffen den lokalen HTTPS-Server und den Windows-Installer.

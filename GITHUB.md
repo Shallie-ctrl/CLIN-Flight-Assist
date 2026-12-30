@@ -1,3 +1,15 @@
+# Flight Assist 0.5.38 · 30.12.2026
+
+## Veröffentlichen
+
+1. Im bestehenden Projektordner auf main die Änderungen prüfen und committen. Eine vorhandene v0.5.36 oder v0.5.37 stehen lassen. Die LF/CRLF-Hinweise betreffen die Zeilenenden.
+2. DEPLOY.cmd starten und die Veröffentlichung bestätigen. Das Skript pusht zunächst main. Das Fenster offen lassen. Die vorhandene GitHub CLI muss am Repository angemeldet sein und die Actions-Läufe lesen können.
+3. Das Skript wartet auf den Windows-Workflow build.yml für den gepushten Commit. Nur bei erfolgreichem Abschluss und weiterhin übereinstimmendem main wird der geprüfte Commit mit v0.5.38 markiert. Der anschließende Lauf für den Tag erstellt das Release. Erst nach dessen Erfolg ist das Update verfügbar.
+4. Bei einem fehlgeschlagenen main-Lauf entsteht kein neuer Tag. Unter Actions den roten Schritt prüfen, korrigieren, committen und DEPLOY.cmd erneut starten. Bei abgebrochener Abfrage nach Prüfung der gh-Anmeldung oder bei Zeitüberschreitung kann das Skript für denselben erfolgreichen main-Commit erneut gestartet werden, solange kein Tag existiert. Nach 18 Abfragen ohne passenden Lauf oder spätestens etwa 20 Minuten endet der Wartevorgang.
+5. Die Auswahl des Zielordners bleibt im manuell gestarteten Installer verfügbar. Automatische Updates verwenden den registrierten Installationsort.
+
+---
+
 # CLIN Flight Assist 0.5.8 · Desktop T1 · 20.12.2026
 
 Lokaler Teststand auf Grundlage von 0.5.7 Desktop T2.3. Dieser Eintrag hat Vorrang vor den historischen Abschnitten. Keine Veröffentlichung oder Windows-Abnahme. Alle übrigen angenommenen Aufgaben bleiben gültig.

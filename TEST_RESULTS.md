@@ -1,3 +1,14 @@
+# Flight Assist 0.5.38 · 30.12.2026
+
+- 1.349 .NET-Prüfungen im Release-Modus unter Linux bestanden. Darunter der erneute PFX-Import, Ablehnung einer reinen öffentlichen Zertifikatsdatei, unabhängige Schlüsselverwendung, zwei lokale HTTPS-Starts und der Zugriff ohne Kopplung. Beide Verbindungen verwendeten in diesem Test TLS 1.3.
+- Das reguläre selbständige Windows-x64-Paket wurde unter Linux gebaut. Die eingebetteten HTML-Dateien, Versionszuordnung und beiden Icons wurden geprüft. Der Versionsschritt aus build.yml wurde mit einem simulierten Tag v0.5.38 unter PowerShell ausgeführt. Die Installerquelle enthält die Ordnerwahl und die passende Startdatei.
+- tests/DeploymentGate.Tests.ps1 prüft die PowerShell-Abfrage aus DEPLOY.cmd mit simulierten Git- und GitHub-Antworten. Zwölf Fälle bestanden. Geprüft sind direkter Erfolg, Wartestatus, verzögerter Start, Fehler, Abbruch, falsche Commit-ID, falscher Branch, falsches Ereignis, geänderter Stand, CLI-Fehler, fehlende Läufe und eine simulierte Unterbrechung der Wartezeit. Keine echten Pushes oder Tags.
+- Patch auf eine frische Kopie von 0.5.37 anwenden und die Dateien bytegenau mit dem Quellpaket vergleichen. Die Paketprüfung erfolgt vor Auslieferung.
+
+Die konkrete Exportoperation aus 0.5.37 ist entfernt. Der frühere TLS-Abbruch aus 0.5.36 bleibt bis zum echten Windows-Lauf offen. Die lokale Prüfung verwendet Linux und PowerShell 7. Der Windows-Schlüsselspeicher, cmd.exe, das interaktive Setup und eine echte Veröffentlichung konnten hier nicht ausgeführt werden.
+
+---
+
 # Flight Assist 0.5.37 · 30.12.2026
 
 1.344 .NET-Prüfungen unter Linux bestanden, einschließlich erneutem Import, Freigabe einer weiteren Kopie, Signaturprüfung beider Schlüssel und echtem HTTPS-Aufruf mit eigener Vertrauenskette. Reguläres Windows-x64-Paket mit .NET 8 erstellt. Version, Ordneroptionen und Updateparameter statisch geprüft. Der Windows-Runner, die Installer-Oberfläche und die Veröffentlichung sind noch offen.

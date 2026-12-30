@@ -1,3 +1,11 @@
+# Flight Assist 0.5.38 · 30.12.2026
+
+- Den von Windows zurückgewiesenen erneuten Schlüsselexport entfernt.
+- Lokalen HTTPS-Test um Serverneustart und Identitätsvergleich ergänzt.
+- Vor dem Release-Tag den Windows-Build auf main automatisch prüfen. Bestehende Ordnerwahl beibehalten.
+
+---
+
 # Flight Assist 0.5.37 · 30.12.2026
 
 - HTTPS-Schlüssel für den lokalen Displayserver getrennt geladen. Zusätzliche Tests und TLS-Diagnose für GitHub Actions.

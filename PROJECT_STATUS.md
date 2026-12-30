@@ -1,3 +1,13 @@
+# Flight Assist 0.5.38 · 30.12.2026
+
+- Implementiert · Direkter Import des geprüften PFX für den HTTPS-Server. Prüfungen beim Erststart und Neustart.
+- Implementiert · DEPLOY.cmd wartet auf den erfolgreichen main-Build vor der Tag-Erstellung.
+- In Entwicklung · Endabnahme unter Windows und auf dem Android-T80.
+
+Die konkrete Exportoperation aus 0.5.37 ist entfernt. Der frühere TLS-Abbruch aus 0.5.36 bleibt bis zum echten Windows-Lauf offen. Die lokale Prüfung verwendet Linux und PowerShell 7. Der Windows-Schlüsselspeicher, cmd.exe, das interaktive Setup und eine echte Veröffentlichung konnten hier nicht ausgeführt werden.
+
+---
+
 # Flight Assist 0.5.37 · 30.12.2026
 
 HTTPS-Korrektur und Ordnerwahl · Implementiert. Windows-Abnahme offen.

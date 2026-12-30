@@ -1,3 +1,9 @@
+# Flight Assist 0.5.38 · 30.12.2026
+
+Beim nächsten main-Lauf in Run tests den Serverstart und den zweiten HTTPS-Verbindungsaufbau kontrollieren. Danach Installerbau, Release, Ordnerwahl sowie Update aus 0.5.32 auf dem PC prüfen. Bei einem erneuten TLS-Fehler den Kestrel-Abschnitt direkt vor der Ausnahme auswerten.
+
+---
+
 # Flight Assist 0.5.37 · 30.12.2026
 
 Im Windows-Workflow den HTTPS-Test und die Erstellung des Installers prüfen. Erstinstallation und erneute Installation auf D: testen. Nach einem Update den registrierten Pfad sowie das Benutzerprofil kontrollieren.

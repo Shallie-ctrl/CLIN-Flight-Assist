@@ -54,10 +54,12 @@ internal static class DisplayIdentity
     }
     internal static X509Certificate2 Open(byte[] bundle,IPAddress ip,out byte[] publicDer)
     {
+        // Inspect the existing PFX without installing a CA or exporting a key.
+        // Complete and dispose this validation pass before opening the TLS credential.
         var certs=new X509Certificate2Collection();
-        certs.Import(bundle,(string?)null,X509KeyStorageFlags.EphemeralKeySet|X509KeyStorageFlags.Exportable);
-
+        byte[] expected;
         try{
+            certs.Import(bundle,(string?)null,X509KeyStorageFlags.EphemeralKeySet);
             if(certs.Count!=2||certs[0].HasPrivateKey==certs[1].HasPrivateKey)throw new InvalidDataException();
             var root=certs[0].HasPrivateKey?certs[1]:certs[0];
             var server=certs[0].HasPrivateKey?certs[0]:certs[1];
@@ -68,24 +70,20 @@ internal static class DisplayIdentity
                 ||server.Extensions["2.5.29.19"] is not X509BasicConstraintsExtension{CertificateAuthority:false}
                 ||!server.MatchesHostname(ip.ToString(),false,false)||!chain.Build(server)||chain.ChainElements.Count!=2)
                 throw new InvalidDataException("Zertifikat und Heimnetzadresse stimmen nicht überein.");
+            if(!chain.ChainElements[1].Certificate.RawData.AsSpan().SequenceEqual(root.RawData))
+                throw new InvalidDataException("Stammzertifikat stimmt nicht überein.");
+            expected=server.RawData;
             publicDer=root.RawData;
-            return ServerIdentity(server,OperatingSystem.IsWindows()?X509KeyStorageFlags.UserKeySet:X509KeyStorageFlags.EphemeralKeySet);
         }finally{foreach(var item in certs)item.Dispose();}
-    }
 
-    // Isolate validation imports from the live Schannel key container. Hand
-    // Kestrel a fresh leaf-only PFX with no persisted issuer or key metadata.
-    internal static X509Certificate2 ServerIdentity(X509Certificate2 leaf,X509KeyStorageFlags storage)
-    {
-        using var source=leaf.GetRSAPrivateKey()??throw new InvalidDataException("Server-Schlüssel fehlt.");
-        using var key=RSA.Create();
-        byte[] raw=source.ExportPkcs8PrivateKey();
-        try{key.ImportPkcs8PrivateKey(raw,out _);}
-        finally{CryptographicOperations.ZeroMemory(raw);}
-        using var cert=new X509Certificate2(leaf.RawData);
-        using var pair=cert.CopyWithPrivateKey(key);
-        byte[] pfx=pair.Export(X509ContentType.Pfx);
-        try{return new X509Certificate2(pfx,(string?)null,storage);}
-        finally{CryptographicOperations.ZeroMemory(pfx);}
+        // Schannel needs a user key. Let the OS import the original PFX directly.
+        // No Exportable flag, no private-key re-export and no permanent key container.
+        var identity=new X509Certificate2(bundle,(string?)null,OperatingSystem.IsWindows()?
+            X509KeyStorageFlags.UserKeySet:X509KeyStorageFlags.EphemeralKeySet);
+        try{
+            if(!identity.HasPrivateKey||!identity.RawData.AsSpan().SequenceEqual(expected))
+                throw new InvalidDataException("Das geladene Serverzertifikat stimmt nicht mit der geprüften Identität überein.");
+            return identity;
+        }catch{identity.Dispose();throw;}
     }
 }
