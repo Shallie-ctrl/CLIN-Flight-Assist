@@ -33,9 +33,13 @@ internal sealed class AutoHangarFinder
     HudLabel? prior;
     double last=-1,seen=-1,vx,vy;
     int count;
+    internal string Status {get;private set;}="Suche Hangarschrift";
+    bool enhanced;
+    int passStart;
     void Reset(){prior=null;vx=vy=count=0;}
     internal HudLabel? Track(double t,IReadOnlyList<HudLabel> candidates)
     {
+        Status="Suche Hangarschrift";
         if(!double.IsFinite(t)||t<0){Reset();return null;}
         if(t==last)return null;
         if(t<last||t-seen>.28)Reset();
@@ -58,7 +62,7 @@ internal sealed class AutoHangarFinder
         foreach(var c in candidates)
         {
             double dx=c.X-hit.X,dy=c.CenterY-hit.CenterY;
-            if(c.Valid&&c.Score>=.50&&hit.Score-c.Score<.08&&dx*dx+dy*dy>.035*.035){Reset();return null;}
+            if(c.Valid&&c.Score>=.50&&hit.Score-c.Score<.08&&dx*dx+dy*dy>.035*.035){Reset();Status="Mehrere mögliche Ziele";return null;}
         }
         if(prior is {} prev&&dt>0)
         {
@@ -69,13 +73,14 @@ internal sealed class AutoHangarFinder
         }
         if(!hit.Valid){Reset();return null;}
         prior=hit;seen=t;count=Math.Min(3,count+1);
+        Status=count<3?"Schrift prüfen · "+count+"/3":enhanced?"Erfasst · Kontrast":"Hangarschrift erfasst";
         return count==3?hit:null;
     }
 
     // Four rows of quantized brightness for "HANGAR VON" only. No player name.
     const string German="b35528628648599634923a9833653859883a393b5753bb39a6975343996492a32594864392c793b79569a5a89875793c7a3b98233875632929ab3b36588989498675b5989483a3338a3575a385c3";
     static readonly double[] GermanMask=Filter(German,39),GermanPrint=Filter("801508409306286800a30a67302504376745707a56626807807800103570914600808260095638912687a271878127597b0a5a0005462700951888016700770471868360258044000b007674511c",39);
-    static double MatchGerman(byte[] p,int stride,int x,int y,int width,int height)
+    static double MatchGerman(byte[] p,int stride,int x,int y,int width,int height,int gain)
     {
         double energy=0,dot=0,print=0;
         for(int j=0,k=0;j<4;j++){
@@ -87,18 +92,123 @@ internal sealed class AutoHangarFinder
             }
             energy-=sum*sum/39;
         }
-        return energy<80000?0:Math.Max(dot,print)/Math.Sqrt(energy);
+        return energy*gain*gain<80000?0:Math.Max(dot,print)/Math.Sqrt(energy);
     }
-    void GermanLines(byte[] p,int stride,int left,int top,int width,int height,double offset)
+    // Match just HANGAR. The comparison region never includes the pilot's name.
+    // The full line supplies the center, so the prefix does not move the aim point.
+    static readonly double[] BlueWord=Filter("d74b938ea46c969aaddd943ae848efebd96b95ada67cb9aaba77645cd958c79bddbe97abb77bcbbbb978967bbb68dacbddbfa9ccda9abddbb97ab89ccd89dce9c96cabedebaaacecba7acabedda9bab7c74abcb89bbb9becbddeecdb8abaa699"),WhiteWord=Filter("e20a603e705e41b24cdc400bc00bedd5e30a607ba05e91b3b727702bb30b628bfbad60a5b25bb4b4c2032068860b95b9e86c62d9d5596ab4c23bb1abba1bbbc1e20a66b699591cd3b826c3c77c3b52c4e20a6a603b6907e24cdc65b00a5b508b");
+    static readonly double[] RegularWord=Filter("c105702e504e20834cbc6007d10bcbc6c105705a904c7084a402600aa40a304be87b7093a2489385b0032039480a6379d65972d7b6474995b029c28a7c1aaac2c10576957a4709c3a401a3b65a4a31a3c1058a300a6703f33cbc7490049a305a");
+    static double WordMatch(byte[] p,int stride,int x,int y,int width,int height,int gain)
+    {
+        double energy=0,blue=0,print=0,regular=0;
+        for(int j=0,k=0;j<6;j++){
+            int i=((y+(2*j+1)*height/12)*stride+x)*4+1;
+            double sum=0;
+            for(int q=0;q<32;q++,k++){
+                int v=p[i+4*((2*q+1)*width/64)];
+                sum+=v;energy+=v*v;blue+=BlueWord[k]*v;print+=WhiteWord[k]*v;regular+=RegularWord[k]*v;
+            }
+            energy-=sum*sum/32;
+        }
+        return energy*gain*gain<65000?0:Math.Max(regular,Math.Max(blue,print))/Math.Sqrt(energy);
+    }
+    // Approximate left edge and width of HANGAR in compact HUD label layouts.
+    static readonly (double Left,double Width)[] WordWindows={
+        (.207,.505),(.134,.55),(.27,.73),(.18,.82),(0,1),(0,.64),(.49,.51),(.407,.593)};
+    void FindWord(byte[] p,int stride,int left,int top,int width,int height,int start,int end,int y,double offset,ref int budget,int gain)
+    {
+        int span=end-start+1,cx=(start+end)/2;
+        // A centered second line or small marker below the word distinguishes HUD labels
+        // from the ATC notification. Discard lines that flow into surrounding prose.
+        int maxH=Math.Min(42,span/4+2),h=1;
+        if(y+maxH>=height)return;
+        for(;h<maxH;h++){
+            int bright=0;
+            for(int col=start;col<=end;col++){
+                int i=((top+y+h)*stride+left+col)*4;
+                if(p[i+1]*gain>=105&&(p[i+1]-p[i])*gain<=10)bright++;
+            }
+            if(bright<span*.15)break;
+        }
+        if(h<4||h==maxH||y+3*h>=height||span<h*4||span>h*15)return;
+        // The very first row may lose the ends of XL or VON to antialiasing.
+        // Recover the horizontal extent from the body of this same line.
+        int a=start,b=end;
+        for(int dir=-1;dir<=1;dir+=2){
+            int edge=dir<0?start:end;
+            for(int d=1;d<=h*4;d++){
+                int x=edge+dir*d;
+                if(x<0||x>=width||x-b>1.22*h||a-x>1.22*h)break;
+                int lit=0;
+                for(int j=1;j<h;j++){
+                    int i=((top+y+j)*stride+left+x)*4;
+                    int g=p[i+1];
+                    if(g*gain>=109&&(g-p[i])*gain<=9&&(p[i+2]-g)*gain<=2)lit++;
+                }
+                if(lit>=Math.Max(2,h/6)){a=Math.Min(a,x);b=Math.Max(b,x);}
+            }
+        }
+        if(b-a+1>h*15)return;
+        start=a;end=b;span=end-start+1;cx=(start+end)/2;
+        int lower=0,centered=0;
+        for(int row=y+h+1;row<=y+3*h;row++){
+            int n=0,mid=0;
+            for(int x=Math.Max(0,cx-2*h);x<=Math.Min(width-1,cx+2*h);x++){
+                int i=((top+row)*stride+left+x)*4;
+                if(p[i+1]*gain>=98&&(p[i+1]-p[i])*gain<=8&&(p[i]-p[i+2])*gain>=9){
+                    n++;
+                    if(Math.Abs(x-cx)<=h*.52)mid++;
+                }
+            }
+            lower=Math.Max(lower,n);
+            if(mid>0)centered++;
+        }
+        if(centered<2||lower<2)return;
+        double best=0;
+        foreach(var window in WordWindows){
+            int nominal=(int)Math.Round(span*window.Width);
+            if(nominal<20||nominal<h*3.9||nominal>h*7.7)continue;
+            int edge=start+(int)Math.Round(span*window.Left);
+            for(int delta=-2;delta<=2;delta++){
+                int tw=nominal+delta;
+                for(int l=Math.Max(0,edge-2);l<=Math.Min(edge+2,width-tw);l++){
+                    for(int t=y-1;t<=y;t++)
+                    for(int th=Math.Max(4,h-1);th<=h+1;th++){
+                        if(--budget<0)return;
+                        best=Math.Max(best,WordMatch(p,stride,left+l,top+t,tw,th,gain));
+                    }
+                }
+            }
+        }
+        if(best<.64)return;
+        bool twoLines=lower>=h*1.1;
+        double center=y+h*(twoLines?1.32:.5);
+        HudLabel label=new((cx+.5)/width,(center+(twoLines?.82:0)*h+offset*h)/height,center/height,
+            (double)span/width,h*(twoLines?2.64:1d)/height,Math.Min(1,best));
+        // Two adjacent scan lines can match the very same word pixels. Prefer the
+        // full line including the size prefix, keeping separate targets independent.
+        for(int i=hits.Count-1;i>=passStart;i--){
+            var other=hits[i];
+            if(label.Score!=other.Score||Math.Abs(label.CenterY-other.CenterY)*height>h*.55||
+                Math.Abs(label.X-other.X)>.22*Math.Max(label.Width,other.Width))continue;
+            if(label.Width>other.Width)hits[i]=label;
+            return;
+        }
+        hits.Add(label);
+    }
+
+    void GermanLines(byte[] p,int stride,int left,int top,int width,int height,double offset,int gain)
     {
         // Use the original pixels even on ultrawide displays. A glyph can be only four rows tall.
-        int gap=Math.Clamp(height/42,22,56),budget=900;
+        // At low contrast, nearby cockpit edges can join the word to the ship display.
+        int gap=gain==1?Math.Clamp(height/42,22,56):Math.Clamp(height/62,14,34);
+        int budget=900,wordBudget=24000;
         for(int y=1;y<height-9;y++){
             int start=-1,end=-1,count=0;
             for(int x=0,i=((top+y)*stride+left)*4;x<=width;x++,i+=4){
                 if(x<width){
                     int g=p[i+1];
-                    if(g>=109&&p[i]>=g-9&&g>=p[i+2]-2){
+                    if(g*gain>=109&&(g-p[i])*gain<=9&&(p[i+2]-g)*gain<=2){
                         if(start<0)start=x;
                         end=x;count++;continue;
                     }
@@ -106,11 +216,13 @@ internal sealed class AutoHangarFinder
                 }
                 if(start<0)continue;
                 int span=end-start+1;
-                if(span>=36&&span<=Math.Min(360,Math.Max(200,height/7))&&count>=span*.285&&count<=span*.86){
+                if(span>=22&&span<=Math.Min(360,Math.Max(200,height/7))&&count>=span*.285&&count<=span*.86){
                     int unit=Math.Max(4,(int)Math.Round(span/11.0));
                     int above=0;
-                    for(int n=start;n<=end;n++)if(p[((top+y-1)*stride+left+n)*4+1]>=112)above++;
-                    if(above<span*.285&&y+unit*4<height){
+                    for(int n=start;n<=end;n++)if(p[((top+y-1)*stride+left+n)*4+1]*gain>=112)above++;
+                    if(above<span*.285&&wordBudget>0)
+                        FindWord(p,stride,left,top,width,height,start,end,y,offset,ref wordBudget,gain);
+                    if(span>=36&&above<span*.285&&y+unit*4<height){
                         if(--budget<0)return;
                         int cx=(start+end)/2;
                         // Require contrast where the second line should be. Do not compare its text.
@@ -118,7 +230,7 @@ internal sealed class AutoHangarFinder
                         for(int j=unit*2;j<=unit*2+unit/2;j++){
                             int bright=0;
                             for(int n=cx-unit*3;n<cx+unit*3;n++)
-                                if(p[((top+y+j)*stride+left+n)*4+1]>=110)bright++;
+                                if(p[((top+y+j)*stride+left+n)*4+1]*gain>=110)bright++;
                             lower=Math.Max(lower,bright);
                         }
                         if(lower>=unit*2){
@@ -133,7 +245,7 @@ internal sealed class AutoHangarFinder
                                 if(l<0)continue;
                                 for(int th=Math.Max(4,unit-2);th<=unit+Math.Max(1,unit/5);th++)
                                 for(int t=y-1;t<=y+1;t++){
-                                    double s=MatchGerman(p,stride,left+l,top+t,tw,th);
+                                    double s=MatchGerman(p,stride,left+l,top+t,tw,th,gain);
                                     if(s>score){score=s;bx=l;by=t;bw=tw;bh=th;}
                                 }
                             }
@@ -151,14 +263,12 @@ internal sealed class AutoHangarFinder
         }
     }
 
-    public HudLabel? Scan(byte[] p,int stride,int left,int top,int width,int height,double stamp,double offset)
+    void GreenLines(byte[] p,int stride,int left,int top,int width,int height,double offset,int gain)
     {
-        if(width<160||height<120||stride<width||left<0||left>stride-width||top<0||
-           (long)top+height>p.Length/4/stride||!(offset is >=0 and <=4)){Reset();return null;}
         // Keep the label spacing comparable on 1440p, ultrawide and 4K without allocating another frame.
         int step=Math.Max(1,Math.Max(width/1280,height/960)),w=width/step,h=height/step;
         int gap=w<640?5:Math.Clamp((int)Math.Round(w/48d),14,32);
-        lines.Clear();regions.Clear();hits.Clear();
+        lines.Clear();regions.Clear();
         for(int y=0;y<=h;y++)
         {
             for(int k=lines.Count-1;k>=0;k--)
@@ -169,7 +279,7 @@ internal sealed class AutoHangarFinder
                 int bw=a.Width,bh=a.Height;
                 double density=(double)a.Count/(bw*bh);
                 if(bh>=5&&bh<=Math.Max(28,w/17)&&bw>=5.35*bh&&bw<=14.2*bh&&density is >=.13 and <=.91&&
-                    a.Tint>=16*a.Count&&regions.Count<512)regions.Add(a);
+                    a.Tint*gain>=16*a.Count&&regions.Count<512)regions.Add(a);
             }
             if(y==h)break;
             int l=-1,r=-1,n=0,tint=0;
@@ -178,7 +288,7 @@ internal sealed class AutoHangarFinder
                 if(x<w)
                 {
                     int g=p[i+1],red=p[i+2],b=p[i];
-                    if(g>=141&&g-red>49&&b-red>34&&g>=b-9)
+                    if(g*gain>=141&&(g-red)*gain>49&&(b-red)*gain>34&&(b-g)*gain<=9)
                     {
                         if(l<0)l=x;
                         n++;r=x;tint+=g-b;continue;
@@ -203,7 +313,7 @@ internal sealed class AutoHangarFinder
                 l=-1;n=tint=0;
             }
         }
-        foreach(var a in regions.OrderBy(a=>Math.Abs((double)a.Tint/a.Count-32)).Take(40))
+        foreach(var a in regions.OrderBy(a=>Math.Abs((double)a.Tint*gain/a.Count-32)).Take(40))
         {
             int bw=a.Width,bh=a.Height;
             double best=0;
@@ -227,14 +337,37 @@ internal sealed class AutoHangarFinder
                         }
                         sq-=sum*sum/32;
                     }
-                    if(sq>=190*190)best=Math.Max(best,Math.Max(d0,d1)/Math.Sqrt(sq));
+                    if(sq*gain*gain>=190*190)best=Math.Max(best,Math.Max(d0,d1)/Math.Sqrt(sq));
                 }
             }
             if(best<.5)continue;
             double cy=(a.T+bh*.5)/h;
             hits.Add(new((a.L+bw*.5)/w,cy+offset*bh/h,cy,(double)bw/w,(double)bh/h,Math.Min(1,best)));
         }
-        GermanLines(p,stride,left,top,width,height,offset);
+    }
+
+    public HudLabel? Scan(byte[] p,int stride,int left,int top,int width,int height,double stamp,double offset)
+    {
+        if(width<160||height<120||stride<width||left<0||left>stride-width||top<0||
+           (long)top+height>p.Length/4/stride||!(offset is >=0 and <=4)){Reset();return null;}
+        hits.Clear();passStart=0;
+        GreenLines(p,stride,left,top,width,height,offset,1);
+        GermanLines(p,stride,left,top,width,height,offset,1);
+        // Faint HUD labels. Scale intensity, tint differences and squared energy
+        // together. Never scale the correlation score or count two passes as frames.
+        // Always check for a competing faint marker, even with a normal hit.
+        // Preserve the original aim for a label that is present in both passes.
+        passStart=hits.Count;
+        GreenLines(p,stride,left,top,width,height,offset,2);
+        GermanLines(p,stride,left,top,width,height,offset,2);
+        enhanced=passStart==0;
+        for(int i=hits.Count-1;i>=passStart&&passStart>0;i--){
+            var candidate=hits[i];
+            for(int j=0;j<passStart;j++){
+                double dx=hits[j].X-candidate.X,dy=hits[j].CenterY-candidate.CenterY;
+                if(dx*dx+dy*dy<=.035*.035){hits.RemoveAt(i);break;}
+            }
+        }
         return Track(stamp,hits);
     }
 }

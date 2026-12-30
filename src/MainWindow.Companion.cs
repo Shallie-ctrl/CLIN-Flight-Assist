@@ -132,8 +132,15 @@ public partial class MainWindow
             text.Text=steps[index];nav.Children.Clear();
             if(index>0)Cmd(nav,"Zurück",()=>{index--;Draw();});
             if(index+1<steps.Length)Cmd(nav,"Weiter",()=>{index++;Draw();});
-            if(steps==HelpCatalog.Tour&&index==0)Cmd(nav,"Direkt zum Editor",()=>{index=3;Draw();});
-            if(steps==HelpCatalog.Tour&&index==0)Cmd(nav,"Zum PC-Designer",()=>{index=4;Draw();});
+            if(steps==HelpCatalog.Tour&&index==0){
+                void Shortcut(string title,string topic){
+                    int target=HelpCatalog.TourStep(topic);
+                    if(target>=0)Cmd(nav,title,()=>{index=target;Draw();});
+                }
+                Shortcut("Android-Zertifikat","Android");
+                Shortcut("Direkt zum Editor","Editor");
+                Shortcut("Zum PC-Designer","PC-Designer");
+            }
             if(steps==HelpCatalog.Intro&&index==steps.Length-1)Cmd(nav,"Displays-Tour",()=>{
                 SafeOps(()=>Atomic(marker,"1"));Start(HelpCatalog.Tour);
             });
@@ -156,8 +163,8 @@ public partial class MainWindow
         if(File.Exists(marker))card.Visibility=Visibility.Collapsed;
         else Loaded+=(_,_)=>page.IsSelected=true;
         Cmd(links,T("Programminfos","About"),()=>MessageBox.Show(this,
-            "Flight Assist "+RunningVersion+"\n\n"+T("Von und für CLIN entwickelt.\nInoffizielle Begleitsoftware für Star Citizen. Lokale Telemetrie und separat freizugebende manuelle SDK-Aktionen.",
-            "Built by and for CLIN.\nUnofficial companion for Star Citizen. Local telemetry and separately enabled manual SDK actions."),
+            "Flight Assist "+RunningVersion+"\n\n"+T("Von und für CLIN entwickelt.\nInoffizielle Begleitsoftware für Star Citizen. Lokale Telemetrie und separate Freigaben für manuelle SDK-Aktionen und Windows-Pip-Tasten.",
+            "Built by and for CLIN.\nUnofficial companion for Star Citizen. Local telemetry and separate permissions for manual SDK actions and Windows pip keys."),
             T("Programminfos","About"),MessageBoxButton.OK,MessageBoxImage.Information));
         var area=Section(body,"Hilfe durchsuchen");
         var search=new TextBox{Margin=new Thickness(4),ToolTip="Mehrere Suchwörter möglich"};

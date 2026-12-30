@@ -163,6 +163,7 @@ public partial class MainWindow
         net.IsEnabled=displayAccess!=null;
         Note(net,T("HTTPS mit lokalem Zertifikat. Vor dem Koppeln die angezeigte Adresse und den SHA-256-Fingerabdruck am Gerät prüfen. Bei Abweichung abbrechen. QR-Code privat halten.",
             "Local HTTPS certificate. Verify address and SHA-256 fingerprint on the device before pairing. Cancel on mismatch. Keep the QR private."));
+        TrustSettings(net);
         net.Children.Add(displayPin);net.Children.Add(displayQr);net.Children.Add(displayCountdown);
         Note(net,T("PC-Designer · Gerät im Vordergrund lassen, Menü und Editor dort schließen. Änderungen erscheinen als Live-Vorschau. Erst „Übernehmen“ speichert auf diesem Gerät.",
             "PC designer · Keep the device in the foreground with settings and editor closed. Only Apply saves the preview on the device."));
@@ -395,10 +396,14 @@ public partial class MainWindow
             var row=new WrapPanel();displayDevices.Children.Add(row);
             row.Children.Add(LabelOps(d.Name+" · "+(displayServer!=null&&displayAccess.Online(d.Id)?"Online":"Offline")));
             Permit(row,d.Id);
+            Option(row,"Pips im Spiel",pipPad.Permitted(d.Id),enabled=>{
+                pipPad.Permit(d.Id,enabled);
+                deckResult.Text=enabled?d.Name+" · Energie → Spiel · F5/F6/F7 und Alt links im Spiel prüfen":d.Name+" · Pip-Tasten aus";
+            });
             Option(row,T("Kontostand","Balance"),d.Money,v=>{try{displayAccess.AllowMoney(d.Id,v);}catch(Exception ex){displayNote.Text=ex.Message;Devices(true);}});
             Cmd(row,T("PC-Designer","PC designer"),()=>OpenDisplay(Forms.Screen.FromHandle(new WindowInteropHelper(this).Handle),false,d))
                 .IsEnabled=displayServer!=null&&displayAccess.Online(d.Id);
-            Cmd(row,T("Zugriff entziehen","Revoke"),()=>{try{displayAccess.Revoke(d.Id);deck.Revoke(d.Id);allowedDecks.Remove(d.Id);fleetControl.Forget(d.Id);if(designWindows.TryGetValue(d.Id,out var w))w.Close();Devices(true);}catch(Exception ex){displayNote.Text=ex.Message;}});
+            Cmd(row,T("Zugriff entziehen","Revoke"),()=>{try{displayAccess.Revoke(d.Id);deck.Revoke(d.Id);pipPad.Permit(d.Id,false);allowedDecks.Remove(d.Id);fleetControl.Forget(d.Id);if(designWindows.TryGetValue(d.Id,out var w))w.Close();Devices(true);}catch(Exception ex){displayNote.Text=ex.Message;}});
         }
     }
     private void ClearDisplayQr()
@@ -443,8 +448,8 @@ public partial class MainWindow
         {
             if(displayServer!=null)
             {
-                foreach(var d in displayAccess.Devices){deck.Revoke(d.Id);allowedDecks.Remove(d.Id);}
-                ClearDisplayQr();CloseDesigners();var server=displayServer;displayServer=null;BackupTick();await server.DisableAsync();foreach(var peer in displayAccess.Devices)fleetControl.Forget(peer.Id);fleetLast="";
+                foreach(var d in displayAccess.Devices){deck.Revoke(d.Id);pipPad.Permit(d.Id,false);allowedDecks.Remove(d.Id);}
+                meterEnabled.IsChecked=false;ClearDisplayQr();CloseDesigners();var server=displayServer;displayServer=null;BackupTick();await server.DisableAsync();foreach(var peer in displayAccess.Devices)fleetControl.Forget(peer.Id);fleetLast="";
                 displayCertificate?.Dispose();displayCertificate=null;displayPin.Text="";
                 displayNote.Text=T("Heimnetz aus.","LAN off.");return;
             }
@@ -453,15 +458,20 @@ public partial class MainWindow
             {displayNote.Text=T("Keine private IPv4-Adresse. LAN oder WLAN prüfen.","No private IPv4 address.");return;}
             displayAddress.IsEnabled=false;
             var next=new DisplayServer(displayAccess,displayFeed,fleetControl);
+            next.Pips=(id,req,ct)=>Dispatcher.InvokeAsync(()=>PipTap(next,id,req,ct),DispatcherPriority.Normal,ct).Task;
             next.Control=(id,req)=>Dispatcher.InvokeAsync(()=>displayServer==next&&displayAccess.Devices.Any(d=>d.Id==id)
                 ?DeckCall(id,req):Task.FromResult(Locked("Gesperrt"))).Task.Unwrap();
-            var cert=await Task.Run(()=>LanCertificate(ip));
+            byte[]? issuer=null;
+            string file=TrustFile(ip);
+            var cert=await Task.Run(()=>File.Exists(file)?ReadTabletIdentity(file,ip,out issuer):LanCertificate(ip));
             if(!displaysOn||closing){cert.Dispose();return;}
             try{await next.Start(ip,2943,cert);}
             catch{cert.Dispose();throw;}
             if(closing||!displaysOn){await next.DisposeAsync();cert.Dispose();return;}
             displayServer=next;displayCertificate=cert;
-            displayPin.Text=next.Origin+"   ·   SHA-256\n"+cert.GetCertHashString(HashAlgorithmName.SHA256);
+            displayPin.Text=next.Origin+"   ·   Server · SHA-256\n"+cert.GetCertHashString(HashAlgorithmName.SHA256)+
+                "\nGültig bis "+cert.NotAfter.ToString("d")+(issuer==null?" · Standard · selbst signiert":"\n"+TrustDescription(issuer));
+            trustInfo.Text=issuer==null?"":"Tablet-Zertifikat aktiv · Stammfingerabdruck unten prüfen.";
             displayNote.Text=T("Heimnetz aktiv · verschlüsselt · Rechte pro Gerät","LAN on · encrypted · per-device permissions");
             SaveDisplayPrefs(displayPrefs with{Address=addr});
         }
@@ -475,7 +485,8 @@ public partial class MainWindow
     }
     private void StopDisplays()
     {
-        displaysOn=false;fleetControl.Clear();
+        ClearMeter();
+        displaysOn=false;pipPad.Reset();fleetControl.Clear();
         displayTicker.Stop();HideBackup();displayFeed.Reset();CloseDesigners();CloseDisplays();
         if(displayServer!=null)_=displayServer.DisposeAsync();
     }

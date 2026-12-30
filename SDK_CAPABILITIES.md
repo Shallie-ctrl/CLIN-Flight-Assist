@@ -1,3 +1,62 @@
+# Flight Assist 0.5.36 · 30.12.2026
+
+Die Landeansicht verarbeitet bestehende FlightSample-Werte mit Pilotensitz, aktivem Flug, Gear, Speed, Vertical und gültigem Radar. Der Zustandswechsel beim Ausfahren wird an frischen Telemetriepaketen erkannt. Eine manuelle oder optische Führung hat Vorrang. Die Landeansicht simuliert keine ATC-Meldung und löst keine SDK-Aktion aus. Die Aufsetztendenz schätzt die horizontale Geschwindigkeit aus Gesamt- und Vertikalgeschwindigkeit.
+
+Die optische Suche verarbeitet das aktive Spielfenster lokal über Windows Graphics Capture. Sie vergleicht HANGAR und das vorhandene deutsche Zeilenmuster. Pro Bild wird die gemeinsame Kandidatenliste einmal übergeben. Weder die Zustimmung durch ATC noch die Bildposition liefern einen bestätigten dreidimensionalen Torpunkt. Keine Spielspeicherzugriffe, Eingabeautomatik oder zusätzlichen Berechtigungen. Das Gerät erhält die freigegebenen Anzeigewerte ohne Bild.
+
+Das Android-Zertifikat gilt für das lokale HTTPS-Angebot. Kopplung und gerätespezifische Steuerrechte bleiben gesonderte Schritte.
+
+---
+
+# Flight Assist 0.5.35 · 30.12.2026
+
+Die Automatik verwendet die lokale Windows-Fensteraufnahme. Sie prüft die Schrift HANGAR und die Anordnung der Helligkeitspunkte. Die weitere Zeile dient als geometrischer Anhaltspunkt. Es werden keine Spielernamen ausgelesen. Keine neue SDK-Aktion, kein Speicherzugriff im Spiel und keine Änderung der Eingaben.
+
+Für den lokalen HTTPS-Dienst bleibt das bestehende selbst signierte Zertifikat der Standard. Die optionale Einrichtung erzeugt ein lokales Stammzertifikat mit Pfadlänge 0 und genau ein TLS-Serverzertifikat mit der ausgewählten IP als SAN. Der Ausstellerschlüssel wird nach der Ausstellung freigegeben und nicht exportiert. Der private Server-Schlüssel und das öffentliche Stammzertifikat liegen gemeinsam im Windows-DPAPI-geschützten Paket des Benutzers. Das iPad erhält ausschließlich den öffentlichen DER-Inhalt des Stammzertifikats. Der lokale Kettentest nutzt ausschließlich den gewählten Aussteller. Die Einrichtung stellt keine HTTP-Ausnahme bereit und ändert weder die Prüfung der Herkunft noch die Kopplung oder Berechtigungen.
+
+- [Apple zur Safari-Warnung](https://support.apple.com/de-de/102279)
+- [Apple zur Profilinstallation](https://support.apple.com/de-de/102400)
+- [Apple zum manuellen Vertrauen](https://support.apple.com/de-de/102390)
+- [Apple zu den Zertifikatformaten](https://support.apple.com/de-de/guide/deployment/depb5eff8914/web)
+
+---
+
+# Flight Assist 0.5.34 · 30.12.2026
+
+## Energie-Pips im Spielbild
+
+In der geprüften Telemetrie liegen keine numerischen Pip-Zuteilungen für die drei Systeme vor. Die 191 vom Nutzer übermittelten Aktionsnamen sind keine Messdaten. Schildladung, Schalterzustand und Zielhilfe sind eigenständige Größen.
+
+Die neue Funktion nutzt die schon vorhandene Windows Graphics Capture für das aktive StarCitizen-Fenster. Sie liest lokal BGRA-Pixel an kalibrierten Positionen. Keine Prozessspeicherzugriffe, keine Injection, keine automatische SDK-Aktionskette, keine automatische Tastenausgabe. Die allgemeine Beschreibung des Energie-MFD findet sich im [Engineering Gameplay Guide von RSI](https://robertsspaceindustries.com/en/comm-link/transmission/20935-Engineering-Gameplay-Guide). Die Umrechnung einer Balkenhöhe ist ein eigenes experimentelles Verfahren.
+
+Die Geräteübertragung ergänzt mfd, mfdStatus und pips mit weapons, engines und shields. Die Zahlen können einzeln fehlen. Eine nicht mehr aktuelle Messung wird nach 650 ms im Feed verworfen. Die Anzeige blendet verspätete Daten auch bei ausbleibendem Nachrichtenstrom aus. Positionen, Referenzbild, Pixel und Fensterhandles verlassen den PC nicht. Die Lesefreigabe gilt pro Sitzung für alle verbundenen Anzeigen. Für Eingaben gilt unverändert die Freigabe je Gerät.
+
+---
+
+# Flight Assist 0.5.33 · 30.12.2026
+
+Der SDK-Befund bleibt bei 191 gemeldeten Aktionen ohne bestätigte Energie-Einzelschritte. VehiclePowerState liefert Schaltzustände. Die manuelle Windows-Ausgabe ist unabhängig von TriggerGameAction. Der Spielzustand und die Telemetrie werden nur zur Begrenzung der Eingabe verwendet.
+
+| Schalter | Mehr | Weniger |
+|---|---|---|
+| Waffen | F5 | Alt links + F5 |
+| Triebwerke | F6 | Alt links + F6 |
+| Schilde | F7 | Alt links + F7 |
+
+POST /pips nutzt HTTPS, gleiche Origin, Kopplungscookie, separate PC-Freigabe und eine kurzlebige geräte- und sitzungsgebundene Einmalberechtigung. Die Weboberfläche sendet einen festen Schalternamen. Es gibt keine Schnittstelle für frei wählbare Tastencodes. Doppelte Anforderungen, veraltete Zustände und zu schnelle Folgeeingaben werden verworfen. Ein Tipp übermittelt in einem SendInput-Aufruf das Drücken und Loslassen eines Kürzels. Bei teilweiser Übertragung werden nur bereits gedrückte Tasten wieder gelöst. Keine zeitgesteuerten Abfolgen oder Wiederholungen. Die Bestätigung gilt allein für die Windows-Eingabe.
+
+Quellen für den technischen Abgleich
+
+- https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendinput
+- https://learn.microsoft.com/en-us/windows/win32/api/winuser/ns-winuser-keybdinput
+- https://learn.microsoft.com/en-us/windows/win32/inputdev/about-keyboard-input
+- https://keybinds.io/games/star-citizen?platform=pc
+- https://muchimi.github.io/JoystickGremlinEx/use_cases_and_solutions/
+- https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/
+- https://robertsspaceindustries.com/en/tos/57
+
+---
+
 # Flight Assist 0.5.32 · 30.12.2026
 
 Der native Detektor arbeitet lokal mit der vorhandenen Windows-Fensteraufnahme. Die zweite Zeile wird nur auf helle Bildpunkte geprüft. Es findet keine Namenserkennung statt. Bestehende Bestätigung über drei Bilder, Bewegungsprüfung und Abbruch bei Mehrdeutigkeit bleiben aktiv. Es wird kein SDK-Ziel und keine Torentfernung abgeleitet. Keine zusätzlichen Aktionen. Die vom Nutzer bereitgestellte Liste mit 191 Aktionen deckt alle 17 Control-Deck-Schalter ab, aber keine bestätigten Pip-Schritte.

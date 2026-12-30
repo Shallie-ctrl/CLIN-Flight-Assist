@@ -10,13 +10,13 @@ def replay(images):
     return [list(map(float,row.split())) for row in proc.stdout.decode().splitlines()]
 for size in [8,10,12,16,20,24]:
     font=ImageFont.truetype('LiberationSans-Regular.ttf',size)
-    for name in ['L-HANGAR VON','S-HANGAR VON','XL-HANGAR VON','PTS-4R TURRET','LANDING GEAR','HANGAR']:
+    for name in ['L-HANGAR VON','S-HANGAR VON','XL-HANGAR VON','PTS-4R TURRET','LANDING GEAR','HANGAR','HANGARANFRAGE GENEHMIGT','HANGARANFRAGE','CHAT HANGAR CHAT']:
         frame=Image.new("RGBA",(1000,600),(20,38,44))
         d=ImageDraw.Draw(frame)
         for j,word in enumerate([name,"TESTPILOT"]):
             d.text((450,200+round(1.15*size)*j),word,font=font,anchor='mt',fill=(180,216,236))
         hits=replay([frame]*3)
-        if name.endswith(' VON'):
+        if name.endswith(' VON') or name=='HANGAR':
             assert len(hits)==1 and hits[0][0]==.2 and abs(hits[0][1]-450)<10,(size,name,hits)
         else: assert not hits,(size,name,hits)
     print('PASS German text and distractors',size,flush=True)

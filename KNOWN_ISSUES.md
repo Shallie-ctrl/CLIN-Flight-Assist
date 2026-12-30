@@ -1,3 +1,44 @@
+# Flight Assist 0.5.36 · 30.12.2026
+
+- Bildauswertung ist experimentell. Sicht, Farbdarstellung, Auflösung, konkurrierende Texte und bewegte Blickrichtung beeinflussen sie. Die Führung kann aussetzen oder sich irren. Bei einer falschen Peilung den Anflug beenden. Die zusätzlichen Kontrastdurchgänge betreffen die native Windows-Automatik. Die separate Browser-Videovorschau verwendet ihren bisherigen Detektor.
+- Ohne bestätigtes Ziel zeigt die passive Landeansicht Flugdaten. Auch normales tiefes Sinken kann sie auslösen. Sie ist ab Werk aus. Radarhöhe misst keine Höhe über der zugewiesenen Landefläche. Eine Aufsetztendenz kann sich bis zum Bodenkontakt ändern.
+- Reale Last von Capture, Kontrastsuche und MFD-Erkennung auf Windows, insbesondere in 4K, noch offen. Das SDK liefert in den geprüften Daten keinen bestätigten Hangarzielpunkt.
+- Ein Android-Browser kann eine eigene Zertifikatsverwaltung verwenden. Die Ursache der konkreten Warnung am T80 ist offen. Bei anhaltender Warnung nicht koppeln. Der eigene Aussteller ist an IP und Profil gebunden. Der Export enthält nur das öffentliche Stammzertifikat. Ein Wechsel der Testversion kann einen erneuten Export erfordern.
+- Der Teststand ist lokal erstellt. WPF, DPAPI, Windows-Installer, reales Spiel und das physische Android-Tablet wurden hier nicht ausgeführt.
+
+---
+
+# Flight Assist 0.5.35 · 30.12.2026
+
+- HANGAR im sichtbaren HUD ist ein optischer Hinweis. Ob der angezeigte Hangar dem Spieler gehört, ist technisch nicht bestätigt. Das Wort allein in einem Chat oder einer Benachrichtigung soll keine Peilung auslösen. Überlagerung, Bewegung, starker Kontrastverlust oder mehrere Marker können die Erkennung beeinträchtigen.
+- Die neue Erkennung gilt für die automatische Windows-Fensteraufnahme. Browser-Testflug und manuelle Vorschau haben weiterhin ein eigenes Verfahren.
+- Safari kann auch bei falscher Adresse oder anderen TLS-Problemen „Nicht sicher“ anzeigen. Das iPad wurde hier nicht untersucht. Warnungen niemals ungeprüft übergehen. Keine Serverpassphrase auf dem Gerät eingeben. Ein korrekt eingerichteter Aussteller hilft nur für die zugehörige Serveridentität.
+- Ein selbst eingerichtetes Stammzertifikat ist eine geräteweite Vertrauensentscheidung. Nur die persönlich erzeugte und vollständig abgeglichene Datei verwenden. Das Serverzertifikat gilt knapp 360 Tage. Die lokale Einmal-Ausstellung erzeugt keinen dauerhaft verfügbaren Ausstellerschlüssel. Bei Ablauf die alte Vertrauensstellung entfernen und neu einrichten.
+- Die lokale Identität gilt für die gewählte IP und das Windows-Profil der App. Ein neues Testprofil, eine Neuinstallation ohne Profil oder eine andere IP kann eine neue Vertrauensstellung und Kopplung erfordern. Es gibt keinen automatischen Eingriff in den Zertifikatsspeicher von Windows oder des iPads.
+
+---
+
+# Flight Assist 0.5.34 · 30.12.2026
+
+## Grenzen der optischen Anzeige
+
+- Grundlage ist ein einziges echtes Standbild. Die Skalierungs- und Verschiebungstests nutzen Varianten desselben Bildes. Die Schätzung 2 Waffen, 3 Triebwerke und 8 Schilde folgt der sichtbaren Höhe. Die Interpretation der beiden höheren Schildblöcke wurde im Spiel noch nicht bestätigt.
+- Die Standardansicht setzt ein vergleichbares Bildformat und eine vergleichbare Perspektive voraus. Nach Wechsel von Sichtfeld, Sitzposition, Bildschirmformat oder MFD ist eine neue Kalibrierung möglich. Pro Schiffsklasse ist eine eigene Zuordnung aktiv.
+- Positionen und Helligkeit der Symbole dienen der Ausrichtung. Es gibt keine semantische Erkennung der Symbolart. Nur die vorgesehene Seite mit der Reihenfolge Waffen, Triebwerke, Schilde verwenden. Andere Seiten, Teilverdeckungen, Reflexionen, HDR, Unschärfe oder Kopfbewegungen können auch bei stabiler Anzeige zu Fehlmessungen führen.
+- Es müssen mindestens zwei Balkenhöhen und alle drei Symbolpositionen erkennbar sein. Ein vollständig dunkles System lässt sich nicht zuverlässig von einer ausgeblendeten Säule unterscheiden. Unbekannte Werte erscheinen als Strich. Der Messbereich geht von 1 bis 20 Grundeinheiten pro System. Die Höhe größerer Blöcke wird proportional berechnet.
+- Bei fehlender Windows-Fensteraufnahme bleibt die Messung aus. Im Vordergrund muss Star Citizen laufen. Eine manuelle Hangarvorschau, Übung, Privatmodus und ungeeignete Spielzustände pausieren das Ablesen. Weitere Geräte sehen ausschließlich Zahlen und Status. Die optionale Kalibrierdatei erstellst und verwaltest du selbst.
+- Eine Messung auf dem Tablet bestätigt keine einzelne Eingabe. Eingabe und Anzeige laufen unabhängig. Der reale Windows-Test ist offen.
+
+---
+
+# Flight Assist 0.5.33 · 30.12.2026
+
+Der lokale HTTPS-Test prüft die Eingabe bis zum simulierten Windows-Aufruf. Die wirkliche Verarbeitung durch das Spiel ist noch offen. Windows oder Star Citizen können Softwareeingaben verwerfen. Ein sehr kurzer Tastendruck kann je nach Spielverarbeitung unbemerkt bleiben. Keine Wiederholung oder automatische Ausweichmethode. Andere Belegungen, bereits gedrückte Zusatztasten, Fokuswechsel und Energiemangel beachten. Der Spielchat ist nicht sicher über die vorhandenen Telemetriedaten erkennbar. Vor dem Test schließen.
+
+Die Ausgabe erfordert die gekoppelte Browserseite, eine lokale aktive Pilotensitzung, frische Telemetrie und das Star-Citizen-Vordergrundfenster. Der lokale WebView-Monitor, der PC-Designer und die separate HTML-Vorschau senden keine Pip-Tastendrücke. Die unabhängige Freigabe muss nach Neustart erneut erteilt werden. Die App kennt keine bestätigten Pip-Anzahlen. Der lokale Plan ändert sich bei der Bedienung des Spiels nicht. Keine Aussage zu einer produktspezifischen CIG-Zulassung.
+
+---
+
 # Flight Assist 0.5.32 · 30.12.2026
 
 Die neue deutsche Erkennung ist auf optische Muster abgestimmt. Sie bestätigt keinen Besitzer und keine ATC-Zuweisung. Bei wechselnden Farben, sehr kleinen Buchstaben, nahen Fremdtexten, Überbelichtung oder verdeckten Zeilen sind Aussetzer oder Fehlzuordnungen möglich. Die getestete Referenz diente auch der Abstimmung. Automatische Fensteraufnahme, Bildrate, Live-HUD und Versatz müssen unter Windows geprüft werden. Der manuelle Browser-Tracker hat weiterhin den älteren Filter.

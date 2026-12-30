@@ -10,7 +10,7 @@ namespace Clin.FlightAssist;
 public sealed record HangarOptions(bool Enabled=false,bool Automatic=true,bool Overlay=true,bool Devices=false,
     bool Announce=true,bool Night=false,bool Funnel=false,bool Plan=true,int Opacity=78,int Palette=0,
     int Fov=90,int Profile=1,Dictionary<string,int>? Models=null,string Mark="",string Cancel="",string Range="",
-    bool Estimate=false,bool AutoTrack=false,int AutoOffset=150)
+    bool Estimate=false,bool AutoTrack=false,int AutoOffset=150,bool LandingWatch=false)
 {
     public static readonly string[] Names={"Leicht","Mittel","Schwer","Sehr schwer"};
     public int Select(string key)=>Models?.GetValueOrDefault(key,Profile)??Profile;
@@ -44,6 +44,7 @@ public sealed record HangarView(string Mode,string Cue,string SpeedHint,string C
     double? Yaw,double? Pitch,double? Meters,double? Right,double? Forward,double? Down,
     double Alpha,bool Funnel,bool Plan,bool Night,int Fov,int Level,bool Practice)
 {
+    public string? LandingHint {get;init;}
     public static string Dist(double? n)=>n==null?"—":n>=1000?$"{n/1000:0.00} km":$"{n:0} m";
     public string Summary=>Mode+"   ·   "+Cue+"   ·   "+SpeedHint+"   ·   Richtwert "+Limit.ToString("0.#")+" m/s";
 }

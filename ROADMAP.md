@@ -1,3 +1,36 @@
+# Flight Assist 0.5.36 · 30.12.2026
+
+- Praktische Abnahme mit der Galaxy im randlosen Fenster. Helle und dunkle Stationen, kleine blaue Schrift, konkurrierende Marker, Verlust, Wiederaufnahme und Alt-Tab prüfen.
+- Frühansicht bei ausgefahrenem Fahrwerk ohne Radar sowie bei Sinkflug mit Radar prüfen. Geräteschaltung, Unterbrechung und Übergang in die optische Führung auf einem zweiten Bildschirm beobachten.
+- Am Android-T80 die genaue Browsermeldung und den Fehlercode feststellen. Eigene geprüfte .crt-Datei, erneute HTTPS-Kopplung, Neustart und Entfernen der Vertrauensstellung testen.
+- Falls die angekündigte StarCut-Fassung 1.0 vorliegt, ihre Zielquelle getrennt von der Telemetrieansicht untersuchen. Ohne belegte Torposition keine räumlichen Zielwerte ergänzen.
+
+---
+
+# Flight Assist 0.5.35 · 30.12.2026
+
+- iPad im privaten Heimnetz mit fest zugeordneter PC-Adresse prüfen. Zertifikatsdetails, erneutes Öffnen in Safari, Neustart, Profilentfernung und abweichende IP kontrollieren.
+- Beim Live-Anflug die beiden blauen XL-Marker mit verschiedenen Kamerapositionen, Sichtweiten und HUD-Farben vergleichen. Auf Verwechslungen mit Chat und Freigabe achten. Bei Unklarheit manuell prüfen.
+- Zusätzliche echte Markerbilder für andere Schiffs- und Hangargrößen sammeln. Keine automatische Schiffssteuerung und keine Vermutung über den Empfänger der Landeerlaubnis.
+
+---
+
+# Flight Assist 0.5.34 · 30.12.2026
+
+## Nächster Abnahmeschritt
+
+- Im sicheren Stand zuerst ohne Tastenfreigabe messen. Mit der normalen Ingame-Bedienung Waffen, Triebwerke und Schilde einzeln ändern und die drei Zeilen auf dem Tablet vergleichen. Besonders auf den ersten und letzten Schildblock achten.
+- Zweites Schiff und abweichendes Bildformat kalibrieren. Rückwechsel, Blickbewegung, Privatmodus, Alt-Tab, Menü, Verbindungsabbruch und gemeinsame Aufnahme mit dem Hangar Assist prüfen. Bildrate und Last auf dem Ziel-PC messen.
+- Erst nach weiteren unabhängigen Vergleichsbildern andere Farben, gedrehte oder gescrollte MFD-Seiten sowie eine belastbare Nullanzeige untersuchen. Keine automatische Korrektur von Energie oder Eingaben.
+
+---
+
+# Flight Assist 0.5.33 · 30.12.2026
+
+Nächster Schritt ist der Windows-Livetest. Erst die Standardtasten am Schiff prüfen, dann am gekoppelten Gerät dieselbe Änderung versuchen. Unterschiede zwischen einer Windows-Bestätigung und der tatsächlichen Spielreaktion dokumentieren. Weitere Belegungen nur nach Verifikation. Kein Versuch, blockierte Eingaben zu umgehen. Die Liveprüfung des deutschen Hangarmarkers bleibt separat offen.
+
+---
+
 # Flight Assist 0.5.32 · 30.12.2026
 
 Nächster Schritt ist der echte Anflug auf den deutschen Hangarmarker mit aktiviertem Overlay. Prüfen, ob Suche, Zielrahmen, Korridor und Verlust korrekt wechseln. Weitere unabhängige Aufnahmen mit unterschiedlichen HUD-Farben und Helligkeiten sind für die Abnahme sinnvoll. Die automatische Bildquelle hat Vorrang. Die alternative manuelle Vorschau verwendet weiter den bisherigen Schriftvergleich.

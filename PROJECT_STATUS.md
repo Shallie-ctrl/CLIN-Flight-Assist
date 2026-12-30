@@ -1,3 +1,61 @@
+# Flight Assist 0.5.36 · 30.12.2026
+
+| Bereich | Status | Stand |
+|---|---|---|
+| Optische Erkennung | Implementiert | Zwei Kontraststufen, gemeinsame Prüfung konkurrierender Treffer, Status bei der Erfassung |
+| Landeansicht nach Flugdaten | Implementiert | Optional, standardmäßig aus. Auslöser unabhängig von ATC und Fensterfreigabe |
+| Aufsetztendenz | Implementiert | Cockpit und freigegebene Displays bei gültigem Sinkflug |
+| Android T80 | Implementiert | Öffentliches Zertifikat, Prüffunktion und Anleitung. Praktischer Gerätetest offen |
+| Abnahme | In Entwicklung | Windows und Star Citizen im Live-Flug sowie T80 im eigenen WLAN prüfen |
+| Zugewiesener Torpunkt, Eigentümer oder exakte Entfernung aus der Schrift | Nicht unterstützt | Aus dem optischen Hinweis allein nicht bestimmbar |
+| Automatische SDK-Aktionsketten | Blockiert | Keine Änderung der Freigaben |
+
+---
+
+# Flight Assist 0.5.35 · 30.12.2026
+
+| Bereich | Status | Nachweis oder Grenze |
+|---|---|---|
+| Wortsuche HANGAR | Implementiert | Bildtests mit beiden blauen XL-Markern, künstlichen Anzeigen und Verlust des Ziels |
+| Ausschließliche Zuweisung an den Spieler | Nicht unterstützt | Die Bildauswertung liest keine Identität und überprüft keine Zuweisung |
+| Zertifikat für das iPad | Implementiert | Lokaler HTTPS-Test mit eigener Vertrauenskette und IP-Prüfung |
+| Safari auf dem iPad | In Entwicklung | Die konkrete Warnursache und die Anzeige nach Installation am Gerät prüfen |
+| Kontrollen und Pip-Messung | Implementiert | Getrennt von der Zertifikatswahl und der Hangarzuweisung |
+
+Anleitungen, Hilfe und Displays-Tour sind erweitert. Kein Deployment ausgeführt.
+
+---
+
+# Flight Assist 0.5.34 · 30.12.2026
+
+| Bereich | Status | Nachweis oder Grenze |
+|---|---|---|
+| Optisches Ablesen der Energie | Implementiert | Lokaler Test mit dem Cockpitbild und synthetischen Balken |
+| Kalibrierung nach Schiffsklasse | Implementiert | Rechenweg geprüft. Windows-Dialog noch am PC testen |
+| Energie → Spiel | Implementiert | Zwei gekoppelte Testbrowser, geänderte Werte und Ausfälle |
+| Bestätigung der tatsächlichen Spielwerte | In Entwicklung | Gegenprobe im Spiel für normale und doppelte Blöcke offen |
+| SDK-Messung, Kühler, Radar und verdecktes MFD | Nicht unterstützt | Nur sichtbare blaue Stapel der ersten drei Systeme |
+| Manuelle Tasten am Tablet | Implementiert | Von der Messung unabhängig. Keine Abnahme im laufenden Spiel |
+
+Hilfe, Einstieg und Displays-Tour sind erweitert. 0.5.34 ist ein lokaler Teststand.
+
+---
+
+# Flight Assist 0.5.33 · 30.12.2026
+
+| Bereich | Status | Nachweis oder Grenze |
+|---|---|---|
+| Pip-Pad für gekoppelte Browser | Implementiert | Sechs manuelle Schalter über HTTPS. Gerätefreigabe getrennt vom SDK |
+| Windows-Ausgabe | Implementiert | Win64-Build und Prüfung der Eingabestruktur. Kein Live-Test unter Windows |
+| Tatsächliche Pip-Änderung im Spiel | In Entwicklung | Übernahme des Tastenkürzels in Star Citizen ist noch zu bestätigen |
+| Aktuelle Anzahl der Pips lesen | Nicht unterstützt | Keine gemessenen Werte im verwendeten SDK |
+| Kühler und Radar | Blockiert | Nur lokale Planung, keine verifizierten Tastenkürzel |
+| Freie Belegung, Übernahme ganzer Profile | Nicht unterstützt | Keine freien Tasten aus dem Netzwerk und keine automatischen Folgen |
+
+Der vorherige Befund für die 191 SDK-Aktionen bleibt gültig. Das neue Pip-Pad verwendet einen getrennten Windows-Eingabeweg.
+
+---
+
 # Flight Assist 0.5.32 · 30.12.2026
 
 | Bereich | Status | Prüfung |

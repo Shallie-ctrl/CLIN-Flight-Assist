@@ -1,3 +1,39 @@
+# Flight Assist 0.5.36 · 30.12.2026
+
+- Schwache Hangarbeschriftungen werden mit einem zweiten Kontrastwert geprüft. Beide Durchgänge zählen zusammen als ein Bild. Eine schwächere, gleich gute Gegenmarke kann die Richtungsanzeige stoppen.
+- „Landeansicht nach Flugdaten“ ergänzt Cockpit und Displays um einen optionalen Einstieg ohne ATC und um eine Aufsetztendenz. Die Trigger erzeugen weder Ansagen noch Spieleingaben.
+- Desktop und Displays verwenden dieselbe freigegebene Anflugansicht. Die Automatik unterscheidet laufende Erfassung, Mehrdeutigkeit und veraltete Bilder.
+- Android erhält einen eigenen .crt-Export und einen Dateivergleich für die USB-Übertragung. Der iPad-Export bleibt verfügbar. Die bestehende HTTPS-Prüfung bleibt erhalten.
+- Tutorial, Displays-Tour und Hilfe erweitert. Zwei bisher fest verdrahtete Sprünge im Tutorial führen wieder zum Editor und zum PC-Designer.
+
+---
+
+# Flight Assist 0.5.35 · 30.12.2026
+
+- Die automatische Fenstererkennung sucht zusätzlich das Wort HANGAR. Blaue, sehr kleine und zweizeilige XL-Marker werden unterstützt. Zusammengehörige Zeilen liefern einen gemeinsamen Mittelpunkt.
+- Unter Displays gibt es eine optionale Einrichtung für Safari. Ein eigenes Zertifikat pro privater IP lässt sich auf dem PC speichern, überprüfen und wieder auf das bisherige Standardzertifikat zurückstellen.
+- Anzeige getrennter SHA-256-Fingerabdrücke für Server und Stammzertifikat. Anleitungen und Regressionstests ergänzt.
+
+---
+
+# Flight Assist 0.5.34 · 30.12.2026
+
+- Neue Sitzungsoption „Pips vom MFD lesen“ und lokale Kalibrierung je Schiffsklasse.
+- Energie → Spiel zeigt optisch geschätzte Zahlen und farbige Balken auf gekoppelten Mobilgeräten. PC-Monitore können die Messung ebenfalls anzeigen.
+- Bei unsicheren Werten erscheint ein Strich. Ablesen erteilt keine Steuerrechte. Plan und manuelle Eingaben bleiben getrennt.
+- Automatische Hangarsuche und Pip-Auswertung können ein gemeinsames Fensterbild verwenden. Einrichtungsdialog, Hilfe, Displays-Tour, Startanleitung, Vorschau und Regressionstests ergänzt.
+
+---
+
+# Flight Assist 0.5.33 · 30.12.2026
+
+- Neue Ansicht Energie → Spiel für Tablet und Handy mit sechs Plus- und Minustasten. Direkter Einstieg aus Control Deck. Planwerte bleiben separat.
+- Windows-Standardtasten nach ausdrücklicher Freigabe je gekoppeltem Gerät. Wartet auf Vordergrund, Sitzplatz und aktive Telemetrie. Keine zusätzlichen Treiber oder Tastaturprogramme.
+- Das Schlosssymbol der Deck-Schalter entfällt. Hinweise nennen fehlende Voraussetzungen. Der Layoutschutz, die Freigabe für SDK-Befehle und die Bestätigung kritischer Aktionen bleiben erhalten.
+- Tutorial, Displays-Tour, Hilfe, Win64-Startanleitung und automatisierte Prüfungen ergänzt.
+
+---
+
 # Flight Assist 0.5.32 · 30.12.2026
 
 Die automatische Fensteraufnahme berücksichtigt helle deutsche Beschriftungen mit zweiter Zeile. Die bestehende Erkennung für grüne Schrift bleibt erhalten. Neuer Hinweis im aktiven Overlay bei fehlender Peilung, aktualisierte Hilfe, Einführung und Offline-Regressionstest. Keine Änderung der Spielsteuerung.

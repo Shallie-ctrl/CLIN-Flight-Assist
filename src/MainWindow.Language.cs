@@ -7,7 +7,7 @@ public partial class MainWindow
 {
     private string Translate(string value)=>!english?value:value switch
     {
-        "Akustischer Copilot · Alpha 5.0 · v0.5.32"=>"Voice copilot · Alpha 5.0 · v0.5.32",
+        "Akustischer Copilot · Alpha 5.0 · v0.5.36"=>"Voice copilot · Alpha 5.0 · v0.5.36",
         "Nicht verbunden"=>"Disconnected",
         "Telemetrie-Passphrase · 127.0.0.1:2942"=>"Telemetry passphrase · 127.0.0.1:2942",
         "Verbinden"=>"Connect",
@@ -18,7 +18,7 @@ public partial class MainWindow
         "Ansagen aktiv"=>"Voice enabled",
         "Testflug"=>"Test flight",
         "In Tray"=>"To tray",
-        "Inoffizielles Projekt · Lokale Telemetrie · Manuelle SDK-Aktionen nach Freigabe"=>"Independent project · Local telemetry · Optional manual SDK actions",
+        "Inoffizielles Projekt · Lokale Telemetrie · SDK-Aktionen und Pip-Tasten nach Freigabe"=>"Independent project · Local telemetry · Optional manual SDK actions and pip keys",
         "Übersicht"=>"Overview",
         "Kein Schiff"=>"No ship",
         "Warte auf Telemetrie"=>"Waiting for telemetry",

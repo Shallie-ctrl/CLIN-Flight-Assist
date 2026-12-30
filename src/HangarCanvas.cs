@@ -116,6 +116,11 @@ internal sealed class HangarCanvas:FrameworkElement
         }
         if(imageOnly){dc.Pop();return;}
         double bottom=desktop?h*.835:h-31;
+        if(a.LandingHint is {} hint){
+            double y=bottom-44*unit;
+            dc.DrawRoundedRectangle(Panel,rim,new Rect(cx-band/2,y-13*unit,band,26*unit),5,5);
+            Text(hint,cx,y,14*unit,hint.EndsWith("hart")?Brushes.Orange:Brushes.White,band);
+        }
         dc.DrawRoundedRectangle(Panel,rim,new Rect(cx-band/2,bottom-27*unit,band,54*unit),5,5);
         Text($"{a.SpeedHint}    ·    {speed:0.#} / {a.Limit:0.#} m/s    ·    Bremsweg ≈ {a.Stop:0} m",cx,bottom-10*unit,16*unit,color,band);
         string state=gear switch{1=>"oben",2=>"fährt aus",3=>"unten",4=>"fährt ein",_=>"—"};

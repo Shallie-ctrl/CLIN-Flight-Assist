@@ -13,6 +13,24 @@ namespace Clin.FlightAssist;
 public partial class MainWindow
 {
     readonly Deck deck=new();
+    readonly PipPad pipPad=new();
+    PipPad.Reply PipTap(DisplayServer source,string id,PipPad.Request tap,System.Threading.CancellationToken ct){
+        bool CurrentDevice()=>!ct.IsCancellationRequested&&displayServer==source&&displayAccess?.Online(id)==true&&
+            displayAccess.Devices.Any(d=>d.Id==id)&&!designWindows.ContainsKey(id)&&source.Designer.Read(id)==null;
+        if(!displaysOn||closing||demo||PrivateView.IsChecked==true||!CurrentDevice())
+            return pipPad.Pause(id,"Live-Verbindung prüfen · Privatmodus, Übung und Designer schließen");
+        if(!pipPad.Permitted(id))return pipPad.Pause(id,"Am PC unter Displays beim Gerät „Pips im Spiel“ aktivieren.");
+        var game=GetForegroundWindow();
+        if(game==IntPtr.Zero||!GameFront()||GetForegroundWindow()!=game)
+            return pipPad.Pause(id,"Star Citizen in den Vordergrund holen");
+        bool Seated()=>connection.Current?.Actor?.State?.Locomotion==Sc.Game.Telemetry.V1.ActorLocomotionState.Seated;
+        var pilot=Seated()?connection.DeckSession():null;
+        var result=pipPad.Handle(id,tap,pilot==null?null:pilot+"|"+game,Environment.TickCount64,
+            button=>PipKeyboard.Tap(button,()=>CurrentDevice()&&pilot!=null&&Seated()&&connection.DeckSession()==pilot&&
+                GameFront()&&GetForegroundWindow()==game&&!ct.IsCancellationRequested));
+        if(tap.Slot!="")deckResult.Text="Pip-Pad · "+result.Message;
+        return result;
+    }
     readonly HashSet<string> allowedDecks=new();
     readonly Dictionary<string,string> pipKeys=new(),joySlots=new();
     readonly TextBlock deckStatus=LabelOps(""),deckResult=LabelOps("");
@@ -26,8 +44,11 @@ public partial class MainWindow
     string DeckFile=>DisplayPath("control-deck.json");
     static void DeckNote(Panel parent,string line){var t=LabelOps(line);t.TextWrapping=TextWrapping.Wrap;parent.Children.Add(t);}
     void DeckSettings(Panel host){
-        var section=Section(host,"Control Deck · SDK");
-        DeckNote(section,"Im Spiel Game Telemetry Actions einschalten. Gerät oder Monitor einzeln für diese Sitzung freigeben. Auf der Anzeige Control Deck wählen. Kritische Schalter zweimal bestätigen. Privatmodus, Simulation und Spielmenü sperren Befehle.");
+        var section=Section(host,"Control Deck · SDK und Pip-Pad");
+        MeterSettings(section);
+        DeckNote(section,"Tablet und Handy · Weiter unten beim gekoppelten Gerät „Pips im Spiel“ für diese Sitzung aktivieren. Dann am Gerät Energie → Spiel wählen. Jeder Tipp sendet genau ein Windows-Tastenkürzel an das aktive Spiel. Keine Zusatzsoftware. Vorher Belegung prüfen und Chat schließen.");
+        DeckNote(section,"Waffen F5 · Triebwerke F6 · Schilde F7 · Zum Verringern jeweils Alt links dazu. Für das Pip-Pad genügt die verbundene Spieltelemetrie. Am Schiffsdisplay prüfen, ob der Wert übernommen wurde.");
+        DeckNote(section,"Für SDK-Schalter im Spiel Game Telemetry Actions einschalten. Gerät oder Monitor einzeln für diese Sitzung freigeben. Auf der Anzeige Control Deck wählen. Kritische Schalter zweimal bestätigen. Privatmodus, Simulation und Spielmenü sperren Befehle.");
         section.Children.Add(deckStatus);
         section.Children.Add(deckResult);
         var tools=new WrapPanel();section.Children.Add(tools);
@@ -63,7 +84,7 @@ public partial class MainWindow
         DeckInfo();
     }
     void ResetDeck(){
-        deck.Clear();allowedDecks.Clear();joyEnabled.IsChecked=false;UpdateJoy();
+        meterEnabled.IsChecked=false;pipPad.Reset();deck.Clear();allowedDecks.Clear();joyEnabled.IsChecked=false;UpdateJoy();
         Screens(true);Devices(true);deckResult.Text="Alle Steuerfreigaben entfernt";
     }
     static IEnumerable<string> JoyChoices()=>ControlDeck.Known.Keys.Where(k=>!ControlDeck.Critical(k))
@@ -79,12 +100,12 @@ public partial class MainWindow
         if(shownCatalog==info.Serial)return;
         shownCatalog=info.Serial;deck.Clear();
         deckStatus.Text=info.State+" · "+ControlDeck.Known.Values.Count(info.Names.Contains)+" von "+ControlDeck.Known.Count+" Deck-Schaltern verfügbar";
-        deckStatus.Text+=" · "+info.Names.Count(n=>ControlDeck.Increment(n,true)||ControlDeck.Increment(n,false))+" mögliche Energieschritte";
+        deckStatus.Text+=" · "+info.Names.Count(n=>ControlDeck.Increment(n,true)||ControlDeck.Increment(n,false))+" SDK-Energieschritte · Pip-Pad separat";
         deckStatus.TextWrapping=TextWrapping.Wrap;
         deckMappings.Children.Clear();
         var report=new TextBox{IsReadOnly=true,Height=125,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Text=string.Join(Environment.NewLine,info.Names)};
         deckMappings.Children.Add(report);
-        DeckNote(deckMappings,"Pips · Nur vom Spiel gemeldete Einzelschritte zuordnen. Belegung vorher prüfen. Die Planung am Gerät bleibt getrennt.");
+        DeckNote(deckMappings,"Optionaler SDK-Weg · Nur vom Spiel gemeldete Einzelschritte zuordnen. Belegung vorher prüfen. Die Planung am Gerät bleibt getrennt.");
         var boxes=new Dictionary<string,ComboBox>();
         foreach(var pool in ControlDeck.Pools){
             var row=new WrapPanel();deckMappings.Children.Add(row);

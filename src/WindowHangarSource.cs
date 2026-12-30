@@ -67,16 +67,22 @@ internal sealed class WindowHangarSource : IDisposable
     readonly int width,height;
     readonly CancellationTokenSource stop=new();
     readonly Task worker;
-    internal sealed record Result(long Timestamp,HudLabel? Label);
+    internal sealed record Result(long Timestamp,HudLabel? Label,string Status);
     internal volatile Result? Latest;
+    internal sealed record Reader(PipLayout Layout);
+    internal sealed record Measurement(Reader Owner,PipObservation Reading);
+    internal volatile Reader? ReadPips;
+    internal volatile Measurement? Measured;
+    readonly bool pipsOnly;
     internal volatile string? Error;
     internal volatile bool Denied;
     internal bool Finished=>worker.IsCompleted;
     internal bool Matches(IntPtr window,int w,int h)=>window==hwnd&&w==width&&h==height&&StillFront();
     bool StillFront()=>hwnd!=IntPtr.Zero&&GetForegroundWindow()==hwnd&&!IsIconic(hwnd)&&
         GetWindowThreadProcessId(hwnd,out var id)!=0&&id==process;
-    internal WindowHangarSource(IntPtr window,uint pid,int w,int h,double offset)
+    internal WindowHangarSource(IntPtr window,uint pid,int w,int h,double offset,bool pipsOnly=false)
     {
+        this.pipsOnly=pipsOnly;
         hwnd=window;process=pid;width=w;height=h;
         var token=stop.Token;
         worker=Task.Run(()=>Run(offset,token));
@@ -85,7 +91,7 @@ internal sealed class WindowHangarSource : IDisposable
     public void Dispose()
     {
         if(Interlocked.Exchange(ref disposed,1)!=0)return;
-        stop.Cancel();
+        ReadPips=null;Measured=null;stop.Cancel();
         _=worker.ContinueWith(_=>stop.Dispose(),TaskScheduler.Default);
     }
     async Task Run(double offset,CancellationToken cancel)
@@ -108,7 +114,9 @@ internal sealed class WindowHangarSource : IDisposable
             session.IsCursorCaptureEnabled=false;
             if(cancel.IsCancellationRequested||!StillFront())return;
             session.StartCapture();
-            var finder=new AutoHangarFinder();
+            var finder=pipsOnly?null:new AutoHangarFinder();
+            Reader? owner=null;
+            var filter=new PipStability();
             pixels=new byte[checked(size.Width*size.Height*4)];
             var bytes=pixels.AsBuffer();
             var last=Stopwatch.GetTimestamp();
@@ -116,7 +124,7 @@ internal sealed class WindowHangarSource : IDisposable
             while(!cancel.IsCancellationRequested&&StillFront())
             {
                 if(Stopwatch.GetElapsedTime(last).TotalSeconds>3)throw new TimeoutException();
-                await Task.Delay(76,cancel).ConfigureAwait(false);
+                await Task.Delay(pipsOnly?116:76,cancel).ConfigureAwait(false);
                 if(cancel.IsCancellationRequested||!StillFront())break;
                 using var first=pool.TryGetNextFrame();
                 if(first==null)continue;
@@ -147,10 +155,19 @@ internal sealed class WindowHangarSource : IDisposable
                     left=origin.X-bounds.Left;top=origin.Y-bounds.Top;
                     if(left<0||top<0||left+width>size.Width||top+height>size.Height)throw new NotSupportedException();
                 }
-                var mark=finder.Scan(pixels,size.Width,left,top,width,height,stamp/(double)TimeSpan.TicksPerSecond,offset);
+                var mark=finder?.Scan(pixels,size.Width,left,top,width,height,stamp/(double)TimeSpan.TicksPerSecond,offset);
                 if(cancel.IsCancellationRequested||!StillFront())break;
+                var reader=ReadPips;
+                if(!ReferenceEquals(owner,reader)){
+                    owner=reader;Measured=null;filter=new PipStability();
+                }
+                if(reader!=null){
+                    var found=new PipVision(pixels,size.Width,left,top,width,height).Scan(reader.Layout);
+                    if(cancel.IsCancellationRequested||!StillFront())break;
+                    if(ReferenceEquals(reader,ReadPips))Measured=new(reader,filter.Push(produced,found));
+                }
                 last=Stopwatch.GetTimestamp();
-                Latest=new(produced,mark);
+                Latest=new(produced,mark,finder?.Status??"");
             }
             GC.KeepAlive(item);
         }
@@ -161,6 +178,6 @@ internal sealed class WindowHangarSource : IDisposable
             Error="Windows hat die Fensteraufnahme abgelehnt. Nach Klärung „Automatik fortsetzen“ wählen.";
         }
         catch(Exception ex){if(!cancel.IsCancellationRequested)Error=$"Fensteraufnahme nicht verfügbar ({ex.HResult:X8}). Randlosen Modus oder manuelle Auswahl prüfen.";}
-        finally{Latest=null;if(pixels!=null)Array.Clear(pixels);}
+        finally{Measured=null;Latest=null;if(pixels!=null)Array.Clear(pixels);}
     }
 }

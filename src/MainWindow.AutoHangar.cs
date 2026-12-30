@@ -9,6 +9,7 @@ public partial class MainWindow
     readonly AutoHangarGate autoGate=new();
     WindowHangarSource? autoCapture;
     HudLabel? autoLabel;
+    string detectionText="";
     double nextCapture;
     string captureProblem="";
     readonly TextBlock autoInfo=new(){Margin=new Thickness(5),Foreground=System.Windows.Media.Brushes.Aquamarine,
@@ -46,7 +47,7 @@ public partial class MainWindow
     }
     Aim? AutoPoint(double now,bool noTelemetry,bool menu,FlightSample? pilot)
     {
-        autoLabel=null;
+        autoLabel=null;detectionText="Verbinde Spielfenster";
         trackingState.Visibility=hangarOptions.AutoTrack&&trackingWindow==null&&!cockpitOverlay.Testing?
             Visibility.Collapsed:Visibility.Visible;
         bool busy=trackingWindow!=null||tracking.Sharing||cockpitOverlay.Testing||exercise!=null;
@@ -76,6 +77,7 @@ public partial class MainWindow
             if(error!=null)
             {
                 captureProblem=error;
+                if(autoDenied)MeterDenied();
                 nextCapture=autoDenied?double.PositiveInfinity:now+12;
             }
             else nextCapture=now+.25;
@@ -83,6 +85,7 @@ public partial class MainWindow
         if(autoCapture==null)
         {
             if(now<nextCapture){autoInfo.Text=captureProblem;return null;}
+            ReleaseMeterWindow();
             autoCapture=new(game,pid,b.Right,b.Bottom,hangarOptions.AutoOffset/100d);
             tray.Text="Flight Assist · Automatische Hangarsuche aktiv";
             SetTrackingInterval();
@@ -92,7 +95,9 @@ public partial class MainWindow
         captureProblem="";
         autoLabel=AutoHangarGate.Fresh(result.Label,Stopwatch.GetElapsedTime(result.Timestamp).TotalSeconds,
             autoCapture.Matches(game,b.Right,b.Bottom));
-        autoInfo.Text=autoLabel.HasValue?"Automatik · Hangarschrift erfasst":"Automatik · Suche Hangarschrift";
+        detectionText=autoLabel.HasValue||result.Label==null&&Stopwatch.GetElapsedTime(result.Timestamp).TotalSeconds<.4?
+            result.Status:"Warte auf aktuelles Bild";
+        autoInfo.Text="Automatik · "+detectionText;
         if(autoLabel is not {} a)return null;
         return Aim.FromImage(a.X,a.Y,(double)b.Right/b.Bottom,hangarOptions.Fov,null);
     }

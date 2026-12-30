@@ -1,3 +1,96 @@
+# Flight Assist 0.5.36 · 30.12.2026
+
+Windows x64 · Eigenständiger Teststand. Laufende Version im Tray beenden, ZIP vollständig in einen neuen Ordner entpacken und FlightAssist.exe öffnen. Im separaten Profil Desktop0536T1 Telemetrie erneut verbinden und Geräte neu koppeln. Der Live-Anflug und das T80 bleiben offen.
+
+## Hangar im Cockpit
+
+1. Im Bereich **Hangar Assist** die Schalter **Hangar Assist aktiv**, **Cockpit-Overlay** und **Hangar automatisch verfolgen** aktivieren. Einstellungen speichern. Widgets einschalten, das Vorschaufenster schließen und Star Citizen in den Vordergrund holen. Bei verbundener Telemetrie im Pilotensitz abheben.
+2. Hangar anfordern und die Beschriftung HANGAR im Blick halten. Beim ersten Erfassen prüft die App drei verschiedene Bilder. Sie sucht auch nach schwachen grünen, blauen und hellen Markern. Bei „Mehrere mögliche Ziele“ die Sicht auf den eigenen Marker eingrenzen. Ohne lesbares Ziel erscheint keine optische Peilung. Die Zuordnung zum Spieler, das Tor und die freie Bahn selbst prüfen.
+3. **Landeansicht nach Flugdaten** bei Bedarf zusätzlich einschalten und speichern. Die Ansicht öffnet beim Ausfahren des Fahrwerks im Flug, auch ohne Radarhöhe. Alternativ mindestens 0,7 s mit mehr als 2 m/s unter 600 m Radarhöhe sinken, bei weniger als 120 m/s Gesamtgeschwindigkeit. Ohne ausgefahrenes Fahrwerk bleibt die Anzeige nach Ende des Sinkflugs noch bis zu sieben Sekunden. Einfahren, Steigflug über 5 m/s, Landung und „Anflug beenden“ beenden die passive Ansicht. Eine laufende Zielführung hat Vorrang.
+4. Zum Anzeigen auf dem Tablet am PC **Auf Displays umschalten** und am Gerät **Hangar Assist automatisch** aktivieren. Bei sinkendem Schiff unter 150 m Radarhöhe zeigt die Aufsetztendenz, wie das Flugbuch eine Landung mit dem aktuellen Tempo einstufen würde. Sanft bedeutet maximal 2 m/s abwärts und 5 m/s horizontal. Ab 6 m/s abwärts gilt der Wert als hart. Der Hinweis entfällt bei unplausiblen Werten. Die Radarhöhe liefert keine Entfernung zum Tor.
+5. „Anflug beenden“ pausiert auch die optische Automatik. Über „Automatik fortsetzen“ erneut aktivieren. Das Testprofil hat eigene Berechtigungen. Die optische Erkennung arbeitet nur lokal im aktiven Spielfenster.
+
+## Android-Tablet, etwa T80 · Browser meldet „Nicht sicher“
+
+Die genaue Ursache am Gerät ist offen. Der Standardserver verwendet ein selbst signiertes Zertifikat. Bei einer Warnung keine Zugangsdaten eingeben, keine Ausnahmen bestätigen und die Kopplung abbrechen. Die Einrichtung ist optional. Sie erfordert keine zusätzliche App. Ein selbst installiertes Stammzertifikat kann geräteweit Vertrauen erhalten.
+
+1. Im privaten Heimnetz unter **Displays → Tablet und Handy** das Heimnetz stoppen und die private IPv4-Adresse des PCs auswählen. Unter **Android und iPad · Browser meldet „Nicht sicher“** die Schaltfläche **Android-Zertifikat speichern …** wählen. Über die Displays-Tour ist „Android-Zertifikat“ direkt erreichbar.
+2. Ausschließlich die eigene öffentliche .crt-Datei per USB auf das Tablet kopieren. Vor der Installation den vollständigen SHA-256-Fingerabdruck des Stammzertifikats mit dem PC vergleichen. Zeigt das Tablet ihn nicht an, die übertragene Datei in einen anderen Ordner des PCs zurückkopieren und bei gestopptem Heimnetz **Datei prüfen …** wählen. Die zurückkopierte Datei auswählen. Bei einer Abweichung oder fehlender Prüfung abbrechen.
+3. In den Android-Einstellungen nach „Zertifikat installieren“ suchen. Je nach Gerät führt „Verschlüsselung und Anmeldedaten“ zum Punkt „CA-Zertifikat“. Nur die geprüfte Datei installieren, wenn du dem eigenen PC vertraust. Eine Geräteverwaltung kann die Installation verhindern.
+4. Am PC **Heimnetz starten**. Alten Browser-Tab schließen. Die dort angezeigte HTTPS-Adresse mit derselben IP und demselben Port öffnen. Erst ohne Warnung mit einem frischen QR-Code koppeln. Die Spielpassphrase bleibt am PC. Bei anhaltender Warnung Browsername, Fehlercode, Systemzeit, Adresse und das aktive Windows-Profil prüfen. Keinen QR-Code weitergeben.
+5. Bei IP- oder Profilwechsel die Zuordnung erneut prüfen. Zum Entfernen bei gestopptem Heimnetz „Standardzertifikat verwenden“ wählen und auf dem Tablet unter den vertrauenswürdigen Anmeldedaten des Nutzers nur den passenden Flight-Assist-Eintrag entfernen. Die iPad-Option bleibt separat verfügbar.
+
+Android-Menüs können abweichen. Hinweise des Herstellers beachten. [Google-Hilfe zu Zertifikaten](https://support.google.com/pixelphone/answer/2844832?hl=de).
+
+## Vergleich mit StarCut System
+
+Das bereitgestellte Video benennt im Abspann ab etwa 00:57 die Landehilfe als Vorschau auf Version 1.0. Das bereitgestellte Windows-Archiv ist 0.9.8-alpha. Die statische Prüfung der gebündelten Weboberfläche und der Programmstruktur zeigt, dass die Landeansicht auf Fahrwerk, Radarhöhe, Geschwindigkeit und Vertikaltempo reagiert. In follow.js liegt die Schwelle für den langsamen Sinkflug bei 600 m, 120 m/s und −2 m/s. Die Landebewertung und Instrumente nutzen weitere Telemetrie. Der Textleser verarbeitet unter anderem Bergbauanzeigen. Eine automatische Erkennung der Hangarschrift wie im Video ließ sich in dieser Version nicht belegen.
+
+Flight Assist setzt das Umschalten eigenständig und optional um. Eine kurze Bestätigung des Sinkflugs vermeidet einzelne Ausreißer. Die Vorschau folgt der vorhandenen Flugbuchbewertung. Die optische Führung nutzt die eigene Fensteraufnahme und den erweiterten Schriftvergleich. Die Referenz wurde nicht ausgeführt. Fremdcode, Videodaten, Cockpitbilder und StarCut-Programmdateien sind in den Paketen nicht enthalten.
+
+---
+
+# Flight Assist 0.5.35 · 30.12.2026
+
+## Hangar im Cockpit finden
+
+1. Unter Hangar Assist die Optionen „Hangar Assist aktiv“, „Cockpit-Overlay“ und „Hangar automatisch verfolgen“ einschalten und speichern. Die Widgets einschalten. Das Vorschaufenster geschlossen lassen.
+2. Ins Spiel wechseln, abheben und den Hangar anfordern. Den zugeteilten Marker in Sicht bringen. Die Automatik sucht im aktiven Spielfenster nach dem Wort HANGAR. Auch blaue XL-Marker werden unterstützt. Die Erkennung braucht keinen Spielernamen. Ein weiteres Zeichen oder eine zweite Zeile unter heller Schrift hilft ihr, den Marker von anderen Texten zu unterscheiden.
+3. Nach drei bestätigenden Bildern erscheint die Führung. Bei Verlust oder ähnlich starken getrennten Treffern pausiert die Richtung. Der Text der Freigabemeldung ist kein Ziel. Prüfe Zuweisung und Tor weiterhin selbst. Die App hat keinen Nachweis über den Besitzer eines Markers.
+
+## Safari zeigt „Nicht sicher“
+
+Die Standardverbindung verwendet ein selbst signiertes Zertifikat. Bei einer Warnung keine Zugangsdaten eingeben und die Kopplung abbrechen. Die Spielpassphrase bleibt immer auf dem PC. Prüfe, ob die HTTPS-Adresse einschließlich IP und Port 2943 exakt der PC-Anzeige entspricht.
+
+1. Im eigenen privaten Heimnetz am PC unter Displays → Tablet und Handy das Heimnetz stoppen. Die passende private IPv4-Adresse auswählen. „iPad · Safari meldet ‚Nicht sicher‘“ aufklappen. „iPad-Zertifikat speichern …“ wählen. Es entsteht eine öffentliche .cer-Datei für diese IP und dieses Profil. Falls der PC per DHCP wechselnde Adressen bekommt, hilft eine feste Zuordnung im Router.
+2. „Heimnetz starten“ anklicken. Beim Stammzertifikat stehen der eindeutige Name und der SHA-256-Fingerabdruck in zwei Zeilen. Der daneben stehende Serverfingerabdruck gehört zu einem anderen Zertifikat.
+3. Nur die selbst erzeugte .cer-Datei über einen vertrauenswürdigen Weg auf dein iPad übertragen und öffnen. Das Profil in den Einstellungen unter „Profil geladen“ prüfen. Namen und alle 64 Stellen des SHA-256-Fingerabdrucks in den Zertifikatdetails mit dem Stammzertifikat am PC vergleichen. Trennzeichen beim Abgleich ignorieren. Bei Abweichung oder wenn der Abgleich nicht möglich ist, auf keinen Fall vertrauen. Fremde Profile und unbekannte Dateien ablehnen.
+4. Nur das geprüfte Zertifikat installieren. Für das aktive SSL-Vertrauen auf dem iPad „Einstellungen → Allgemein → Info → Zertifikatsvertrauenseinstellungen“ öffnen. Nur den überprüften Flight-Assist-Eintrag aktivieren. Diese Vertrauensentscheidung wirkt auf das gesamte Gerät. Sie ist optional und betrifft alle Apps, die den Systemspeicher verwenden.
+5. Alte Safari-Seite schließen und die am PC angezeigte HTTPS-Adresse neu öffnen. Besteht die Warnung weiter, nicht fortfahren. IP, Windows-Profil, Zertifikatsnamen, Gültigkeit sowie Datum und Uhrzeit prüfen. Wenn eine neue Kopplung erforderlich ist, „Gerät koppeln“ am PC wählen und den frischen QR-Code scannen. Der QR-Code gilt zwei Minuten. Den Zugriff auf Steuerung und Pips weiterhin getrennt vergeben.
+
+Zum Entfernen auf dem PC das Heimnetz stoppen und „Standardzertifikat verwenden“ wählen. Auf dem iPad unter „Allgemein → VPN und Geräteverwaltung“ das zugehörige alte Profil entfernen. Das Zurückstellen am PC allein entzieht dem Zertifikat auf dem Tablet kein Vertrauen. Bei Ablauf, neuer IP oder einem anderen Testprofil die Einrichtung mit einem neuen Zertifikat wiederholen. Erneutes Speichern bei gleicher IP im selben Profil exportiert das bestehende Stammzertifikat nochmals.
+
+Status · Lokaler Teststand. Die letzten Schritte der iPad-Einrichtung und der Live-Anflug sind auf echter Hardware zu prüfen. Das vollständige Vorgehen steht in START_0.5.35.txt. Frühere Abschnitte dokumentieren den jeweiligen Versionsstand.
+
+---
+
+# Flight Assist 0.5.34 · 30.12.2026
+
+## Pips aus der Energieverwaltung ablesen
+
+1. Testpaket komplett in einen neuen Ordner entpacken, alte Instanz im Tray schließen und FlightAssist.exe starten. Telemetrie verbinden und das Tablet unter Displays über das private Heimnetz erneut koppeln. Für die optische Anzeige reicht die normale Telemetrie mit aktiver Fensteraufnahme.
+2. Unter Displays → Control Deck · SDK und Pip-Pad den Haken „Pips vom MFD lesen“ setzen. Das gilt für die laufende Sitzung und alle verbundenen Anzeigen. Die gesonderte Eingabefreigabe „Pips im Spiel“ kann ausgeschaltet bleiben.
+3. Im Pilotensitz die Energieverwaltung auf dem Cockpitdisplay (MFD) zeigen. Waffen, Triebwerke und Schilde müssen in dieser Reihenfolge nebeneinander stehen. Menü schließen und das Spielfenster im Vordergrund lassen. Die Erkennung arbeitet auch bei abgestelltem Schiff mit aktiver Pilotentelemetrie und ausgeschaltetem Hangar Assist.
+4. Auf Tablet oder Handy Energie → Spiel wählen. In der Mitte stehen die optisch geschätzten Werte mit der Kennzeichnung MFD. Die Zeilenfolge auf dem Tablet ist Waffen, Schilde, Triebwerke. Ein Strich steht für einen unbekannten Wert. Dunkle Balken, ein anderes MFD oder eine unterbrochene Aufnahme können diese Anzeige auslösen.
+5. Die Standardansicht passt zum bereitgestellten Cockpitbild im Format 1568 × 650 mit dem MFD links unten. Bei abweichendem Format, Blickwinkel oder Layout das MFD für das Schiff kalibrieren. Die Messung kann irren. Insbesondere breite Mindestblöcke bei den Schilden im Spiel prüfen.
+
+## MFD für ein anderes Schiff kalibrieren
+
+- Ein vollständiges, unbeschnittenes Spielbild als PNG, JPG oder BMP verwenden. Alle drei Säulen müssen blau gefüllt sein, möglichst über mehrere Stufen. Zusätzliche Monitore und Fensterrahmen ausschließen.
+- Zuerst im Pilotensitz verbinden. Unter Displays das angezeigte Schiffsmodell prüfen und „MFD kalibrieren …“ auswählen. Die Datei wird nur lokal geöffnet. Mit 3× vergrößern und zum MFD scrollen.
+- Auf die Mitte der drei weißen Symbole unter den Balken klicken. Zuerst Waffen, dann Triebwerke, zuletzt Schilde. Die drei Referenzwerte prüfen und bei Bedarf berichtigen. Ein Block mit doppelter Höhe wird als zwei normale Einheiten ausgewertet. Das Modell setzt gleich hohe Grundeinheiten voraus.
+- „Für Schiff speichern“ prüft die Messung erneut. Nur wenn das Bild mit der Kalibrierung reproduzierbar ist, werden die Symbole und Maße als relative Koordinaten für diese Schiffsklasse gespeichert. „Standardansicht“ setzt die Zuordnung zurück.
+- Die Messung schickt keine Eingaben. Die bisherigen Plus- und Minustasten erfordern weiterhin eine eigene PC-Freigabe. Der Plan bleibt unabhängig. Die HTML-Vorschau enthält ausschließlich simulierte Zahlen.
+
+Status · Implementiert und lokal geprüft. Der Liveabgleich unter Windows mit laufendem Spiel und echtem Tablet steht aus. Details in START_0.5.34.txt und TEST_RESULTS.md. Die nachfolgenden Versionsabschnitte dokumentieren den früheren Stand.
+
+---
+
+# Flight Assist 0.5.33 · 30.12.2026
+
+## Pips am Tablet oder Handy direkt bedienen
+
+1. Die vorherige Version im Tray beenden. Das gesamte ZIP in einen neuen Ordner entpacken und FlightAssist.exe starten. Der Teststand Desktop0533T1 übernimmt ausgewählte Einstellungen und Monitorlayouts aus dem Vorgängerprofil. Passphrase und Gerätekopplung neu einrichten.
+2. In Star Citizen die lokale Game Telemetry einschalten und am PC verbinden. Prüfe zunächst bei sicher abgestelltem Schiff, ob ein kurzer Druck auf F5 die Zuteilung für Waffen ändert, F6 für Triebwerke und F7 für Schilde. Für weniger Leistung linke Alt-Taste mit der jeweiligen Funktionstaste verwenden. Bei abweichenden Belegungen die Zuordnung im Spiel überprüfen. Bei unerwünschter Wirkung ausgeschaltet lassen.
+3. Am PC unter Displays die Zusatzanzeigen und das private Heimnetz einschalten. Das eigene Gerät über den QR-Code koppeln. Weiter unten in der Geräteliste bei diesem Gerät „Pips im Spiel“ für diese Sitzung aktivieren. „Steuerung“ ist die getrennte Freigabe für SDK-Aktionen. Das Pip-Pad braucht keine zusätzliche App, keinen Treiber und keine Freigabe für Game Telemetry Actions.
+4. Im Pilotensitz das Spielmenü und den Chat schließen und Star Citizen im Vordergrund lassen. Flight Assist kann im Tray bleiben. Am Gerät unten „Energie“ öffnen und oben „Spiel“ wählen. Alternativ unter Control Deck „Pips im Spiel“ antippen. Das gilt für die gekoppelte Browserseite. Die lokale HTML-Demo und der PC-Designer sind Vorschauen.
+5. Mit einem einzigen Tipp auf Schilde + testen. Windows erhält das Kürzel F7. Die tatsächliche Änderung am Energie-MFD des Schiffs prüfen. Wenn keine Änderung sichtbar ist, die Taste zuerst direkt an der Tastatur gegenprüfen und den Status auf dem Gerät beachten. Ein belegter Maximalwert oder fehlende freie Energie können die Zuteilung begrenzen.
+6. Zum Beenden „Plan“ wählen oder am PC die Freigabe abwählen. „Alle sperren“, Trennen des Heimnetzes, Gerätewiderruf und Neustart nehmen die Freigabe zurück.
+
+Die sechs Tasten sind fest belegt. Pro Tipp wird genau ein Standardkürzel angefordert. Keine Wiederholung bei Halten und keine Abfolge mehrerer Spielaktionen. Der PC versendet Windows-Softwareeingaben. Eine Sendebestätigung belegt keine Änderung im Spiel. Bei Blockade keine Rechte erhöhen und keine Schutzfunktion deaktivieren. Die Anzeige „Plan“ bleibt eine lokale Notiz je Schiffsmodell. Es gibt keine gemessenen Pip-Anzahlen. Für Kühler und Radar bleibt nur die Planung.
+
+---
+
 # Flight Assist 0.5.32 · 30.12.2026
 
 ## Hangar Assist · Deutsche Hangarmarker

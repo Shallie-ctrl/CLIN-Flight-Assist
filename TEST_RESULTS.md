@@ -1,3 +1,70 @@
+# Flight Assist 0.5.36 · 30.12.2026
+
+## Lokale Prüfung von 0.5.36
+
+- 1.341 erfolgreiche Prüfungen mit der .NET-Testanwendung im Release-Modus. Enthalten sind Profilkompatibilität, Fahrwerkswechsel, anhaltender Sinkflug, wiederholte Pakete, Abbruch, Signalverlust, Pilot und Schiff, Vorrang echter Peilungen und Aufsetztendenz. Die Zertifikatsprüfung umfasst HTTPS auf Loopback mit eigener Vertrauenskette und IP-Prüfung sowie einen binären Vergleich des öffentlichen Exports.
+- Das Referenzvideo wurde mit 10 Bildern pro Sekunde in BGRA umgewandelt und durch den nativen Detektor beider Versionen geschickt. 0.5.35 lieferte in 155 von 640 Bildern eine Peilung, 0.5.36 in 174. Alle 155 bisherigen Zeitpunkte blieben erhalten. Die 19 zusätzlichen Ausschnitte wurden einzeln auf sichtbare SMALL- oder MEDIUM-HANGAR-Schrift geprüft. Die 640 Bilder enthalten auch Szenen ohne sichtbaren Hangar. Die Zahl ist keine Erkennungsquote für Live-Flüge.
+- Bei halber Helligkeit wurden in der Vergleichsreihe alle drei bereitgestellten Cockpitbilder in 0.5.36 und keines davon in 0.5.35 erkannt. Für jede Bildgröße wurden vier Helligkeiten mit Verdeckung, erneuter Erfassung und konkurrierenden Treffern bei gleicher sowie unterschiedlicher Helligkeit geprüft. Alle zwölf Sequenzen bestanden. Zuvor beeinträchtigte der Rand eines anderen HUD-Elements den Vergleich bei zwei unterschiedlich hellen Markern. Ein kürzerer zulässiger Abstand zwischen Zeichen im zweiten Durchgang behebt den beobachteten Fehler.
+- 17 deutsche und 19 blaue Markertests, sechs synthetische Monitorgrößen bis 3840 × 2160 und neun MFD-Prüfungen bestanden. Originalaufnahmen bleiben außerhalb des Quellarchivs.
+- 183 Browserprüfungen in Chromium mit lokalem Testserver und Simulationen bestanden. Davon 19 Cockpit, 30 Editor, 18 Hangar, 60 Heimnetz, 20 Pip-Pad und 36 manuelle Verfolgung. Im ersten parallelen Durchlauf überschritt das Abwarten der Bestätigung für den Stromschalter das Zeitlimit. Der vollständige Wiederholungslauf bestand ohne gelockerte Bestätigung. Zwei getrennt gekoppelte Browser zeigen den passiven Anflug ohne Zielwinkel, anschließend die optische Peilung und den Zielverlust. Die Testumgebung sendet keine Spielbefehle.
+- Reguläre und separate selbständige Windows-x64-Ausgabe unter Linux gebaut und auf eingebettete Anzeige, Tracker, Profiltrennung, Programm- und Tray-Icon geprüft. Keine Veröffentlichung auf GitHub. Automatisierter Patchtest gegen das Originalarchiv mit anschließendem bytegenauem Vergleich aller Quelldateien.
+
+## Nachvollziehen
+
+Nach dem Release-Build der Tests kann tools/DisplayCheck/contrast.py mit den drei lokalen WEBP-Dateien als Argumenten ausgeführt werden. Die Vergleichssequenz nutzt 50, 60, 75 und 100 Prozent der Ausgangshelligkeit. Für das Video liest die Testanwendung mit dem Aufrufparameter --native-replay 512 910 10 fortlaufend BGRA-Daten über die Standardeingabe. Die Browser-Videodemo verwendet eine eigene Auswertung.
+
+## Offen
+
+Live-Abnahme im aktiven Star-Citizen-Fenster unter Windows einschließlich Bildrate, HDR, Sichtfeld, MFD und Overlay. WPF-Bedienung sowie Speichern der Serveridentität unter dem eigenen Windows-Konto prüfen. Browser und Android-Version des T80 sind unbekannt. Weder die konkrete Warnung auf diesem Gerät noch eine erfolgreich installierte Vertrauenskette wurden vor Ort verifiziert.
+
+---
+
+# Flight Assist 0.5.35 · 30.12.2026
+
+## Prüfung von 0.5.35
+
+- 1.293 erfolgreiche .NET-Prüfungen im Release-Build. Die Zertifikatstests erzeugen eine neue lokale Identität nur für den Testlauf. Das öffentliche Zertifikat enthält keinen privaten Schlüssel. Erneutes Öffnen ergibt denselben Fingerabdruck. Falsche IP und unpassende Stammzertifikate werden abgewiesen. Ein lokaler HTTPS-Client erreichte den Server mit dem passenden Vertrauensanker und aktiver IP-Prüfung. Ohne Kopplung gab der Datenstrom lediglich den Widerruf zurück.
+- Die zwei gelieferten Cockpitbilder wurden je dreimal als aufeinanderfolgende Frames eingespielt. Mit 0.5.34 traf nur das zweite Bild. 0.5.35 trifft beide. Die neuen 19 Prüfungen betreffen kurze Namen, blaue Schrift, verschiedene Größen, Störtexte, beide Originalbilder, verdeckte und doppelte Ziele sowie je fünf Skalierungen pro Ausschnitt. Die zwei Bilder dienten auch der Entwicklung. Das Wiederholen eines Standbilds bildet keine echte Bewegung nach.
+- 17 ergänzende Hangarprüfungen für den älteren deutschen Marker, synthetische Wörter, Bewegung, Verdeckung und Konkurrenz bestanden. Beim alten Video sind 155 Treffer auf 640 Frames bytegleich mit den protokollierten Treffern aus 0.5.34. Alle neun optischen MFD-Prüfungen bestanden.
+- 182 Browserprüfungen in Chromium bestanden. Davon 19 Cockpit, 30 Editor, 18 Hangar, 59 Heimnetz, 20 Pip-Pad und 36 Verfolgung. Die Browserprüfungen simulieren Geräte und verwenden die vorhandene lokale Testkonfiguration. Der explizite HTTPS-Vertrauenstest lief separat im .NET-Client.
+- Die reguläre Windows-x64-Version und das getrennte Testpaket wurden auf Linux erstellt. Beide enthalten die neue Wortsuche, die lokale Identität und die vorgesehene Anzeige. Programm- und Tray-Symbol wurden in je acht Größen geprüft.
+
+Für den lokalen Bildtest nach einem Build der Tests tools/DisplayCheck/blue_hangar.py mit beiden ursprünglichen WEBP-Dateien aufrufen. Ohne Bildpfade laufen nur die synthetischen Fälle. Die Nutzerbilder, Testschlüssel und privaten Profile sind nicht enthalten.
+
+Offen bleiben der WPF-Dialog und die DPAPI-Speicherung auf dem echten Windows-PC, Installation und Vertrauen in Safari auf dem iPad sowie ein Live-Anflug in Star Citizen. Keine Prüfung des Installers auf Windows, keine externe Veröffentlichung.
+
+---
+
+# Flight Assist 0.5.34 · 30.12.2026
+
+## Automatisierte Prüfung
+
+- .NET 8 Release · 1.280 erfolgreiche Prüfungen, darunter BGRA mit Fensterrahmen und Zeilenversatz, Kalibrierung, zusammenhängende Mindestblöcke, fehlendes Symbol, Verdeckung, einfarbige Fläche, Signalverlust, Sitzwechsel, Aktualität und Schutz des Anzeigekanals.
+- MFD-Replay · 9 Prüfungen mit dem gelieferten Bild. Original 1568 × 650 sowie vier Skalierungen liefern jeweils Waffen 2, Triebwerke 3, Schilde 8. Das gilt auch nach erneuter Kalibrierung anhand derselben drei Positionen. Zwei Verschiebungen erkannt. Ausgeblendetes MFD und falsches Bildformat liefern keine Verteilung. Das Ausgangsbild diente auch der Entwicklung. Keine unabhängige Bestätigung der Spielwerte.
+- Chromium · 182 Prüfungen in den Gruppen Cockpit 19, Editor 30, Hangar 18, Netzwerk 59, Pip-Pad 20 und Tracking 36. Zwei gekoppelte HTTPS-Testbrowser sahen Messwerte ohne Eingabefreigabe. Die Testquelle änderte Messwerte unabhängig von den Tasten. Der simulierte Ausgabekanal registrierte keine Aktionen durch die Auswertung. Nach der letzten Ergänzung des Hilfetextes wurden das Pip-Pad und die Offline-Vorschau erneut geprüft.
+- Hangar · 17 Prüfungen mit dem deutschen Cockpitbild. Das bisherige Video mit 640 Frames lieferte 155 Treffer mit identischer Trefferdatei zum Vergleichsstand 0.5.32.
+- Regulärer Build und separate Testversion für Windows x64 erzeugt. Programm- und Tray-Icon jeweils in acht Größen geprüft. Die eingebettete Anzeige stimmt mit Panel.html überein.
+
+## Reproduktion und offene Abnahme
+
+Nach dem Release-Build der Tests kann tools/DisplayCheck/mfd.py mit dem ursprünglichen Cockpitbild als Argument aufgerufen werden. Das Bild gehört nicht zum Paket. Die Testfälle in tests/PipVisionTests.cs erzeugen eigene synthetische Messflächen.
+
+Die Prüfungen liefen auf Linux mit Windows-Zielplattform und Chromium. Die echte Windows-Fensteraufnahme, das Zusammenspiel beider Leser im Liveflug, der WPF-Kalibrierdialog, ein physisches iPad, die tatsächlichen Spielwerte, die Übernahme der manuellen Tasten im Spiel und das Installationsprogramm wurden hier nicht praktisch abgenommen.
+
+---
+
+# Flight Assist 0.5.33 · 30.12.2026
+
+Status implementiert, echte Windows- und Spielabnahme ausstehend. Linux, .NET SDK 8.0.408 und Chromium.
+
+- 1.254 bestandene Prüfungen in Rules.Tests, davon 53 neu. Die sechs Schalter wurden bis zu Strukturgröße, Scancodes, Modifikator und Freigabe geprüft. Zusätzlich Einmalberechtigungen, gleichzeitige Statusaktualisierung und Tipp, Gerätewechsel, Entzug, Fokuswechsel, Teilausgabe und Schutz gegen mehrfaches Auslösen.
+- 178 bestandene Browserprüfungen. Davon 16 neue Pip-Pad-Prüfungen, 59 für das lokale HTTPS-Netz, 30 Editor, 19 Cockpit, 18 Hangar-Demo und 36 für den manuellen Tracker.
+- tools/DisplayCheck/pips.py koppelt zwei Browser per QR-Code mit einem echten lokalen Testserver. Nur ein Gerät erhält die simulierte Freigabe. Alle sechs Berührungen erzeugten die erwartete Folge einzeln aufgezeichneter Tastenkürzel. Plan, Wiederholschutz, Rechteentzug und Verbindungsabbruch geprüft. Der letzte Windows-Aufruf ist im Test durch einen Recorder ersetzt. Es wurden keine Tasten an das Spiel gesendet.
+- Geometrieprüfung mit 320×568, 390×844, 844×390 und 1180×800. Die eigenständige Energie-Demo öffnet die Spielansicht als Vorschau ohne Netzaufrufe. Der Plan speichert lokale Testwerte weiterhin.
+- Regulärer Build und Testprofil für Windows x64 samt Icons erstellt. Kein Lauf unter echtem Windows oder iOS, kein Live-Spieltest, kein Installerlauf und keine Veröffentlichung. Die Annahme der Windows-Eingabe und die tatsächliche Zuteilung sind im Schiff zu prüfen.
+
+---
+
 # Flight Assist 0.5.32 · 30.12.2026
 
 Status implementiert, Windows-Abnahme offen. Linux, .NET SDK 8.0.408 und Chromium.

@@ -19,7 +19,7 @@ def wait(p,js):
  for i in range(65):
   if p.evaluate(js):return
   p.wait_for_timeout(100)
- print(p.evaluate("[cfg.page,data.state,data.phase]"))
+ print(p.evaluate("[cfg.page,data.state,data.phase,document.getElementById('note').textContent,deckAsk]"))
  raise AssertionError(js)
 def pick(p,key,v):
  p.locator('#'+key).select_option(v)
@@ -73,6 +73,11 @@ try:
   a.wait_for_timeout(2050)
   assert all(x['visual']=='hangar' for x in cmd('status'))
   ok('Hangar guide reported to display manager')
+  cmd('descent')
+  for page in [a,c]:
+   expect(page,'hangarTitle','LANDEANFLUG');expect(page,'hgRange','—');expect(page,'hangarHint','Aufsetztendenz · normal')
+   assert page.evaluate('data.hangar.Yaw===null && data.hangar.Pitch===null && data.hangar.Right===null')
+  ok('passive landing on both devices without a target')
   cmd('optical')
   for page in [a,c]:
    expect(page,'hangarTitle','OPTISCH');expect(page,'hgRange','—');expect(page,'hangarCue','12° rechts · 5° auf')

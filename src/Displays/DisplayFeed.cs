@@ -12,7 +12,7 @@ namespace Clin.FlightAssist;
 public sealed class DisplayFeed
 {
     private sealed record Source(long Stamp,FlightSample Sample,TelemetryStreamResponse Frame);
-    private sealed record Extra(double? Eta,double? Km,long? Balance,long Stamp,HangarView? Guide=null);
+    private sealed record Extra(double? Eta,double? Km,long? Balance,long Stamp,HangarView? Guide=null,PipObservation? Meter=null);
     private Source? sample;
     private Extra extras=new(null,null,null,0);
     public static readonly string Html=ReadPanel();
@@ -39,10 +39,11 @@ public sealed class DisplayFeed
             {
                 oxygen.Reset();extras=new(null,null,null,0);revision++;
             }
-            else if(sample.Sample.ShipClass!=s.ShipClass||sample.Sample.Data?.Pilot!=s.Data?.Pilot||
+            else if(sample.Sample.Active!=s.Active||sample.Sample.Ship!=s.Ship||sample.Frame.Actor.State.Locomotion!=f.Actor.State.Locomotion||
+                sample.Frame.Actor.State.CrewRole!=f.Actor.State.CrewRole||sample.Sample.ShipClass!=s.ShipClass||sample.Sample.Data?.Pilot!=s.Data?.Pilot||
                 sample.Sample.Data?.Quantum!=s.Data?.Quantum||sample.Sample.Data?.Target!=s.Data?.Target)
             {
-                extras=extras with{Eta=null,Km=null,Guide=null};revision++;
+                extras=extras with{Eta=null,Km=null,Guide=null,Meter=null};revision++;
             }
             // Only independent SDK frames count, never repeated reads by multiple screens.
             if(Active(f)&&s.Data is {} d)
@@ -57,12 +58,13 @@ public sealed class DisplayFeed
     {
         lock(sync){sample=null;extras=new(null,null,null,0);oxygen.Reset();revision++;}
     }
-    public void Update(double? eta,double? km,long? balance,long? basis=null,HangarView? guide=null)
+    public void ClearMeter(){lock(sync)extras=extras with{Meter=null};}
+    public void Update(double? eta,double? km,long? balance,long? basis=null,HangarView? guide=null,PipObservation? meter=null)
     {
         lock(sync)
         {
             if(basis.HasValue&&basis!=revision)return;
-            extras=new(eta,km,balance,Stopwatch.GetTimestamp(),guide);
+            extras=new(eta,km,balance,Stopwatch.GetTimestamp(),guide,meter);
         }
     }
     public string Read(bool money)
@@ -71,12 +73,12 @@ public sealed class DisplayFeed
         lock(sync){row=sample;e=extras;}
         if(row==null||Stopwatch.GetElapsedTime(row.Stamp).TotalSeconds>=1.5)return "{\"state\":\"offline\"}";
         bool fresh=Stopwatch.GetElapsedTime(e.Stamp).TotalSeconds<1.5;
-        return Encode(row.Sample,row.Frame,fresh?e.Eta:null,fresh?e.Km:null,fresh&&money?e.Balance:null,fresh?e.Guide:null);
+        return Encode(row.Sample,row.Frame,fresh?e.Eta:null,fresh?e.Km:null,fresh&&money?e.Balance:null,fresh?e.Guide:null,fresh?e.Meter:null);
     }
     private static double? Num(double? n)=>n.HasValue&&double.IsFinite(n.Value)?Math.Round(n.Value,2):null;
     private static double? Pct(double? n)=>n is >=0 and <=1?Num(n*100):null;
     private static string? State(int? n)=>n switch{1=>"IN",2=>"↓",3=>"OUT",4=>"↑",_=>null};
-    public static string Encode(FlightSample s,TelemetryStreamResponse f,double? eta,double? km,long? balance,HangarView? guide=null)
+    public static string Encode(FlightSample s,TelemetryStreamResponse f,double? eta,double? km,long? balance,HangarView? guide=null,PipObservation? meter=null)
     {
         var actor=f.Actor?.State;var v=f.Vehicle?.State;var d=s.Data;
         if(f.Game?.State!=GameState.InGame||f.Game.MenuOpen||actor==null||d==null)return "{\"state\":\"standby\"}";
@@ -84,6 +86,7 @@ public sealed class DisplayFeed
         bool foot=actor.Locomotion is ActorLocomotionState.OnFoot or ActorLocomotionState.Eva;
         var i=pilot?v?.Flight?.Instruments:null;
         bool jump=pilot&&d.Quantum==4;
+        if(!pilot||jump||!s.Active||s.Menu)meter=null;
         string phase=foot?"eva":!pilot?"crew":jump?"quantum":d.Mode==11?"salvage":d.Mode==7?"mining":
             s.Gear is 2 or 3?"landing":d.Mode==3?"combat":"flight";
         string model=pilot?BoardingModel.Resolve(v?.Name,v?.Manufacturer,v?.ClassName):"";
@@ -97,6 +100,9 @@ public sealed class DisplayFeed
         if(d.Oxygen is >=0 and <=OxygenSignal.Critical)warnings.Add("oxygen");
         return JsonSerializer.Serialize(new{
             state="live",phase,model,warnings,
+            mfd=meter!=null,mfdStatus=meter?.Status.ToString(),
+            pips=meter is {Current:true,Values:{} values}
+                ?new{weapons=values.Weapons,engines=values.Engines,shields=values.Shields}:null,
             hangar=pilot&&!s.Landed&&!jump&&i!=null&&s.Active&&guide is {Practice:false}?guide:null,landed=pilot&&s.Landed,
             speed=i==null?null:Num(s.Speed),radar=i!=null&&FlightValidity.Radar(s.Radar,d.Quantum)?Num(s.Radar):null,
             altitude=i?.HasAltitude==true?Num(i.Altitude):null,vertical=i==null?null:Num(s.Vertical),

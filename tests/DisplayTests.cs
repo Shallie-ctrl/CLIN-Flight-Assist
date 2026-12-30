@@ -16,8 +16,10 @@ internal static class DisplayTests
     internal static void Run(Action<bool,string> check)
     {
         JsonElement Read(string s)=>JsonSerializer.Deserialize<JsonElement>(s);
-        check(HelpCatalog.Intro.Length==22&&HelpCatalog.Tour.Length==31,"guide paths");
-        foreach(var term in new[]{"Warnton-Designer","Gefahrenstufen","Blackbox","Nachflugbericht","Landungsbewertung","Ansagendiagnose","Adaptiver Copilot","Displays Zusatzanzeigen ausschalten","Displays Cockpitprofile","Displays Hochformat","Displays fehlende Werte","Displays Dynamische Instrumentengröße","Displays Display-Manager","Displays PC-Designer","Displays Live-Vorschau","Displays Großwarnung","Displays Landeassistent","Displays Vorlagenbibliothek","Displays Verlaufskurven","Displays Verbindungsdiagnose","Displays Helligkeit","Displays Bildschirm wachhalten","Displays QR","Displays Monitor","Displays Vollbild","Displays Heimnetz","Displays Smart","Displays Editor","Displays Import","Displays Schiffsprofil","Displays Nachtmodus","Displays Standby","Displays automatisch erneut","Displays Kontostand","Displays Tray","Displays Warnleiste","Displays Simulation","Displays Radarhöhe","Displays Schild hinten","Displays Reaktoren","Displays Quantum-Fuel","Displays Classic Glass Tactical Minimal","Begrüßung Asgard","Rückkehr Hall","F9","Boost Warntöne","Aegis","Piper","VoiceAttack","Updates","Raffinerie"})
+        check(HelpCatalog.Intro.Length==25&&HelpCatalog.Tour.Length==38,"guide paths");
+        foreach(var topic in new[]{"Android","Editor","PC-Designer"})
+            check(HelpCatalog.TourStep(topic) is int target&&target>=0&&HelpCatalog.Tour[target].StartsWith(topic+" · "),"tour shortcut "+topic);
+        foreach(var term in new[]{"Android T80","Android CA-Zertifikat","Landeansicht nach Flugdaten","Aufsetztendenz","Kontrastsuche","iPad Safari","Zertifikatsvertrauenseinstellungen","Hangar Assist HANGAR im HUD","MFD kalibrieren","Pips vom MFD lesen","Warnton-Designer","Gefahrenstufen","Blackbox","Nachflugbericht","Landungsbewertung","Ansagendiagnose","Adaptiver Copilot","Displays Zusatzanzeigen ausschalten","Displays Cockpitprofile","Displays Hochformat","Displays fehlende Werte","Displays Dynamische Instrumentengröße","Displays Display-Manager","Displays PC-Designer","Displays Live-Vorschau","Displays Großwarnung","Displays Landeassistent","Displays Vorlagenbibliothek","Displays Verlaufskurven","Displays Verbindungsdiagnose","Displays Helligkeit","Displays Bildschirm wachhalten","Displays QR","Displays Monitor","Displays Vollbild","Displays Heimnetz","Displays Smart","Displays Editor","Displays Import","Displays Schiffsprofil","Displays Nachtmodus","Displays Standby","Displays automatisch erneut","Displays Kontostand","Displays Tray","Displays Warnleiste","Displays Simulation","Displays Radarhöhe","Displays Schild hinten","Displays Reaktoren","Displays Quantum-Fuel","Displays Classic Glass Tactical Minimal","Begrüßung Asgard","Rückkehr Hall","F9","Boost Warntöne","Aegis","Piper","VoiceAttack","Updates","Raffinerie"})
             check(HelpCatalog.Search(term).Any(),"help "+term);
         check(!HelpCatalog.Search("unbekannterbegriff").Any(),"empty search");
         var paused=Frame();paused.Game.MenuOpen=true;
@@ -27,6 +29,22 @@ internal static class DisplayTests
         var designer=new DisplayDesigner();
         string client=Guid.NewGuid().ToString("N");
         var request=designer.Begin("tablet");
+        var reading=new PipObservation(System.Diagnostics.Stopwatch.GetTimestamp(),new(2,3,8));
+        var meters=new DisplayFeed();meters.Put(S(),Frame());meters.Update(null,null,null,meter:reading);
+        var read=Read(meters.Read(false)).GetProperty("pips");
+        check(read.GetProperty("weapons").GetInt32()==2&&read.GetProperty("engines").GetInt32()==3&&
+              read.GetProperty("shields").GetInt32()==8&&read.EnumerateObject().Count()==3,"MFD independent of money and key permissions, values only");
+        meters.Update(null,null,null,meter:reading with{Stamp=reading.Stamp-System.Diagnostics.Stopwatch.Frequency});
+        check(Read(meters.Read(true)).GetProperty("pips").ValueKind==JsonValueKind.Null,"MFD stale values cleared");
+        var old=meters.Snapshot();meters.Put(S() with{ShipClass="Other"},Frame("Other"));
+        meters.Update(null,null,null,old.Revision,meter:reading);
+        check(!Read(meters.Read(true)).GetProperty("mfd").GetBoolean(),"MFD rejects stale update after ship change");
+        var noSeat=Frame();noSeat.Actor.State.Locomotion=ActorLocomotionState.OnFoot;
+        check(Read(DisplayFeed.Encode(S(),noSeat,null,null,null,meter:reading)).GetProperty("pips").ValueKind==JsonValueKind.Null,"MFD removed on leaving seat");
+        noSeat.Game.MenuOpen=true;
+        check(!DisplayFeed.Encode(S(),noSeat,null,null,null,meter:reading).Contains("pips"),"MFD omitted in game menu");
+        meters.Update(null,null,null,meter:reading);meters.ClearMeter();
+        check(!Read(meters.Read(false)).GetProperty("mfd").GetBoolean(),"MFD disabled immediately");
         var template=Read("{\"version\":1}");
         var reply=new DisplayDesigner.Reply(request.Id,"ready",client,template,390,844);
         check(!designer.Respond("phone",reply)&&designer.Read("phone")==null,"designer isolates devices");
@@ -135,6 +153,14 @@ internal static class DisplayTests
         var access=new DisplayAccess("[]",_=>{});var feed=new DisplayFeed();
         using var cert=DisplayAccess.Certificate(IPAddress.Loopback);
         var server=new DisplayServer(access,feed);
+        var pip=new PipPad();var sent=new List<string>();
+        server.Pips=(id,req,ct)=>{
+            lock(pip) return Task.FromResult(pip.Handle(id,req,"test-pilot",Environment.TickCount64,
+                button=>PipKeyboard.Submit(button,()=>true,k=>false,events=>{
+                    sent.Add(PipPad.Key(button));
+                    return (uint)events.Length;
+                })));
+        };
         var deck=new Deck();
         deck.Configure("fixture",new[]{"v_power_set_on","v_power_set_off"},new());
         server.Control=(id,req)=>{
@@ -153,14 +179,25 @@ internal static class DisplayTests
             var frame=Frame(p=="other"?"Carrack":"Asgard");
             if(p=="eva")frame.Actor.State.Locomotion=ActorLocomotionState.OnFoot;
             feed.Put(p switch{"landing"=>S(2,3),"quantum"=>S(2,3,4),"combat"=>S(3),"mining"=>S(7),"salvage"=>S(11),_=>S()},frame);
-            feed.Update(137,1234567,87654321,guide:p=="hangar"
+            feed.Update(137,1234567,87654321,meter:p switch{
+                "meter"=>new(System.Diagnostics.Stopwatch.GetTimestamp(),new(2,3,8)),
+                "change"=>new(System.Diagnostics.Stopwatch.GetTimestamp(),new(1,4,8)),
+                "blocked"=>new(System.Diagnostics.Stopwatch.GetTimestamp(),new(1,null,8)),
+                "missing"=>new(System.Diagnostics.Stopwatch.GetTimestamp(),null),
+                _=>null},guide:p=="hangar"
                 ?HangarAssist.Build(new HangarOptions(Funnel:true),1,184,1,new Aim(-12,5,500)):
+                p=="descent"?HangarAssist.Build(new(),1,12,3,null) with{Mode="LANDEANFLUG",Cue="Suche Hangarschrift",LandingHint="Aufsetztendenz · normal"}:
                 p is "optical" or "lost"?HangarAssist.Build(new(),1,184,1,
                     p=="optical"?new Aim(12,-5,null):null,optical:true):null);
         },null,0,50);
         try{
             while(Console.ReadLine() is string line&&line!="stop")
             {
+                if(line=="pip:history"){lock(pip)Console.WriteLine(JsonSerializer.Serialize(sent));continue;}
+                if(line is "pip:allow" or "pip:off"){
+                    lock(pip)pip.Permit(access.Devices.First().Id,line=="pip:allow");
+                    Console.WriteLine("OK");continue;
+                }
                 if(line=="qr"){Console.WriteLine(Convert.ToBase64String(DisplayAccess.Qr(server.Origin+"/#join="+access.Invite(DateTimeOffset.UtcNow))));continue;}
                 if(line=="status"){Console.WriteLine(JsonSerializer.Serialize(access.Devices.Select(x=>server.Fleet.Latest(x.Id))));continue;}
                 if(line=="groups"){server.Fleet.Show(access.Devices[0].Id,"systems");server.Fleet.Show(access.Devices[1].Id,"landing");}

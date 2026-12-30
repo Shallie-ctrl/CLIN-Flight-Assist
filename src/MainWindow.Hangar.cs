@@ -17,6 +17,8 @@ namespace Clin.FlightAssist;
 public partial class MainWindow
 {
     readonly HangarAssist hangar=new();
+    readonly LandingWatch landingWatch=new();
+    HangarView? presentedHangar;
     HangarOptions hangarOptions=new();
     string HangarFile=>Path.Combine(dataDir,"hangar-v1.json");
     readonly HangarCanvas approachBoard=new(),approachHud=new(true);
@@ -81,8 +83,9 @@ public partial class MainWindow
         if(liveAudio&&HangarCalls.Is(speakingKey))StopSpeech();
         if(HangarCalls.Is(signalKey))StopSignal();
     }
-    void EndHangar()
+    void EndHangar(bool cancel=false)
     {
+        presentedHangar=null;landingWatch.Reset(cancel);
         autoGate.Release();ReleaseWindow();StopCockpitTest();hangar.Stop();hangarGrant=false;
         if(tracking.Sharing)CloseTracking();
         quickIndex=0;showRangeUntil=0;approachWindow?.Hide();
@@ -129,7 +132,7 @@ public partial class MainWindow
         if(closing||PrivateView.IsChecked==true||demo)return;
         var key=approachKeys.Poll(approachBindings,clock.Elapsed.TotalMilliseconds);
         if(key==null)return;
-        if(key==hangarOptions.Cancel){PauseAutomatic();EndHangar();return;}
+        if(key==hangarOptions.Cancel){PauseAutomatic();EndHangar(true);return;}
         if(tracking.Sharing)return;
         if(key==hangarOptions.Range)
         {
@@ -176,12 +179,13 @@ public partial class MainWindow
     {
         try
         {
+            presentedHangar=null;
             bool hidden=PrivateView.IsChecked==true;
             bool page=hangarTab?.IsSelected==true&&IsVisible&&WindowState!=WindowState.Minimized;
             if(hidden){clearHangarPhoto?.Invoke();exercise=null;if(assignedProfiles!=null)assignedProfiles.Text="";approachBoard.Show(null);}
             if(!hangarOptions.Enabled||hidden||demo||closing)
             {
-                ReleaseWindow();autoInfo.Text="";CloseTracking();
+                landingWatch.Reset();ReleaseWindow();autoInfo.Text="";CloseTracking();
                 if(exercise!=null){exercise=null;approachBoard.Show(null);}
                 if(steering27!=null)steering27.Visibility=Visibility.Collapsed;
                 if(hangar.Active||HangarCalls.Is(signalKey)||liveAudio&&HangarCalls.Is(speakingKey))EndHangar();
@@ -241,11 +245,14 @@ public partial class MainWindow
                 else if(autoCapture==null)
                     view=view with{Mode="AUTOMATIK",Cue=captureProblem==""?"Warte auf Spielfenster":"Aufnahme prüfen · Hangar Assist"};
                 else
-                    view=view with{Mode="AUTOMATIK",Cue=autoCapture.Latest==null?"Verbinde Spielfenster":"Suche Hangarschrift"};
+                    view=view with{Mode="AUTOMATIK",Cue=detectionText};
             }
             if(view!=null&&now<showRangeUntil)view=view with{Mode="VORWAHL",Cue=(quickIndex==0?"Nur Peilung":quickDistances[quickIndex]+" m")+" · Markiertaste drücken",Meters=null};
             if(now>=showRangeUntil)quickIndex=0;
             double? radar=sample!=null&&FlightValidity.Radar(sample.Radar,sample.Data?.Quantum??0)?sample.Radar:null;
+            view=landingWatch.Update(hangarOptions,exercise==null&&!cockpitOverlay.Testing?sample:null,actor?.PlayerName,seq,now,view);
+            if(view?.Mode=="LANDEANFLUG"&&autoCapture!=null)view=view with{Cue=detectionText};
+            presentedHangar=view;
             if(steering27!=null)steering27.Visibility=exercise==null?Visibility.Collapsed:Visibility.Visible;
             if(!page)playingExercise=false;
             else if(exercise is {} run)
@@ -259,7 +266,7 @@ public partial class MainWindow
             else
             {
                 approachBoard.Show(view,sample?.Speed??0,sample?.Vertical??0,sample?.Gear??0,radar);
-                hangarStatus.Text=view!=null?(hangar.FromAtc?"ATC · ":optical?"Bild · ":"Manuell · ")+view.Summary:
+                hangarStatus.Text=view!=null?(view.Mode=="LANDEANFLUG"?"Flugdaten · ":hangar.FromAtc?"ATC · ":optical?"Bild · ":"Manuell · ")+view.Summary:
                     hangarOptions.AutoTrack&&!tracking.Sharing?"Automatik · "+(autoGate.Paused?"Pausiert":noTelemetry?"Bildbetrieb":"Flugdaten verbunden"):
                     !HangarAssist.CanStart(sample)?"Warte auf Flug im Pilotensitz · Übung ist verfügbar.":
                     tracking.Sharing?"Fenster aktiv · Warte auf sichtbare Hangarschrift im Spiel.":
@@ -302,14 +309,16 @@ public partial class MainWindow
         Option(switches,"Hangar Assist aktiv",draft.Enabled,v=>draft=draft with{Enabled=v});
         Option(switches,"Hangar automatisch verfolgen",draft.AutoTrack,v=>draft=draft with{AutoTrack=v});
         Option(switches,"Automatisch nach ATC",draft.Automatic,v=>draft=draft with{Automatic=v});
+        Option(switches,"Landeansicht nach Flugdaten",draft.LandingWatch,v=>draft=draft with{LandingWatch=v});
         Option(switches,"Cockpit-Overlay",draft.Overlay,v=>draft=draft with{Overlay=v});
         Option(switches,"Ansagen und Warntöne",draft.Announce,v=>draft=draft with{Announce=v});
         Option(switches,"Auf Displays umschalten",draft.Devices,v=>draft=draft with{Devices=v});
+        Info23(main,"Die Landeansicht öffnet, wenn du im Flug das Fahrwerk ausfährst oder unter 600 m Radarhöhe langsam sinkst. Eine Peilung erscheint erst mit einem Ziel.");
         var actions=Band(main);
         Action save=()=>{};
         Cmd(actions,"Einstellungen speichern",()=>save());
         Cmd(actions,"Anflug starten",()=>{if(hangar.Active){hangarNote.Text="Anflug läuft bereits.";return;}if(!StartHangar())hangarNote.Text="Aktivieren, speichern und mit Live-Telemetrie abheben.";});
-        Cmd(actions,"Anflug beenden",()=>{exercise=null;PauseAutomatic();EndHangar();hangarNote.Text="Beendet";});
+        Cmd(actions,"Anflug beenden",()=>{exercise=null;PauseAutomatic();EndHangar(true);hangarNote.Text="Beendet";});
         var trackingActions=Band(main);
         Cmd(trackingActions,"Zielverfolgung öffnen",OpenTracking);
         Cmd(trackingActions,"Overlay testen · 15 s",TestCockpit);
@@ -321,7 +330,7 @@ public partial class MainWindow
         widgetMenu.CheckedChanged+=(_,_)=>enableWidgets.Visibility=hideAll?Visibility.Visible:Visibility.Collapsed;
         main.Children.Add(autoInfo);
         main.Children.Add(trackingState);
-        Info23(main,"Einmal „Hangar automatisch verfolgen“ aktivieren und speichern. Die Automatik sucht auch nach zweizeiligen deutschen Markern wie „L-HANGAR VON …“. Die App wertet danach das aktive Star-Citizen-Fenster lokal aus, auch nach einem Neustart. Keine Bilder werden gespeichert. Beim Fensterwechsel pausiert sie. „Zielverfolgung öffnen“ ist nur für Vorschau und manuelle Auswahl nötig.");
+        Info23(main,"Einmal „Hangar automatisch verfolgen“ aktivieren und speichern. Die Automatik sucht im HUD nach „HANGAR“, auch in blauen XL-Markern. Der Spielername wird nicht gelesen. Markierung und Tor selbst prüfen. Die App wertet danach das aktive Star-Citizen-Fenster lokal aus, auch nach einem Neustart. Keine Bilder werden gespeichert. Beim Fensterwechsel pausiert sie. „Zielverfolgung öffnen“ ist nur für Vorschau und manuelle Auswahl nötig.");
         main.Children.Add(hangarNote);main.Children.Add(hangarStatus);
         approachBoard.Height=288;approachBoard.Margin=new Thickness(5);main.Children.Add(approachBoard);Drill27(main);
         Info23(main,"ATC meldet die Freigabe. Wähle die optische oder die manuelle Peilung. Der Korridor zeigt die geschätzte Sichtlinie. Hindernisse und Toröffnung immer selbst prüfen.");

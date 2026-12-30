@@ -145,6 +145,48 @@ body.night #app{filter:brightness(var(--light,.65))}
 .segments{flex:3;display:flex;gap:3px;height:clamp(22px,28cqh,64px)}
 .segments i{flex:1;background:var(--line);border-radius:3px}.segments .lit{background:var(--pip)}
 .switches button:active:enabled{border-color:var(--active);color:var(--active)}
+#pipBar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+#pipChoice{display:flex;gap:5px}
+#pipBar button{white-space:nowrap;min-width:72px}
+#pipHint{font-size:clamp(11px,1.5vw,16px);color:var(--sub);text-align:right;line-height:1.25;overflow-wrap:anywhere}
+#pipHint.go{color:var(--active)}
+#stage.pipHidden{display:none}
+#pipRows{flex:1;display:grid;min-height:0;gap:var(--gap);grid-template-rows:repeat(3,minmax(62px,1fr));overflow-y:auto;scrollbar-width:thin}
+.powerRow{container-type:size;display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:stretch;padding:clamp(5px,1vw,14px);border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.powerRow>div,.powerRow button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(2px,4cqh,10px)}
+.powerRow svg{width:min(7cqw,38cqh);fill:none;stroke:var(--tone);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.powerRow strong{font-size:clamp(13px,min(3cqw,19cqh),28px);font-weight:550}
+.powerRow button{padding:0;min-height:40px;touch-action:manipulation;user-select:none;-webkit-touch-callout:none;line-height:1;background:color-mix(in srgb,var(--tone) 6%,var(--base));border-color:color-mix(in srgb,var(--tone) 39%,var(--line));color:var(--tone)}
+.powerRow b{font-size:clamp(21px,min(10cqw,46cqh),66px);font-weight:400;line-height:.92;transform:translateY(.11em)}
+.powerRow small{font-size:clamp(10px,min(2.6cqw,20cqh),17px);color:var(--ink);font-weight:500;line-height:1.1}
+.powerRow button:active:enabled,.powerRow button.tapped{background:var(--tone);color:#06151a}
+.powerRow button:active:enabled small,.powerRow button.tapped small{color:#06151a}
+body.night .powerRow,body.minimal .powerRow{--tone:var(--active)!important}
+@media(max-width:540px){#pipBar button{min-width:54px;padding:4px 8px}#pipHint{font-size:11px}}
+.powerRow output{font-size:clamp(16px,min(6cqw,30cqh),56px);font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--tone)}
+.powerRow output em{font-size:max(9px,.39em);letter-spacing:.1em;vertical-align:middle;font-weight:600;font-style:normal;color:var(--sub)}
+.powerRow .bars{display:flex;width:74%;justify-content:center;gap:clamp(2px,.4cqw,6px);height:clamp(4px,6cqh,10px)}
+.powerRow .bars i{flex:1;max-width:23px;background:var(--tone);border-radius:1px}
+.powerRow .readout{gap:clamp(2px,3cqh,8px);min-width:0}
+.powerRow .readout svg{width:min(5.5cqw,20cqh)}
+.powerRow .readout strong{font-size:clamp(12px,min(3cqw,16cqh),26px);line-height:1.04}
+.powerRow .unknown output{color:var(--sub)}
+.powerRow .unknown .bars{height:auto;line-height:1.1;font-size:clamp(10px,min(2.2cqw,11cqh),15px);color:var(--sub);white-space:nowrap}
+@container(max-width:500px) and (min-height:96px){
+ .powerRow .readout svg{width:min(7.5cqw,20cqh)}
+ .powerRow .readout output{font-size:min(9cqw,28cqh)}
+ .powerRow .readout strong{font-size:clamp(12px,4cqw,18px)}
+}
+@container(max-height:95px){
+ .powerRow .readout svg{display:none}
+ .powerRow .readout{gap:2px}
+}
+@container(min-width:570px) and (max-height:95px){
+ .powerRow .readout{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;align-content:center;justify-items:center;gap:4px 10px}
+ .powerRow .readout strong{font-size:14px}
+ .powerRow .readout output{font-size:21px}
+ .powerRow .readout .bars{grid-column:span 2;width:100%}
+}
 </style></head>
 <body>
 <div id="pair" hidden><section><div class="logo">FLIGHT ASSIST</div><h2>Gerät koppeln</h2><p>Anzeige im Heimnetz. Steuerung separat am PC freigeben. Gib diesem Bildschirm einen Namen für die Geräteverwaltung am PC.</p><input id="device" maxlength="32" placeholder="z. B. iPad Cockpit"><button id="join" class="primary">Verbinden</button><p id="pairmsg"></p></section></div>
@@ -196,6 +238,10 @@ body.night #app{filter:brightness(var(--light,.65))}
 <text id="rateHint" x="190" y="288"></text></svg>
 <div class="readings"><strong>Endanflug</strong><div>Radarhöhe<b id="radNum"></b></div><div>Vertikal<b id="vertNum"></b></div><div>Fahrwerk<b id="gearNum"></b></div><div>Geschwindigkeit<b id="velNum"></b></div><button id="targetRate"></button></div>
 </div></section>
+<div id="pipBar" hidden>
+<div id="pipChoice"><button id="gamePips">Spiel</button><button id="planPips">Plan</button></div>
+<button id="deckPips" hidden>Pips im Spiel</button><span id="pipHint" role="status"></span></div>
+<div id="pipRows" hidden></div>
 <main id="stage"></main>
 <div id="editbar" hidden><strong id="selection"></strong><button id="prev" title="Nach vorn">←</button><button id="next" title="Nach hinten">→</button><select id="style" aria-label="Darstellung"></select><select id="size" aria-label="Größe"></select><button id="remove">Entfernen</button><select id="add" aria-label="Instrument hinzufügen"></select><button id="reset">Vorlage</button><button id="undo">Zurück</button></div>
 <footer><div id="nav" style="display:none"><button id="left">‹</button></div><div id="tabs"></div><button id="right" hidden>›</button>
@@ -203,8 +249,10 @@ body.night #app{filter:brightness(var(--light,.65))}
 <div id="sleep" hidden><b></b><span></span></div><div id="note" hidden></div>
 <dialog id="prefs"><div class="row"><h2>Display einrichten</h2><button id="done">Fertig</button></div>
 <details id="help"><summary>Kurzhilfe zum Display</summary>
-<p>Control Deck · Steuerung am PC pro Gerät freigeben und im Spiel Game Telemetry Actions aktivieren. Schloss bedeutet gesperrt oder nicht verfügbar. Befehle mit „Bestätigen“ innerhalb von vier Sekunden erneut antippen. Der Status kommt vom Spiel.</p>
-<p>Energie · PLAN ist eine lokale Notiz je Modell mit bis zu 20 Punkten pro Zeile, ohne Prüfung des Energiebudgets. Nur ausdrücklich mit Live markierte Tasten senden einen einzelnen zugeordneten SDK-Schritt. Keine Live-Pip-Anzahl verfügbar.</p>
+<p>Control Deck · Steuerung am PC pro Gerät freigeben und im Spiel Game Telemetry Actions aktivieren. Ausgegraute Schalter benötigen eine Freigabe und eine verfügbare SDK-Aktion. Befehle mit „Bestätigen“ innerhalb von vier Sekunden erneut antippen. Der Status kommt vom Spiel.</p>
+<p><b>Energie → Spiel · MFD ablesen</b><br>Am PC unter Displays → Control Deck „Pips vom MFD lesen“ aktivieren. Im Pilotensitz die Energieverwaltung zeigen. Die Zahlen in der Mitte sind optische Schätzungen nach drei stabilen Bildern. Ein Strich bedeutet unbekannt. Bei anderer Ansicht das MFD am PC kalibrieren. Für das Ablesen kannst du die Tasten gesperrt lassen.</p>
+<p>Pips im Spiel · Auf dem PC unter Displays beim gekoppelten Gerät „Pips im Spiel“ aktivieren. Am Tablet oder Handy Energie → Spiel wählen. Waffen F5, Triebwerke F6 und Schilde F7. Minus verwendet zusätzlich die linke Alt-Taste. Belegung prüfen, Chat schließen und im Pilotensitz das Spiel im Vordergrund lassen. Eine Sendebestätigung bezieht sich auf Windows. Die tatsächliche Verteilung zeigt das Spiel. Jede Berührung löst höchstens ein Tastenkürzel aus.</p>
+<p>Energie · PLAN ist eine lokale Notiz je Modell mit bis zu 20 Punkten pro Zeile, ohne Prüfung des Energiebudgets. Nur ausdrücklich mit Live markierte Tasten senden einen einzelnen zugeordneten SDK-Schritt. Optisch gemessene Werte ändern den Plan nicht.</p>
 <p><b>Seiten wechseln</b><br>Im Flug quer über die Instrumente wischen oder unten eine Seite wählen. Das pausiert die Automatik. Tippe auf „Manuell“, um Auto wieder einzuschalten. Schließe das Menü, damit die Seite wechselt.</p>
 <p><b>Instrumente anordnen</b><br>„Bearbeiten“ wählen und eine Kachel antippen. Auf eine andere ziehen zum Tauschen oder mit den Pfeilen verschieben. Größe und Stil wählen. Über „+ Instrument“ ergänzen. „Zurück“ macht Änderungen bis zum Seitenwechsel rückgängig. „Fertig“ beendet den Editor.</p>
 <p><b>Eigene Ansicht pro Schiff</b><br>Unter „Seite kopieren“ eine Kopie anlegen und benennen. Im Pilotensitz bei „Für dieses Schiff“ die Zielseite für die angezeigte Situation auswählen. „Standard“ entfernt diese Zuordnung.</p>
@@ -225,7 +273,7 @@ body.night #app{filter:brightness(var(--light,.65))}
 </details>
 <h4>Flugansicht</h4>
 <label class="row">Hangar Assist automatisch<input id="guideAuto" type="checkbox"></label>
-<small>Am PC „Auf Displays umschalten“ einschalten. Das Gerät kehrt nach dem Anflug zur gewählten Ansicht zurück. Die Marke ist eine manuelle Peilung, die Strecke eine Schätzung. „Zurück zur Seite“ blendet den Assistenten für diesen Anflug aus.</small>
+<small>Am PC „Auf Displays umschalten“ einschalten. Das Gerät kehrt nach dem Anflug zur gewählten Ansicht zurück. „Landeansicht nach Flugdaten“ zeigt den Anflug auch ohne Ziel. Die Aufsetztendenz bewertet dein aktuelles Tempo. Die optische Peilung liefert keine Tordistanz. „Zurück zur Seite“ blendet den Assistenten für diesen Anflug aus.</small>
 <label class="row">Großansicht<select id="visualMode"></select></label>
 <small>Automatisch zeigt auf „Systeme“ das Schiff und auf „Landung“ den Endanflug. Bearbeiten öffnet das Kachelraster. Tippe auf das Sinkziel, um es zu ändern.</small>
 <h4>Feste Instrumentenzeile</h4>
@@ -606,6 +654,7 @@ function guideVisible(){return cfg.guide&&!guideDismissed&&data.state==='live'&&
 $('hgSwitch').onclick=()=>{guideDismissed=true;paint()};
 function visibleMode(){
  if(guideVisible())return 'hangar';
+ if(cfg.page==='pips'||cfg.page==='deck')return 'tiles';
  return editing?'tiles':cfg.visual==='smart'?({systems:'ship',landing:'final'}[cfg.page]||'tiles'):cfg.visual;
 }
 function managerStatus(){
@@ -675,7 +724,7 @@ function hangarPaint(a,set){
  $('hangarMap').style.setProperty('--guide',color);
  $('hangarMap').style.opacity=a.Night?'.68':'1';
  set('hangarTitle','Hangar  /  '+a.Mode);
- set('hangarCue',a.Cue);set('hangarHint',a.SpeedHint);
+ set('hangarCue',a.Cue);set('hangarHint',[a.SpeedHint,a.LandingHint].filter(Boolean).join(' · '));
  set('hgSpeed',n(data.speed,' m/s',1));set('hgLimit',n(a.Limit,' m/s',1));set('hgRange',n(a.Meters));
  set('hgStop',n(a.Stop));set('hgRadar',n(data.radar));set('hgVz',n(data.vertical,' m/s',1));
  set('hgGear',metric('gear')||'—');set('hgCompass',n(data.heading,'°'));
@@ -710,7 +759,7 @@ function hangarPaint(a,set){
   ctx.translate(-149,189);circle(0,0,35);line(-39,0,39,0);line(0,-39,0,39);
   ctx.strokeRect(a.Right*k-4,-a.Forward*k-4,8,8);
   label('▲',0,4);label((a.Right<0?'Links ':'Rechts ')+n(Math.abs(a.Right))+'   ·   '+(a.Forward<0?'Zurück ':'Vor ')+n(Math.abs(a.Forward)),168,-3);label((a.Down<0?'Über dir ':'Unter dir ')+n(Math.abs(a.Down)),168,19);
- }else label(a.Mode==='HUD · OPTISCH'?'Bildrichtung · Distanz unbekannt':a.Yaw==null?'Referenz manuell setzen':'Keine Distanz zur Marke',0,192);
+ }else label(a.Mode==='LANDEANFLUG'?'Flugdaten · kein Ziel bestätigt':a.Mode==='HUD · OPTISCH'?'Bildrichtung · Distanz unbekannt':a.Yaw==null?'Referenz manuell setzen':'Keine Distanz zur Marke',0,192);
  ctx.restore();
 }
 function bridgePaint(live){
@@ -768,6 +817,125 @@ function bridgePaint(live){
   set('targetRate','Sinkziel · '+cfg.target+' m/s');
  }
 }
+// Plan and game input have independent controls. Never switch to a live key on a
+// permission update. Entering the game view always requires a deliberate tap.
+let pipGame=false,pipState=null,pipBusy=null,pipUpdated=0,pipFlash=0,postPips=null;
+const pipButtons=[],pipMeters=[];
+function drawMeters(active){
+ const fresh=active&&pipLive()&&(demo||Date.now()-lastPacket<1400);
+ const value=fresh&&data.mfd?data.pips:null;
+ for(const {id,element,meter,bars} of pipMeters){
+  const n=value?.[id],ok=Number.isInteger(n)&&n>=1&&n<=20;
+  const label=ok?String(n):'—';
+  const state=ok?'':!fresh?'Pausiert':!data.mfd?'MFD aus':value?'Unklar':'Kein Wert';
+  const key=label+state;if(element.dataset.reading===key)continue;
+  element.dataset.reading=key;
+  element.classList.toggle('unknown',!ok);
+  meter.innerHTML=label+' <em>'+(demo?'DEMO':'MFD')+'</em>';
+  meter.setAttribute('aria-label',ok?label+' Pips · '+(demo?'Simulation':'optisch'):state);
+  bars.textContent=state;
+  if(ok)for(let k=0;k<n;k++)bars.append(document.createElement('i'));
+ }
+}
+for(const [id,title,f,ink,path] of [
+ ['weapons','Waffen',5,'#66e5af','M15 7H8v7M25 7h7v7M8 26v7h7M32 26v7h-7M20 14v12M14 20h12'],
+ ['shields','Schilde',7,'#6ab9ff','M20 5l12 5v9q0 10-12 16Q8 29 8 19v-9zM14 19l4 4 8-8'],
+ ['engines','Triebwerke',6,'#ffb676','M8 26l12-18 12 18-12-5zM13 29l-2 5M20 27v7M27 29l2 5']
+]){
+ const row=document.createElement('section');row.className='powerRow';row.style.setProperty('--tone',ink);
+ const name=document.createElement('div');name.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="'+path+'"/></svg><strong>'+title+'</strong>';
+ name.className='readout';
+ const meter=document.createElement('output'),bars=document.createElement('span');
+ bars.className='bars';name.append(meter,bars);
+ pipMeters.push({id,element:name,meter,bars});
+ for(const sign of ['-','+']){
+  if(sign==='+')row.append(name);
+  const btn=document.createElement('button'),slot=id+sign;
+  btn.dataset.pip=slot;btn.disabled=true;btn.setAttribute('aria-label',title+(sign==='+'?' erhöhen':' verringern'));
+  btn.innerHTML='<b>'+(sign==='+'?'+':'−')+'</b><small>'+(sign==='+'?'':'L-Alt + ')+'F'+f+'</small>';
+  btn.onkeydown=e=>{if(e.repeat)e.preventDefault()};
+  btn.onclick=e=>{if(e.isTrusted&&!btn.disabled)tapPip(slot)};
+  pipButtons.push(btn);row.append(btn);
+ }
+ $('pipRows').append(row);
+}
+function powerPage(){
+ return cfg.page==='pips'&&!editing&&!preview&&!desk&&!$('app').hidden&&visibleMode()==='tiles';
+}
+function pipLive(){
+ return pipGame&&powerPage()&&!document.hidden&&!$('prefs').open&&data.state==='live'&&(demo||Date.now()-lastPacket<2300);
+}
+function resetPad(){
+ readyHint='';pipBusy?.abort();pipBusy=null;pipState=null;pipUpdated=pipFlash=0;
+}
+function showPad(active){
+ resetPad();pipGame=active;
+ if(active)go('pips');else paint();
+ if(active)tapPip();
+}
+$('gamePips').onclick=()=>showPad(true);
+$('planPips').onclick=()=>showPad(false);
+$('deckPips').onclick=()=>showPad(true);
+function powerPaint(){
+ const energy=powerPage(),active=energy&&pipGame;
+ drawMeters(active);
+ const deck=cfg.page==='deck'&&!editing&&!preview&&!desk&&visibleMode()==='tiles';
+ $('pipBar').hidden=!energy&&!deck;
+ $('pipChoice').hidden=!energy;$('deckPips').hidden=!deck||native;
+ $('gamePips').classList.toggle('on',active);
+ $('planPips').classList.toggle('on',!active);
+ $('pipRows').hidden=!active;$('stage').classList.toggle('pipHidden',active);
+ if(!pipLive()&&(pipState||pipBusy))resetPad();
+ const fresh=pipState&&performance.now()-pipUpdated<1650;
+ const ready=!!(!native&&fresh&&pipState.Ticket);
+ const msg=$('pipHint');
+ msg.classList.toggle('go',active&&ready);
+ if(deck){
+  msg.textContent=demo?'Vorschau · keine Spielbefehle':data.state!=='live'?'Spiel verbinden':deckState.Slots?.length?'Control Deck · SDK':deckState.Message||'Am PC beim Gerät „Steuerung“ prüfen';
+ }else if(active){
+  const optical=!data.mfd?'MFD am PC aktivieren':data.mfdStatus==='Calibration'?'Am PC MFD kalibrieren':
+    data.mfdStatus==='Foreground'?'Spiel in den Vordergrund holen':data.mfdStatus==='Window'?'Aufnahme prüfen':
+    !data.pips?'Energie-MFD sichtbar halten':'MFD · optisch';
+  msg.textContent=!pipLive()?'Spiel verbinden und Menü schließen':native?optical+' · nur Anzeige':
+    !fresh?'Verbindung prüfen …':!ready&&data.mfd?optical+' · nur Anzeige':
+    performance.now()<pipFlash||!ready?pipState.Message:demo?'Vorschau · keine Spielbefehle':optical+' · Tasten bereit';
+ }else msg.textContent='Plan · nur auf diesem Gerät';
+ for(const btn of pipButtons)btn.disabled=!active||!ready||!!pipBusy?.sending;
+}
+async function tapPip(slot=''){
+ if(!pipLive()||native||pipBusy?.sending)return;
+ if(slot&&(!pipState?.Ticket||performance.now()-pipUpdated>=1650)){powerPaint();return}
+ if(!slot&&pipBusy)return;
+ const token=pipState?.Ticket||'';
+ if(pipBusy)pipBusy.abort();
+ const req=pipBusy=new AbortController();req.sending=!!slot;
+ if(slot)powerPaint();
+ const timeout=setTimeout(()=>req.abort(),1200);
+ let reply;
+ try{
+  if(demo)reply={Ticket:'demo',Message:'Vorschau · keine Spielbefehle'};
+  else if(postPips)reply=await postPips({Slot:slot,Ticket:token},req.signal);
+ }catch{}finally{clearTimeout(timeout)}
+ if(pipBusy!==req)return;
+ pipBusy=null;
+ if(!pipLive()){resetPad();powerPaint();return}
+ pipState=reply||{Message:'Keine Antwort · im Schiff prüfen'};
+ pipUpdated=performance.now();
+ if(slot){
+  pipFlash=pipUpdated+1450;
+  if(reply?.Sent||demo){
+   const b=pipButtons.find(x=>x.dataset.pip===slot);
+   b.classList.add('tapped');setTimeout(()=>b.classList.remove('tapped'),220);
+  }
+ }else if(readyHint&&pipUpdated<pipFlash&&pipState.Ticket)pipState.Message=readyHint;
+ readyHint=pipState.Message;
+ powerPaint();
+}
+let readyHint='';
+setInterval(()=>{if(pipLive()&&performance.now()-pipUpdated>700)tapPip()},200);
+document.addEventListener('visibilitychange',()=>{resetPad();powerPaint()});
+window.addEventListener('pagehide',resetPad);
+
 const switches={
  ctlGear:['gear','Einfahren','Ausfahren'],ctlVtol:['vtol','Aus','An'],ctlDoors:['doors','Zu','Öffnen'],
  ctlShields:['shields','Aus','An'],ctlWeapons:['weapons','Aus','An'],ctlEngines:['engines','Aus','An'],
@@ -775,7 +943,7 @@ const switches={
 };
 let deckState={},deckSent=0,deckReq=null,deckAsk='',postDeck=null,deckAt=0;
 function deckAllowed(){
- return !editing&&!desk&&!preview&&!demo&&!document.hidden&&data.state==='live'&&rows.some(r=>r.controls);
+ return !pipGame&&!editing&&!desk&&!preview&&!demo&&!document.hidden&&data.state==='live'&&rows.some(r=>r.controls);
 }
 function deckAnswer(reply){
  const req=deckReq;if(!req)return;
@@ -855,7 +1023,7 @@ function makeControls(id,box){
    btn.classList.toggle('confirm',ask);const next=ask?'Bestätigen':caption;if(btn.textContent!==next)btn.textContent=next;
    if(enabled&&!local)any=true;
   }
-  if(!pip&&!any)status.textContent+=' · 🔒';
+  if(!pip)box.classList.toggle('readOnly',!any);
  };
 }
 
@@ -865,7 +1033,7 @@ function paint(){
  $('status').className=live?'':'off';
  $('status').textContent=demo&&live?'SIMULATION':live?'LIVE':data.state==='standby'?'STANDBY':'OFFLINE';
  $('topclock').textContent=localTime();
- instrumentsPlus(live,now);expandTiles(live);bridgePaint(live);managerStatus();
+ instrumentsPlus(live,now);expandTiles(live);bridgePaint(live);powerPaint();managerStatus();
  const warn=live&&cfg.alarms?(data.warnings||[]):[];
  $('alert').hidden=!warn.length;$('alert').textContent=warn.map(k=>alertNames[k]).join('   •   ');
  rows.forEach(r=>{
@@ -916,6 +1084,7 @@ function layout(){
  grid.style.gridTemplateRows='repeat('+bits.length+', minmax('+(w<550?87:h<450?73:104)+'px,1fr))';
 }
 function draw(){
+ if(cfg.page!=='pips'||editing||desk||preview){pipGame=false;resetPad()}
  deckAsk='';
  theme();const b=board();selected=Math.min(selected,b.length-1);
  $('editbar').hidden=!editing;$('edit').textContent=editing?'Fertig':cfg.locked?'Gesperrt':'Bearbeiten';
@@ -1119,7 +1288,7 @@ function simulation(){
  }
  const sample={state:'live',phase:testPhase,health:99,food:79,drink:84,oxygen:98};
  if(['eva','crew'].includes(testPhase))return frame(sample);
- frame({...sample,model:testModel,speed:Math.round((landing?18:182)+3*Math.sin(t)),radar:Math.round((landing?38:478)+6*Math.cos(t)),vertical:-2.2+Math.cos(t),heading:284,altitude:1825,shield:86,hull:97,boost:74,h2:68,fuel:91,gear:landing?'OUT':'IN',vtol:landing?'OUT':'IN',master:testPhase==='quantum'?'NAV':'SCM',power:true,engines:true,weapons:true,coupled:true,doors:'CLOSED',eta:testPhase==='quantum'?245-Math.floor(t)%100:null,km:testPhase==='quantum'?1832800:null,calibration:100,faces:[84,98,39+Math.round(20*Math.sin(t)),91],warnings:testPhase==='combat'?['missile']:[]});
+ frame({...sample,model:testModel,mfd:true,pips:{weapons:2,engines:3,shields:8},speed:Math.round((landing?18:182)+3*Math.sin(t)),radar:Math.round((landing?38:478)+6*Math.cos(t)),vertical:-2.2+Math.cos(t),heading:284,altitude:1825,shield:86,hull:97,boost:74,h2:68,fuel:91,gear:landing?'OUT':'IN',vtol:landing?'OUT':'IN',master:testPhase==='quantum'?'NAV':'SCM',power:true,engines:true,weapons:true,coupled:true,doors:'CLOSED',eta:testPhase==='quantum'?245-Math.floor(t)%100:null,km:testPhase==='quantum'?1832800:null,calibration:100,faces:[84,98,39+Math.round(20*Math.sin(t)),91],warnings:testPhase==='combat'?['missile']:[]});
 }
 $('scenario').onchange=e=>{testPhase=e.target.value;guideDismissed=false;simulation();form()};
 $('testship').onchange=e=>{testModel=e.target.value;simulation();form()};
@@ -1128,6 +1297,13 @@ function remote(){
  setup(profile);
  if(demo){simulation();setInterval(simulation,250);return}
  let source,retry;
+ postPips=async(req,signal)=>{
+  const prior=source;
+  if(prior?.readyState!==1)return null;
+  const r=await fetch('/pips',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',signal,body:JSON.stringify(req)});
+  if(source!==prior||!r.ok)return null;
+  return r.json();
+ };
  postDeck=async req=>{
   if(source?.readyState!==1)return null;
   try{
@@ -1155,7 +1331,7 @@ function remote(){
  window.addEventListener('pagehide',cancelDraft);
  let watchdog,stamp=0;
  function stop(){
-  cancelDraft();clearTimeout(retry);clearTimeout(watchdog);
+  resetPad();cancelDraft();clearTimeout(retry);clearTimeout(watchdog);
   const old=source;source=null;old?.close();
  }
  function connect(){

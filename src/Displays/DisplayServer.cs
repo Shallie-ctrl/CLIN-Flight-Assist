@@ -24,6 +24,7 @@ public sealed class DisplayServer: IAsyncDisposable
     private WebApplication? app;
     private const string Cookie="__Host-CLINDisplay";
     public Func<string,Deck.Request,Task<Deck.View>>? Control {get;set;}
+    public Func<string,PipPad.Request,CancellationToken,Task<PipPad.Reply>>? Pips {get;set;}
     public DisplayFleet Fleet {get;}
     public DisplayDesigner Designer {get;}=new();
     public string Origin {get;private set;}="";
@@ -73,6 +74,27 @@ public sealed class DisplayServer: IAsyncDisposable
                 return;
             }
             var device=access.Find(r.Cookies[Cookie]);
+            if(r.Method=="POST"&&r.Path=="/pips")
+            {
+                if(Pips==null||device==null||r.Headers.Origin.ToString()!=Origin||!r.HasJsonContentType()||
+                    r.ContentLength is >512 or 0){reply.StatusCode=403;return;}
+                var size=ctx.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>();
+                if(size is {IsReadOnly:false})size.MaxRequestBodySize=512;
+                PipPad.Request? tap;
+                try{tap=await r.ReadFromJsonAsync<PipPad.Request>(ct);}
+                catch(JsonException){reply.StatusCode=400;return;}
+                catch(Microsoft.AspNetCore.Http.BadHttpRequestException e){reply.StatusCode=e.StatusCode;return;}
+                if(tap?.Slot==null||tap.Ticket==null||disabled||access.Find(r.Cookies[Cookie])?.Id!=device.Id)
+                {reply.StatusCode=403;return;}
+                using var expiry=CancellationTokenSource.CreateLinkedTokenSource(ct);
+                expiry.CancelAfter(450);
+                try{
+                    var state=await Pips(device.Id,tap,expiry.Token);
+                    reply.ContentType="application/json";
+                    await reply.WriteAsync(JsonSerializer.Serialize(state),ct);
+                }catch(OperationCanceledException){if(!reply.HasStarted)reply.StatusCode=408;}
+                return;
+            }
             if(r.Method=="POST"&&r.Path=="/deck")
             {
                 if(Control==null||device==null||r.Headers.Origin.ToString()!=Origin||!r.HasJsonContentType()||

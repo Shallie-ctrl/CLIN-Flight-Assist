@@ -1,0 +1,485 @@
+Flight Assist 0.5.35 · Windows x64 · 30.12.2026
+Hangar-Wortsuche und iPad-Zertifikat · eigenständige Testversion
+
+1. Die laufende Version im Tray beenden. Das gesamte ZIP in einen neuen
+   Ordner entpacken und FlightAssist.exe starten. Die vorherige Version
+   bleibt erhalten. Das Testprofil liegt unter
+   %LOCALAPPDATA%\CLIN\FlightAssist-Desktop0535T1.
+   Die Testkopie übernimmt ausgewählte Einstellungen, keine Passphrase,
+   Kopplungen, Finanzdaten, Trainingsarchive oder Berichte.
+
+Hangar im Cockpit finden
+
+1. Unter Hangar Assist die Optionen „Hangar Assist aktiv“, „Cockpit-Overlay“ und „Hangar automatisch verfolgen“ einschalten und speichern. Die Widgets einschalten. Das Vorschaufenster geschlossen lassen.
+2. Ins Spiel wechseln, abheben und den Hangar anfordern. Den zugeteilten Marker in Sicht bringen. Die Automatik sucht im aktiven Spielfenster nach dem Wort HANGAR. Auch blaue XL-Marker werden unterstützt. Die Erkennung braucht keinen Spielernamen. Ein weiteres Zeichen oder eine zweite Zeile unter heller Schrift hilft ihr, den Marker von anderen Texten zu unterscheiden.
+3. Nach drei bestätigenden Bildern erscheint die Führung. Bei Verlust oder ähnlich starken getrennten Treffern pausiert die Richtung. Der Text der Freigabemeldung ist kein Ziel. Prüfe Zuweisung und Tor weiterhin selbst. Die App hat keinen Nachweis über den Besitzer eines Markers.
+
+Safari zeigt „Nicht sicher“
+
+Die Standardverbindung verwendet ein selbst signiertes Zertifikat. Bei einer Warnung keine Zugangsdaten eingeben und die Kopplung abbrechen. Die Spielpassphrase bleibt immer auf dem PC. Prüfe, ob die HTTPS-Adresse einschließlich IP und Port 2943 exakt der PC-Anzeige entspricht.
+
+1. Im eigenen privaten Heimnetz am PC unter Displays → Tablet und Handy das Heimnetz stoppen. Die passende private IPv4-Adresse auswählen. „iPad · Safari meldet ‚Nicht sicher‘“ aufklappen. „iPad-Zertifikat speichern …“ wählen. Es entsteht eine öffentliche .cer-Datei für diese IP und dieses Profil. Falls der PC per DHCP wechselnde Adressen bekommt, hilft eine feste Zuordnung im Router.
+2. „Heimnetz starten“ anklicken. Beim Stammzertifikat stehen der eindeutige Name und der SHA-256-Fingerabdruck in zwei Zeilen. Der daneben stehende Serverfingerabdruck gehört zu einem anderen Zertifikat.
+3. Nur die selbst erzeugte .cer-Datei über einen vertrauenswürdigen Weg auf dein iPad übertragen und öffnen. Das Profil in den Einstellungen unter „Profil geladen“ prüfen. Namen und alle 64 Stellen des SHA-256-Fingerabdrucks in den Zertifikatdetails mit dem Stammzertifikat am PC vergleichen. Trennzeichen beim Abgleich ignorieren. Bei Abweichung oder wenn der Abgleich nicht möglich ist, auf keinen Fall vertrauen. Fremde Profile und unbekannte Dateien ablehnen.
+4. Nur das geprüfte Zertifikat installieren. Für das aktive SSL-Vertrauen auf dem iPad „Einstellungen → Allgemein → Info → Zertifikatsvertrauenseinstellungen“ öffnen. Nur den überprüften Flight-Assist-Eintrag aktivieren. Diese Vertrauensentscheidung wirkt auf das gesamte Gerät. Sie ist optional und betrifft alle Apps, die den Systemspeicher verwenden.
+5. Alte Safari-Seite schließen und die am PC angezeigte HTTPS-Adresse neu öffnen. Besteht die Warnung weiter, nicht fortfahren. IP, Windows-Profil, Zertifikatsnamen, Gültigkeit sowie Datum und Uhrzeit prüfen. Wenn eine neue Kopplung erforderlich ist, „Gerät koppeln“ am PC wählen und den frischen QR-Code scannen. Der QR-Code gilt zwei Minuten. Den Zugriff auf Steuerung und Pips weiterhin getrennt vergeben.
+
+Zum Entfernen auf dem PC das Heimnetz stoppen und „Standardzertifikat verwenden“ wählen. Auf dem iPad unter „Allgemein → VPN und Geräteverwaltung“ das zugehörige alte Profil entfernen. Das Zurückstellen am PC allein entzieht dem Zertifikat auf dem Tablet kein Vertrauen. Bei Ablauf, neuer IP oder einem anderen Testprofil die Einrichtung mit einem neuen Zertifikat wiederholen. Erneutes Speichern bei gleicher IP im selben Profil exportiert das bestehende Stammzertifikat nochmals.
+
+Pips aus der Energieverwaltung ablesen
+
+1. Testpaket komplett in einen neuen Ordner entpacken, alte Instanz im Tray schließen und FlightAssist.exe starten. Telemetrie verbinden und das Tablet unter Displays über das private Heimnetz erneut koppeln. Für die optische Anzeige reicht die normale Telemetrie mit aktiver Fensteraufnahme.
+2. Unter Displays → Control Deck · SDK und Pip-Pad den Haken „Pips vom MFD lesen“ setzen. Das gilt für die laufende Sitzung und alle verbundenen Anzeigen. Die gesonderte Eingabefreigabe „Pips im Spiel“ kann ausgeschaltet bleiben.
+3. Im Pilotensitz die Energieverwaltung auf dem Cockpitdisplay (MFD) zeigen. Waffen, Triebwerke und Schilde müssen in dieser Reihenfolge nebeneinander stehen. Menü schließen und das Spielfenster im Vordergrund lassen. Die Erkennung arbeitet auch bei abgestelltem Schiff mit aktiver Pilotentelemetrie und ausgeschaltetem Hangar Assist.
+4. Auf Tablet oder Handy Energie → Spiel wählen. In der Mitte stehen die optisch geschätzten Werte mit der Kennzeichnung MFD. Die Zeilenfolge auf dem Tablet ist Waffen, Schilde, Triebwerke. Ein Strich steht für einen unbekannten Wert. Dunkle Balken, ein anderes MFD oder eine unterbrochene Aufnahme können diese Anzeige auslösen.
+5. Die Standardansicht passt zum bereitgestellten Cockpitbild im Format 1568 × 650 mit dem MFD links unten. Bei abweichendem Format, Blickwinkel oder Layout das MFD für das Schiff kalibrieren. Die Messung kann irren. Insbesondere breite Mindestblöcke bei den Schilden im Spiel prüfen.
+
+MFD für ein anderes Schiff kalibrieren
+
+- Ein vollständiges, unbeschnittenes Spielbild als PNG, JPG oder BMP verwenden. Alle drei Säulen müssen blau gefüllt sein, möglichst über mehrere Stufen. Zusätzliche Monitore und Fensterrahmen ausschließen.
+- Zuerst im Pilotensitz verbinden. Unter Displays das angezeigte Schiffsmodell prüfen und „MFD kalibrieren …“ auswählen. Die Datei wird nur lokal geöffnet. Mit 3× vergrößern und zum MFD scrollen.
+- Auf die Mitte der drei weißen Symbole unter den Balken klicken. Zuerst Waffen, dann Triebwerke, zuletzt Schilde. Die drei Referenzwerte prüfen und bei Bedarf berichtigen. Ein Block mit doppelter Höhe wird als zwei normale Einheiten ausgewertet. Das Modell setzt gleich hohe Grundeinheiten voraus.
+- „Für Schiff speichern“ prüft die Messung erneut. Nur wenn das Bild mit der Kalibrierung reproduzierbar ist, werden die Symbole und Maße als relative Koordinaten für diese Schiffsklasse gespeichert. „Standardansicht“ setzt die Zuordnung zurück.
+- Die Messung schickt keine Eingaben. Die bisherigen Plus- und Minustasten erfordern weiterhin eine eigene PC-Freigabe. Der Plan bleibt unabhängig. Die HTML-Vorschau enthält ausschließlich simulierte Zahlen.
+
+Optional · Pips am Tablet oder Handy direkt bedienen
+
+1. Die vorherige Version im Tray beenden. Das gesamte ZIP in einen neuen Ordner entpacken und FlightAssist.exe starten. Der Teststand Desktop0535T1 übernimmt ausgewählte Einstellungen und Monitorlayouts aus dem Vorgängerprofil. Passphrase und Gerätekopplung neu einrichten.
+2. In Star Citizen die lokale Game Telemetry einschalten und am PC verbinden. Prüfe zunächst bei sicher abgestelltem Schiff, ob ein kurzer Druck auf F5 die Zuteilung für Waffen ändert, F6 für Triebwerke und F7 für Schilde. Für weniger Leistung linke Alt-Taste mit der jeweiligen Funktionstaste verwenden. Bei abweichenden Belegungen die Zuordnung im Spiel überprüfen. Bei unerwünschter Wirkung ausgeschaltet lassen.
+3. Am PC unter Displays die Zusatzanzeigen und das private Heimnetz einschalten. Das eigene Gerät über den QR-Code koppeln. Weiter unten in der Geräteliste bei diesem Gerät „Pips im Spiel“ für diese Sitzung aktivieren. „Steuerung“ ist die getrennte Freigabe für SDK-Aktionen. Das Pip-Pad braucht keine zusätzliche App, keinen Treiber und keine Freigabe für Game Telemetry Actions.
+4. Im Pilotensitz das Spielmenü und den Chat schließen und Star Citizen im Vordergrund lassen. Flight Assist kann im Tray bleiben. Am Gerät unten „Energie“ öffnen und oben „Spiel“ wählen. Alternativ unter Control Deck „Pips im Spiel“ antippen. Das gilt für die gekoppelte Browserseite. Die lokale HTML-Demo und der PC-Designer sind Vorschauen.
+5. Mit einem einzigen Tipp auf Schilde + testen. Windows erhält das Kürzel F7. Die tatsächliche Änderung am Energie-MFD des Schiffs prüfen. Wenn keine Änderung sichtbar ist, die Taste zuerst direkt an der Tastatur gegenprüfen und den Status auf dem Gerät beachten. Ein belegter Maximalwert oder fehlende freie Energie können die Zuteilung begrenzen.
+6. Zum Beenden „Plan“ wählen oder am PC die Freigabe abwählen. „Alle sperren“, Trennen des Heimnetzes, Gerätewiderruf und Neustart nehmen die Freigabe zurück.
+
+Die sechs Tasten sind fest belegt. Pro Tipp wird genau ein Standardkürzel angefordert. Keine Wiederholung bei Halten und keine Abfolge mehrerer Spielaktionen. Der PC versendet Windows-Softwareeingaben. Eine Sendebestätigung belegt keine Änderung im Spiel. Bei Blockade keine Rechte erhöhen und keine Schutzfunktion deaktivieren. Die Anzeige „Plan“ bleibt eine lokale Notiz je Schiffsmodell. Die optische Anzeige muss separat eingeschaltet werden. Für Kühler und Radar bleibt nur die Planung.
+
+Control Deck einrichten
+
+1. Die alte Version über das Tray beenden und das ZIP komplett in einen neuen Ordner entpacken. FlightAssist.exe starten. Das Testprofil FlightAssist-Desktop0535T1 übernimmt ausgewählte Einstellungen der Vorgängerversion. Telemetrie erneut verbinden und das Tablet neu koppeln.
+2. In Star Citizen Game Telemetry und Game Telemetry Actions einschalten. Die Passphrase nur am PC eingeben. Im Pilotensitz das Spielmenü schließen.
+3. In Flight Assist unter Displays die Zusatzanzeigen aktivieren. Für Tablet oder Handy das private Heimnetz starten und per QR koppeln. Bei einem zweiten Monitor das Fenster öffnen. Nur bei vertrauenswürdigen Geräten „Steuerung“ anhaken. Diese Freigabe endet beim Neustart.
+4. Am Gerät die untere Seitenleiste zur Seite „Control Deck“ schieben. „Bearbeiten“ erlaubt Platzierung, Größe und Reihenfolge. Die Kacheln lassen sich auch auf eigene Seiten setzen. Unter Einstellungen eine Seite je Schiffsmodell und Flugphase auswählen. Die PC-Vorschau bleibt für Spielbefehle gesperrt.
+5. Zuerst im sicheren Stand z. B. das Licht testen. Erst die Spielreaktion prüfen. „Vom Spiel angenommen“ ist eine Befehlsbestätigung. Der tatsächliche Zustand erscheint nur bei vorhandener Rückmeldung. Für Licht und ATC fehlt diese Anzeige. Kritische Schalter nach kurzer Pause innerhalb von vier Sekunden bestätigen. „Alle sperren“ am PC entzieht die Steuerfreigaben.
+
+Energie und Eingabegeräte
+
+Auf der Seite „Energie → Plan“ verändern − und + ausschließlich den PLAN für Waffen, Schilde, Triebwerke, Kühler und Radar. Die Balken sind lokale Notizen je Browser und Schiffsmodell. Ohne Modell gilt ein allgemeiner Plan. Bis zu 20 Punkte sind je Zeile darstellbar. Es gibt keine Budgetprüfung und keine Telemetrie für die echte Pip-Anzahl. Die Planwerte bleiben außerhalb des exportierten Layouts.
+
+Unter Displays → Control Deck → SDK neu prüfen die Aktionsliste aktualisieren. „SDK-Liste kopieren“ kopiert nur die Aktionsnamen. Unter Diagnose werden passende Energieschritte zur manuellen Zuordnung angeboten. Erst nach geprüfter Zuordnung, Speichern und Freigabe erscheinen getrennte Live-Tasten. Ein Tastendruck fordert einen Schritt an. Die untersuchte Liste enthält keine solchen Einzelschritte. Waffen-PIPs bezeichnen Zielhilfen.
+
+Ein freier Windows-Joystickknopf oder eine Buttonbox kann im Diagnosefeld einzeln belegt werden. Eine Zeile wie J1:B8=lights+ verbindet Knopf 8 des ersten Geräts mit Licht an. Zuordnungen speichern und die Joystickfreigabe für diese Sitzung aktivieren. Das Spiel muss im Vordergrund sein. Doppelte Spielbelegung vermeiden. Kritische Befehle sind ausgeschlossen. Keine Tastatursimulation und keine Makros.
+
+Hangar automatisch verfolgen
+
+• Einmal unter Hangar Assist „Hangar Assist aktiv“, „Cockpit-Overlay“
+  und „Hangar automatisch verfolgen“ einschalten und speichern.
+  Bei Bedarf „Widgets einschalten“ anklicken. Den optionalen Dialog
+  „Zielverfolgung öffnen“ geschlossen lassen.
+• Flight Assist darf im Tray bleiben. Wechsle zu Star Citizen. Mit
+  verbundener Telemetrie im Pilotensitz abheben. Sobald drei Bilder
+  die Hangarschrift bestätigen, erscheint der Korridor.
+  Eine ATC-Freigabe fürs Landen musst du weiterhin selbst einholen.
+• Nach einer erkannten Landung wartet Flight Assist auf den nächsten
+  Flug. Beim Fensterwechsel pausiert die Aufnahme. Im Bildbetrieb
+  ohne Telemetrie kann die App die Landung nicht erkennen.
+• Nach einem Verbindungsabbruch erneut verbinden oder für reinen
+  Bildbetrieb „Automatik fortsetzen“ drücken. Die Richtung enthält
+  keine Distanz. Schrift und Tor immer selbst kontrollieren.
+• „Zielverfolgung beenden“, die Abbruchtaste und eine manuelle
+  Peilung pausieren die automatische Suche für die laufende Sitzung.
+  Fortsetzen über Hangar Assist oder das Tray. Dauerhaft ausschalten
+  durch Entfernen des Hakens und Speichern. Bei einem Neustart gilt
+  der zuletzt gespeicherte Schalter.
+• Die Auswertung läuft lokal auf dem aktiven Spielfenster. Windows
+  kann eine Umrandung anzeigen. Keine Speicherung von Bildern oder
+  Ton. Die praktische Prüfung im Spiel steht noch aus.
+
+Overlay-Test und manuelle Alternative
+
+• Unter „Hangar Assist“ den Assistenten und „Cockpit-Overlay“ aktivieren
+  und speichern. Falls „Widgets einschalten“ erscheint, darauf klicken.
+  Der Schalter betrifft alle Widgets.
+• „Overlay testen · 15 s“ drücken und binnen 45 Sekunden mit Alt + Tab
+  zu Star Citizen wechseln. Ein orangefarbenes Beispielziel erscheint
+  15 Sekunden lang über dem Spiel. Die Anzeige nimmt keine Klicks an.
+  Der Test ist auch im Tray verfügbar und benötigt keine Fensterfreigabe.
+• Für die manuelle Fensterauswahl „Zielverfolgung öffnen“ → „Im Spiel anzeigen“
+  drücken. Nur das Star-Citizen-Fenster freigeben und ins Spiel wechseln.
+  Fensterfreigabe offen lassen. Bei Problemen randlosen Modus verwenden.
+• Ohne Telemetrie zeigt „NUR BILD“ die erkannte Schrift, den Korridor
+  und den Bildwinkel. Die zusätzliche Flugführung erfordert Telemetrie.
+  Im verbundenen Spiel im Pilotensitz abheben. Nach einem Verbindungs-
+  abbruch im laufenden Anflug die Freigabe bei Bedarf erneut starten.
+• Beenden über „Stopp“ oder im Tray über „Zielverfolgung beenden“.
+
+Manuelle Fensterfreigabe und Vorschau
+
+• Hangar Assist aktivieren, horizontales Sichtfeld eintragen und speichern.
+  „Zielverfolgung öffnen“ wählen. Eine aktuelle Microsoft Edge WebView2
+  Runtime ist erforderlich. Zum Ausprobieren „Testflug“ wählen. Nach ein
+  paar Sekunden verschwindet das Ziel kurz und kehrt zurück.
+• Für eigene Aufnahmen „Video öffnen“ wählen. Pause und Spulen löschen
+  die aktuelle Peilung. Testflug und Video liefern nur eine Vorschau.
+  FlightAssist-0.5.35-Tracking.html ist eine eigenständige Browservorschau.
+• Für Flugdaten und Ansagen in FlightAssist.exe Telemetrie verbinden. Im
+  Verfolgungsfenster „Im Spiel anzeigen“ drücken und ausschließlich
+  Star Citizen auswählen. Andere Fenster mit gleichem Seitenverhältnis
+  kann die App nicht sicher unterscheiden. Ins Spiel wechseln, abheben
+  und die Landeerlaubnis einholen. Die Blickrichtung zentrieren.
+• Bei drei passenden Bildern und aktuellen Flugdaten beginnt der Anflug
+  auch ohne erkannte Logmeldung. Ein Rahmen folgt der grünen Schrift.
+  „Zielversatz nach unten“ verschiebt den Kreis unter der Beschriftung.
+  Die Winkel beziehen sich auf das Bild. Selbst prüfen, ob der Kreis zu
+  deinem Hangar gehört. Niemals aus dem Korridor eine Torfreigabe ableiten.
+• Bei unklarer Schrift entfällt die Richtung. Die Suche läuft weiter.
+  Bilder werden lokal ohne Ton ausgewertet. Für die Gerätesicht werden
+  nur Anflugdaten übertragen. Der optische Modus liefert keine Distanz.
+• Stopp, Schließen, Privatmodus und „Zielverfolgung beenden“ im Tray
+  beenden die Freigabe. Nach Ende eines aktiven Anflugs neu freigeben.
+  Bei Problemen die Freigabe beenden und die manuelle Peilung verwenden.
+• Experimentelle Funktion. Keine ausdrückliche Bestätigung von CIG.
+  Die geltenden Spielregeln beachten. Liveflug unter Windows noch offen.
+
+Bisherige Bedienung und Alternativen
+
+2. Für den ersten Versuch ohne Star Citizen links „Hangar Assist“ öffnen,
+   „Hangar Assist aktiv“ wählen und „Einstellungen speichern“ drücken.
+   „Übung starten / neu“ wählen, Fahrwerk ausfahren und „Start / Pause“
+   drücken. Mit den Pfeilen steuern. Die Fläche hat 14 m Zielradius.
+   Vor Bodenkontakt auf höchstens 5 m/s vorwärts und 2 m/s abwärts
+   reduzieren. Die Übung steuert nur die lokale Anzeige.
+   Die Datei FlightAssist-0.5.35-Hangar-Demo.html zeigt eine unabhängige
+   Beispielsequenz im Browser mit Pause, Nachtmodus und Formwechsel.
+
+3. Im Spiel die Telemetrie verbinden. Im Bordcomputer die aktuelle Game.log
+   und ATC aktivieren. Vor der Anfrage im Pilotensitz abheben. Nach einer
+   frisch erkannten deutschen Genehmigung startet die Anzeige. Falls das
+   Spiel keine passende Meldung schreibt, „Anflug starten“ verwenden.
+   Beim Aufsetzen und bei Signalverlust wird die Führung beendet.
+
+4. Ohne Fensterfreigabe startet der Anflug ohne Zielkoordinaten. Markieren, Vorwahl und Beenden
+   lassen sich unten auf freie Tasten oder Joystickknöpfe legen. Speichern.
+   Den Cockpitblick zentrieren, Hangarmarker anvisieren und Markieren
+   drücken. Ohne Distanz wird die Abweichung vom gemerkten Kurs gezeigt.
+   Bei driftendem oder unbeweglichem Kompass die Peilung lösen.
+
+5. Optional „Strecke schätzen“ einschalten. Nur bei gekoppeltem Vorwärtsflug
+   mit verlässlichem Kompass verwenden. Vorwahl drücken, bis der passende
+   Abstand angezeigt wird, dann binnen acht Sekunden markieren. Alternativ
+   Winkel und Meter über die Eingabefelder setzen. Positive Winkel bedeuten
+   rechts und unten. Wenn du das Schiff beim Anvisieren neigst, den
+   Höhenwinkel selbst korrigieren. Bei Versatz, Rückwärtsflug oder Drehung
+   neu peilen. Nach 45 Sekunden verfällt die Peilung. Wenn Daten fehlen,
+   verschwindet die Schätzung. Das HUD zeigt keinen garantierten Flugweg.
+
+6. Optional bei ruhendem Schiff und unverändertem, waagerechtem Blick
+   ein unbeschnittenes PNG oder JPEG auswählen. Vorher das horizontale
+   Sichtfeld speichern. Die farbigen Rahmen um mögliche Beschriftungen
+   können andere HUD-Texte treffen. Den Marker selbst anklicken, Entfernung
+   ergänzen, „Peilung setzen“ drücken. Die Bildauswahl ist lokal und manuell.
+   Dieses Einzelbild geht weder ins Flugbuch noch an Geräte.
+
+7. Die Draufsicht zeigt den relativen Schätzwert zur Marke. R steht für
+   rechts, V für vorwärts, U für unten. Radarhöhe misst unter dem Schiff.
+   Der Assistent kennt weder Toröffnung, Hindernisse noch die Padmitte.
+   Bei einem senkrechten Hangar den Eintritt und die Zentrierung selbst
+   kontrollieren. Die Anzeige ersetzt keine Sichtprüfung.
+   Die vier Bremsprofile sind Richtwerte. Bei Zuordnung im Pilotensitz
+   die Einstellungen speichern. Das Profil gilt beim nächsten Anflug.
+
+8. Unter „Warntöne“ nach „Hangar“ suchen und die Ausgabe je Ereignis
+   wählen. Rufname unter Copilot → Voice Studio → Begrüßung und Rückkehr.
+   Im Voice Studio nach ops.Hangar suchen. Freie Piper-Texte benötigen
+   eSpeak NG oder eine zulässige Ersatzstimme. Kein Sprachmodell im Paket.
+   Im Flugbuch stehen bei aktivierter Aufzeichnung nach mindestens zwei
+   erfassten Sekunden die Zeit im Tempobereich und rote Phasen.
+
+9. Für Handy, Tablet oder Zweitmonitor „Auf Displays umschalten“ speichern
+   und unter Displays die Zusatzanzeigen separat einschalten. Auf dem Gerät
+   im Menü die Option „Hangar Assist automatisch“ prüfen. „Zurück zur Seite“
+   betrifft nur dieses Gerät. Das Cockpit-Overlay braucht aktive Widgets und
+   das Spiel im Vordergrund. Bei Bedarf randlosen Fenstermodus prüfen.
+
+10. Unter Hilfe stehen das Tutorial mit 21 Schritten, die Displays-Tour
+    mit 29 Schritten und die Suche nach „Hangar Assist“ bereit.
+    Hinweise und Prüfumfang stehen in KNOWN_ISSUES.md und TEST_RESULTS.md.
+
+Weitere Funktionen aus 0.5.25 und 0.5.26
+
+
+• Bisherige Version über das Tray beenden. Das gesamte ZIP in einen
+  neuen Ordner entpacken und FlightAssist.exe starten.
+• Unter Hilfe das Tutorial mit 21 Schritten oder die Displays-Tour mit
+  29 Schritten öffnen. Für reine Sprachansagen und Warntöne kannst
+  du die Zusatzanzeigen ausgeschaltet lassen.
+• Unter Flugbuch nach dem Start den Systemcheck ansehen. Nach dem
+  Verbinden „Erneut prüfen“ wählen. Die Ansage ist freiwillig.
+• Unter Warntöne → Audioausgänge ein Gerät für die Töne wählen und
+  übernehmen. Mit niedrigem Pegel beide Ausgänge einzeln prüfen.
+  Bei Bedarf kritische Töne ab Priorität 4 auf beiden ausgeben.
+• Unter Warntöne den Konfliktsimulator mit mehreren Gefahren starten.
+  Im Hörtraining mit Strg zwei bis acht Töne wählen und raten.
+• Unter Flugbuch → Blackbox eine freie Taste wie J2:B4 oder Ctrl+F8
+  speichern. Während Star Citizen im Vordergrund läuft kurz drücken.
+  Im Flugbuch Live wählen und die Marke in der Liste anklicken.
+  Die Wiedergabe beginnt bis zu fünf Sekunden vor der Marke.
+• Für den Flugtrainer die lokale Aufzeichnung und das Speichern über
+  Sitzungen aktivieren. Ziele für Sinken und Horizontaltempo einstellen.
+  Der erste Trend braucht zehn gültige Landungen desselben Modells.
+  Der Privatmodus sperrt neue Trainingswerte und die Anzeige des Archivs.
+• In der Display-Demo oder auf dem Gerät ☰ öffnen. Unter Großansicht
+  zuerst Schiffsübersicht ausprobieren. Für Endanflug in der Demo
+  zusätzlich die Situation Landung wählen. Durch Antippen des Sinkziels
+  veränderst du das Band. Bis zu vier Lieblingswerte festlegen.
+  Die Automatik verwendet die Großansichten auf Systeme und Landung.
+• Im PC-Designer kannst du diese Änderungen vor dem Speichern am
+  verbundenen Gerät prüfen. „Verwerfen“ stellt dessen Profil wieder her.
+• Unter Displays die Geräteübergabe mit ein bis sechs Instrumenten
+  aktivieren und speichern. Einen verbundenen Browser schließen und bei
+  laufender Telemetrie etwa sechs Sekunden warten. Am Hauptmonitor
+  erscheint die Ersatzanzeige. Bei Rückkehr verschwindet sie wieder.
+  Ein bewusster Stopp des Heimnetzes beendet auch die Ersatzanzeige.
+• Vor dem Wechsel das Profil im Browser exportieren. Geräte müssen
+  in dieser getrennten Windows-Testkopie neu gekoppelt werden.
+
+Weitere Hinweise aus 0.5.24
+
+• Am Handy eine Seite manuell wählen. Am PC ein Cockpitprofil anwenden,
+  danach freigeben. Deine vorherige Seite sollte wieder erscheinen.
+• „Heimnetz stoppen“ oder Ausschalten über den Hauptschalter pausiert
+  verbundene Browser. Für „Erneut verbinden“ erst am PC das Heimnetz
+  wieder starten. Bei einem normalen Verbindungsabbruch bleibt die
+  automatische Wiederverbindung aktiv.
+• Wenn mehrere Warntöne zur Wiederholung anstehen, entscheidet zuerst
+  die Dringlichkeit und danach die Wartezeit.
+• Der Flugrekorder berücksichtigt zeitliche Abstände. Bei Steigflug
+  als letztem Messwert entfällt die Landungsnote.
+• Vor dem Wechsel der Testversion Browserprofil exportieren.
+  Kopplungen der Teststände sind getrennt. Auch bei gleichem PC
+  kann eine neue Kopplung erforderlich sein.
+
+Erster Start
+
+1. Bisherige Version über das Tray beenden. Das gesamte ZIP in einen
+   neuen Ordner entpacken und FlightAssist.exe starten.
+2. Unter Hilfe → Tutorial erneut starten die neuen Bereiche kennenlernen.
+   Die Suche findet z. B. „Warnton-Designer“, „Blackbox“, „Cockpitprofile“.
+3. Ohne externe Anzeigen einfach den Schalter unter Displays aus lassen.
+   Die Zusatzanzeigen sind in frischen Profilen aus. Ein reguläres Update
+   erhält bereits konfigurierte Anzeigeeinstellungen.
+
+Warntöne
+
+• Die Ereignisse wie bisher aktivieren. Dann unter Warntöne das Ereignis
+  suchen, eine Zeile oder mit Strg mehrere Zeilen auswählen. Ausgabe und
+  Ton auswählen, mit geringer Lautstärke vorhören und Zuweisen drücken.
+• Beispiel für eine Raketenwarnung – Nur Warnton, Militär · Wechsel,
+  60 % Pegel und „Bei anhaltender Gefahr wiederholen“. Die Wiederholung
+  stoppt, sobald das bestätigte Signal entfällt.
+• „Nur Sprache“ ersetzt für dieses Ereignis eine vorhandene Tonvorgabe.
+  „Standard wiederherstellen“ gibt die ursprünglichen Einstellungen frei.
+  „Deaktiviert“ unterdrückt die akustische Ausgabe. Die Simulation und
+  das gezielte Vorhören können andere Ausgaben verwenden als der Liveflug.
+• Eigene Töne im Designer über Frequenzverlauf, Klangform, Dauer,
+  Impulszahl und Pause erstellen. „Zur Bibliothek“ fügt den Entwurf
+  hinzu. Die Zuweisung erfolgt oben. Eigene Töne bis drei Sekunden als
+  WAV oder MP3 importieren. Profile enthalten die importierten Töne.
+• Für dynamische Warnungen den Messwert wählen, dann „Fünf Gefahrenstufen
+  einrichten“. Die Stufen lassen sich einzeln anpassen. Sie wirken zusätzlich
+  zu den bisherigen Meldungen. Bei Doppelungen eine der Ausgaben deaktivieren.
+• Der adaptive Copilot ist zunächst auf Standard gestellt. Unter Warntöne
+  für jede Situation eine andere Filterstufe wählen.
+• FlightAssist-0.5.35-Warntoene.html spielt die 40 Werkstöne im Browser.
+
+Flugbuch
+
+• Der lokale Flugrekorder läuft standardmäßig mit. Zum Abschalten im
+  Flugbuch „Lokale Aufzeichnung“ lösen. Dadurch wird der aktuelle Verlauf
+  gelöscht. Rohdaten des Flugrekorders bleiben im Arbeitsspeicher.
+• Messgröße wählen und vor- oder zurückspulen. „Live“ kehrt zur laufenden
+  Aufzeichnung zurück. Ein pausierter Ausschnitt bleibt bis zur Rückkehr
+  oder zum Seitenwechsel stehen. Die Liste zeigt erfasste Ereignisse.
+• Die Bewertung verwendet die letzte Probe bis 0,55 s vor dem Aufsetzen.
+  Die horizontale Geschwindigkeit ist aus dem Gesamt- und Vertikaltempo
+  geschätzt. Sieh dir die letzten fünf Anflüge desselben Modells an.
+  Der gesprochene Landekommentar ist optional und zunächst aus.
+• Ansagendiagnose zeigt die letzten 120 Ausgabeentscheidungen.
+• Im Hauptmenü des Spiels, bei „Sitzung abschließen“ oder beim Beenden
+  entsteht ein Nachflugbericht. Die Speicherung der letzten Zusammenfassung
+  ist abschaltbar. Finanzsummen sind aus und erfordern auch die aktivierte
+  Finanzfunktion. Im Privatmodus bleiben Bericht und Diagnose ausgeblendet.
+
+Zusatzanzeigen
+
+• Unter Displays „Zusatzanzeigen aktivieren“ wählen. Zum Deaktivieren
+  denselben Haken entfernen. Auf dem PC schließen Anzeigen und Designer.
+  Heimnetz und Anzeigetimer stoppen. Kopplungen und Layouts bleiben erhalten.
+• Unter Display-Manager ein Profil und Ziel auswählen. Pro Gerät eine
+  Seite zuweisen, dann auf allen aktivieren oder automatisch wechseln.
+  Für den Rückweg „Freigeben“ wählen und ggf. auf dem Gerät Auto aktivieren.
+• Sichtbare Seite kopieren – Ziel oben wählen, Quelle unten angeben und am
+  Ziel die Kopie als neue Seite bestätigen. Bestehende Seiten bleiben erhalten.
+• Unter ☰ getrenntes Hochformat und dynamische Kachelgröße einschalten.
+  Für Hochformat die Anzeige drehen oder im PC-Designer die gewünschte
+  Ansicht einstellen. Ein Tipp auf einen Strich erklärt fehlende Messwerte.
+
+
+Hinweise aus der Vorgängerversion
+
+• Die Testkopie hat ein separates Profil. Beim ersten Start sucht sie
+  ausgewählte Einstellungen zuerst in der regulären Installation, dann
+  in vorherigen Testprofilen. Sie kopiert zugehörige Boost-Warntöne und
+  passende importierte Aegis-Aufnahmen, soweit verfügbar.
+• Bei erneutem Koppeln im selben Browser mit gültigem Gerätecookie
+  wird der alte Zugang ersetzt. Den Kontostand bei Bedarf neu freigeben.
+• Nach „Übernehmen“ auf die Speicherbestätigung warten. Wenn sie wegen
+  einer Unterbrechung ausbleibt, das Profil direkt am Gerät prüfen.
+• Bleibt eine Großwarnung nach dem Antippen klein, ist sie quittiert.
+  Sobald die Ursache verschwindet und erneut eintritt, erscheint sie
+  wieder groß. Ein einzelner unplausibler Sauerstoffwert bleibt leer.
+• Anzeige „Unterbrochen“ bedeutet fehlenden Kontakt zum PC. Steht dort
+  „Stabil“, aber das Display ist offline, die Spielverbindung prüfen.
+• Privat schaltet persönliche Live-Ansagen auch dann stumm, wenn sie
+  bereits warten. Die anonyme Bordbegrüßung bleibt möglich.
+
+Zum Ausprobieren ohne Spiel
+
+• FlightAssist-0.5.35-Designer.html im Browser öffnen. Auf der PC-Seite
+  über ☰ das Design ändern oder unter „Bearbeiten“ Instrumente anordnen.
+  Die Ansicht daneben simuliert ein Handy oder Tablet. „Übernehmen“ gilt
+  in dieser Demo nur, solange die Seite offen bleibt.
+• FlightAssist-0.5.35-Demo.html zeigt eine einzelne simulierte Anzeige.
+
+PC-Designer mit echtem Mobilgerät
+
+• Vor dem Wechsel das Profil im Browser exportieren. Beim ersten Start
+  übernimmt die Testkopie vorhandene Monitorlayouts aus 0.5.34, 0.5.33, 0.5.32, 0.5.31, 0.5.30, 0.5.29, 0.5.28, 0.5.27, 0.5.26, 0.5.25, 0.5.24, 0.5.23, 0.5.22, 0.5.21, 0.5.20 oder 0.5.19.
+  Geräte bitte neu koppeln. LAN-Start und Finanzfreigaben bleiben getrennt.
+• Nach den Schritten 1 bis 4 unten am Mobilgerät die Anzeige offen lassen.
+  Editor und Menü schließen, Editorsperre lösen. Pro Gerät einen Tab nutzen.
+• Am PC unter Displays beim gewünschten Online-Gerät „PC-Designer“ wählen.
+  Das Gerät sendet nun sein Displayprofil an den PC. Den Entwurf am PC
+  bearbeiten. Am Gerät siehst du die Wirkung im richtigen Seitenverhältnis.
+  Die Automatik pausiert während der Bearbeitung.
+• „Übernehmen“ speichert im Browser des Zielgeräts. Die Bestätigung am PC
+  abwarten. „Verwerfen“, Schließen vor dem Speichern oder „Abbrechen“ auf
+  dem Gerät beendet den Entwurf. Bei Abbruch während der Übernahme das
+  Profil am Gerät prüfen. Bei Verbindungsverlust die Seite neu laden.
+• Hilfe → Displays-Tour → Zum PC-Designer führt direkt zum PC-Designer.
+  Die gesamte Displays-Tour hat 29 Schritte. Unter ☰ auf dem Gerät
+  findest du eine Kurzhilfe.
+
+Neue Optionen pro Anzeige
+
+• In der Vorlagenbibliothek eine von acht Ansichten als neue Seite
+  anlegen. Die aktuelle Seite bleibt erhalten. Bei zwölf eigenen Seiten
+  ist zuerst Platz für eine weitere Kopie nötig.
+• In „Bearbeiten“ bei Tempo, Radarhöhe, Höhe NN, Vertikal, Schilden oder
+  Boost als Darstellung „Verlauf · 30 s“ auswählen.
+• Unter ☰ Landeassistent, Großwarnung, automatische Helligkeit und
+  Verbindungsdiagnose unabhängig einschalten. Die Radarhöhe entspricht
+  nicht der Bodenfreiheit. Die Helligkeit folgt der lokalen Uhrzeit.
+• „Bildschirm wachhalten“ direkt auf dem Mobilgerät einschalten. Gilt
+  für die aktuelle Browsersitzung, soweit vom Gerät zugelassen.
+
+Schnellstart
+
+1. Bisherige Version im Tray beenden. Das gesamte ZIP in einen
+   neuen Ordner entpacken und FlightAssist.exe starten.
+   Oben steht TEST / 0.5.35 DESKTOP T1. Die Testkopie hat ihr eigenes
+   Profil in %LOCALAPPDATA%\CLIN\FlightAssist-Desktop0535T1.
+   Vorhandene Einstellungen können übernommen werden. Passphrase,
+   Finanzbuch, Display-Kopplungen und LAN-Freigaben bleiben getrennt.
+   Das selbstständige Paket benötigt für lokale Monitorfenster die
+   Microsoft Edge WebView2 Runtime. Die mobilen Displays benötigen
+   einen aktuellen Browser. Es gibt keinen externen Dienst.
+
+2. Star Citizen starten und die lokale Spieltelemetrie wie bisher mit
+   Flight Assist verbinden. Der Zugriff auf den Spieldienst bleibt „Local Only“.
+   Die Passphrase ausschließlich in Flight Assist auf dem Spiele-PC eingeben.
+   Für die Messung der Pips zusätzlich die MFD-Auswertung einschalten.
+   Für die SDK-Schalter zusätzlich Game Telemetry Actions aktivieren.
+
+3. Nur zweiter Monitor
+   Links „Displays“ anklicken. Beim gewünschten Monitor „Vollbild“
+   oder „Fenster“ wählen. „Beim Start öffnen“ ist pro Monitor optional.
+   Dieser Weg benötigt keine Netzwerkfreigabe. Unter ☰ die Anzeige
+   einstellen. F11 wechselt das Vollbild, Esc verlässt das Vollbild.
+   Über ☰ lässt sich das Display schließen. Bei Änderungen der Windows-
+   Monitorreihenfolge die Zuordnung prüfen.
+
+4. Tablet oder Smartphone
+   Am PC unter „Displays“ die private IPv4-Adresse des Heimnetzes
+   auswählen. „Heimnetz starten“ schaltet den verschlüsselten Dienst
+   auf TCP-Port 2943 ein. Der PC kann per Kabel verbunden sein.
+   Das Mobilgerät muss den PC im selben vertrauenswürdigen Heimnetz
+   erreichen können. Nur das private Windows-Netzwerk freigeben.
+   Keine Router-Portfreigabe und kein öffentliches WLAN verwenden.
+
+   „Gerät koppeln“ anklicken. QR-Code in der Kamera scannen und die
+   Seite im Browser öffnen. Bei der Ersteinrichtung erzeugt der PC
+   ein lokales HTTPS-Zertifikat. Ein Browser kann deshalb eine
+   Vertrauenswarnung zeigen. Adresse und SHA-256-Fingerabdruck mit
+   der PC-Anzeige abgleichen. Nur bei eindeutig geprüfter Identität
+   koppeln. Ist der Abgleich auf dem Gerät nicht möglich, die Warnung
+   nicht blind bestätigen. Die lokale Monitoransicht bleibt nutzbar.
+
+   Einen Gerätenamen wählen und „Verbinden“ antippen. Der QR-Code gilt
+   zwei Minuten und für eine Kopplung. Bis zum Abschluss am PC auf der
+   Seite Displays bleiben. Bei Bedarf einen neuen Code erzeugen.
+   Danach die Adresse ohne QR-Zusatz als Lesezeichen speichern.
+   Den QR-Code niemals im Stream zeigen. Der Privatmodus sperrt
+   das Anzeigen des Codes. Für jedes weitere Gerät neu koppeln.
+
+5. Eigenes Cockpit
+   „Bearbeiten“ öffnet den Editor. Instrument antippen, verschieben,
+   mit einem anderen tauschen oder über Pfeile versetzen. Größe wählen.
+   Bei geeigneten Zahlenwerten Digital, Balken oder Rundinstrument
+   wählen. „+ Instrument“ fügt Werte hinzu. „Zurück“ macht Änderungen
+   innerhalb der Seite rückgängig. „Vorlage“ setzt die Seite zurück.
+   Die Anordnung passt sich an die verfügbare Breite an.
+
+   Unter ☰ gibt es vier Designs, Nachtmodus, Standby, Zifferngröße,
+   Warnleiste, Editorsperre und Profilexport. Die Option „Nur Instrumente“
+   blendet die Bedienleisten im Livebetrieb aus. Ein Tipp auf ein
+   Instrument holt sie für zwölf Sekunden zurück.
+   Profilimport ersetzt das aktuelle Displayprofil nach Bestätigung.
+   Finanzwerte werden nur bei aktiver Finanzfunktion und ausdrücklicher
+   Freigabe am PC angezeigt. Der Privatmodus sperrt die Übertragung.
+
+6. Automatik
+   Manuelle Seitenauswahl oder Wischen pausiert die Automatik. Zum Fortsetzen
+   „Manuell“ antippen. Vorlagen für Cockpit, Landung, Quantum,
+   Systeme, Kampf, Salvage, Mining, Außen und Crew sind enthalten.
+   „Systeme“ ist als frei wählbare Seite vorgesehen. Bei eingeschalteter
+   Automatik wird erst nach einem stabilen Phasenwechsel umgeschaltet.
+   Unter ☰ eine Seite kopieren und benennen. Im Pilotensitz in der
+   gewünschten Situation „Für dieses Schiff“ auf die eigene Zielseite
+   setzen. So kann die Asgard im Landeanflug eine andere Seite anzeigen
+   als die Fortune. Die Zuweisung gilt je Modell, Situation und Gerät.
+
+7. Hintergrundbetrieb
+   „Hauptfenster in den Tray“ anklicken. Die Displays und Ansagen laufen
+   weiter. Über das Tray-Menü „Displays …“ die Verwaltung zurückholen.
+   „Beenden“ schließt Flight Assist und den Dienst. „Alle Displays schließen“
+   schließt lokale Fenster. „Heimnetz stoppen“ beendet die Übertragung.
+   Der automatische LAN-Start ist eine separate Option und zunächst aus.
+
+Wenn etwas fehlt
+
+• „—“ bedeutet kein gültiges oder freigegebenes Signal. Quantum-Restzeit
+  und Entfernung nutzen die vorhandene Reiseberechnung. Kontostand
+  erfordert eine gültige Finanzquelle und die separate Freigabe.
+• Ohne Live-Signal folgt nach 15 Sekunden optional die Uhr, der Programmtitel
+  oder Schwarz. Antippen zum Aufwecken. Nach Empfang neuer Daten kehrt
+  die Anzeige zurück. Der Browser muss dafür wieder im Vordergrund sein.
+• Bei geänderter PC-IP, gelöschten Cookies, privatem Browserfenster
+  oder widerrufenem Zugang neu koppeln. Vor einem Browserwechsel die
+  Profile exportieren. „Zugriff entziehen“ sperrt ein einzelnes Gerät.
+• Standardmäßig reine Anzeige. Manuelle Einzelaktionen sind nur nach
+  separater Freigabe möglich. Der Designer überträgt Layouts.
+• Für eine Vorschau ohne Spiel FlightAssist-0.5.35-Demo.html im normalen Browser
+  öffnen. Sie arbeitet ausschließlich mit Beispieldaten. Diese Datei
+  benötigt weder Zugriff auf das Spiel noch eine Netzwerkfreigabe.
+• Zur bisherigen Version zurückkehren, indem du die Testkopie über das
+  Tray beendest und die alte Installation öffnest.
