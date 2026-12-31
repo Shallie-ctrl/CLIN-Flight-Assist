@@ -22,7 +22,7 @@ namespace Clin.FlightAssist;
 
 public partial class MainWindow
 {
-    private sealed record DisplayPrefs(string[] Startup,bool Money=false,string Address="",bool StartNetwork=false,bool Enabled=true,bool Navigation=false,bool Missions=false);
+    private sealed record DisplayPrefs(string[] Startup,bool Money=false,string Address="",bool StartNetwork=false,bool Enabled=true,bool Navigation=false,bool Missions=false,Dictionary<string,MonitorStart>? Monitors=null);
     private DisplayPrefs displayPrefs=new(Array.Empty<string>());
     private readonly DisplayFeed displayFeed=new();
     private bool SubmitPlan(string device,Link.PlanEdit edit)
@@ -141,6 +141,8 @@ public partial class MainWindow
         var desktop=Section(host,T("Monitore · unabhängig vom Hauptfenster","Displays · separate windows"));
         Note(desktop,T("Display öffnen und über „Bearbeiten“ einrichten. F11 wechselt das Vollbild, Esc verlässt es. Jedes Display speichert seine eigenen Seiten.",
             "Open a display to edit its independent pages. F11 toggles full screen, Esc exits full screen."));
+        Note(desktop,T("„Beim Start öffnen“ am gewünschten Monitor setzen. Optional „Im Fenster starten“ wählen. Fehlt der Monitor, wartet Flight Assist. Bei „Start pausiert“ die Zuordnung prüfen und nur das gewünschte Ziel bestätigen.",
+            "Select Open at startup on the desired monitor. Start windowed is optional. Flight Assist waits for missing displays. If paused, check the assignment before confirming the target."));
         desktop.Children.Add(displayScreens);
         DisplayOption(desktop,T("Missionsdetails auf lokalen Monitoren","Mission details on local monitors"),displayPrefs.Missions,v=>SaveDisplayPrefs(displayPrefs with{Missions=v}));
         DisplayOption(desktop,T("Standort und CrimeStat auf lokalen Monitoren","Location and CrimeStat on local monitors"),displayPrefs.Navigation,v=>SaveDisplayPrefs(displayPrefs with{Navigation=v}));
@@ -200,7 +202,8 @@ public partial class MainWindow
                 if(left<=0||displayAccess?.Invited!=true||PrivateView.IsChecked==true||!IsVisible||!displayTab.IsSelected)ClearDisplayQr();
                 else displayCountdown.Text=T("Einmalig · noch ","Single use · ")+left+" s";
             }
-            if(displayTab.IsSelected||displayWindows.Count>0)Screens();
+            if(displayTab.IsSelected||displayWindows.Count>0||startScreens.Waiting)Screens();
+            if(startScreens.Waiting)StartPendingScreens();
             DeckInfo();FleetTick();BackupTick();
             if(displayTab.IsSelected)Devices();
             await TryAutoNetwork();
@@ -208,7 +211,7 @@ public partial class MainWindow
         if(displaysOn)displayTicker.Start();
         Loaded+=async (_,_)=>{
             if(closing||!displaysOn)return;
-            foreach(var screen in Forms.Screen.AllScreens.Where(x=>displayPrefs.Startup.Contains(x.DeviceName)))OpenDisplay(screen,true);
+            startScreens.Arm(displayPrefs.Startup);
             if(displayAccess==null)return;
             await ArmNetwork();
         };
@@ -218,10 +221,13 @@ public partial class MainWindow
     private void Screens(bool force=false)
     {
         var screens=Forms.Screen.AllScreens;
-        var signature=string.Join("|",screens.Select(s=>s.DeviceName+s.Bounds.ToString()))+string.Join("|",displayWindows.Keys);
+        var signature=string.Join("|",screens.Select(s=>s.DeviceName+s.Primary+s.Bounds.ToString()))+string.Join("|",displayWindows.Keys);
         if(!force&&displaySignature==signature)return;
         displaySignature=signature;
-        foreach(var pair in displayWindows.ToArray())if(screens.All(s=>s.DeviceName!=pair.Key))pair.Value.Close();
+        var targets=screens.ToDictionary(x=>x.DeviceName,TargetOf);
+        foreach(var pair in displayWindows.ToArray())
+            if(!targets.TryGetValue(pair.Key,out var now)||openedScreens.TryGetValue(pair.Key,out var original)&&!now.Accepts(original))
+                pair.Value.Close();
         displayScreens.Children.Clear();
         foreach(var screen in screens)
         {
@@ -235,19 +241,26 @@ public partial class MainWindow
                 Cmd(row,T("Vollbild","Fullscreen"),()=>OpenDisplay(screen,true));
                 Cmd(row,T("Fenster","Window"),()=>OpenDisplay(screen,false));
             }
-            DisplayOption(row,T("Beim Start öffnen","Open at startup"),displayPrefs.Startup.Contains(key),on=>
-                SaveDisplayPrefs(displayPrefs with{Startup=on?displayPrefs.Startup.Append(key).Distinct().ToArray():displayPrefs.Startup.Where(x=>x!=key).ToArray()}));
+            StartOptions(row,targets[key]);
+        }
+        foreach(var key in displayPrefs.Startup.Where(x=>!targets.ContainsKey(x)))
+        {
+            var row=new WrapPanel();displayScreens.Children.Add(row);
+            row.Children.Add(LabelOps(key+T(" · Monitor fehlt"," · Monitor unavailable")));
+            Cmd(row,T("Start abwählen","Remove startup"),()=>SaveStart(key,null));
         }
     }
-    private void CloseDisplays(){foreach(var win in displayWindows.Values.ToArray())win.Close();}
+    private void CloseDisplays(){startScreens.Clear();foreach(var win in displayWindows.Values.ToArray())win.Close();}
     private void CloseDesigners(){foreach(var win in designWindows.Values.ToArray())win.Close();}
-    private async void OpenDisplay(Forms.Screen screen,bool full,PairedDisplay? device=null)
+    private async void OpenDisplay(Forms.Screen screen,bool full,PairedDisplay? device=null,MonitorTarget? expected=null)
     {
         bool design=device!=null;
         var windows=design?designWindows:displayWindows;
         string key=device?.Id??screen.DeviceName;
         if(closing||!displaysOn)return;
         if(windows.TryGetValue(key,out var existing)){existing.Activate();return;}
+        if(!design)startScreens.Cancel(key);
+        var original=expected??TargetOf(screen);
         var bridge=design?displayServer?.Designer:null;
         if(design&&(bridge==null||displayAccess?.Online(key)!=true))return;
         string? session=null;
@@ -260,14 +273,30 @@ public partial class MainWindow
         var timer=new DispatcherTimer(DispatcherPriority.Background){Interval=TimeSpan.FromMilliseconds(50)};
         bool loaded=false,disposed=false;
         string config=DisplayPath("screen-"+Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(key)))[..16]+".json");
-        void Position(bool value)
+        bool Position(bool value)
         {
+            var target=Forms.Screen.AllScreens.FirstOrDefault(x=>x.DeviceName==screen.DeviceName);
+            if(target==null)return false;
+            var current=TargetOf(target);
+            if(!design&&!current.Accepts(original.Bind(!value)))return false;
             full=value;win.WindowState=WindowState.Normal;
             win.WindowStyle=full?WindowStyle.None:WindowStyle.SingleBorderWindow;win.ResizeMode=full?ResizeMode.NoResize:ResizeMode.CanResize;
-            var target=Forms.Screen.AllScreens.FirstOrDefault(x=>x.DeviceName==screen.DeviceName)??Forms.Screen.PrimaryScreen??screen;
-            var bounds=full?target.Bounds:target.WorkingArea;
-            int w=full?bounds.Width:Math.Min(bounds.Width,1150),h=full?bounds.Height:Math.Min(bounds.Height,760);
-            SetWindowPos(new WindowInteropHelper(win).Handle,IntPtr.Zero,bounds.Left+(bounds.Width-w)/2,bounds.Top+(bounds.Height-h)/2,w,h,0x14);
+            var rect=current.Place(full,target.WorkingArea);
+            var handle=new WindowInteropHelper(win).EnsureHandle();
+            // The first move can trigger a DPI change. Recheck in desktop pixels after Windows has resized.
+            for(int attempt=0;attempt<2;attempt++)
+            {
+                if(!SetWindowPos(handle,IntPtr.Zero,rect.Left,rect.Top,rect.Width,rect.Height,0x14))continue;
+                if(Forms.Screen.FromHandle(handle).DeviceName==target.DeviceName&&
+                    (!full||GetWindowRect(handle,out var actual)&&actual.Left==rect.Left&&actual.Top==rect.Top&&
+                        actual.Right==rect.Right&&actual.Bottom==rect.Bottom))return true;
+            }
+            return false;
+        }
+        void PlacementFailed()
+        {
+            if(!disposed)win.Close();
+            displayNote.Text=T("Monitor nicht verfügbar. Unter Displays die Zuordnung prüfen.","Monitor unavailable. Check the assignment under Displays.");
         }
         void Message(string kind,object? value)=>web.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(new{kind,value}));
         void EndDesign(string reason)
@@ -284,13 +313,25 @@ public partial class MainWindow
             }
         };
         win.Closed+=(_,_)=>{
-            disposed=true;timer.Stop();windows.Remove(key);if(!design){fleetControl.Forget(key);fleetLast="";}
+            disposed=true;timer.Stop();windows.Remove(key);if(!design){openedScreens.Remove(key);fleetControl.Forget(key);fleetLast="";}
             if(session!=null)bridge?.End(key,session);
             web.Dispose();
         };
         try
         {
-            windows.Add(key,win);win.Content=web;win.Show();Position(full);Screens(true);
+            windows.Add(key,win);win.Content=web;
+            if(!design)openedScreens[key]=original.Bind(!full);
+            if(!Position(full)){PlacementFailed();return;}
+            win.Show();
+            if(!Position(full)){PlacementFailed();return;}
+            Screens(true);
+            if(disposed)return;
+            if(!design)
+            {
+                await Dispatcher.InvokeAsync(()=>{},DispatcherPriority.Loaded);
+                if(disposed)return;
+                if(!Position(full)){PlacementFailed();return;}
+            }
             var env=await CoreWebView2Environment.CreateAsync(null,DisplayPath("Browser"));
             if(disposed)return;
             await web.EnsureCoreWebView2Async(env);
@@ -366,8 +407,8 @@ public partial class MainWindow
                             var dialog=new Microsoft.Win32.SaveFileDialog{FileName="FlightAssist-Display.json",Filter="Flight Assist Display|*.json"};
                             if(dialog.ShowDialog(win)==true)File.WriteAllText(dialog.FileName,root.GetProperty("value").GetRawText());break;
                         case "exit":await Dispatcher.BeginInvoke(new Action(win.Close));break;
-                        case "full":Position(!full);break;
-                        case "window":if(full)Position(false);break;
+                        case "full":if(!Position(!full))PlacementFailed();break;
+                        case "window":if(full&&!Position(false))PlacementFailed();break;
                     }
                 }
                 catch(Exception ex){displayNote.Text=ex.Message;if(!disposed)Message("note",T("Profil konnte nicht gespeichert werden","Profile could not be saved"));}

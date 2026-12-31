@@ -1,3 +1,7 @@
+# Flight Assist 0.5.47 · 31.12.2026
+
+Unter **Displays → Monitore** lässt sich der Startmodus für jeden lokalen Bildschirm auswählen. Für Vollbild nur „Beim Start öffnen“ setzen. Für ein normales Fenster zusätzlich „Im Fenster starten“ aktivieren. Bei einer alten Zuordnung zum Hauptmonitor oder einer geänderten Gerätekennung zuerst die Zeile prüfen. „Ziel bestätigen“ erlaubt den Start dort ab dem nächsten Programmstart. Anleitung in START_0.5.47.txt.
+
 # Flight Assist 0.5.46 · 31.12.2026
 
 Die bisherige automatische Suche hat Vorrang. Bleibt ein Treffer aus, prüft die PC-App kompakte deutsche HUD-Marker im aktiven Spielfenster. Dabei helfen lokaler Kontrast, die Form von HANGAR VON und entweder eine zweite Zeile oder ein zentriertes Rautensymbol. Die automatische Suche liest keine Spielernamen. Die Zuordnung zum eigenen Tor bleibt eine Sichtprüfung.

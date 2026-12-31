@@ -16,6 +16,7 @@ DeckTests.Run(Assert);
 PipPadTests.Run(Assert);
 PipVisionTests.Run(Assert);
 DisplayMemoryTests.Run(Assert);
+MonitorStartupTests.Run(Assert);
 DisplayIdentityTests.Run(Assert).GetAwaiter().GetResult();
 Assert(r.Evaluate(S(120),p,0)==null,"no startup callout");
 Assert(r.Evaluate(S(99),p,1)?.Key=="height","descending crossing");

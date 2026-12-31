@@ -1,3 +1,9 @@
+# Flight Assist 0.5.47 · 31.12.2026
+
+- Version 0.5.46 speicherte nur die Windows-Anzeigenummer. Bei alten Profilen lässt sich die frühere Hardware nicht rückwirkend bestimmen. Bei mehreren vertauschten Nebenmonitoren die Zuordnung vor dem ersten Start manuell prüfen. Auch ohne verfügbare Gerätekennung kann nur die Nummer mit der Hauptmonitorrolle geprüft werden.
+- Ein Wechsel der Nummer, des Anschlusses oder der Hauptmonitorrolle kann eine neue Auswahl erfordern. Bewusst eingerichteten Autostart am Hauptmonitor aus 0.5.46 einmal bestätigen. Bei fehlendem Bildschirm wartet die App bis zum Erkennen oder Abbruch. „Alle Displays schließen“ bricht das Warten ab.
+- Die reale Windows-Platzierung mit abweichender Skalierung und WebView2 ist noch nicht abgenommen.
+
 # Flight Assist 0.5.46 · 31.12.2026
 
 - Nur die automatische Windows-Suche hat die ergänzende Erkennung. Ein Symbol ohne lesbare Schrift liefert absichtlich keine Peilung. Das Ergebnis kann bei ungewöhnlichen HUD-Skalierungen, Sprachen und Perspektiven abweichen. Ein Standbild ersetzt keine reale Anflugsequenz.

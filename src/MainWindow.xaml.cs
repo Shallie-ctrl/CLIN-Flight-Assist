@@ -18,7 +18,7 @@ public partial class MainWindow : Window
 {
     private static readonly string regularDir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"CLIN","FlightAssist");
 #if CLIN_DESKTOP_TRIAL
-    private readonly string dataDir=regularDir+"-Desktop0546T1";
+    private readonly string dataDir=regularDir+"-Desktop0547T1";
 #else
     private readonly string dataDir=regularDir;
 #endif
@@ -116,7 +116,8 @@ public partial class MainWindow : Window
             {
                 Directory.CreateDirectory(dataDir);
                 // Import just the previous trial's monitor layouts. Never copy LAN credentials or permissions.
-                var previous=Path.Combine(regularDir+"-Desktop0545T1","Displays");
+                var previous=Path.Combine(regularDir+"-Desktop0546T1","Displays");
+                if(!Directory.Exists(previous))previous=Path.Combine(regularDir+"-Desktop0545T1","Displays");
                 if(!Directory.Exists(previous))previous=Path.Combine(regularDir+"-Desktop0544T1","Displays");
                 if(!Directory.Exists(previous))previous=Path.Combine(regularDir+"-Desktop0543T1","Displays");
                 if(!Directory.Exists(previous))previous=Path.Combine(regularDir+"-Desktop0542T1","Displays");
@@ -156,6 +157,7 @@ public partial class MainWindow : Window
                 foreach(var file in new[]{"settings.json","voice-studio-v1.json","procedures-v1.json","flight-panels-v1.json","companion-v1.json","flight-voices-v1.json","greetings-v1.json","tutorial-v1.done","sound-presets.json","widgets-v2.json","telemetry-window.json","custom-hud.json","hud-library.json","alerts-v1.json","cockpit-v25.json","flight-review-options.json","user-rules-v1.json","hangar-v1.json"})
                 {
                     var path=Path.Combine(regularDir,file);
+                    if(!File.Exists(path))path=Path.Combine(regularDir+"-Desktop0546T1",file);
                     if(!File.Exists(path))path=Path.Combine(regularDir+"-Desktop0545T1",file);
                     if(!File.Exists(path))path=Path.Combine(regularDir+"-Desktop0544T1",file);
                     if(!File.Exists(path))path=Path.Combine(regularDir+"-Desktop0543T1",file);
@@ -195,7 +197,7 @@ public partial class MainWindow : Window
                     if(file=="flight-voices-v1.json"&&!File.Exists(path))
                     {
                         // A folder import alone does not write the voice switch file.
-                        voiceOrigin=new[]{regularDir,regularDir+"-Desktop0545T1",regularDir+"-Desktop0544T1",regularDir+"-Desktop0543T1",regularDir+"-Desktop0542T1",regularDir+"-Desktop0541T1",regularDir+"-Desktop0540T1",regularDir+"-Desktop0539T1",regularDir+"-Desktop0538T1",regularDir+"-Desktop0537T1",regularDir+"-Desktop0536T1",regularDir+"-Desktop0535T1",regularDir+"-Desktop0534T1",regularDir+"-Desktop0533T1",regularDir+"-Desktop0532T1",regularDir+"-Desktop0531T1",regularDir+"-Desktop0530T1",regularDir+"-Desktop0529T1",regularDir+"-Desktop0528T1",regularDir+"-Desktop0527T1",regularDir+"-Desktop0526T1",regularDir+"-Desktop0525T1",regularDir+"-Desktop0524T1",regularDir+"-Desktop0523T1",regularDir+"-Desktop0522T1",regularDir+"-Desktop0521T1",regularDir+"-Desktop0520T1",regularDir+"-Desktop0519T1",
+                        voiceOrigin=new[]{regularDir,regularDir+"-Desktop0546T1",regularDir+"-Desktop0545T1",regularDir+"-Desktop0544T1",regularDir+"-Desktop0543T1",regularDir+"-Desktop0542T1",regularDir+"-Desktop0541T1",regularDir+"-Desktop0540T1",regularDir+"-Desktop0539T1",regularDir+"-Desktop0538T1",regularDir+"-Desktop0537T1",regularDir+"-Desktop0536T1",regularDir+"-Desktop0535T1",regularDir+"-Desktop0534T1",regularDir+"-Desktop0533T1",regularDir+"-Desktop0532T1",regularDir+"-Desktop0531T1",regularDir+"-Desktop0530T1",regularDir+"-Desktop0529T1",regularDir+"-Desktop0528T1",regularDir+"-Desktop0527T1",regularDir+"-Desktop0526T1",regularDir+"-Desktop0525T1",regularDir+"-Desktop0524T1",regularDir+"-Desktop0523T1",regularDir+"-Desktop0522T1",regularDir+"-Desktop0521T1",regularDir+"-Desktop0520T1",regularDir+"-Desktop0519T1",
                             regularDir+"-Desktop0518T1",regularDir+"-Desktop0517T1",regularDir+"-Desktop0516T1"}
                             .FirstOrDefault(dir=>Directory.Exists(Path.Combine(dir,"VoicePacks","Aegis")));
                     }

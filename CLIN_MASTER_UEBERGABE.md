@@ -1,3 +1,7 @@
+# Flight Assist 0.5.47 · 31.12.2026
+
+Stand 0.5.47 auf Basis des Quellarchivs 0.5.46. Implementiert und lokal geprüft, Windows-Abnahme offen. MonitorStartup prüft zwei aufeinanderfolgende Messungen. MainWindow.MonitorStartup liest die Windows-Gerätekennung und speichert nur ihren lokalen Hash, die Hauptmonitorfreigabe und den Fenstermodus im optionalen Feld Monitors der Displayeinstellungen. Die vorhandenen Startup-Schlüssel, Layouts und Berechtigungen bleiben an der bisherigen Windows-Anzeigenummer. Keine automatische Übertragung auf eine andere Nummer. Bestehende Nebendisplays starten bei stabiler Zuordnung weiter im Vollbild. Bei altem Hauptmonitoreintrag ist eine einmalige Bestätigung nötig. Keine Veröffentlichung vorgenommen.
+
 # Flight Assist 0.5.46 · 31.12.2026
 
 ## Übergabe

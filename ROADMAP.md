@@ -1,3 +1,7 @@
+# Flight Assist 0.5.47 · 31.12.2026
+
+**In Entwicklung bis zur Abnahme** · Monitorstart im erweiterten Windows-Desktop prüfen. Erst den bisherigen Start mit zwei Monitoren, danach einen verspätet eingeschalteten zweiten Monitor, unterschiedliche Skalierungen, Monitor links und oberhalb sowie eine veränderte Hauptmonitorrolle prüfen. Fenster und Vollbild jeweils nach einem Neustart kontrollieren. GitHub-Veröffentlichung bleibt eine eigene Entscheidung.
+
 # Flight Assist 0.5.46 · 31.12.2026
 
 ## Hangar Assist

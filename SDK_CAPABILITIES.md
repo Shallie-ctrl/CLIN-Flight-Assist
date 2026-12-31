@@ -1,3 +1,7 @@
+# Flight Assist 0.5.47 · 31.12.2026
+
+Die Änderung betrifft ausschließlich lokale Windows-Fenster. Die Bildschirmerkennung verwendet Windows Forms Screen und [EnumDisplayDevicesW](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-enumdisplaydevicesw) mit EDD_GET_DEVICE_INTERFACE_NAME. Die Position wird über SetWindowPos und GetWindowRect geprüft. Keine zusätzlichen Spieldaten, SDK-Aktionen, Netzwerkdienste oder Gerätekopplungen.
+
 # Flight Assist 0.5.46 · 31.12.2026
 
 ## Lokale Fensteraufnahme

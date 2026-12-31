@@ -13,7 +13,7 @@
     <AssemblyName Condition="'$(FlightAssistTrial)' == 'true'">FlightAssist</AssemblyName>
     <DefineConstants Condition="'$(FlightAssistTrial)' == 'true'">$(DefineConstants);CLIN_DESKTOP_TRIAL</DefineConstants>
     <RootNamespace>Clin.FlightAssist</RootNamespace>
-    <Version>0.5.46</Version>
+    <Version>0.5.47</Version>
   <ApplicationIcon>FlightAssist.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>

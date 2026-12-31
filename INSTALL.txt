@@ -1,4 +1,4 @@
-Flight Assist 0.5.46
+Flight Assist 0.5.47
 Zielordner mit Durchsuchen waehlen. Fuer automatische Updates wird der registrierte Ordner verwendet.
 Choose a destination with Browse. Automatic updates use the registered folder.
 Hangar Assist ist optional. Auf Wunsch das aktive Star-Citizen-Fenster automatisch verfolgen. WebView2 fuer die manuelle Vorschau. Distanz und Bremsweg sind Schaetzungen.

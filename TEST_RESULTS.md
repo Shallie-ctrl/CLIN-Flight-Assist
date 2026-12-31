@@ -1,3 +1,9 @@
+# Flight Assist 0.5.47 · 31.12.2026
+
+Regulärer Windows-x64-Build unter Linux mit .NET 8 erfolgreich kompiliert. 1.998 erfolgreiche Prüfpunkte mit dotnet run --project tests -c Release --no-restore, darunter 15 neue Prüfungen in MonitorStartupTests. Geprüft wurden verspätete und fehlende Anzeigen, Altprofile, geänderte Identität und Hauptmonitorrolle, negative Koordinaten, Größenwechsel, Fenstergröße, explizite Hauptmonitorwahl und Abbruch. Programm- und Tray-Symbol im veröffentlichten Buildordner mit tools/DisplayCheck/icons.py überprüft.
+
+Die Monitorprüfungen verwenden simulierte Daten. Ausstehend sind der reale Windows-Desktop mit WebView2, verschiedene DPI-Werte, Installer, Update und GitHub Actions. Die Ergebnisse älterer Versionen unten gehören zu deren jeweiligen Builds.
+
 # Flight Assist 0.5.46 · 31.12.2026
 
 ## Lokale Regression

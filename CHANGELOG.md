@@ -1,3 +1,10 @@
+# Flight Assist 0.5.47 · 31.12.2026
+
+- Automatischer Displaystart wartet auf ein stabiles Ziel. Der bisherige Rückgriff auf den Hauptmonitor beim Platzieren entfällt.
+- „Im Fenster starten“ ergänzt die bisherige Vollbildvorgabe pro lokalem Monitor. Bei zweifelhafter Zuordnung zeigt die Monitorzeile „Start pausiert“.
+- Die Platzierung wird beim Öffnen geprüft. „Alle Displays schließen“ beendet auch ausstehende Starts der Sitzung.
+- Tour und Hilfe erläutern Monitorwahl und erneute Bestätigung.
+
 # Flight Assist 0.5.46 · 31.12.2026
 
 Die bisherige automatische Suche hat Vorrang. Bleibt ein Treffer aus, prüft die PC-App kompakte deutsche HUD-Marker im aktiven Spielfenster. Dabei helfen lokaler Kontrast, die Form von HANGAR VON und entweder eine zweite Zeile oder ein zentriertes Rautensymbol. Die automatische Suche liest keine Spielernamen. Die Zuordnung zum eigenen Tor bleibt eine Sichtprüfung.

@@ -1,3 +1,7 @@
+# Flight Assist 0.5.47 · 31.12.2026
+
+**Implementiert** sind die Startprüfung für lokale Monitore, die getrennte Moduswahl und die Aktualisierung von Tour und Hilfe. Der reguläre Windows-x64-Build wurde erstellt. Der ursprüngliche Fehler ist durch die Nutzermeldung belegt. Welche Änderung der Windows-Zuordnung ihn ausgelöst hat, ist offen. Die Abnahme mit zwei physischen Monitoren steht aus.
+
 # Flight Assist 0.5.46 · 31.12.2026
 
 | Bereich | Status | Verhalten |
